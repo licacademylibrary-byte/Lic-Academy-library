@@ -114,7 +114,7 @@ export function AuthModal({
             </div>
           )}
           <h2 {...step(1)} id="auth-modal-title" className="font-display text-xl font-bold text-slate-900">
-            {mode === 'setup' ? 'First-Run Admin Setup' : 'LIC Adam Academy Sign In'}
+            {mode === 'setup' ? 'First-Run Admin Setup' : 'LIC Library Sign In'}
           </h2>
           <p {...step(2)} className="mt-1 text-sm text-slate-600">
             {mode === 'setup'
