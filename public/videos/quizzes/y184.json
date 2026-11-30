@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What portion of TED's most viewed talks use no slides at all?",
+   "options": [
+    "At least a third",
+    "None",
+    "Exactly half",
+    "All of them"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the simple rule about slides?",
+   "options": [
+    "Slides are only for numbers",
+    "Always use many slides",
+    "No slides is better than bad slides",
+    "Slides must have lots of text"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What are the three keys to strong visuals?",
+   "options": [
+    "Color, size and speed",
+    "Revelation, explanatory power and aesthetic appeal",
+    "Price, time and place",
+    "Music, lights and jokes"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many core ideas should each slide have?",
+   "options": [
+    "Ten",
+    "As many as possible",
+    "None",
+    "One"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What did Edith Widder's team first capture on video?",
+   "options": [
+    "A comet",
+    "A volcano",
+    "The giant squid",
+    "A blue whale"
+   ],
+   "answer": 2
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Which three friends are in the story?",
+   "options": [
+    "A lion, a mouse and a sleepy bear",
+    "A fox, a crow and a dog",
+    "A cat, a rabbit and an owl",
+    "Three pigs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Bruno the bear famous for?",
+   "options": [
+    "Running fast",
+    "Sleeping anywhere",
+    "Singing",
+    "Fishing"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What funny thing did Milo say so Simba would not eat him?",
+   "options": [
+    "He was too fast",
+    "He was more of a snack than a meal",
+    "He tasted bad",
+    "He was a lion too"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What trapped Simba days later?",
+   "options": [
+    "A hole",
+    "A giant net",
+    "A cage",
+    "A river"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who came to help Simba?",
+   "options": [
+    "Bruno the bear",
+    "Milo the mouse",
+    "The birds",
+    "Nobody"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What kind of tree did the monkey live in?",
+   "options": [
+    "An apple tree",
+    "A Java plum (jamun) tree",
+    "A palm tree",
+    "An oak tree"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the monkey share with the crocodile?",
+   "options": [
+    "Fish",
+    "Sweet plums",
+    "Bread",
+    "Water"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the crocodile's wife want?",
+   "options": [
+    "The monkey's heart",
+    "More plums",
+    "A new river",
+    "To meet the monkey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did the monkey travel toward the crocodile's home?",
+   "options": [
+    "He swam",
+    "On the crocodile's back",
+    "By boat",
+    "He flew"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the monkey react when he learned the truth?",
+   "options": [
+    "He cried",
+    "He stayed calm and answered cleverly",
+    "He jumped into the water",
+    "He fell asleep"
+   ],
+   "answer": 1
+  }
+ ]
+}

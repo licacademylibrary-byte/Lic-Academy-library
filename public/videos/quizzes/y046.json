@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who is the smallest goat?",
+   "options": [
+    "Big Billy",
+    "Middle Billy",
+    "Little Billy",
+    "Grandpa Billy"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Why did the goats want to cross the river?",
+   "options": [
+    "To visit a friend",
+    "To reach the meadow full of green, juicy grass",
+    "To go to school",
+    "To escape the rain"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who lived under the old wooden bridge?",
+   "options": [
+    "A grumpy troll",
+    "A big fish",
+    "A wolf",
+    "A dragon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Little Billy say the dry grass tastes like?",
+   "options": [
+    "Candy",
+    "Old socks",
+    "Bread",
+    "Nothing"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Big Billy say about scary things?",
+   "options": [
+    "Always run away",
+    "Sometimes you have to face something scary to get something wonderful",
+    "Never cross bridges",
+    "Trolls are friendly"
+   ],
+   "answer": 1
+  }
+ ]
+}

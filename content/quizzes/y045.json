@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the prince's name?",
+   "options": [
+    "Leo",
+    "Max",
+    "Adam",
+    "Sam"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "According to the Queen, what makes a true princess?",
+   "options": [
+    "Wearing a crown",
+    "Feeling things deeply, even the small hurts of others",
+    "Having lots of jewels",
+    "Being very rich"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How long did Prince Leo search for a princess?",
+   "options": [
+    "One week",
+    "One month",
+    "A whole year",
+    "Ten years"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who knocked at the castle gate on a stormy night?",
+   "options": [
+    "A soaking-wet girl who said she was a princess",
+    "A soldier",
+    "A wizard",
+    "A lost dog"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the Queen hide under the 20 mattresses?",
+   "options": [
+    "A coin",
+    "A tiny pea",
+    "A key",
+    "A ring"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Which field combines economics and psychology?",
+   "options": [
+    "Astronomy",
+    "Behavioral economics",
+    "Chemistry",
+    "Geography"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Herbert Simon's Bounded Rationality say about consumers?",
+   "options": [
+    "They never buy anything",
+    "They always choose the best financial option",
+    "They only buy cheap items",
+    "They have limited information and time, so they choose something that feels good enough"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What are heuristics?",
+   "options": [
+    "Mental shortcuts for making decisions",
+    "Types of products",
+    "Store coupons",
+    "Bank loans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the anchoring heuristic suggest?",
+   "options": [
+    "Prices never change",
+    "The last price you see matters most",
+    "Discounts are always real",
+    "The first piece of information becomes your reference point"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Why might a 50%-off item not be a real bargain?",
+   "options": [
+    "Discounts are illegal",
+    "Stores never use discounts",
+    "The original price may have been inflated",
+    "Half price is always more expensive"
+   ],
+   "answer": 2
+  }
+ ]
+}

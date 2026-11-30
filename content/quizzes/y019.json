@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why did the jackal go to the village?",
+   "options": [
+    "He was always hungry and looking for food",
+    "To visit friends",
+    "To learn to swim",
+    "To buy dye"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What chased the jackal?",
+   "options": [
+    "Lions",
+    "A pack of fierce dogs",
+    "Farmers",
+    "Birds"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did the jackal hide?",
+   "options": [
+    "In a tree",
+    "In a vat of blue dye at a washerman's house",
+    "Under a bridge",
+    "In a cave"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did the forest animals run away from him?",
+   "options": [
+    "He was very big",
+    "They had never seen a blue animal and thought he was powerful",
+    "He roared",
+    "He was sick"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What kind of story is this?",
+   "options": [
+    "A Panchatantra tale",
+    "A science lesson",
+    "A song",
+    "A news report"
+   ],
+   "answer": 0
+  }
+ ]
+}

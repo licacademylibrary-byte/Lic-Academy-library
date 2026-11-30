@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did the queen work before she became queen?",
+   "options": [
+    "In the castle kitchen",
+    "In a school",
+    "On a farm",
+    "In a shop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What game was the queen very good at?",
+   "options": [
+    "Chess",
+    "Scrabble",
+    "Football",
+    "Cards"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the queen always afraid of?",
+   "options": [
+    "Dragons",
+    "That the king would meet someone more beautiful",
+    "The dark",
+    "Losing her crown"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What magic object did the queen have?",
+   "options": [
+    "A magic wand",
+    "A magic mirror",
+    "A flying carpet",
+    "A magic lamp"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did she ask it every day?",
+   "options": [
+    "What's the weather?",
+    "Who is the most beautiful of all?",
+    "Where is the king?",
+    "What should I cook?"
+   ],
+   "answer": 1
+  }
+ ]
+}

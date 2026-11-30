@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why were mountain goats charging visitors in Olympic National Park?",
+   "options": [
+    "They wanted food scraps",
+    "They were lost",
+    "They were protecting babies",
+    "They were after salt"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What is the chemical name of table salt?",
+   "options": [
+    "Sodium chloride",
+    "Iron oxide",
+    "Carbon dioxide",
+    "Calcium carbonate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did seaside civilizations collect salt?",
+   "options": [
+    "By letting seawater evaporate in shallow basins",
+    "By boiling milk",
+    "By mining mountains",
+    "By grinding rocks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was salt so useful for preserving food?",
+   "options": [
+    "It adds color",
+    "It adds vitamins",
+    "It kills bacteria by drawing water out of their cells",
+    "It makes food frozen"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "How did salt reach West Africa from the Sahara?",
+   "options": [
+    "By ship",
+    "By train",
+    "By river boats only",
+    "By huge camel caravans"
+   ],
+   "answer": 3
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What was the rich hat maker known for?",
+   "options": [
+    "Telling lots of lies",
+    "Being very kind",
+    "Making shoes",
+    "Singing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What big lie did he tell about his daughter?",
+   "options": [
+    "She can fly",
+    "She can turn hay into gold",
+    "She speaks ten languages",
+    "She is a princess"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who heard the lie?",
+   "options": [
+    "The king",
+    "A witch",
+    "A dragon",
+    "The teacher"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did the rich people tell lies to each other?",
+   "options": [
+    "At school",
+    "At dances",
+    "At the market",
+    "In church"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does this part of the story warn us about?",
+   "options": [
+    "Telling lies can cause big trouble",
+    "Hats are expensive",
+    "Dancing is bad",
+    "Kings are funny"
+   ],
+   "answer": 0
+  }
+ ]
+}

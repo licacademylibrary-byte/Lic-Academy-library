@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did Rapunzel live?",
+   "options": [
+    "In a castle by the sea",
+    "In a tall tower in the middle of a forest",
+    "In a village",
+    "In a cave"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the tower NOT have?",
+   "options": [
+    "Windows",
+    "Ladder, stairs or elevator",
+    "A roof",
+    "A room"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Rapunzel's mother steal from the witch?",
+   "options": [
+    "Apples",
+    "Parsley",
+    "Gold",
+    "A book"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the witch feel when she saw her?",
+   "options": [
+    "Happy",
+    "Furious",
+    "Sleepy",
+    "Scared"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was option two the witch gave?",
+   "options": [
+    "The girl would go to live with the witch on her 10th birthday",
+    "The girl would become a queen",
+    "The mother would pay gold",
+    "They would move away"
+   ],
+   "answer": 0
+  }
+ ]
+}

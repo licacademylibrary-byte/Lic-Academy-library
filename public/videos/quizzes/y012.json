@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did the serpent wrap itself around?",
+   "options": [
+    "A tree",
+    "The eagle's neck",
+    "A rock",
+    "The man's arm"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who saved the eagle?",
+   "options": [
+    "Another eagle",
+    "A countryman",
+    "A lion",
+    "A boy"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the angry serpent do?",
+   "options": [
+    "Bit the man",
+    "Put poison into the man's drinking horn",
+    "Ran away",
+    "Ate the eagle"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the eagle do to help the man later?",
+   "options": [
+    "Brought him food",
+    "Snatched away the poisoned horn",
+    "Fought the serpent",
+    "Sang to him"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the moral?",
+   "options": [
+    "An act of kindness is well repaid",
+    "Never drink water",
+    "Eagles are dangerous",
+    "Serpents are friendly"
+   ],
+   "answer": 0
+  }
+ ]
+}

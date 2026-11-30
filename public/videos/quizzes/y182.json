@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the difference between Morgan and Lisa?",
+   "options": [
+    "Morgan rents; Lisa bought",
+    "Morgan bought her house; Lisa rents hers",
+    "Neither has a house",
+    "They live in different countries"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is a mortgage?",
+   "options": [
+    "A monthly rent",
+    "A type of insurance",
+    "A loan paid back to a lender over time with interest",
+    "A house tax"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What is a down payment?",
+   "options": [
+    "The last payment",
+    "A lump sum paid upfront, a percentage of the home price",
+    "A pet fee",
+    "A gift from the bank"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Morgan do when interest rates dropped?",
+   "options": [
+    "Started renting",
+    "Sold the house",
+    "Refinanced to a lower interest rate",
+    "Stopped paying"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What does the video question?",
+   "options": [
+    "Why twins live together",
+    "How to build a house",
+    "Whether houses need roofs",
+    "The conventional wisdom that owning is always better than renting"
+   ],
+   "answer": 3
+  }
+ ]
+}

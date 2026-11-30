@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What special gift did Tofu get from his aunt?",
+   "options": [
+    "A toy car",
+    "Colors that glow in the dark",
+    "A new bike",
+    "A book"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did Bill and Jack plan to take Tofu's colors?",
+   "options": [
+    "They lost theirs",
+    "Tofu was greedy and boastful and would not share",
+    "Tofu asked them to",
+    "The teacher told them to"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "In Tia's story, what did the greedy hen Henny have a lot of?",
+   "options": [
+    "Eggs",
+    "Corn",
+    "Apples",
+    "Bread"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Flick the fox ask Henny to teach him?",
+   "options": [
+    "How to fly",
+    "How to grow corn",
+    "How to sing",
+    "How to swim"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the main lesson of this story?",
+   "options": [
+    "Keep everything for yourself",
+    "Sharing is better than being greedy",
+    "Foxes are always kind",
+    "Never go to school"
+   ],
+   "answer": 1
+  }
+ ]
+}

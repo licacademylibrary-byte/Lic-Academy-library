@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why was the crow looking for water?",
+   "options": [
+    "He wanted to swim",
+    "It was a hot day and he was very thirsty",
+    "He wanted to wash his feathers",
+    "He lost his friend"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did the crow find water?",
+   "options": [
+    "In a river",
+    "At the bottom of a pot",
+    "In a puddle",
+    "In a bucket"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the problem with the water?",
+   "options": [
+    "It was dirty",
+    "It was too hot",
+    "It was at the bottom, so his beak could not reach it",
+    "It was frozen"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did the crow drop into the pot?",
+   "options": [
+    "Leaves",
+    "Small pebbles",
+    "Sticks",
+    "Seeds"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the story teach us?",
+   "options": [
+    "Crows cannot drink water",
+    "When you think and don't give up, you can solve a problem",
+    "Always ask others for help",
+    "Never fly on hot days"
+   ],
+   "answer": 1
+  }
+ ]
+}

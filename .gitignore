@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# live SQLite database (created at runtime) — keep it out of the project/snapshot
+data/
+dist-web/

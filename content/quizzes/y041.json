@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did the three little pigs live?",
+   "options": [
+    "In a sunny meadow",
+    "In a big city",
+    "By the sea",
+    "In a dark forest"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did their mother tell them?",
+   "options": [
+    "To go to school",
+    "It was time to build homes of their own, carefully and with kindness",
+    "To find the wolf",
+    "To stay home forever"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the first little pig build his house from?",
+   "options": [
+    "Bricks",
+    "Sticks",
+    "Straw",
+    "Stones"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did the second little pig use?",
+   "options": [
+    "Straw",
+    "Sticks",
+    "Bricks",
+    "Ice"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did the third pig use heavy bricks?",
+   "options": [
+    "They were pretty",
+    "He liked to think ahead and prepare for tomorrow",
+    "They were the easiest",
+    "His brothers told him to"
+   ],
+   "answer": 1
+  }
+ ]
+}

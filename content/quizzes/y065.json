@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did the miller leave his youngest son?",
+   "options": [
+    "His cat",
+    "The mill",
+    "His money",
+    "A horse"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why was the young man upset?",
+   "options": [
+    "He thought a cat could do nothing for him",
+    "He lost the cat",
+    "He wanted the cat",
+    "He was hungry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What surprising thing did the cat do?",
+   "options": [
+    "It talked",
+    "It flew",
+    "It sang",
+    "It danced"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the cat ask for?",
+   "options": [
+    "An empty sack, a hat and a pair of boots",
+    "Fish and milk",
+    "A crown",
+    "A house"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who got the mill?",
+   "options": [
+    "The oldest sons",
+    "The youngest son",
+    "The cat",
+    "The king"
+   ],
+   "answer": 0
+  }
+ ]
+}

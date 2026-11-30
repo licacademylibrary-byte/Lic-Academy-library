@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did the fox want to eat?",
+   "options": [
+    "Apples",
+    "A bunch of grapes",
+    "Cheese",
+    "Carrots"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the problem?",
+   "options": [
+    "The grapes were too high to reach",
+    "The grapes were green",
+    "Someone took them",
+    "He was not hungry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many times did the fox try to jump?",
+   "options": [
+    "Once",
+    "Several times",
+    "Never",
+    "A hundred times"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the fox say in the end?",
+   "options": [
+    "The grapes are probably sour anyway",
+    "I will try tomorrow",
+    "I will ask for help",
+    "The grapes are sweet"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the story teach?",
+   "options": [
+    "It is easy to say you don't want what you cannot have",
+    "Grapes are sour",
+    "Foxes can jump high",
+    "Always share grapes"
+   ],
+   "answer": 0
+  }
+ ]
+}

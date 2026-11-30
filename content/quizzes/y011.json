@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where does the story take place?",
+   "options": [
+    "In a snowy forest",
+    "In the desert",
+    "Under the sea",
+    "In a city"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who appears to help the two kids?",
+   "options": [
+    "A lion",
+    "A gentle, friendly camel",
+    "A bird",
+    "A horse"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do they find on their journey?",
+   "options": [
+    "A castle",
+    "A beautiful oasis with palm trees and water",
+    "A ship",
+    "A school"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the camel kneel down for?",
+   "options": [
+    "To sleep",
+    "So the kids can climb onto its back",
+    "To drink",
+    "To eat grass"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the wise camel teach the kids?",
+   "options": [
+    "How to run fast",
+    "Patience, teamwork and helping others",
+    "How to build sandcastles",
+    "How to find gold"
+   ],
+   "answer": 1
+  }
+ ]
+}

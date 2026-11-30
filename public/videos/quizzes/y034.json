@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where does the little red hen live?",
+   "options": [
+    "In the city",
+    "On a farm",
+    "In a forest",
+    "On a boat"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who are her three friends?",
+   "options": [
+    "A cat, a dog and a horse",
+    "A pig, a cow and a duck",
+    "A fox, a wolf and a bear",
+    "Three hens"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does she find?",
+   "options": [
+    "An apple tree",
+    "A raspberry bush",
+    "A corn field",
+    "A nest"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does she want to make?",
+   "options": [
+    "Raspberry cake",
+    "Bread",
+    "Jam",
+    "Soup"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do her friends say when she asks for help?",
+   "options": [
+    "Yes, let's go",
+    "Not me — they are too busy, too tired, or watching TV",
+    "We will do it all",
+    "Maybe later"
+   ],
+   "answer": 1
+  }
+ ]
+}

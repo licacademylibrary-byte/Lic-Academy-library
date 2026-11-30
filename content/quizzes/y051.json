@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the woodcutter's name?",
+   "options": [
+    "Ben",
+    "Sam",
+    "Leo",
+    "Jack"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Ben's most valuable possession?",
+   "options": [
+    "A gold carriage",
+    "A simple iron axe",
+    "A castle",
+    "A horse"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was Ben known for in his village?",
+   "options": [
+    "Being very honest",
+    "Being very rich",
+    "Singing loudly",
+    "Being lazy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did Ben's axe fall?",
+   "options": [
+    "Into a hole",
+    "Into the deep river",
+    "Off a cliff",
+    "Into a fire"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the story teach?",
+   "options": [
+    "Honesty is always rewarded",
+    "Rivers are dangerous",
+    "Axes are expensive",
+    "Never work in the forest"
+   ],
+   "answer": 0
+  }
+ ]
+}

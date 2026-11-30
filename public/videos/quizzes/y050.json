@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did Aladdin live?",
+   "options": [
+    "In a colorful city with busy markets and palaces",
+    "In a forest",
+    "On an island",
+    "In the mountains"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Aladdin love more than working?",
+   "options": [
+    "Daydreaming",
+    "Cooking",
+    "Running",
+    "Sleeping only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did his mother ask him to help with?",
+   "options": [
+    "Carrying vegetables",
+    "Cleaning the palace",
+    "Feeding camels",
+    "Writing letters"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who approached Aladdin one afternoon?",
+   "options": [
+    "A stranger in a long purple robe",
+    "A princess",
+    "A dragon",
+    "His teacher"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the stranger say?",
+   "options": [
+    "That he knew Aladdin's father many years ago",
+    "That he was a king",
+    "That Aladdin was in trouble",
+    "That he lost his way"
+   ],
+   "answer": 0
+  }
+ ]
+}

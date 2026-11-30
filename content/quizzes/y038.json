@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did Jack and his mother live?",
+   "options": [
+    "In a big city",
+    "On a small farm at the foot of the foggy mountains",
+    "In a castle",
+    "By the sea"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the cow's name?",
+   "options": [
+    "Daisy",
+    "Bess",
+    "Molly",
+    "Bella"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did they need money?",
+   "options": [
+    "To buy toys",
+    "To fix their house before winter",
+    "To go on holiday",
+    "To buy a horse"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How much did his mother say Bess was worth?",
+   "options": [
+    "At least five gold coins",
+    "One coin",
+    "A hundred coins",
+    "Some beans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who did Jack meet on the way to the market?",
+   "options": [
+    "A giant",
+    "An old man",
+    "A king",
+    "His friend"
+   ],
+   "answer": 1
+  }
+ ]
+}

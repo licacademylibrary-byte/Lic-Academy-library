@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is Lion doing at the start of the story?",
+   "options": [
+    "Eating dinner",
+    "Getting ready for bed",
+    "Playing football",
+    "Going to school"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What sound does Lion hear outside the window?",
+   "options": [
+    "Knock knock",
+    "Tap, tap",
+    "Woof woof",
+    "Boom boom"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does Lion put on his head for protection?",
+   "options": [
+    "A pillow",
+    "His bicycle helmet",
+    "A bucket",
+    "A crown"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who was really making the sound?",
+   "options": [
+    "A monster",
+    "A little frog dancing in tap shoes",
+    "The wind",
+    "A bird"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the moral of the story?",
+   "options": [
+    "Lions are always brave",
+    "Our imagination can make things seem scarier than they are",
+    "Never sleep with a nightlight",
+    "Frogs are scary"
+   ],
+   "answer": 1
+  }
+ ]
+}

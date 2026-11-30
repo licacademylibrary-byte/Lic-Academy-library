@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the crow's name?",
+   "options": [
+    "Coco",
+    "Ferdo",
+    "Bella",
+    "Pip"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where does Coco find the cheese?",
+   "options": [
+    "In a shop",
+    "On the grass under an old oak tree",
+    "In a nest",
+    "By the river"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does Ferdo the fox say about Coco?",
+   "options": [
+    "She is ugly",
+    "She is beautiful and must sing beautifully",
+    "She is too small",
+    "She is very slow"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happens when Coco sings?",
+   "options": [
+    "The fox claps",
+    "The cheese falls out of her beak",
+    "She flies away",
+    "It starts raining"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What should we learn from Coco's mistake?",
+   "options": [
+    "Never sing",
+    "Be careful when someone flatters you to get something",
+    "Cheese is bad",
+    "Always share with foxes"
+   ],
+   "answer": 1
+  }
+ ]
+}

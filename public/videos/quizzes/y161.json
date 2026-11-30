@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What do dentists recommend every day?",
+   "options": [
+    "Brush twice and floss once",
+    "Floss three times only",
+    "Brush once and never floss",
+    "Brush once a week"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which group of mouth microbes is good for oral health?",
+   "options": [
+    "Pathobionts",
+    "Viruses",
+    "Fungi",
+    "Commensals"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What is the sticky film that covers the teeth after a few days without brushing?",
+   "options": [
+    "Dental plaque",
+    "Enamel",
+    "Fluoride",
+    "Saliva"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the condition where the gums bleed and become inflamed?",
+   "options": [
+    "Gingivitis",
+    "Diabetes",
+    "Anemia",
+    "Flu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How does a sugary diet affect the mouth?",
+   "options": [
+    "It feeds more acid-producing pathobionts",
+    "It removes plaque",
+    "It has no effect at all",
+    "It strengthens enamel"
+   ],
+   "answer": 0
+  }
+ ]
+}

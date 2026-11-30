@@ -1,0 +1,297 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { markWatched } from '../progress';
+import { loadActivity, recordOpen, recordWatch } from '../activity';
+import { FavoriteButton } from './FavoriteButton';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { EASE_IN_SCENE, LITE } from '../cinema';
+import type { UserAccount } from '../types';
+import { formatDuration, loadVideoTranscript, type LibraryVideo, type TranscriptLine } from '../videoLibrary';
+import { StoryQuiz } from './StoryQuiz';
+import { loadYouTubeApi } from '../youtube';
+import { gradeLabel } from '../grades';
+
+interface VideoPlayerViewProps {
+  video: LibraryVideo;
+  user?: UserAccount | null;
+  largeText?: boolean;
+  onBack: () => void;
+  /** Previous/next story row, shown under the video. */
+  nav?: ReactNode;
+}
+
+/** Plays a story video from YouTube with its transcript underneath: the spoken line lights up; tap a line to jump. */
+export function VideoPlayerView({ video, user = null, onBack, nav = null }: VideoPlayerViewProps) {
+  const reduced = useReducedMotion();
+  const holderRef = useRef<HTMLDivElement | null>(null);
+  const playerRef = useRef<any>(null);
+  const activeRef = useRef<HTMLButtonElement | null>(null);
+  const [lines, setLines] = useState<TranscriptLine[] | null>(null);
+  const [time, setTime] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [largeText, setLargeText] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const isArabic = video.language === 'ar';
+  // Arabic stories get an Arabic page: labels, right-to-left layout and mirrored arrows.
+  const L = isArabic
+    ? {
+        back: 'العودة إلى الفيديوهات',
+        larger: 'تكبير النص',
+        normal: 'حجم عادي',
+        grade: (g: number) => gradeLabel(g, true),
+        loading: 'جارٍ تحميل النص…',
+        none: 'لا يوجد نص مكتوب لهذا الفيديو بعد. يمكنك تشغيل الترجمة من زر CC في المشغّل.',
+        unavailable: 'هذا الفيديو غير متاح على يوتيوب الآن.',
+        offline: 'تعذّر الوصول إلى يوتيوب. تحقّق من الاتصال بالإنترنت وحاول مرة أخرى.',
+      }
+    : {
+        back: 'Back to videos',
+        larger: 'Larger text',
+        normal: 'Normal text',
+        grade: (g: number) => gradeLabel(g),
+        loading: 'Loading transcript…',
+        none: 'No written transcript for this video yet. Turn on subtitles with the CC button in the player.',
+        unavailable: 'This video is not available on YouTube right now.',
+        offline: 'YouTube could not be reached. Check the internet connection and try again.',
+      };
+  const watchedRef = useRef(false);
+  const userName = user?.username ?? null;
+  // Resume where this person stopped last time (unless they had nearly finished).
+  const [resumeAt] = useState(() => {
+    const pos = loadActivity(userName).opened.find((o) => o.id === video.id)?.pos ?? 0;
+    return pos > 15 && (video.durationSec <= 0 || pos < video.durationSec * 0.92) ? Math.floor(pos) : 0;
+  });
+  const [showResume, setShowResume] = useState(resumeAt > 0);
+  useEffect(() => {
+    recordOpen(userName, video.id);
+  }, [userName, video.id]);
+  const hasTranscriptRef = useRef(true);
+  hasTranscriptRef.current = lines === null || lines.length > 0;
+
+  useEffect(() => {
+    let alive = true;
+    setLines(null);
+    loadVideoTranscript(video.id).then((l) => alive && setLines(l));
+    return () => {
+      alive = false;
+    };
+  }, [video.id]);
+
+  useEffect(() => {
+    if (!video.youtubeId || !holderRef.current) return;
+    let alive = true;
+    let timer: number | undefined;
+    let playing = false;
+    let pending = 0; // watch time not yet saved
+    let ticks = 0;
+    let lastT = 0;
+    const flush = () => {
+      if (pending > 0 || lastT > 0) recordWatch(userName, video.id, pending, lastT);
+      pending = 0;
+    };
+    const mount = document.createElement('div');
+    holderRef.current.appendChild(mount);
+    loadYouTubeApi()
+      .then((YT) => {
+        if (!alive) return;
+        playerRef.current = new YT.Player(mount, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: video.youtubeId,
+          width: '100%',
+          height: '100%',
+          // Videos without our own transcript turn on YouTube's subtitles instead.
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, ...(resumeAt ? { start: resumeAt } : {}), cc_load_policy: hasTranscriptRef.current ? 0 : 1, cc_lang_pref: video.language },
+          events: {
+            onError: () => setError(L.unavailable),
+            onStateChange: (e: { data: number }) => {
+              playing = e.data === 1;
+              if (e.data === 0 && !watchedRef.current) {
+                watchedRef.current = true; // reached the end
+                markWatched(userName, video.id);
+              }
+            },
+          },
+        });
+        timer = window.setInterval(() => {
+          const t = playerRef.current?.getCurrentTime?.();
+          if (typeof t === 'number') setTime(t);
+          if (typeof t === 'number' && t > 0) lastT = t;
+          if (playing) pending += 0.25;
+          if (++ticks % 20 === 0) flush(); // save every 5 seconds
+          // Counts as watched once 80% of the story has played.
+          const d = playerRef.current?.getDuration?.() || video.durationSec;
+          if (!watchedRef.current && typeof t === 'number' && d > 0 && t >= d * 0.8) {
+            watchedRef.current = true;
+            markWatched(userName, video.id);
+          }
+        }, 250);
+      })
+      .catch(() => setError(L.offline));
+    return () => {
+      alive = false;
+      if (timer) window.clearInterval(timer);
+      flush();
+      try {
+        playerRef.current?.destroy?.();
+      } catch {
+        // already gone
+      }
+      playerRef.current = null;
+      mount.remove();
+    };
+  }, [video.youtubeId]);
+
+  const activeIndex = (lines ?? []).findIndex((l) => l.start >= 0 && time >= l.start && time < l.end + 0.2);
+  // The caption under the video: the line being spoken, kept briefly after it ends so it doesn't flicker.
+  let captionIndex = activeIndex;
+  if (captionIndex < 0 && lines) {
+    for (let i = lines.length - 1; i >= 0; i--) {
+      if (lines[i].start >= 0 && lines[i].start <= time) {
+        if (time - lines[i].end < 1.5) captionIndex = i;
+        break;
+      }
+    }
+  }
+  const caption = captionIndex >= 0 && lines ? lines[captionIndex].text : '';
+  const timed = Boolean(lines && lines.some((l) => l.start >= 0));
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [activeIndex]);
+
+  function seek(t: number) {
+    playerRef.current?.seekTo?.(t, true);
+    playerRef.current?.playVideo?.();
+  }
+
+  return (
+    <div dir={isArabic ? 'rtl' : 'ltr'} lang={video.language} className={`mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 ${isArabic ? 'font-arabic' : ''}`}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          {isArabic ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />} {L.back}
+        </button>
+        <div className="flex flex-wrap items-center gap-2">
+        <FavoriteButton username={userName} id={video.id} title={video.title} variant="button" arabic={isArabic} />
+        <button
+          type="button"
+          aria-pressed={largeText}
+          onClick={() => setLargeText((v) => !v)}
+          className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          {largeText ? L.normal : L.larger}
+        </button>
+        </div>
+      </div>
+
+      <div data-stage>
+      <p className="text-xs font-semibold text-[#8B1E24]">
+        {L.grade(video.grade)}
+        {video.durationSec > 0 ? ` · ${formatDuration(video.durationSec)}` : ''}
+        {video.channel ? ` · ${video.channel}` : ''}
+      </p>
+      <h1 dir={isArabic ? 'rtl' : 'ltr'} className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+        {video.title}
+      </h1>
+
+      <div
+        className={`mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-black ${
+          video.vertical ? 'mx-auto w-full max-w-[min(100%,calc(70vh*9/16))]' : ''
+        }`}
+      >
+        <div
+          ref={holderRef}
+          data-video-holder
+          className={`${video.vertical ? 'aspect-[9/16]' : 'aspect-video'} w-full [&>div]:h-full [&_iframe]:h-full [&_iframe]:w-full`}
+        />
+        {error && <p className="bg-slate-950 px-4 py-3 text-sm text-amber-200">{error}</p>}
+      </div>
+      </div>
+
+      {/* Transcript: an orange Liquid Glass card directly under the video (never on top of it). */}
+      <section
+        aria-label={isArabic ? 'نص القصة' : 'Transcript'}
+        dir={isArabic ? 'rtl' : 'ltr'}
+        className={`transcript-glass mt-4 ${isArabic ? 'font-arabic text-right' : 'text-left'}`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className={`transcript-label text-xs font-semibold uppercase tracking-wider ${isArabic ? 'font-arabic' : 'font-sans'}`}>
+            {isArabic ? 'نص القصة' : 'Transcript'}
+          </h2>
+          {lines && lines.length > 0 && (
+            <button type="button" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)} className="transcript-toggle">
+              {showAll ? (isArabic ? 'إخفاء النص الكامل' : 'Hide full transcript') : isArabic ? 'عرض النص الكامل' : 'Show full transcript'}
+            </button>
+          )}
+        </div>
+        {timed && (
+          <div aria-live="polite" className="transcript-now">
+            <p
+              key={captionIndex}
+              className={`caption-in font-semibold ${largeText ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}`}
+            >
+              {caption || '\u00a0'}
+            </p>
+          </div>
+        )}
+        {lines === null ? (
+          <p className="mt-2 text-sm transcript-muted">{L.loading}</p>
+        ) : lines.length === 0 ? (
+          <p className="mt-2 text-sm transcript-muted">{L.none}</p>
+        ) : (
+          <AnimatePresence initial={false}>
+            {showAll && (
+              <m.div
+                key="all"
+                className="overflow-hidden"
+                initial={reduced ? { opacity: 0 } : LITE ? { opacity: 0, y: -6 } : { height: 0, opacity: 0 }}
+                animate={reduced ? { opacity: 1 } : LITE ? { opacity: 1, y: 0 } : { height: 'auto', opacity: 1 }}
+                exit={reduced || LITE ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: reduced ? 0.15 : 0.45, ease: EASE_IN_SCENE }}
+              >
+                <p className={`transcript-full mt-3 ${largeText ? 'text-xl leading-loose' : 'text-base leading-relaxed sm:text-lg'}`}>
+                  {lines.map((l, i) => (
+                    <span key={i}>
+                      <button
+                        ref={i === activeIndex ? activeRef : undefined}
+                        type="button"
+                        onClick={() => l.start >= 0 && seek(l.start)}
+                        className={`transcript-line ${i === activeIndex ? 'is-active' : ''}`}
+                      >
+                        {l.text}
+                      </button>{' '}
+                    </span>
+                  ))}
+                </p>
+              </m.div>
+            )}
+          </AnimatePresence>
+        )}
+      </section>
+
+      {showResume && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm text-sky-950">
+          <span>
+            {isArabic ? 'تابعتَ من حيث توقّفت' : 'Continuing from where you stopped'} ({formatDuration(resumeAt)}).
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              seek(0);
+              setShowResume(false);
+            }}
+            className="font-semibold text-sky-800 underline underline-offset-2"
+          >
+            {isArabic ? 'ابدأ من البداية' : 'Start over'}
+          </button>
+        </p>
+      )}
+
+      {nav}
+
+      <StoryQuiz video={video} user={user} />
+    </div>
+  );
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What are molds?",
+   "options": [
+    "Tiny insects",
+    "A type of bacteria",
+    "A diverse group of fungi",
+    "A kind of plant"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What do mold spores look for before they settle?",
+   "options": [
+    "Salt and metal",
+    "The right temperature, moisture and nutrients",
+    "Light and wind",
+    "Cold and dry places only"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the root-like structure that spreads deep inside the food called?",
+   "options": [
+    "Spore case",
+    "Chlorophyll",
+    "Enzyme",
+    "Mycelium"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Why do experts advise throwing away moldy food instead of cutting off the mold?",
+   "options": [
+    "Because mold makes food heavier",
+    "Because the mycelium inside remains even if the visible mold is removed",
+    "Because cutting spreads spores to the knife only",
+    "Because mold changes the food's color"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does putting produce in the fridge usually do to most molds?",
+   "options": [
+    "Slows their growth",
+    "Kills all of them instantly",
+    "Makes them grow faster",
+    "Turns them into bacteria"
+   ],
+   "answer": 0
+  }
+ ]
+}

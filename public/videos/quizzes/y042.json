@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the bear's name?",
+   "options": [
+    "Bumblepaw",
+    "Bruno",
+    "Pip",
+    "Honeybear"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the bear want?",
+   "options": [
+    "Fish",
+    "A little honey",
+    "Berries",
+    "A new home"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who is guarding the honey?",
+   "options": [
+    "A big bird",
+    "A tiny bee named Pip",
+    "A squirrel",
+    "An owl"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How does Bumblepaw ask for the honey?",
+   "options": [
+    "He grabs it",
+    "He growls loudly",
+    "He sits down politely and waits",
+    "He climbs the tree"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What kind words does Bumblepaw say to Pip?",
+   "options": [
+    "Small things can be very brave",
+    "You are too small to help",
+    "Go away, little bee",
+    "I don't like honey"
+   ],
+   "answer": 0
+  }
+ ]
+}

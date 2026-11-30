@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where do the healthy foods live?",
+   "options": [
+    "In a snack basket",
+    "On the cool fridge shelf",
+    "In the garden",
+    "In a lunch box"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the name of the little girl?",
+   "options": [
+    "Lily",
+    "Luna",
+    "Lina",
+    "Laila"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How does Luna feel in the morning?",
+   "options": [
+    "Very excited",
+    "Tired",
+    "Angry",
+    "Hungry for candy"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does Carrot say it helps Luna do?",
+   "options": [
+    "Sleep better",
+    "See colors clearly",
+    "Run faster",
+    "Sing louder"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do the junk foods say about themselves?",
+   "options": [
+    "Eat us all day",
+    "We are fun, but best in small bites",
+    "We are the healthiest food",
+    "We help you grow strong"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who discovered the Hydra in pond water in 1740?",
+   "options": [
+    "Abraham Trembley",
+    "Isaac Newton",
+    "Charles Darwin",
+    "Louis Pasteur"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did Trembley give it the name Hydra?",
+   "options": [
+    "It glows in the dark",
+    "It resembled the many-headed monster of Greek mythology",
+    "It lives in hot water",
+    "It is very large"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why are green Hydras green?",
+   "options": [
+    "They live in green water only",
+    "They eat green leaves",
+    "They are covered in mold",
+    "They host photosynthetic algae"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What do Hydras use their tentacles' stinging cells for?",
+   "options": [
+    "To make light",
+    "To immobilize small prey",
+    "To breathe",
+    "To swim faster"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What amazing ability makes Hydras famous?",
+   "options": [
+    "Changing into plants",
+    "Living without water",
+    "Regenerating — they can even rebuild themselves from separated cells",
+    "Flying"
+   ],
+   "answer": 2
+  }
+ ]
+}

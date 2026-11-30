@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "How is Snow White described?",
+   "options": [
+    "Hair black as midnight, lips red as roses, and a kind heart",
+    "Golden hair and blue eyes",
+    "Very tall and strong",
+    "Always angry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the Queen to Snow White?",
+   "options": [
+    "Her sister",
+    "Her stepmother",
+    "Her friend",
+    "Her teacher"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the Queen ask her magic mirror?",
+   "options": [
+    "Who is the fairest of them all?",
+    "What will happen tomorrow?",
+    "Where is the king?",
+    "What should I wear?"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the mirror answer one day?",
+   "options": [
+    "You are the fairest",
+    "Snow White is the fairest of them all",
+    "Nobody is fair",
+    "The king is the fairest"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the Queen react?",
+   "options": [
+    "She was happy",
+    "She was very angry and jealous",
+    "She laughed",
+    "She went to sleep"
+   ],
+   "answer": 1
+  }
+ ]
+}

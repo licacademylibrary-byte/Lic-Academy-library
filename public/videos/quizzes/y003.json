@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did Felix the Fox want?",
+   "options": [
+    "Apples from a tree",
+    "The ripe black grapes above the stone wall",
+    "Fish from the river",
+    "Bread from the farm"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the weather like?",
+   "options": [
+    "Cold and rainy",
+    "Snowy",
+    "The hottest afternoon of the summer",
+    "Windy and dark"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did Felix say after his first jump failed?",
+   "options": [
+    "That it was only a practice jump",
+    "That he was tired",
+    "That he did not like grapes",
+    "That he would go home"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did Felix explain falling off the stones?",
+   "options": [
+    "He blamed the stones for being irregular",
+    "He said he slipped on water",
+    "He said a bird pushed him",
+    "He said he was dizzy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of fox does Felix think he is?",
+   "options": [
+    "A shy fox",
+    "The cleverest, most impressive fox in the valley",
+    "A lazy fox",
+    "A hungry baby fox"
+   ],
+   "answer": 1
+  }
+ ]
+}

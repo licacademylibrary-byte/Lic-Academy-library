@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who created Boolean algebra?",
+   "options": [
+    "George Boole",
+    "Aristotle",
+    "Albert Einstein",
+    "Isaac Newton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In Boolean algebra, what do the variables represent?",
+   "options": [
+    "Shapes",
+    "Statements that are either true or false (1 or 0)",
+    "Large numbers",
+    "Letters of the alphabet"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What are the three Boolean operations?",
+   "options": [
+    "AND, OR, NOT",
+    "IF, THEN, ELSE",
+    "PLUS, MINUS, TIMES",
+    "UP, DOWN, LEFT"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a NOT gate do?",
+   "options": [
+    "Stores memory",
+    "Adds two inputs",
+    "Flips a binary input",
+    "Makes light"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which old machine does the video use to show Boolean logic at work?",
+   "options": [
+    "A pinball table",
+    "A radio",
+    "A clock",
+    "A bicycle"
+   ],
+   "answer": 0
+  }
+ ]
+}

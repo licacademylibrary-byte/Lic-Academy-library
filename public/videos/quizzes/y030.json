@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where does the city mouse live?",
+   "options": [
+    "In a big city with tall buildings",
+    "Under a tree",
+    "On a farm",
+    "In a boat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where does the country mouse live?",
+   "options": [
+    "In a big house",
+    "In a cozy nest at the bottom of a tree",
+    "In a shop",
+    "In a theater"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What dinner does the country mouse cook?",
+   "options": [
+    "Chinese food",
+    "Food from her garden: corn, carrots and acorns",
+    "Pizza",
+    "Cake"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the city mouse say his house has?",
+   "options": [
+    "20 rooms",
+    "One room",
+    "A swimming pool",
+    "A garden"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the country mouse dream about?",
+   "options": [
+    "Living in the city",
+    "Flying",
+    "Being a cat",
+    "Going to school"
+   ],
+   "answer": 0
+  }
+ ]
+}

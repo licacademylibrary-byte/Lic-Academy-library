@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why did George de Hevesy put radioactive material on his leftovers?",
+   "options": [
+    "To clean the plate",
+    "To cook them faster",
+    "To make them glow for fun",
+    "To prove the kitchen was reusing uneaten meat"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which technique did de Hevesy develop that won the 1943 Nobel Prize in Chemistry?",
+   "options": [
+    "X-ray photography",
+    "DNA testing",
+    "Radiotracing",
+    "Vaccination"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did Werner Forssmann do to himself in 1929?",
+   "options": [
+    "Gave himself a vaccine",
+    "Stayed awake for a month",
+    "Guided a catheter through his veins to his heart",
+    "Swallowed a camera"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "How did his colleagues first see his experiments?",
+   "options": [
+    "As brilliant",
+    "They never knew",
+    "As boring",
+    "As reckless"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What is the general theme of the video?",
+   "options": [
+    "The history of hospitals",
+    "Famous inventors of toys",
+    "How to cook safely",
+    "Scientists who experimented on themselves and made breakthroughs"
+   ],
+   "answer": 3
+  }
+ ]
+}

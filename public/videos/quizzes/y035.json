@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did the emperor think about all the time?",
+   "options": [
+    "His people",
+    "Himself",
+    "His horses",
+    "His garden"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many pairs of fancy socks did he have?",
+   "options": [
+    "10",
+    "100",
+    "1,000",
+    "None"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Why did he say fancy words?",
+   "options": [
+    "He knew what they meant",
+    "He liked to sound intelligent",
+    "He was a teacher",
+    "He was writing a book"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who arrived at the palace?",
+   "options": [
+    "A dishonest man pretending to be a tailor",
+    "A king",
+    "A wizard",
+    "A soldier"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did the 'tailor' earn his money?",
+   "options": [
+    "By making clothes",
+    "By fooling rich people",
+    "By selling bread",
+    "By singing"
+   ],
+   "answer": 1
+  }
+ ]
+}

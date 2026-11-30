@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What are the two steps of photosynthesis described in the video?",
+   "options": [
+    "Light reactions storing energy as ATP, and the Calvin Cycle",
+    "Growing roots and leaves",
+    "Breathing and eating",
+    "Rain and sunshine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the Calvin Cycle do?",
+   "options": [
+    "Makes oxygen only",
+    "Makes flowers",
+    "Captures carbon and turns it into sugar",
+    "Moves water to leaves"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which enzyme starts the cycle by adding a carbon from CO2 to RuBP?",
+   "options": [
+    "Insulin",
+    "Rubisco",
+    "Pepsin",
+    "Amylase"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many carbons does glucose need?",
+   "options": [
+    "Three",
+    "Five",
+    "Twelve",
+    "Six"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Why is the Calvin Cycle called a sustainable production line?",
+   "options": [
+    "It needs no carbon",
+    "It reuses materials to recreate the starting RuBP molecules",
+    "It happens only once",
+    "It uses no energy"
+   ],
+   "answer": 1
+  }
+ ]
+}

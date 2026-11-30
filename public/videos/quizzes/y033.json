@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who falls in love in this story?",
+   "options": [
+    "A cat and a dog",
+    "A bird and a whale",
+    "A fish and a frog",
+    "A prince and a princess"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the bird love about the whale?",
+   "options": [
+    "Her big tail",
+    "Her beautiful smile and graceful swimming",
+    "Her loud voice",
+    "Her color"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did they both love to eat?",
+   "options": [
+    "Seeds",
+    "Lots of tiny fish",
+    "Fruit",
+    "Bread"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did they meet all summer?",
+   "options": [
+    "In the bay",
+    "On a mountain",
+    "In a forest",
+    "At a lake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What changed and made things hard for them?",
+   "options": [
+    "The weather turned cold as winter came",
+    "They had a fight",
+    "A ship came",
+    "The bird got sick"
+   ],
+   "answer": 0
+  }
+ ]
+}

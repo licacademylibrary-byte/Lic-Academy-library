@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the sneaky hyena's name?",
+   "options": [
+    "Hector",
+    "Harry",
+    "Henry",
+    "Hugo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Hector do to smaller animals?",
+   "options": [
+    "Set traps and made fun of them",
+    "Helped them",
+    "Taught them",
+    "Fed them"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did he find in the woods?",
+   "options": [
+    "A letter with a golden paper inside",
+    "A treasure box",
+    "A map",
+    "A key"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why couldn't he read the paper?",
+   "options": [
+    "He could not read",
+    "It was wet",
+    "It was too dark",
+    "It was in another language"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What sneaky plan did Hector have?",
+   "options": [
+    "To go to the Teachers' Day camp and trick the little animals",
+    "To become a teacher",
+    "To build a school",
+    "To find his family"
+   ],
+   "answer": 0
+  }
+ ]
+}

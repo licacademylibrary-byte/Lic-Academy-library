@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did the monkey live?",
+   "options": [
+    "In a cave",
+    "On a fruit tree by a river",
+    "In a zoo",
+    "On a mountain"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the monkey give the crocodile?",
+   "options": [
+    "Fish",
+    "Sweet fruits from his tree",
+    "Water",
+    "A boat"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who did the crocodile take fruits to?",
+   "options": [
+    "His children",
+    "His wife",
+    "The king",
+    "His friend the fox"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the crocodile's wife want?",
+   "options": [
+    "More fruits",
+    "The monkey's heart",
+    "A new house",
+    "To meet the monkey for tea"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the lesson of the story?",
+   "options": [
+    "Never eat fruit",
+    "Think quickly and be careful who you trust",
+    "Crocodiles are good friends",
+    "Always live by a river"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What does Chicken Little eat for breakfast?",
+   "options": [
+    "Cereal",
+    "Toast with butter and coffee with cream",
+    "Eggs",
+    "Pancakes"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What scary headline does he read?",
+   "options": [
+    "It will rain today",
+    "The sky is falling",
+    "The shop is closed",
+    "The fox is coming"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happens to his toast?",
+   "options": [
+    "He eats it",
+    "It drops into his coffee",
+    "The dog takes it",
+    "It burns"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many friends does he email the story to?",
+   "options": [
+    "10",
+    "100",
+    "1000",
+    "None"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who is the first person he meets on the road?",
+   "options": [
+    "Gwen the Hen",
+    "Turkey Lurkey",
+    "The fox",
+    "The farmer"
+   ],
+   "answer": 0
+  }
+ ]
+}

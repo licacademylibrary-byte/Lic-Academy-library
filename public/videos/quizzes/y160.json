@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "About how much of the food we eat every day is carbohydrates?",
+   "options": [
+    "About 90%",
+    "About 10%",
+    "About 60%",
+    "About 30%"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Through which tiny pores do plants take in carbon dioxide?",
+   "options": [
+    "Chloroplasts",
+    "Roots",
+    "Stomata",
+    "Petals"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What gives chloroplasts their green color?",
+   "options": [
+    "Glucose",
+    "Starch",
+    "Chlorophyll",
+    "Water"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which simple carbohydrate does the plant make first?",
+   "options": [
+    "Fiber",
+    "Starch",
+    "Cellulose",
+    "Glucose"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "In the video's comparison, ATP is like…",
+   "options": [
+    "A summer job",
+    "Dollars — the currency all cells use",
+    "A plant leaf",
+    "Ice cream cones"
+   ],
+   "answer": 1
+  }
+ ]
+}

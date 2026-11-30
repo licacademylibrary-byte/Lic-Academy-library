@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why did the little mouse go deep into the forest?",
+   "options": [
+    "To find food for his family",
+    "To visit the lion",
+    "To play hide and seek",
+    "To find a new home"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the mouse bump into?",
+   "options": [
+    "A big rock",
+    "The mighty lion",
+    "A tall tree",
+    "A sleeping bear"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why was the lion angry at first?",
+   "options": [
+    "The mouse stole his food",
+    "The mouse woke him from his sleep",
+    "The mouse laughed at him",
+    "The mouse broke his toy"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the little mouse promise the lion?",
+   "options": [
+    "To bring him cheese",
+    "To help him one day if he needed it",
+    "To leave the forest forever",
+    "To be his servant"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the lesson of the story?",
+   "options": [
+    "Big animals are always right",
+    "Even small friends can be a big help",
+    "Never go into the forest",
+    "Always sleep in the afternoon"
+   ],
+   "answer": 1
+  }
+ ]
+}

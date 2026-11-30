@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What are the wind and the sun arguing about?",
+   "options": [
+    "Who is the most powerful",
+    "Who is the oldest",
+    "Who is the tallest",
+    "Who sings better"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the contest?",
+   "options": [
+    "Who can move a ship first",
+    "Who can make the man take off his jacket first",
+    "Who can melt the snow first",
+    "Who can make it rain"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the man do when the wind blows harder?",
+   "options": [
+    "He takes off his jacket",
+    "He zips his jacket up even higher",
+    "He runs away",
+    "He jumps in a lake"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How does the sun win?",
+   "options": [
+    "By shining gently and warming the man until he takes off his jacket",
+    "By blowing harder",
+    "By making snow",
+    "By hiding behind clouds"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the story teach?",
+   "options": [
+    "Being strong and forceful always works",
+    "Gentleness and kindness can do more than force",
+    "Wind is stronger than the sun",
+    "Always wear a jacket"
+   ],
+   "answer": 1
+  }
+ ]
+}

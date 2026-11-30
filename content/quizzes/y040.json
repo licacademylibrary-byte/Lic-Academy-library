@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the Happy Prince?",
+   "options": [
+    "A real boy",
+    "A statue high above the city",
+    "A king",
+    "A bird"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What are his eyes made of?",
+   "options": [
+    "Diamonds",
+    "Blue sapphires",
+    "Gold",
+    "Glass"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is on his sword?",
+   "options": [
+    "A big red ruby",
+    "A pearl",
+    "A flower",
+    "A star"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did the little swallow stay behind?",
+   "options": [
+    "He was sick",
+    "He had fallen in love with a beautiful reed",
+    "He was lost",
+    "He liked the cold"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did the other swallows fly to?",
+   "options": [
+    "Egypt",
+    "Lebanon",
+    "Spain",
+    "India"
+   ],
+   "answer": 0
+  }
+ ]
+}

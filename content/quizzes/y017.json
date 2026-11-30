@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where does the story take place?",
+   "options": [
+    "In a park",
+    "In a bright, cozy classroom",
+    "At home",
+    "At the beach"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the boy's name?",
+   "options": [
+    "Leo",
+    "Sam",
+    "Max",
+    "Adam"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens to the beautiful toy?",
+   "options": [
+    "It is lost",
+    "It falls and breaks into pieces",
+    "It is stolen",
+    "It is sold"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How do the children feel after the toy breaks?",
+   "options": [
+    "Happy",
+    "Worried they will get in trouble",
+    "Bored",
+    "Hungry"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the main lesson of the film?",
+   "options": [
+    "Hide your mistakes",
+    "Telling the truth takes courage and is the right thing",
+    "Toys are not important",
+    "Never play with friends"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What makes the leaves 'sing' in the story?",
+   "options": [
+    "The rain",
+    "The wind",
+    "The birds",
+    "The children"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the story compare our hearts to?",
+   "options": [
+    "A mountain",
+    "The sea",
+    "A fire",
+    "A garden"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do fears say, like stormy waves?",
+   "options": [
+    "Be calm and listen",
+    "Hurry, worry, run away",
+    "Go to sleep",
+    "Sing a song"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which voice inside us does the story say is the truest?",
+   "options": [
+    "The loudest voice",
+    "The quiet, calm and steady voice",
+    "The angry voice",
+    "The fast voice"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "When the 'sea' inside us is very loud, what happens to the quiet voice?",
+   "options": [
+    "It disappears forever",
+    "It is hard to hear, but it is still there",
+    "It becomes the loudest",
+    "It leaves us"
+   ],
+   "answer": 1
+  }
+ ]
+}

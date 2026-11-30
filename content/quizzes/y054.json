@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What gift did Goldilocks get from her mother?",
+   "options": [
+    "A bike",
+    "A doll",
+    "A dress",
+    "A puppy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did her mother tell her?",
+   "options": [
+    "Be careful, don't go too far",
+    "Ride as fast as you can",
+    "Go to the bears' house",
+    "Come back tomorrow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happened to her bike?",
+   "options": [
+    "It was stolen",
+    "A tire burst",
+    "It broke in half",
+    "It ran out of fuel"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why was Goldilocks crying?",
+   "options": [
+    "She was lost and her tire burst",
+    "She was hungry",
+    "She lost her mother",
+    "She broke her doll"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did she discover when she stopped crying?",
+   "options": [
+    "Someone else was crying in the forest too",
+    "It was raining",
+    "She was home",
+    "A bear was laughing"
+   ],
+   "answer": 0
+  }
+ ]
+}
