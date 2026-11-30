@@ -7,6 +7,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { pageOffset } from '../cinema';
 import { VideoCard } from './VideoCard';
 import type { UserRole } from '../types';
+import { experimentsFor } from '../science/experiments';
+import { LabEntry } from '../science/LabEntry';
+import { loadLabBook, onLabChange, type LabBook } from '../science/labProgress';
+import type { Experiment } from '../science/types';
 import {
   SECTION_LANGUAGES,
   formatDuration,
@@ -26,6 +30,8 @@ interface VideoLibraryViewProps {
   returnTo?: { id: string; y: number } | null;
   /** Whose progress (watched videos, quiz results) to show. */
   username?: string | null;
+  /** Opens a Science Lab experiment (zooming out of its card). */
+  onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
 }
 
 type LengthFilter = 'any' | 'short' | 'medium' | 'long';
@@ -45,7 +51,7 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 ];
 
 /** Grade shelves of animated story videos. Students see only their own grade. */
-export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null }: VideoLibraryViewProps) {
+export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
   const isStudent = userRole === 'student' && studentGrade !== null;
@@ -85,6 +91,8 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
   const positions = useMemo(() => new Map(activity.opened.map((o) => [o.id, o.pos])), [activity]);
   // Progress saved on this device for the signed-in person (read fresh each time the library opens).
   const watched = useMemo(() => watchedVideos(username), [username]);
+  const [labBook, setLabBook] = useState<LabBook>(() => loadLabBook(username));
+  useEffect(() => onLabChange(() => setLabBook(loadLabBook(username))), [username]);
   const results = useMemo(() => localResults(username), [username]);
 
   useEffect(() => {
@@ -272,6 +280,9 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 lang={langFor(g)}
                 onLang={(l) => setLangByGrade((prev) => ({ ...prev, [g]: l }))}
                 showProgress={!isStaff}
+                labs={filtering ? [] : experimentsFor(g)}
+                labBook={labBook}
+                onOpenLab={onOpenLab}
                 renderCard={(v, i) => (
                   <VideoCard
                     key={v.id}
@@ -311,10 +322,13 @@ interface GradeShelfProps {
   showProgress: boolean;
   watched: Set<string>;
   renderCard: (v: LibraryVideo, i: number) => React.ReactNode;
+  labs: Experiment[];
+  labBook: LabBook;
+  onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
 }
 
 /** One grade: its videos with an Arabic / English switch (own choice per grade), then its Science section. */
-function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard }: GradeShelfProps) {
+function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab }: GradeShelfProps) {
   const stories = list.filter((v) => v.subject !== 'science');
   const shown = stories.filter((v) => sectionLanguage(v) === lang);
   const counts = { ar: stories.filter((v) => sectionLanguage(v) === 'ar').length, en: stories.filter((v) => sectionLanguage(v) === 'en').length };
@@ -365,7 +379,7 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
             >
               <FlaskConical className="h-4 w-4" aria-hidden="true" />
               <span>Science</span>
-              <span className="lang-switch-count">{science.length}</span>
+              <span className="lang-switch-count">{science.length + labs.length}</span>
             </button>
           )}
           {showProgress && shown.length > 0 && (
@@ -404,13 +418,22 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
           className="science-section mt-5 rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
           <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-slate-200 pb-3">
             <h3 id={`science-${grade}`} tabIndex={-1} className="outline-none flex items-center gap-2 font-display text-base font-bold text-[#8B1E24] sm:text-lg">
-              <FlaskConical className="h-5 w-5" aria-hidden="true" /> Science
+              <FlaskConical className="h-5 w-5" aria-hidden="true" /> Science Lab
             </h3>
-            <span lang="ar" className="font-arabic text-xs font-medium text-slate-500">العلوم · {science.length}</span>
+            <span lang="ar" className="font-arabic text-xs font-medium text-slate-500">مختبر العلوم · {science.length + labs.length}</span>
+            {labs.length > 0 && <span className="w-full text-sm text-slate-600">Interactive experiments you do yourself: predict, experiment, discover.</span>}
           </div>
-          {science.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{science.map((v, i) => renderCard(v, i))}</div>
-          ) : (
+          {labs.length > 0 && (
+            <div className="lab-grid">
+              {labs.map((ex) => (
+                <LabEntry key={ex.id} ex={ex} record={labBook[ex.id]} onOpen={(from) => onOpenLab?.(ex, from)} />
+              ))}
+            </div>
+          )}
+          {science.length > 0 && (
+            <div className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${labs.length ? 'mt-6' : ''}`}>{science.map((v, i) => renderCard(v, i))}</div>
+          )}
+          {science.length + labs.length === 0 && (
             <div className="empty-state">
               <FlaskConical className="h-8 w-8 text-[#8B1E24]/60" aria-hidden="true" />
               <p className="font-semibold text-slate-800">Science · {gradeLabel(grade)}</p>

@@ -12,6 +12,7 @@ cp dist-web/site-config.json "$OUT/"
 cp -r dist-web/fonts "$OUT/"
 cp -r dist-web/brand-fonts "$OUT/"   # school typefaces (with their licence files)
 cp -r dist-web/icons "$OUT/"
+cp -r dist-web/vendor "$OUT/"   # Science Lab 3D scene (Three.js), loaded only when that experiment opens
 cp dist-web/manifest.webmanifest "$OUT/"
 sed "s/__VERSION__/$(date +%Y%m%d%H%M%S)/" dist-web/sw.js > "$OUT/sw.js"
 gzip -9 -c "$DB" | base64 -w0 > "$OUT/academy.db.gz.txt"

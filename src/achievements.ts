@@ -8,7 +8,7 @@ export interface Badge {
   id: string;
   title: string;
   detail: string;
-  icon: 'book' | 'books' | 'library' | 'star' | 'crown' | 'target' | 'flame' | 'clock' | 'globe' | 'trophy';
+  icon: 'book' | 'books' | 'library' | 'star' | 'crown' | 'target' | 'flame' | 'clock' | 'globe' | 'trophy' | 'flask';
   have: number;
   need: number;
   earned: boolean;
@@ -20,6 +20,8 @@ export interface StatsInput {
   results: Record<string, QuizResult>;
   catalog: LibraryVideo[];
   grade: number | null;
+  /** Science Lab totals (completed experiments, perfect lab quizzes, experiments with every challenge done). */
+  labs?: { completed: number; perfect: number; allChallenges: number };
 }
 
 export function readingStats({ activity, watched, results }: StatsInput) {
@@ -58,6 +60,12 @@ export function badges(input: StatsInput): Badge[] {
     { id: 'hour', title: 'One hour of stories', detail: 'Spend 60 minutes with stories', icon: 'clock', have: s.minutes, need: 60 },
     { id: 'bilingual', title: 'Bilingual reader', detail: 'Finish an Arabic and an English story', icon: 'globe', have: langs.size, need: 2 },
   ];
+  const labs = input.labs ?? { completed: 0, perfect: 0, allChallenges: 0 };
+  list.push(
+    { id: 'lab1', title: 'Young scientist', detail: 'Complete a Science Lab experiment', icon: 'flask', have: labs.completed, need: 1 },
+    { id: 'labchallenges', title: 'Challenge master', detail: 'Finish every challenge in a Science Lab experiment', icon: 'target', have: labs.allChallenges, need: 1 },
+    { id: 'labperfect', title: 'Lab genius', detail: 'Get every answer right in a lab quiz', icon: 'crown', have: labs.perfect, need: 1 },
+  );
   if (shelf.length) {
     list.push({
       id: 'shelf',

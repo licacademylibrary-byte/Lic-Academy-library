@@ -13,6 +13,7 @@ import {
   Target,
   Trophy,
   CheckCircle2,
+  FlaskConical,
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -24,11 +25,15 @@ import type { UserAccount } from '../types';
 import { formatDuration, loadCatalog, peekCatalog, sectionLanguage, thumbnailFor, type LibraryVideo } from '../videoLibrary';
 import { VideoCard } from './VideoCard';
 import { gradeLabel } from '../grades';
+import { EXPERIMENTS, experimentsFor } from '../science/experiments';
+import { labStats, loadLabBook, onLabChange } from '../science/labProgress';
+import type { Experiment } from '../science/types';
 
 interface Props {
   user: UserAccount;
   onOpenVideo: (video: LibraryVideo, from: { x: number; y: number }) => void;
   onBrowse: () => void;
+  onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
 }
 
 const ICONS: Record<Badge['icon'], LucideIcon> = {
@@ -42,6 +47,7 @@ const ICONS: Record<Badge['icon'], LucideIcon> = {
   clock: Clock,
   globe: Globe,
   trophy: Trophy,
+  flask: FlaskConical,
 };
 
 const fromEl = (el: HTMLElement) => {
@@ -50,7 +56,7 @@ const fromEl = (el: HTMLElement) => {
 };
 
 /** The student's own page: continue where they stopped, today's goal, real statistics, badges and their shelves. */
-export function StudentDashboardView({ user, onOpenVideo, onBrowse }: Props) {
+export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab }: Props) {
   const u = user.username;
   const [catalog, setCatalog] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const [activity, setActivity] = useState(() => loadActivity(u));
@@ -65,7 +71,16 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse }: Props) {
   const byId = useMemo(() => new Map(all.map((v) => [v.id, v])), [all]);
   const isStudent = user.role === 'student' && user.grade !== null;
   const shelf = useMemo(() => (isStudent ? all.filter((v) => v.grade === user.grade && v.youtubeId) : []), [all, isStudent, user.grade]);
-  const input = { activity, watched, results, catalog: all, grade: isStudent ? user.grade : null };
+  const [labBook, setLabBook] = useState(() => loadLabBook(u));
+  useEffect(() => onLabChange(() => setLabBook(loadLabBook(u))), [u]);
+  const labList = isStudent ? experimentsFor(user.grade as number) : EXPERIMENTS;
+  const lab = labStats(labBook);
+  const labsInput = {
+    completed: lab.completed,
+    perfect: lab.perfect,
+    allChallenges: EXPERIMENTS.filter((e) => (labBook[e.id]?.challenges.length ?? 0) >= e.challenges.length).length,
+  };
+  const input = { activity, watched, results, catalog: all, grade: isStudent ? user.grade : null, labs: labsInput };
   const stats = readingStats(input);
   const badgeList = badges(input);
   const earned = badgeList.filter((b) => b.earned).length;
@@ -221,6 +236,56 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse }: Props) {
               );
             })}
           </div>
+        </section>
+      )}
+
+      {/* Science Lab progress */}
+      {labList.length > 0 && (
+        <section aria-labelledby="lab-h" className="surface-card mt-5 p-5 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="lab-h" className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
+              <FlaskConical className="h-5 w-5 text-[var(--brand)]" aria-hidden="true" /> Science Lab
+            </h2>
+            <span className="text-sm text-slate-600">
+              {labList.filter((e) => labBook[e.id]?.completed).length} of {labList.length} experiment{labList.length > 1 ? 's' : ''} completed
+            </span>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {labList.map((e) => {
+              const r = labBook[e.id];
+              const ch = r?.challenges.length ?? 0;
+              const last = r?.attempts[r.attempts.length - 1];
+              return (
+                <li key={e.id} className="rounded-xl border border-slate-200 p-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{gradeLabel(e.grade)} · {e.topic}</p>
+                      <p className="font-semibold text-slate-900">{e.title}</p>
+                    </div>
+                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${r?.completed ? 'bg-emerald-100 text-emerald-800' : r?.lastOpened ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}`}>
+                      {r?.completed ? `Quiz best ${r.bestScore}/${r.total}` : r?.lastOpened ? 'In progress' : 'Not started'}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-center gap-2 text-xs text-slate-600">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
+                      <div className="h-full rounded-full bg-sky-500 transition-[width] duration-700" style={{ width: `${(ch / e.challenges.length) * 100}%` }} />
+                    </div>
+                    <span className="tabular-nums">{ch}/{e.challenges.length} challenges</span>
+                  </div>
+                  {r && r.attempts.length > 0 && (
+                    <p className="mt-1.5 text-xs text-slate-500">
+                      {r.attempts.length} attempt{r.attempts.length > 1 ? 's' : ''} · last {new Date(last!.at).toLocaleDateString()} · quiz {last!.score}/{last!.total}
+                    </p>
+                  )}
+                  {onOpenLab && (
+                    <button type="button" onClick={(ev) => onOpenLab(e, fromEl(ev.currentTarget))} className="mt-2 text-sm font-semibold text-[var(--brand)] hover:underline">
+                      {r?.completed ? 'Experiment again →' : r?.lastOpened ? 'Continue →' : 'Start experiment →'}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 

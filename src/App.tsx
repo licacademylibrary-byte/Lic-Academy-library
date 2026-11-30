@@ -14,11 +14,14 @@ import { MarksDashboardView } from './components/MarksDashboardView';
 import { TopBar, type AppView } from './components/TopBar';
 import type { Story, StudentProfileData, UserAccount } from './types';
 import { gradeLabel, gradesLabel, managedGrades } from './grades';
+import { LabView } from './science/LabView';
+import type { Experiment } from './science/types';
 
 export default function App() {
   const [view, setView] = useState<AppView>('library');
   const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
   const [openVideo, setOpenVideo] = useState<LibraryVideo | null>(null);
+  const [openLab, setOpenLab] = useState<Experiment | null>(null);
 
   // Cinematic scene changes: how the next change should look, where a story zooms from, and the card to return to.
   const reduced = Boolean(useReducedMotion());
@@ -100,6 +103,7 @@ export default function App() {
   function handleLogout() {
     (globalThis as { __licMarksKey?: string }).__licMarksKey = undefined; // the marks key leaves with the teacher
     setOpenVideo(null);
+    setOpenLab(null);
     setToken(null);
     setUser(null);
     setStudentProfile(null);
@@ -138,18 +142,37 @@ export default function App() {
     setOpenVideo(null);
   }
 
+  function handleOpenLab(ex: Experiment, from: { x: number; y: number }) {
+    aimZoom(sceneRef.current, from); // the library dives into the experiment's card...
+    setTx('open');
+    setZoomPoint(from);
+    setReturnTo(null);
+    setSweep((n) => n + 1);
+    setOpenLab(ex);
+  }
+
+  function handleCloseLab() {
+    if (!openLab) return;
+    aimZoom(sceneRef.current, zoomPoint);
+    setTx('close');
+    setReturnTo({ id: openLab.id, y: zoomPoint?.y ?? window.innerHeight / 2 });
+    setSweep((n) => n + 1);
+    setOpenLab(null);
+  }
+
   function handleNavigate(nextView: AppView) {
-    if (nextView !== view || openVideo) {
+    if (nextView !== view || openVideo || openLab) {
       setTx('section');
       setReturnTo(null);
       setSweep((n) => n + 1);
     }
     setSelectedStoryId(null);
     setOpenVideo(null);
+    setOpenLab(null);
     setView(nextView);
   }
 
-  const sceneKey = openVideo ? 'player' : view;
+  const sceneKey = openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
   let scene: ReactNode;
   if (openVideo) {
     scene = (
@@ -157,9 +180,11 @@ export default function App() {
         {(nav) => <VideoPlayerView key={openVideo.id} video={openVideo} user={user} onBack={handleCloseVideo} nav={nav} />}
       </StoryBook>
     );
+  } else if (openLab) {
+    scene = <LabView experiment={openLab} user={user} onBack={handleCloseLab} />;
   } else if (view === 'profile') {
     scene = user ? (
-      <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} />
+      <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} />
     ) : null;
   } else if (view === 'teacher' && token && (user?.role === 'teacher' || user?.role === 'admin')) {
     scene = <MarksDashboardView token={token} managed={managedGrades(user)} />;
@@ -175,6 +200,7 @@ export default function App() {
         onOpenVideo={handleOpenVideo}
         returnTo={returnTo}
         username={user?.username ?? null}
+        onOpenLab={handleOpenLab}
       />
     );
   }
