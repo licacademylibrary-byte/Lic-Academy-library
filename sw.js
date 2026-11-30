@@ -1,6 +1,6 @@
 // LIC Library service worker: lets the library open without internet and keeps what students already opened.
-// The build replaces 20261130222821 so each new publish takes over cleanly.
-const VERSION = '20261130222821';
+// The build replaces 20261130223149 so each new publish takes over cleanly.
+const VERSION = '20261130223149';
 const SHELL = `lic-shell-${VERSION}`;
 const DATA = 'lic-data-v1'; // transcripts, quizzes, fonts, icons: kept across versions
 const PICS = 'lic-pictures-v1'; // story pictures from YouTube
@@ -23,7 +23,7 @@ self.addEventListener('activate', (e) => {
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, { cache: 'no-cache' }); // ask the server, never a stale browser copy
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {
