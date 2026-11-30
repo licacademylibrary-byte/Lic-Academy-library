@@ -28,6 +28,7 @@ cat > "$OUT/index.html" <<'HTML'
     <script>try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
+    <meta name="lic-public" content="1" /><!-- school accounts come from accounts.json; never offer first-run admin setup -->
     <title>LIC Adam Academy Library</title>
     <meta name="description" content="LIC Adam Academy story library: animated stories in Arabic and English with transcripts and quizzes for KG to Grade 9." />
     <meta name="theme-color" content="#8B1E24" />

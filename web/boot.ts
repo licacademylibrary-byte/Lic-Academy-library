@@ -78,6 +78,8 @@ async function loadSharedOps(shared: any): Promise<Array<{ id: string; ts: numbe
   return out;
 }
 
+const realFetchBoot = window.fetch.bind(window);
+
 async function boot() {
   setStatus('Opening the library…');
   const SQL = await initSqlJs();
@@ -114,12 +116,23 @@ async function boot() {
   const { BrowserResponse } = await import('./shims/express.ts');
 
   // Public websites ship real accounts locked (accounts.json): each account opens only with its own password.
+  // The public site marks itself (index.html meta "lic-public"): there, the school's accounts always come from
+  // accounts.json, and the first-run "create an administrator" screen must never appear, even when the phone's
+  // connection drops while the list downloads. So retry, and retry again when someone signs in.
+  const isPublic = !!document.querySelector('meta[name="lic-public"]');
   let lockedAccounts: any = null;
-  try {
-    const r = await fetch('accounts.json', { cache: 'no-cache' });
-    if (r.ok) lockedAccounts = await r.json();
-  } catch { /* not a public build */ }
-  if (lockedAccounts) raw.exec('PRAGMA foreign_keys = OFF'); // saved progress may refer to accounts not unlocked yet
+  async function loadAccounts(tries: number): Promise<void> {
+    for (let k = 0; k < tries && !lockedAccounts; k++) {
+      if (k) await new Promise((r) => setTimeout(r, 800 * k));
+      try {
+        const r = await realFetchBoot('accounts.json', { cache: 'no-cache' });
+        if (r.ok) lockedAccounts = await r.json();
+        else if (r.status === 404 && !isPublic) return; // a local build without locked accounts
+      } catch { /* offline for a moment: try again */ }
+    }
+  }
+  await loadAccounts(isPublic ? 3 : 1);
+  if (lockedAccounts || isPublic) raw.exec('PRAGMA foreign_keys = OFF'); // saved progress may refer to accounts not unlocked yet
 
   const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function openSealed(key: Uint8Array, sealed: { iv: string; ct: string }): Promise<any> {
@@ -201,8 +214,14 @@ async function boot() {
     }
     let body: unknown = undefined;
     if (typeof init?.body === 'string') { try { body = JSON.parse(init.body); } catch { body = init.body; } }
-    if (lockedAccounts && u.pathname === '/api/auth/status') {
+    if ((lockedAccounts || isPublic) && u.pathname === '/api/auth/status') {
       return new Response(JSON.stringify({ needsAdminSetup: false, hasEnvAdminPasscode: false }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    if (isPublic && !lockedAccounts && u.pathname === '/api/auth/login') {
+      await loadAccounts(3);
+      if (!lockedAccounts) {
+        return new Response(JSON.stringify({ error: "Couldn't reach the school's account list. Check your internet connection and try again." }), { status: 503, headers: { 'content-type': 'application/json' } });
+      }
     }
     if (lockedAccounts && u.pathname === '/api/auth/login' && body && typeof body === 'object') {
       const b = body as { username?: string; password?: string };

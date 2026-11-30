@@ -81,7 +81,8 @@ export function ChoiceGame({ make, api }: { make: () => ChoiceRound[]; api: Game
     );
   }
   return (
-    <div className="kgs-choice">
+    // key: every round starts fresh (its own sound plays, nothing carried over from the round before)
+    <div key={i} className="kgs-choice">
       <div className="kgs-prompt">
         {r.prompt}
         {r.speak && <SpeakButton text={r.speak} lang={r.speakLang} />}

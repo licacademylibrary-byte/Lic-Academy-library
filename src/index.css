@@ -1530,3 +1530,7 @@ html.dark .kgs-basket { background: #3a2a0b; }
 .kgs-ar-word { letter-spacing: 0; line-height: 1.5; }
 .kgs-ar-spaced { display: inline-flex; gap: 0.5rem; letter-spacing: 0; direction: rtl; }
 .kgs-letter-tile.is-ar, .kgs-slot.is-ar { line-height: 1.3; }
+
+/* Music Playground: the drum jumps on each counted beat */
+.kgs-drum { display: inline-block; transition: transform .12s ease-out; }
+.kgs-drum.is-hit { transform: scale(1.35) translateY(-6px) rotate(-6deg); }

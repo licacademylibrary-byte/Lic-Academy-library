@@ -81,11 +81,26 @@ export function tone(freq: number, dur = 0.25, type: OscillatorType = 'sine', vo
 }
 
 /** A drum: filtered noise burst (kick if low). */
-export function drum(kind: 'kick' | 'snare' | 'hat' = 'snare', when = 0, force = false, vol = 0.5) {
+export function drum(kind: 'kick' | 'snare' | 'hat' | 'tom' = 'snare', when = 0, force = false, vol = 0.5) {
   if (!prefs.sfx && !force) return;
   const a = ac();
   if (!a) return;
   const t = a.currentTime + when;
+  if (kind === 'tom') {
+    // A clear "boom" that small phone speakers can play (a kick drum is too deep for them).
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(320, t);
+    o.frequency.exponentialRampToValueAtTime(150, t + 0.22);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    o.stop(t + 0.34);
+    drum('hat', when, force, vol * 0.6); // the stick hitting the drum
+    return;
+  }
   if (kind === 'kick') {
     const o = a.createOscillator();
     const g = a.createGain();

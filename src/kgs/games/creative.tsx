@@ -280,20 +280,59 @@ function Rhythm({ length, done, api }: { length: number; done: (ok: boolean) => 
   );
 }
 
-function SoundButton({ playIt }: { playIt: () => void }) {
-  useEffect(() => { const t = window.setTimeout(playIt, 700); return () => window.clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return <button type="button" className="kgs-big-btn" onClick={playIt}>▶ Play the sound</button>;
+/** Plays the round's sound once when the round opens; the button plays it again (not while it is still playing). */
+function SoundButton({ playIt, length = 1.4 }: { playIt: () => void; length?: number }) {
+  const [busy, setBusy] = useState(false);
+  const timer = useRef(0);
+  const play = () => {
+    if (busy) return;
+    playIt();
+    setBusy(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setBusy(false), length * 1000);
+  };
+  useEffect(() => {
+    const t = window.setTimeout(play, 700);
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(timer.current);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return <button type="button" className="kgs-big-btn" onClick={play} disabled={busy}>{busy ? '🎵 Listen…' : '▶ Play the sound'}</button>;
 }
 const loudSoft = (loud: boolean) => () => [0, 0.4, 0.8].forEach((w) => tone(440, 0.3, 'square', loud ? 0.35 : 0.03, w, true));
-const highLow = (high: boolean) => () => [0, 0.35, 0.7].forEach((w) => tone(high ? 1400 : 130, 0.3, 'triangle', 0.22, w, true));
+const highLow = (high: boolean) => () => [0, 0.35, 0.7].forEach((w) => tone(high ? 1400 : 220, 0.3, 'triangle', 0.24, w, true));
 const fastSlow = (fast: boolean) => () => Array.from({ length: fast ? 8 : 4 }, (_, k) => drum('snare', k * (fast ? 0.18 : 0.6), true));
-const beats = (n: number) => () => Array.from({ length: n }, (_, k) => drum('kick', k * 0.6, true, 0.8));
+const BEAT = 0.7; // seconds between counted drum beats: slow enough to count along
+
+/** "How many drum beats?": plays n clear drum hits, and the drum jumps on each hit so children can count along. */
+function DrumCount({ n }: { n: number }) {
+  const [hit, setHit] = useState(0); // which beat is sounding (0 = none)
+  const timers = useRef<number[]>([]);
+  const playIt = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+    for (let k = 0; k < n; k++) {
+      drum('tom', k * BEAT, true, 0.7);
+      timers.current.push(window.setTimeout(() => setHit(k + 1), k * BEAT * 1000));
+      timers.current.push(window.setTimeout(() => setHit(0), k * BEAT * 1000 + 250));
+    }
+  };
+  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+  return (
+    <div className="kgs-q">
+      <p>How many drum beats?</p>
+      <span className={`kgs-emoji kgs-emoji-lg kgs-drum ${hit ? 'is-hit' : ''}`} aria-hidden="true">🥁</span>
+      <SoundButton playIt={playIt} length={n * BEAT + 0.4} />
+    </div>
+  );
+}
 
 export function MusicPlayground({ level, api }: GameProps) {
   const make = (): ChoiceRound[] => {
     const R: ChoiceRound[] = [];
     const quiz = (playIt: () => void, q: string, opts: Array<{ id: string; e: string; t: string }>, answer: string): ChoiceRound => ({
-      prompt: <div className="kgs-q"><p>{q}</p><SoundButton playIt={playIt} /></div>,
+      prompt: <div className="kgs-q"><p>{q}</p><SoundButton playIt={playIt} length={q.includes('fast') ? 2.4 : 1.4} /></div>,
       options: opts.map((o) => ({ id: o.id, view: <span className="grid justify-items-center"><span className="kgs-emoji kgs-emoji-lg">{o.e}</span><span className="kgs-seq-t">{o.t}</span></span>, label: o.t })),
       answer,
       big: true,
@@ -315,7 +354,7 @@ export function MusicPlayground({ level, api }: GameProps) {
       R.push(quiz(fastSlow(fast), 'Is this beat fast or slow?', [{ id: 'fast', e: '🐇', t: 'Fast' }, { id: 'slow', e: '🐢', t: 'Slow' }], fast ? 'fast' : 'slow'));
       const n = 2 + rand(4);
       R.push({
-        prompt: <div className="kgs-q"><p>How many drum beats?</p><SoundButton playIt={beats(n)} /></div>,
+        prompt: <DrumCount n={n} />,
         options: shuffle([2, 3, 4, 5]).map((x) => ({ id: String(x), view: <span className="kgs-num">{x}</span>, label: String(x) })),
         answer: String(n),
         textOptions: true,
