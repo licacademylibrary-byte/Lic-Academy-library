@@ -6,7 +6,7 @@ const DATA = 'lic-data-v1'; // transcripts, quizzes, fonts, icons: kept across v
 const PICS = 'lic-pictures-v1'; // story pictures from YouTube
 const SHELL_FILES = ['./', './index.html', './app.js', './index.css', './manifest.webmanifest', './icons/icon-192.png'];
 // Always try the network first for these, so new accounts, stories and settings appear at once.
-const FRESH = [/\/$/, /index\.html$/, /app\.js$/, /index\.css$/, /accounts\.json$/, /academy\.db\.gz\.txt$/, /site-config\.json$/, /catalog\.json$/];
+const FRESH = [/\/$/, /index\.html$/, /app\.js$/, /index\.css$/, /accounts\.json$/, /academy\.db\.gz\.txt$/, /site-config\.json$/, /catalog\.json$/, /kgs-voice\/manifest\.json$/];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));

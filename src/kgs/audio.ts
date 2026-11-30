@@ -126,9 +126,55 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 export const hasArabicVoice = () => voices.some((v) => v.lang?.toLowerCase().startsWith('ar'));
 
-/** Says the text in a friendly, slightly slow child-friendly voice. Returns false if speech is off/unavailable. */
-export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: boolean; rate?: number } = {}): boolean {
-  if ((!prefs.voice && !opts.force) || !canSpeak() || !text) return false;
+// ---------- Recorded narrator ----------
+// public/kgs-voice/manifest.json maps each spoken sentence to a recorded clip (one fixed voice on every device).
+// Sentences without a recording fall back to the device's own voice.
+type Manifest = Record<'en' | 'ar', Record<string, string>>;
+let manifest: Manifest | null = null;
+let manifestLoad: Promise<Manifest | null> | null = null;
+export function loadNarrator(): Promise<Manifest | null> {
+  if (!manifestLoad) {
+    manifestLoad = fetch(`${import.meta.env.BASE_URL}kgs-voice/manifest.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: Manifest | null) => (manifest = m && typeof m === 'object' ? { en: m.en ?? {}, ar: m.ar ?? {} } : null))
+      .catch(() => null);
+  }
+  return manifestLoad;
+}
+if (typeof window !== 'undefined') void loadNarrator();
+let clip: HTMLAudioElement | null = null;
+let sayToken = 0;
+
+// Clips are fetched whole (no streaming range requests), so the offline helper can keep them for later.
+const clipUrls = new Map<string, Promise<string>>();
+function clipUrl(path: string): Promise<string> {
+  let p = clipUrls.get(path);
+  if (!p) {
+    p = fetch(path).then((r) => {
+      if (!r.ok) throw new Error('no clip');
+      return r.blob();
+    }).then((b) => URL.createObjectURL(b));
+    p.catch(() => clipUrls.delete(path));
+    clipUrls.set(path, p);
+  }
+  return p;
+}
+function playClip(file: string, lang: 'en' | 'ar', text: string, opts: { rate?: number }) {
+  const token = sayToken;
+  const fallback = () => token === sayToken && speakDevice(text, lang, opts);
+  clipUrl(`${import.meta.env.BASE_URL}kgs-voice/${lang}/${file}`)
+    .then((url) => {
+      if (token !== sayToken) return; // something newer was said meanwhile
+      clip?.pause();
+      const a = new Audio(url);
+      clip = a;
+      return a.play();
+    })
+    .catch(fallback); // no clip yet (e.g. offline): use the device voice instead
+}
+
+function speakDevice(text: string, lang: 'en' | 'ar', opts: { rate?: number }): boolean {
+  if (!canSpeak()) return false;
   try {
     const s = window.speechSynthesis;
     s.cancel();
@@ -144,8 +190,25 @@ export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: bool
     return false;
   }
 }
+
+/** Says the text with the recorded narrator when there is a clip for it, otherwise with the device voice. */
+export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: boolean; rate?: number } = {}): boolean {
+  if ((!prefs.voice && !opts.force) || !text) return false;
+  stopSpeaking();
+  const token = ++sayToken;
+  const go = (m: Manifest | null) => {
+    if (token !== sayToken) return; // something newer was said meanwhile
+    const file = m?.[lang]?.[text];
+    if (file) playClip(file, lang, text, opts);
+    else speakDevice(text, lang, opts);
+  };
+  if (manifest || !manifestLoad) go(manifest);
+  else void manifestLoad.then(go);
+  return true;
+}
 export function stopSpeaking() {
   try {
+    clip?.pause();
     window.speechSynthesis?.cancel();
   } catch {
     /* nothing to stop */
