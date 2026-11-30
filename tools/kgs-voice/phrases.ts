@@ -9,6 +9,7 @@ import { MEALS } from '../../src/kgs/games/math';
 import { SCENES, STORIES, HUNT_ITEMS } from '../../src/kgs/games/brain';
 import { FLOATERS, WEATHER, SENSE_Q, MIXES, PAINTS } from '../../src/kgs/games/science';
 import { AR_LETTERS } from '../../src/kgs/games/arabic';
+import { tashkeel } from './arTashkeel';
 import { CLOTHES, TEMP, WNAME, SHOP, COINS, FEEL, SITUATIONS, RESPONSES } from '../../src/kgs/games/life';
 
 type Line = { key: string; say: string; section: string };
@@ -204,7 +205,8 @@ COLORS.forEach((c) => addAr(`أين اللون ${c.ar}؟`, A3));
 // ---------- write ----------
 const dir = 'tools/kgs-voice';
 const en = out.map((l, i) => ({ id: `en-${String(i + 1).padStart(4, '0')}`, ...l }));
-const arx = ar.map((l, i) => ({ id: `ar-${String(i + 1).padStart(3, '0')}`, ...l }));
+// The narrator reads fully vowelled Arabic (تشكيل); keys stay as the games show them.
+const arx = ar.map((l, i) => ({ id: `ar-${String(i + 1).padStart(3, '0')}`, ...l, say: tashkeel(l.key) }));
 fs.writeFileSync(path.join(dir, 'phrases.json'), JSON.stringify({ en, ar: arx }, null, 1));
 const txt = (list: typeof en) => {
   let cur = '';
