@@ -33,17 +33,12 @@
           <source src="./videos/lic-intro.webm" type="video/webm" />
         </video>
       </div>
-      <button id="lic-intro-play" type="button" hidden>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10-6.5z"/></svg>
-        Open the library
-      </button>
-      <p class="lic-intro-sr">Opening the LIC Adam Academy library…</p>
+      <p class="lic-intro-sr">Opening the LIC library…</p>
     </div>
     <script>
       (function () {
         var root = document.getElementById('lic-intro');
         var v = document.getElementById('lic-intro-video');
-        var playBtn = document.getElementById('lic-intro-play');
         var done = false, timers = [];
         function clear() { timers.forEach(clearTimeout); timers = []; }
         function finish(reason) {
@@ -66,15 +61,27 @@
         var sources = v.getElementsByTagName('source');
         if (sources.length) sources[sources.length - 1].addEventListener('error', function () { finish('error'); }, { once: true });
         // Safety nets only (never the normal path): nothing could load, or playback stalled far past the video's length.
-        timers.push(setTimeout(function () { if (playBtn.hidden) finish('no-load'); }, 4000)); // cleared as soon as it starts playing
+        var fallback = false;
+        timers.push(setTimeout(function () { if (!fallback) finish('no-load'); }, 4000)); // cleared as soon as it starts playing
         v.addEventListener('playing', function () { clear(); timers.push(setTimeout(function () { finish('stalled'); }, 12000)); }, { once: true });
-        v.addEventListener('playing', function () { root.classList.add('is-playing'); playBtn.hidden = true; root.classList.remove('needs-tap'); });
-        // Autoplay blocked (e.g. iPhone Low Power Mode): offer one tap to start, nothing else.
-        function blocked() { clear(); playBtn.hidden = false; root.classList.add('needs-tap'); }
-        playBtn.addEventListener('click', function () {
-          playBtn.hidden = true; root.classList.remove('needs-tap');
-          var p = v.play(); if (p && p.catch) p.catch(function () { finish('blocked'); });
-        });
+        v.addEventListener('playing', function () { root.classList.add('is-playing'); });
+        // Autoplay blocked (e.g. iPhone Low Power Mode): play the same film as an animated image instead,
+        // which browsers always start on their own. No button, no tap.
+        function blocked() {
+          if (fallback || done) return;
+          fallback = true; clear();
+          var img = new Image();
+          img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.className = 'lic-intro-anim';
+          img.onload = function () {
+            clear();
+            v.replaceWith(img);
+            root.classList.add('is-playing');
+            timers.push(setTimeout(function () { finish('ended-anim'); }, 5000));
+          };
+          img.onerror = function () { finish('blocked'); };
+          timers.push(setTimeout(function () { finish('no-load'); }, 4000)); // the image never arrived
+          img.src = './videos/lic-intro.webp';
+        }
         var p = v.play();
         if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') blocked(); else finish('play-failed'); });
         // Keyboard users can skip with Escape (no visible control during playback).
