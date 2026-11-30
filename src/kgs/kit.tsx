@@ -206,6 +206,9 @@ export function useSetup<T>(make: () => T): T {
 }
 
 // ---------- Tracing ----------
+export const isArabic = (t: string) => /[\u0600-\u06FF]/.test(t);
+const traceFontSize = (text: string) => (isArabic(text) ? (text.length > 1 ? 150 / Math.max(1, text.length * 0.5) : 200) : text.length > 1 ? 130 / Math.max(1, text.length * 0.55) : 230);
+const traceFont = (text: string, size: number) => (isArabic(text) ? `700 ${size}px "Cairo", "Noto Naskh Arabic", system-ui, sans-serif` : `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`);
 /**
  * Trace a letter (or short word) with a finger or mouse. It counts as done when most of the grey letter
  * is covered and most of the ink is on the letter.
@@ -219,15 +222,21 @@ export function TracePad({ text, onDone, api }: { text: string; onDone: (firstTr
   const S = 300;
 
   useEffect(() => {
+    let alive = true;
     const c = cv.current;
     if (!c) return;
     const g = c.getContext('2d')!;
-    const font = text.length > 1 ? 130 / Math.max(1, text.length * 0.55) : 230;
+    const font = traceFontSize(text);
+    // A canvas does not load web fonts by itself: wait for the letter's font, then draw the guide.
+    const ready = document.fonts?.load ? document.fonts.load(traceFont(text, font), text).catch(() => undefined) : Promise.resolve();
+    void ready.then(() => alive && draw());
+    function draw() {
     const drawGuide = (ctx: CanvasRenderingContext2D, colour: string) => {
       ctx.fillStyle = colour;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `800 ${font}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.direction = isArabic(text) ? 'rtl' : 'ltr';
+      ctx.font = traceFont(text, font);
       ctx.fillText(text, S / 2, S / 2 + 8);
     };
     g.clearRect(0, 0, S, S);
@@ -243,6 +252,10 @@ export function TracePad({ text, onDone, api }: { text: string; onDone: (firstTr
     mg.lineJoin = 'round';
     mg.strokeText(text, S / 2, S / 2 + 8);
     near.current = mg.getImageData(0, 0, S, S).data;
+    }
+    return () => {
+      alive = false;
+    };
   }, [text]);
 
   const drawing = useRef(false);
@@ -279,14 +292,16 @@ export function TracePad({ text, onDone, api }: { text: string; onDone: (firstTr
     const c = cv.current!;
     const g = c.getContext('2d')!;
     g.clearRect(0, 0, S, S);
-    const font = text.length > 1 ? 130 / Math.max(1, text.length * 0.55) : 230;
+    const font = traceFontSize(text);
     g.fillStyle = 'rgba(148,163,184,0.45)';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.font = `800 ${font}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    g.direction = isArabic(text) ? 'rtl' : 'ltr';
+    g.font = traceFont(text, font);
     g.fillText(text, S / 2, S / 2 + 8);
   }
   function check() {
+    if (!mask.current || !near.current) return; // the letter is still being drawn
     const g = cv.current!.getContext('2d')!;
     const ink = g.getImageData(0, 0, S, S).data;
     const m = mask.current!;
@@ -307,7 +322,7 @@ export function TracePad({ text, onDone, api }: { text: string; onDone: (firstTr
     } else {
       tries.current += 1;
       api.wrong();
-      setHint(cover < 0.55 ? 'Keep going: colour over all of the grey letter.' : 'Try to stay on the grey letter.');
+      setHint(isArabic(text) ? (cover < 0.55 ? 'تابع: لوّن كل الحرف الرمادي.' : 'حاول أن تبقى على الحرف الرمادي.') : cover < 0.55 ? 'Keep going: colour over all of the grey letter.' : 'Try to stay on the grey letter.');
     }
   }
   return (
@@ -326,10 +341,10 @@ export function TracePad({ text, onDone, api }: { text: string; onDone: (firstTr
       />
       {hint && <p className="kgs-hint">{hint}</p>}
       <div className="kgs-row">
-        <button type="button" className="kgs-big-btn is-alt" onClick={clear}>🧽 Clear</button>
-        <button type="button" className="kgs-big-btn" onClick={check}>✅ Done</button>
+        <button type="button" className="kgs-big-btn is-alt" onClick={clear}>🧽 {isArabic(text) ? 'امسح' : 'Clear'}</button>
+        <button type="button" className="kgs-big-btn" onClick={check} aria-label="Done">✅ {isArabic(text) ? 'انتهيت' : 'Done'}</button>
         {tries.current >= 2 && (
-          <button type="button" className="kgs-big-btn is-alt" onClick={() => onDone(false)}>Skip ▶</button>
+          <button type="button" className="kgs-big-btn is-alt" onClick={() => onDone(false)}>{isArabic(text) ? 'تخطَّ ◀' : 'Skip ▶'}</button>
         )}
       </div>
     </div>

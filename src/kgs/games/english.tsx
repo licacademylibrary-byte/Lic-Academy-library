@@ -70,12 +70,17 @@ export function AlphabetAdventure({ level, api }: GameProps) {
 }
 
 // ---------------- 2 · Word Builder ----------------
-function BuildWord({ word, e, guide, extra, done, api }: { word: string; e: string; guide: boolean; extra: number; done: (ok: boolean) => void; api: GameApi }) {
+export function BuildWord({ word, e, guide, extra, done, api, pool, rtl = false, sayLetter, hint }: {
+  word: string; e: string; guide: boolean; extra: number; done: (ok: boolean) => void; api: GameApi;
+  /** Letters to draw decoys from (Arabic games pass the Arabic alphabet). */
+  pool?: string[]; rtl?: boolean; sayLetter?: (c: string) => void; hint?: string;
+}) {
+  const chars = Array.from(word);
   const [tiles] = useState(() => {
-    const abc = 'abcdefghijklmnoprstuw'.split('').filter((c) => !word.includes(c));
-    return shuffle([...word.split(''), ...sample(abc, extra)]).map((c, i) => ({ id: `t${i}`, c }));
+    const abc = (pool ?? 'abcdefghijklmnoprstuw'.split('')).filter((c) => !chars.includes(c));
+    return shuffle([...chars, ...sample(abc, extra)]).map((c, i) => ({ id: `t${i}`, c }));
   });
-  const [slots, setSlots] = useState<Array<string | null>>(() => word.split('').map(() => null)); // tile ids
+  const [slots, setSlots] = useState<Array<string | null>>(() => chars.map(() => null)); // tile ids
   const [wrongOnce, setWrongOnce] = useState(false);
   const used = new Set(slots.filter(Boolean) as string[]);
   const letterOf = (id: string) => tiles.find((t) => t.id === id)!.c;
@@ -85,16 +90,17 @@ function BuildWord({ word, e, guide, extra, done, api }: { word: string; e: stri
     const next = [...slots];
     next[slot] = tileId;
     setSlots(next);
-    api.say(letterOf(tileId));
+    if (sayLetter) sayLetter(letterOf(tileId));
+    else api.say(letterOf(tileId));
     if (next.every(Boolean)) {
       const spelled = next.map((id) => letterOf(id!)).join('');
       if (spelled === word) {
-        api.say(word);
+        api.say(word, rtl ? 'ar' : 'en');
         done(!wrongOnce);
       } else {
         setWrongOnce(true);
         api.wrong();
-        window.setTimeout(() => setSlots(next.map((id, k) => (id && letterOf(id) === word[k] ? id : null))), 600);
+        window.setTimeout(() => setSlots(next.map((id, k) => (id && letterOf(id) === chars[k] ? id : null))), 600);
       }
     }
   }
@@ -110,17 +116,18 @@ function BuildWord({ word, e, guide, extra, done, api }: { word: string; e: stri
   return (
     <div className="kgs-build">
       <Big size="xl">{e}</Big>
-      <div className="kgs-slots" role="group" aria-label="Word">
+      {rtl && slots.every(Boolean) && <p className="kgs-word kgs-ar-word" dir="rtl">{word}</p>}
+      <div className="kgs-slots" role="group" aria-label="Word" dir={rtl ? 'rtl' : undefined}>
         {slots.map((id, k) => (
           <button
             key={k}
             type="button"
             data-drop={`slot-${k}`}
-            className={`kgs-slot ${id ? 'is-full' : ''} ${dd.over === `slot-${k}` ? 'is-over' : ''}`}
+            className={`kgs-slot ${rtl ? 'is-ar' : ''} ${id ? 'is-full' : ''} ${dd.over === `slot-${k}` ? 'is-over' : ''}`}
             onClick={() => id && setSlots(slots.map((x, j) => (j === k ? null : x)))}
             aria-label={id ? `${letterOf(id)}, tap to take it out` : `empty box ${k + 1}`}
           >
-            {id ? letterOf(id) : guide ? <span className="kgs-guide">{word[k]}</span> : ''}
+            {id ? letterOf(id) : guide ? <span className="kgs-guide">{chars[k]}</span> : ''}
           </button>
         ))}
       </div>
@@ -130,7 +137,7 @@ function BuildWord({ word, e, guide, extra, done, api }: { word: string; e: stri
             key={t.id}
             type="button"
             disabled={used.has(t.id)}
-            className={`kgs-letter-tile ${dd.held === t.id ? 'is-held' : ''}`}
+            className={`kgs-letter-tile ${rtl ? 'is-ar' : ''} ${dd.held === t.id ? 'is-held' : ''}`}
             onPointerDown={(ev) => dd.start(t.id, <span className="kgs-letter-tile">{t.c}</span>, ev)}
             onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tapTile(t.id); } }}
             aria-label={`letter ${t.c}`}
@@ -139,7 +146,7 @@ function BuildWord({ word, e, guide, extra, done, api }: { word: string; e: stri
           </button>
         ))}
       </div>
-      <p className="kgs-hint-soft">Tap the letters in order — or drag them into the boxes. Tap a box to take a letter out.</p>
+      <p className="kgs-hint-soft" dir={rtl ? 'rtl' : undefined}>{hint ?? 'Tap the letters in order — or drag them into the boxes. Tap a box to take a letter out.'}</p>
       {dd.ghostEl}
     </div>
   );

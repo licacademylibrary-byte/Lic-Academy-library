@@ -37,11 +37,16 @@ export interface GameDef {
   howTo: Record<Level, Bi>;
   /** What this level practises, shown on the card. */
   skills: Record<Level, string>;
+  /** Arabic description of the level, when the activity has an Arabic version. */
+  skillsAr?: Record<Level, string>;
   Component: ComponentType<GameProps>;
 }
 
+/** Progress key: Arabic versions of language games keep their own stars. */
+export const progressId = (g: { id: string; skillsAr?: unknown }, lang: Lang) => (lang === 'ar' && g.skillsAr ? `${g.id}-ar` : g.id);
+
 export const CATEGORIES: Array<{ id: Category; title: string; titleAr: string; emoji: string }> = [
-  { id: 'english', title: 'English', titleAr: 'الإنجليزية', emoji: '🔤' },
+  { id: 'english', title: 'English', titleAr: 'اللغة العربية', emoji: '🔤' },
   { id: 'math', title: 'Mathematics', titleAr: 'الرياضيات', emoji: '🔢' },
   { id: 'brain', title: 'Brain Development', titleAr: 'تنمية الذكاء', emoji: '🧠' },
   { id: 'science', title: 'Science and Discovery', titleAr: 'العلوم والاكتشاف', emoji: '🔬' },

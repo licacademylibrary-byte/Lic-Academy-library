@@ -55,8 +55,9 @@ export function recordPlay(u: string | null | undefined, id: string, level: Leve
   b.games[k] = { best: Math.max(prev?.best ?? 0, stars), plays: (prev?.plays ?? 0) + 1, last: new Date().toISOString() };
   b.history = [{ id, level, stars, at: new Date().toISOString() }, ...b.history].slice(0, 60);
   let dailyNow = false;
-  if (dailyIds.includes(id) && !b.daily.done.includes(id)) {
-    b.daily.done = [...b.daily.done, id];
+  const base = id.replace(/-ar$/, ''); // the Arabic version of an activity counts for the daily challenge too
+  if (dailyIds.includes(base) && !b.daily.done.includes(base)) {
+    b.daily.done = [...b.daily.done, base];
     if (dailyIds.every((d) => b.daily.done.includes(d))) {
       b.dailyWins += 1;
       dailyNow = true;
@@ -73,7 +74,7 @@ export function bestStars(b: KgsBook, id: string, level?: Level) {
   return Math.max(0, ...([1, 2, 3] as Level[]).map((l) => b.games[`${id}:${l}`]?.best ?? 0));
 }
 export const totalStars = (b: KgsBook) => Object.values(b.games).reduce((n, r) => n + r.best, 0);
-export const playedIds = (b: KgsBook) => new Set(Object.keys(b.games).map((k) => k.split(':')[0]));
+export const playedIds = (b: KgsBook) => new Set(Object.keys(b.games).map((k) => k.split(':')[0].replace(/-ar$/, '')));
 
 /** Three activities for today, the same for everyone on the same day. */
 export function dailyChallenge(ids: string[], date = today()): string[] {
@@ -99,7 +100,7 @@ export function setCategories(c: Record<string, string[]>) {
 export function badgesFor(b: KgsBook): KgsBadge[] {
   const stars = totalStars(b);
   const played = playedIds(b);
-  const perfectGames = new Set(Object.entries(b.games).filter(([, r]) => r.best >= 3).map(([k]) => k.split(':')[0]));
+  const perfectGames = new Set(Object.entries(b.games).filter(([, r]) => r.best >= 3).map(([k]) => k.split(':')[0].replace(/-ar$/, '')));
   const cat = (c: string) => (CATEGORY_GAMES[c] ?? []).filter((g) => played.has(g)).length;
   const catNeed = (c: string) => Math.max(1, (CATEGORY_GAMES[c] ?? []).length);
   const list: Array<Omit<KgsBadge, 'earned'>> = [

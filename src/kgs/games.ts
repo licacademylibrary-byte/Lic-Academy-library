@@ -1,3 +1,10 @@
+import { createElement, type ComponentType } from 'react';
+import { ArabicAlphabet, ArabicListen, ArabicWordBuilder } from './games/arabic';
+import type { GameProps } from './types';
+
+/** English activity, or its Arabic version when the World is switched to عربي. */
+const byLang = (en: ComponentType<GameProps>, ar: ComponentType<GameProps>): ComponentType<GameProps> => (p) => createElement(p.lang === 'ar' ? ar : en, p);
+
 // The KGS World activities, in display order. Each has its own instructions and skills for KG1, KG2 and KG3.
 import { AlphabetAdventure, ListenAndChoose, WordBuilder } from './games/english';
 import { MemoryChallenge, PuzzleWorld, TreasureHunt, WhatHappensNext } from './games/brain';
@@ -11,12 +18,13 @@ export const GAMES: GameDef[] = [
   {
     id: 'alphabet', n: 1, title: 'Alphabet Adventure', titleAr: 'مغامرة الحروف', cat: 'english', emoji: '🔤', colors: ['#f472b6', '#a855f7'],
     howTo: {
-      1: { en: 'Listen and tap the letter. Then trace a letter with your finger!', ar: 'استمع واضغط على الحرف، ثم تتبّع الحرف بإصبعك!' },
-      2: { en: 'Match big and small letters, find letter sounds, and trace!', ar: 'طابق الحروف الكبيرة والصغيرة، واعرف أصوات الحروف، وتتبّع!' },
-      3: { en: 'Find first sounds, missing letters and tricky letters, then trace a word.', ar: 'اعرف الصوت الأول والحرف الناقص والحروف المتشابهة، ثم تتبّع كلمة.' },
+      1: { en: 'Listen and tap the letter. Then trace a letter with your finger!', ar: 'استمع واضغط على الحرف العربي، وجد صورته، ثم تتبّعه بإصبعك!' },
+      2: { en: 'Match big and small letters, find letter sounds, and trace!', ar: 'جد الحرف الأول من الكلمة، وميّز الحروف المتشابهة بنقاطها، وتتبّع!' },
+      3: { en: 'Find first sounds, missing letters and tricky letters, then trace a word.', ar: 'جد الحرف الناقص بالترتيب الهجائي وفي الكلمات، واقرأ، ثم تتبّع كلمة.' },
     },
     skills: { 1: 'Letters A–L, letter pictures, tracing', 2: 'Big & small letters, letter sounds', 3: 'First sounds, ABC order, word tracing' },
-    Component: AlphabetAdventure,
+    skillsAr: { 1: 'الحروف من أ إلى ذ، صورة كل حرف، التتبّع', 2: 'الحرف الأول، الحروف المتشابهة بالنقاط', 3: 'الترتيب الهجائي، الحرف الناقص، قراءة الكلمات' },
+    Component: byLang(AlphabetAdventure, ArabicAlphabet),
   },
   {
     id: 'words', n: 2, title: 'Word Builder', titleAr: 'بنّاء الكلمات', cat: 'english', emoji: '🧱', colors: ['#fb923c', '#f43f5e'],
@@ -26,7 +34,8 @@ export const GAMES: GameDef[] = [
       3: { en: 'Build longer words, read by yourself and spot the right spelling.', ar: 'ابنِ كلمات أطول، واقرأ وحدك، واختر الكتابة الصحيحة.' },
     },
     skills: { 1: '3-letter words with helper letters', 2: 'Spell CVC words, missing letters', 3: '4–5 letter words, reading, spelling' },
-    Component: WordBuilder,
+    skillsAr: { 1: 'كلمات قصيرة مع حروف مساعدة', 2: 'كلمات من ثلاثة حروف، الحرف الناقص', 3: 'كلمات من أربعة حروف، القراءة، الإملاء' },
+    Component: byLang(WordBuilder, ArabicWordBuilder),
   },
   {
     id: 'listen', n: 3, title: 'Listen and Choose', titleAr: 'استمع واختر', cat: 'english', emoji: '👂', colors: ['#38bdf8', '#6366f1'],
@@ -36,7 +45,8 @@ export const GAMES: GameDef[] = [
       3: { en: 'Listen to the question and find the answer.', ar: 'استمع إلى السؤال وجد الجواب.' },
     },
     skills: { 1: 'Animals, fruits, 4 colours', 2: 'Everyday words, 8 colours', 3: 'Listening to questions' },
-    Component: ListenAndChoose,
+    skillsAr: { 1: 'حيوانات وفواكه وأربعة ألوان', 2: 'كلمات يومية وثمانية ألوان', 3: 'الاستماع إلى الأسئلة' },
+    Component: byLang(ListenAndChoose, ArabicListen),
   },
   {
     id: 'counting', n: 4, title: 'Counting Mission', titleAr: 'مهمة العدّ', cat: 'math', emoji: '🧮', colors: ['#34d399', '#0ea5e9'],

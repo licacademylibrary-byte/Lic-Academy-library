@@ -7,7 +7,7 @@ import { getPrefs, onPrefs, say, setPrefs, sfx } from './audio';
 import { GAMES } from './games';
 import { GameShell, LEVEL_NAME } from './GameShell';
 import { badgesFor, bestStars, dailyChallenge, loadBook, onBookChange, setCategories, totalStars, type Level } from './progress';
-import { CATEGORIES, type GameDef, type Lang } from './types';
+import { CATEGORIES, progressId, type GameDef, type Lang } from './types';
 
 setCategories(Object.fromEntries(CATEGORIES.map((c) => [c.id, GAMES.filter((g) => g.cat === c.id).map((g) => g.id)])));
 
@@ -138,7 +138,7 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
               </h2>
               <div className="kgs-cards">
                 {GAMES.filter((g) => g.cat === c.id).map((g, i) => {
-                  const s = bestStars(book, g.id, level);
+                  const s = bestStars(book, progressId(g, lang), level);
                   return (
                     <button
                       key={g.id}
@@ -148,12 +148,12 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
                       className="kgs-card"
                       data-game={g.id}
                       style={{ '--kg-a': g.colors[0], '--kg-b': g.colors[1], '--i': i } as React.CSSProperties}
-                      aria-label={`${g.title}. ${g.skills[level]}. ${s} of 3 stars at ${LEVEL_NAME[level]}.`}
+                      aria-label={`${lang === 'ar' ? g.titleAr : g.title}. ${lang === 'ar' && g.skillsAr ? g.skillsAr[level] : g.skills[level]}. ${s} of 3 stars at ${LEVEL_NAME[level]}.`}
                     >
                       <span className="kgs-card-num" aria-hidden="true">{g.n}</span>
                       <span className="kgs-card-emoji" aria-hidden="true">{g.emoji}</span>
                       <span className="kgs-card-title">{lang === 'ar' ? g.titleAr : g.title}</span>
-                      <span className="kgs-card-skill">{g.skills[level]}</span>
+                      <span className="kgs-card-skill">{lang === 'ar' && g.skillsAr ? g.skillsAr[level] : g.skills[level]}</span>
                       <span className="kgs-card-stars" aria-hidden="true">
                         {[1, 2, 3].map((k) => (
                           <span key={k} className={k <= s ? 'is-on' : ''}>★</span>

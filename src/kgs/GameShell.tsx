@@ -6,7 +6,7 @@ import { submitResult } from '../quizzes';
 import type { UserAccount } from '../types';
 import { getPrefs, onPrefs, say, setPrefs, sfx, stopSpeaking } from './audio';
 import { recordPlay, type KgsBadge, type Level } from './progress';
-import type { GameApi, GameDef, Lang } from './types';
+import { progressId, type GameApi, type GameDef, type Lang } from './types';
 
 const PRAISE = ['Great job!', 'Super!', 'Well done!', 'Amazing!', 'You got it!', 'Fantastic!', 'Brilliant!'];
 const PRAISE_AR = ['أحسنت!', 'رائع!', 'ممتاز!', 'برافو!', 'شاطر!'];
@@ -58,7 +58,7 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         if (finished.current) return;
         finished.current = true;
         const stars = starsFor(score, total);
-        const r = recordPlay(user?.username, game.id, level, stars, dailyIds);
+        const r = recordPlay(user?.username, progressId(game, lang), level, stars, dailyIds);
         window.setTimeout(() => {
           sfx.win();
           say(lang === 'ar' ? `أحسنت! ربحت ${AR_STARS[stars]}` : `Hooray! You won ${stars} star${stars > 1 ? 's' : ''}!`, lang);
@@ -66,8 +66,8 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         }, 700);
         // KG teachers see activity results in the Teacher Hub, like story quizzes.
         void submitResult(user, {
-          videoId: `kgs-${game.id}-kg${level}`,
-          title: `KGS World · ${game.title} (${LEVEL_NAME[level]})`,
+          videoId: `kgs-${progressId(game, lang)}-kg${level}`,
+          title: `KGS World · ${game.title}${progressId(game, lang) !== game.id ? ' (Arabic)' : ''} (${LEVEL_NAME[level]})`,
           grade: level - 4,
           score: stars,
           total: 3,
@@ -119,8 +119,17 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         <div className="kgs-game-title">
           <span className="kgs-game-emoji" aria-hidden="true">{game.emoji}</span>
           <div className="min-w-0">
-            <h1 className="kgs-h1">{game.title}</h1>
-            <p lang="ar" dir="rtl" className="kgs-sub font-arabic">{game.titleAr} · {LEVEL_NAME[level]}</p>
+            {lang === 'ar' ? (
+              <>
+                <h1 lang="ar" dir="rtl" className="kgs-h1 font-arabic">{game.titleAr}</h1>
+                <p className="kgs-sub">{game.title} · {LEVEL_NAME[level]}</p>
+              </>
+            ) : (
+              <>
+                <h1 className="kgs-h1">{game.title}</h1>
+                <p lang="ar" dir="rtl" className="kgs-sub font-arabic">{game.titleAr} · {LEVEL_NAME[level]}</p>
+              </>
+            )}
           </div>
         </div>
         <div className="kgs-game-tools">

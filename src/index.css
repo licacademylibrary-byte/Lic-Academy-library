@@ -1522,3 +1522,9 @@ html.dark .kgs-basket { background: #3a2a0b; }
   .kgs-tile .kgs-letter { font-size: 2.4rem; }
   .kgs-swatch { width: 64px; height: 64px; }
 }
+/* Arabic letters and words in KGS World: a clear, school-style Arabic face. */
+.kgs-letter.is-ar, .kgs-letter-tile.is-ar, .kgs-slot.is-ar, .kgs-ar-word, .kgs-ar-spaced { font-family: "Cairo", "Noto Naskh Arabic", system-ui, sans-serif; font-weight: 700; }
+.kgs-letter.is-ar { min-width: 1.2em; line-height: 1.25; }
+.kgs-ar-word { letter-spacing: 0; line-height: 1.5; }
+.kgs-ar-spaced { display: inline-flex; gap: 0.5rem; letter-spacing: 0; direction: rtl; }
+.kgs-letter-tile.is-ar, .kgs-slot.is-ar { line-height: 1.3; }

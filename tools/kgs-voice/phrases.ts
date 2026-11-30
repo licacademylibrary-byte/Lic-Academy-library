@@ -8,6 +8,7 @@ import { GAMES } from '../../src/kgs/games';
 import { MEALS } from '../../src/kgs/games/math';
 import { SCENES, STORIES, HUNT_ITEMS } from '../../src/kgs/games/brain';
 import { FLOATERS, WEATHER, SENSE_Q, MIXES, PAINTS } from '../../src/kgs/games/science';
+import { AR_LETTERS } from '../../src/kgs/games/arabic';
 import { CLOTHES, TEMP, WNAME, SHOP, COINS, FEEL, SITUATIONS, RESPONSES } from '../../src/kgs/games/life';
 
 type Line = { key: string; say: string; section: string };
@@ -179,6 +180,26 @@ const ar: Line[] = [];
 GAMES.forEach((g) => ([1, 2, 3] as const).forEach((l) => ar.push({ key: g.howTo[l].ar, say: g.howTo[l].ar, section: `${g.n} · ${g.title}` })));
 ['نجمة واحدة', 'نجمتين', 'ثلاث نجوم'].forEach((s) => ar.push({ key: `أحسنت! ربحت ${s}`, say: `أحسنت! ربحت ${s}`, section: 'عام' }));
 ar.push({ key: 'هيا نلعب!', say: 'هيا نلعب!', section: 'عام' });
+const arSeen = new Set(ar.map((x) => x.key));
+const addAr = (key: string, section: string) => { if (!arSeen.has(key)) { arSeen.add(key); ar.push({ key, say: key, section }); } };
+// Arabic letters game
+const A1 = 'مغامرة الحروف';
+AR_LETTERS.forEach((x) => { addAr(x.name, A1); addAr(`أين حرف ${x.name}؟`, A1); addAr(`أين حرف ${x.name}؟ انتبه إلى النقاط`, A1); addAr(`حرف ${x.name}. أيّ صورة تبدأ بحرف ${x.name}؟`, A1); addAr(`${x.w}. بأيّ حرف تبدأ؟`, A1); addAr(`${x.w}. ما الحرف الأول الناقص؟`, A1); addAr(`أيّ كلمة تبدأ بحرف ${x.name}؟`, A1); addAr(`تتبّع حرف ${x.name} بإصبعك`, A1); });
+addAr('تاء مربوطة', A1);
+addAr('ما الحرف الناقص؟', A1);
+['باب', 'قلم', 'دب', 'يد', 'بيت'].forEach((w) => addAr(`تتبّع كلمة ${w} بإصبعك`, A1));
+// Arabic words game
+const A2 = 'بنّاء الكلمات';
+
+const arWords = [...fs.readFileSync('src/kgs/games/arabic.tsx', 'utf8').matchAll(/\{ w: '([^']+)', e: '[^']+' \}/g)].map((m) => m[1]).filter((w) => !AR_LETTERS.some((x) => x.w === w && false));
+const builderWords = arWords.slice(0, arWords.length);
+builderWords.forEach((w) => { addAr(w, A2); addAr(`ركّب كلمة ${w}`, A2); addAr(`${w}. ما الحرف الناقص؟`, A2); addAr(`أيّ كتابة لكلمة ${w} صحيحة؟`, A2); });
+['اقرأ الكلمة. أيّ صورة هي؟', 'اقرأ الكلمة وحدك. أيّ صورة هي؟'].forEach((x) => addAr(x, A2));
+// Arabic listening game
+const A3 = 'استمع واختر';
+[...ANIMALS, ...FRUITS, ...VEGGIES, ...OBJECTS].forEach((p) => addAr(`أين ${p.ar}؟`, A3));
+COLORS.forEach((c) => addAr(`أين اللون ${c.ar}؟`, A3));
+[...fs.readFileSync('src/kgs/games/arabic.tsx', 'utf8').matchAll(/\{ say: '([^']+)'/g)].forEach((m) => addAr(m[1], A3));
 
 // ---------- write ----------
 const dir = 'tools/kgs-voice';
