@@ -1,6 +1,6 @@
 // LIC Library service worker: lets the library open without internet and keeps what students already opened.
-// The build replaces 20261130223149 so each new publish takes over cleanly.
-const VERSION = '20261130223149';
+// The build replaces 20261130231104 so each new publish takes over cleanly.
+const VERSION = '20261130231104';
 const SHELL = `lic-shell-${VERSION}`;
 const DATA = 'lic-data-v1'; // transcripts, quizzes, fonts, icons: kept across versions
 const PICS = 'lic-pictures-v1'; // story pictures from YouTube
@@ -60,7 +60,10 @@ self.addEventListener('fetch', (e) => {
   if (/\.(mp4|mov|webm)$/.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
     if (req.mode === 'navigate' || FRESH.some((r) => r.test(url.pathname))) {
-      e.respondWith(networkFirst(req, SHELL));
+      // School data (accounts, database, settings) is kept across updates, so a dropped connection can fall back
+      // to the last copy; the app's own files belong to this version.
+      const keep = /(accounts\.json|academy\.db\.gz\.txt|site-config\.json|catalog\.json|manifest\.json)$/.test(url.pathname);
+      e.respondWith(networkFirst(req, keep ? DATA : SHELL));
     } else {
       e.respondWith(cacheFirst(req, DATA, 600));
     }
