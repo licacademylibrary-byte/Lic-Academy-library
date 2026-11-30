@@ -15,7 +15,8 @@ cp -r dist-web/icons "$OUT/"
 cp -r dist-web/vendor "$OUT/"
 [ -d dist-web/kgs-voice ] && cp -r dist-web/kgs-voice "$OUT/"   # KGS World narrator clips (one fixed voice)   # Science Lab 3D scene (Three.js), loaded only when that experiment opens
 cp dist-web/manifest.webmanifest "$OUT/"
-sed "s/__VERSION__/$(date +%Y%m%d%H%M%S)/" dist-web/sw.js > "$OUT/sw.js"
+VERSION=$(date +%Y%m%d%H%M%S)
+sed "s/__VERSION__/$VERSION/" dist-web/sw.js > "$OUT/sw.js"
 gzip -9 -c "$DB" | base64 -w0 > "$OUT/academy.db.gz.txt"
 cp "$ACCOUNTS" "$OUT/accounts.json"
 cat > "$OUT/index.html" <<'HTML'
@@ -23,6 +24,8 @@ cat > "$OUT/index.html" <<'HTML'
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Before any sound starts: let iPhones play the site's music and effects even on silent (Safari 17+). -->
+    <script>try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <title>LIC Adam Academy Library</title>
@@ -35,13 +38,13 @@ cat > "$OUT/index.html" <<'HTML'
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./index.css?v=__VERSION__" />
     <script>
       // Apply the saved light/dark theme before anything paints (no white flash in dark mode).
       try { var t = localStorage.getItem('lic-theme'); if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
     <style>body{background:#f6f7f9;color:#0f172a;-webkit-font-smoothing:antialiased}html.dark body{background:#0b1120;color:#e7ecf3}</style>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=__VERSION__"></script>
   </head>
   <body>
     <!-- Cinematic intro: plays once per page load, then the sign-in page is revealed (see src/intro.ts). -->
@@ -116,5 +119,6 @@ cat > "$OUT/index.html" <<'HTML'
   </body>
 </html>
 HTML
+sed -i "s/__VERSION__/$VERSION/g" "$OUT/index.html"   # new file names each publish, so phones never reuse an old copy
 touch "$OUT/.nojekyll"
 du -sh "$OUT"

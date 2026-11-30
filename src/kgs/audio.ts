@@ -172,14 +172,15 @@ function getPlayer(): HTMLAudioElement | null {
   return player;
 }
 if (typeof window !== 'undefined') {
+  let mediaDone = false;
   const unlock = () => {
     const p = getPlayer();
-    if (p && !speaking) {
+    if (!mediaDone && p && !speaking) {
       p.src = SILENT_CLIP;
       void p.play().catch(() => undefined);
     }
     try {
-      if (canSpeak() && !speaking) {
+      if (!mediaDone && canSpeak() && !speaking) {
         const u = new SpeechSynthesisUtterance(' ');
         u.volume = 0;
         window.speechSynthesis.speak(u);
@@ -187,8 +188,21 @@ if (typeof window !== 'undefined') {
     } catch {
       /* no device voice */
     }
-    ac(); // wakes the sound-effects engine too
-    ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.removeEventListener(e, unlock, true));
+    mediaDone = true;
+    // Start the sound engine inside this tap with one silent sample: older iPhones and some Android
+    // browsers only let it make sound after something was started during a tap.
+    const a = ac();
+    if (a) {
+      try {
+        const src = a.createBufferSource();
+        src.buffer = a.createBuffer(1, 1, 22050);
+        src.connect(a.destination);
+        src.start(0);
+      } catch {
+        /* not needed here */
+      }
+    }
+    if (!a || a.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.removeEventListener(e, unlock, true));
   };
   ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.addEventListener(e, unlock, true));
 }

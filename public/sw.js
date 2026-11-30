@@ -23,7 +23,7 @@ self.addEventListener('activate', (e) => {
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, { cache: 'no-cache' }); // ask the server, never a stale browser copy
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {
