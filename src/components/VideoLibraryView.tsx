@@ -32,6 +32,8 @@ interface VideoLibraryViewProps {
   username?: string | null;
   /** Opens a Science Lab experiment (zooming out of its card). */
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
+  /** Opens the KGS Interactive World (shown on kindergarten shelves). */
+  onOpenKgs?: () => void;
 }
 
 type LengthFilter = 'any' | 'short' | 'medium' | 'long';
@@ -51,7 +53,7 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 ];
 
 /** Grade shelves of animated story videos. Students see only their own grade. */
-export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab }: VideoLibraryViewProps) {
+export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
   const isStudent = userRole === 'student' && studentGrade !== null;
@@ -283,6 +285,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 labs={filtering ? [] : experimentsFor(g)}
                 labBook={labBook}
                 onOpenLab={onOpenLab}
+                onOpenKgs={onOpenKgs}
                 renderCard={(v, i) => (
                   <VideoCard
                     key={v.id}
@@ -325,10 +328,11 @@ interface GradeShelfProps {
   labs: Experiment[];
   labBook: LabBook;
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
+  onOpenKgs?: () => void;
 }
 
 /** One grade: its videos with an Arabic / English switch (own choice per grade), then its Science section. */
-function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab }: GradeShelfProps) {
+function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs }: GradeShelfProps) {
   const stories = list.filter((v) => v.subject !== 'science');
   const shown = stories.filter((v) => sectionLanguage(v) === lang);
   const counts = { ar: stories.filter((v) => sectionLanguage(v) === 'ar').length, en: stories.filter((v) => sectionLanguage(v) === 'en').length };
@@ -351,6 +355,15 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
       <h2 id={`shelf-${grade}`} className="mb-4 font-display text-lg font-bold text-slate-900">
         {gradeLabel(grade)} <span className="text-sm font-medium text-slate-500">· {stories.length} videos</span>
       </h2>
+
+      {grade < 0 && onOpenKgs && (
+        <button type="button" onClick={onOpenKgs} className="kgs-banner">
+          <span className="kgs-banner-friends" aria-hidden="true">🦁 🐰 🦄 🐻</span>
+          <span className="kgs-banner-title">🌈 KGS Interactive World</span>
+          <span lang="ar" dir="rtl" className="font-arabic kgs-banner-ar">عالم الروضة التفاعلي</span>
+          <span className="kgs-banner-sub">16 games: letters, numbers, puzzles, music, art and more · Play now ▶</span>
+        </button>
+      )}
 
       <section aria-label={`${gradeLabel(grade)} videos`} className="rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">

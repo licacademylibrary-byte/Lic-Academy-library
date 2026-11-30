@@ -2,9 +2,9 @@ import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../theme';
 import { LogIn, LogOut, Menu, X, Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { UserAccount } from '../types';
-import { gradeLabel } from '../grades';
+import { gradeLabel, isKg, managedGrades } from '../grades';
 
-export type AppView = 'library' | 'profile' | 'teacher' | 'admin';
+export type AppView = 'library' | 'kgs' | 'profile' | 'teacher' | 'admin';
 
 interface TopBarProps {
   currentView: AppView;
@@ -20,6 +20,12 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
 
   const navItems: Array<{ id: AppView; label: string; visible: boolean }> = [
     { id: 'library', label: 'Library', visible: true },
+    {
+      id: 'kgs',
+      label: 'KGS World 🌈',
+      // KG children, KG teachers and admins who look after KG (or every grade).
+      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || user!.role === 'teacher' || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
+    },
     { id: 'profile', label: 'My Dashboard', visible: Boolean(user) },
     {
       id: 'teacher',

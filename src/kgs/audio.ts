@@ -1,0 +1,153 @@
+// KGS World sound: every effect and instrument is synthesised in the browser (Web Audio), and spoken
+// instructions use the device's own voices (speech synthesis). No sound files, no internet, no services.
+
+const PREF_KEY = 'lic-kgs-sound';
+export interface SoundPrefs { sfx: boolean; voice: boolean }
+
+export function loadPrefs(): SoundPrefs {
+  try {
+    return { sfx: true, voice: true, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') };
+  } catch {
+    return { sfx: true, voice: true };
+  }
+}
+let prefs = typeof window === 'undefined' ? { sfx: true, voice: true } : loadPrefs();
+const listeners = new Set<() => void>();
+export function getPrefs() {
+  return prefs;
+}
+export function setPrefs(p: Partial<SoundPrefs>) {
+  prefs = { ...prefs, ...p };
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  } catch {
+    /* not remembered */
+  }
+  if (!prefs.voice) stopSpeaking();
+  listeners.forEach((f) => f());
+}
+export function onPrefs(f: () => void) {
+  listeners.add(f);
+  return () => {
+    listeners.delete(f);
+  };
+}
+
+let ctx: AudioContext | null = null;
+function ac(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    if (!ctx) {
+      const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+    }
+    if (ctx.state === 'suspended') void ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+/** One note. `force` plays even when effects are muted (instruments the child is playing). */
+export function tone(freq: number, dur = 0.25, type: OscillatorType = 'sine', vol = 0.18, when = 0, force = false) {
+  if (!prefs.sfx && !force) return;
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime + when;
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination);
+  o.start(t);
+  o.stop(t + dur + 0.05);
+}
+
+/** A drum: filtered noise burst (kick if low). */
+export function drum(kind: 'kick' | 'snare' | 'hat' = 'snare', when = 0, force = false, vol = 0.5) {
+  if (!prefs.sfx && !force) return;
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime + when;
+  if (kind === 'kick') {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    o.stop(t + 0.32);
+    return;
+  }
+  const len = kind === 'hat' ? 0.06 : 0.18;
+  const buf = a.createBuffer(1, Math.ceil(a.sampleRate * len), a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const f = a.createBiquadFilter();
+  f.type = kind === 'hat' ? 'highpass' : 'bandpass';
+  f.frequency.value = kind === 'hat' ? 7000 : 1800;
+  const g = a.createGain();
+  g.gain.value = vol * (kind === 'hat' ? 0.5 : 0.9);
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t);
+}
+
+export const sfx = {
+  tap: () => tone(660, 0.08, 'triangle', 0.12),
+  pop: () => { tone(520, 0.07, 'sine', 0.16); tone(880, 0.08, 'sine', 0.1, 0.05); },
+  correct: () => { tone(660, 0.14, 'triangle', 0.18); tone(880, 0.14, 'triangle', 0.18, 0.1); tone(1320, 0.22, 'triangle', 0.16, 0.2); },
+  wrong: () => { tone(220, 0.18, 'square', 0.07); tone(180, 0.22, 'square', 0.07, 0.12); },
+  star: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.18, 'sine', 0.13, i * 0.07)),
+  win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i === 5 ? 0.45 : 0.16, 'triangle', 0.17, i * 0.12)),
+  flip: () => tone(420, 0.06, 'triangle', 0.1),
+};
+
+// ---------- Speech ----------
+let voices: SpeechSynthesisVoice[] = [];
+function loadVoices() {
+  try {
+    voices = window.speechSynthesis?.getVoices() ?? [];
+  } catch {
+    voices = [];
+  }
+}
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+export const hasArabicVoice = () => voices.some((v) => v.lang?.toLowerCase().startsWith('ar'));
+
+/** Says the text in a friendly, slightly slow child-friendly voice. Returns false if speech is off/unavailable. */
+export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: boolean; rate?: number } = {}): boolean {
+  if ((!prefs.voice && !opts.force) || !canSpeak() || !text) return false;
+  try {
+    const s = window.speechSynthesis;
+    s.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
+    const v = voices.find((x) => x.lang?.toLowerCase().startsWith(lang)) ?? null;
+    if (v) u.voice = v;
+    u.rate = opts.rate ?? (lang === 'ar' ? 0.85 : 0.88);
+    u.pitch = 1.15;
+    s.speak(u);
+    return true;
+  } catch {
+    return false;
+  }
+}
+export function stopSpeaking() {
+  try {
+    window.speechSynthesis?.cancel();
+  } catch {
+    /* nothing to stop */
+  }
+}
