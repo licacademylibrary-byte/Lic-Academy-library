@@ -1,12 +1,12 @@
 // LIC Library service worker: lets the library open without internet and keeps what students already opened.
-// The build replaces 20261130204708 so each new publish takes over cleanly.
-const VERSION = '20261130204708';
+// The build replaces 20261130220623 so each new publish takes over cleanly.
+const VERSION = '20261130220623';
 const SHELL = `lic-shell-${VERSION}`;
 const DATA = 'lic-data-v1'; // transcripts, quizzes, fonts, icons: kept across versions
 const PICS = 'lic-pictures-v1'; // story pictures from YouTube
 const SHELL_FILES = ['./', './index.html', './app.js', './index.css', './manifest.webmanifest', './icons/icon-192.png'];
 // Always try the network first for these, so new accounts, stories and settings appear at once.
-const FRESH = [/\/$/, /index\.html$/, /app\.js$/, /index\.css$/, /accounts\.json$/, /academy\.db\.gz\.txt$/, /site-config\.json$/, /catalog\.json$/];
+const FRESH = [/\/$/, /index\.html$/, /app\.js$/, /index\.css$/, /accounts\.json$/, /academy\.db\.gz\.txt$/, /site-config\.json$/, /catalog\.json$/, /kgs-voice\/manifest\.json$/];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
