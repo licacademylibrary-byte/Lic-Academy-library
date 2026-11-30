@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where did the clever monkey live?",
+   "options": [
+    "On a big jamun tree beside a river",
+    "In a cave",
+    "In a city",
+    "On a boat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did the monkey and crocodile become friends?",
+   "options": [
+    "The monkey offered him delicious fruits",
+    "They went to school together",
+    "They played football",
+    "They met at a party"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the crocodile's wife ask for?",
+   "options": [
+    "A new home",
+    "The monkey's heart",
+    "Fruit juice",
+    "A pet"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did the crocodile tell the monkey the truth?",
+   "options": [
+    "At the riverbank",
+    "In the middle of the river",
+    "At his home",
+    "On the tree"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the monkey say to escape?",
+   "options": [
+    "That he left his heart on the tree",
+    "That he was sick",
+    "That he could fly",
+    "That the wife was nice"
+   ],
+   "answer": 0
+  }
+ ]
+}

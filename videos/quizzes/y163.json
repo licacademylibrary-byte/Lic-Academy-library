@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "How many hair-color drops did Bonka hold?",
+   "options": [
+    "Seven",
+    "Four",
+    "Five",
+    "Ten"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many of the drops were red?",
+   "options": [
+    "Seven",
+    "One",
+    "Two",
+    "Four"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Why can't you see anyone's hair color?",
+   "options": [
+    "The drops are invisible",
+    "You are at the very front of the line",
+    "The room is dark",
+    "You are blindfolded"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the key to solving this logic puzzle?",
+   "options": [
+    "Counting the candies left over",
+    "Asking Bonka for a hint",
+    "Guessing quickly",
+    "Using what each answer reveals to eliminate possibilities"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What color is your hair in the end?",
+   "options": [
+    "White",
+    "Red",
+    "Green",
+    "Blue"
+   ],
+   "answer": 1
+  }
+ ]
+}

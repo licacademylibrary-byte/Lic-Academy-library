@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who wanted to buy the Sun in the story?",
+   "options": [
+    "Icarus",
+    "Zeus",
+    "Hercules",
+    "Daedalus"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which two energy sources does the video say do NOT come from the Sun?",
+   "options": [
+    "Wind and water",
+    "Solar and wind",
+    "Food and oil",
+    "Geothermal and nuclear"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "About how big was the global agriculture market in 2022?",
+   "options": [
+    "$5 trillion",
+    "$50 billion",
+    "$500",
+    "$5 million"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long does the Sun have left, according to the video?",
+   "options": [
+    "50 years",
+    "5 billion years",
+    "500 years",
+    "5 million years"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What would Earth be like without the Sun?",
+   "options": [
+    "Exactly the same",
+    "Warmer and greener",
+    "Covered in oceans",
+    "Frozen, untethered and inhospitable"
+   ],
+   "answer": 3
+  }
+ ]
+}

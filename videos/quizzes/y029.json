@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What does the crow have in her beak?",
+   "options": [
+    "A worm",
+    "A piece of cheese",
+    "A berry",
+    "A stick"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where is the crow sitting?",
+   "options": [
+    "On the ground",
+    "On the highest branch of a tree",
+    "On a roof",
+    "On a fence"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the fox do to get the cheese?",
+   "options": [
+    "He climbs the tree",
+    "He flatters the crow and asks her to sing",
+    "He throws a stone",
+    "He waits for her to sleep"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why does the crow open her mouth?",
+   "options": [
+    "To eat the cheese",
+    "To sing her best song",
+    "To call her friends",
+    "To yawn"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What lesson does the story teach?",
+   "options": [
+    "Always sing for others",
+    "Be careful of people who flatter you to get something",
+    "Foxes love music",
+    "Never eat cheese in the morning"
+   ],
+   "answer": 1
+  }
+ ]
+}

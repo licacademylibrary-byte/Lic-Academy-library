@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who is the story about?",
+   "options": [
+    "The mother's school friend Sam",
+    "A famous king",
+    "A lost dog",
+    "The teacher"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What grade was the mother in when this happened?",
+   "options": [
+    "2nd grade",
+    "5th grade",
+    "8th grade",
+    "12th grade"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Why was she nervous on that school day?",
+   "options": [
+    "She had lost her bag",
+    "She was getting her exam marks",
+    "She was late",
+    "She was sick"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What were the students checking in Tamil class?",
+   "options": [
+    "Their homework",
+    "Their exam answer sheets for extra marks",
+    "Their lunch boxes",
+    "Their timetable"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the story mainly about?",
+   "options": [
+    "Honesty",
+    "Speed",
+    "Sports",
+    "Cooking"
+   ],
+   "answer": 0
+  }
+ ]
+}

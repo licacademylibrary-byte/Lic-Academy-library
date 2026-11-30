@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where are the two hikers walking?",
+   "options": [
+    "In a snowy forest",
+    "In the dry brown hills",
+    "On a beach",
+    "In a city"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do the hikers hope the tree has?",
+   "options": [
+    "Shade only",
+    "Apples or pears",
+    "Nuts",
+    "Flowers"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What kind of tree is it really?",
+   "options": [
+    "An apple tree",
+    "A pear tree",
+    "An oak tree",
+    "A palm tree"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "How does the oak tree help them when it rains?",
+   "options": [
+    "It is like a big umbrella that keeps them dry",
+    "They climb to the top",
+    "They cut it down",
+    "It falls on them"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the moral of the story?",
+   "options": [
+    "Oak trees are useless",
+    "Sometimes the best gifts aren't what we first hoped for",
+    "Never go hiking",
+    "Always carry an umbrella"
+   ],
+   "answer": 1
+  }
+ ]
+}

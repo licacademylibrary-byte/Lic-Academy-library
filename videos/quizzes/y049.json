@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the princess's name?",
+   "options": [
+    "Leora",
+    "Lily",
+    "Mia",
+    "Snow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was special about the princess?",
+   "options": [
+    "She never smiled",
+    "She could fly",
+    "She never slept",
+    "She sang all day"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the king and queen invite to make her smile?",
+   "options": [
+    "Musicians, dancers and storytellers",
+    "Doctors",
+    "Soldiers",
+    "Chefs only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the princess say about her feelings?",
+   "options": [
+    "She was very sad",
+    "She just hadn't found what makes her heart light enough to smile",
+    "She was angry",
+    "She was sick"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the king announce?",
+   "options": [
+    "A dance competition",
+    "A grand reward for whoever makes her smile",
+    "A new law",
+    "A holiday"
+   ],
+   "answer": 1
+  }
+ ]
+}

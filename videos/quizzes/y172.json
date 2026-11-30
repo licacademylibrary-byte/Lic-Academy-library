@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Which organism sent the first free oxygen into Earth's atmosphere?",
+   "options": [
+    "Cyanobacteria",
+    "Dinosaurs",
+    "Trees",
+    "Fish"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the early atmosphere mostly made of?",
+   "options": [
+    "Nitrogen, carbon dioxide and methane",
+    "Oxygen and hydrogen",
+    "Pure water vapor",
+    "Helium"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which new ability gave cyanobacteria a huge advantage?",
+   "options": [
+    "Swimming",
+    "Photosynthesis",
+    "Hunting",
+    "Flying"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happened to most other life when oxygen built up?",
+   "options": [
+    "A mass extinction — oxygen was toxic to them",
+    "It grew faster",
+    "It moved to land",
+    "Nothing changed"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do geologists call this event?",
+   "options": [
+    "The Great Oxygenation Event",
+    "The Great Flood",
+    "The Ice Age",
+    "The Big Bang"
+   ],
+   "answer": 0
+  }
+ ]
+}

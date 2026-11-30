@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What was Lily's problem?",
+   "options": [
+    "She was very lazy",
+    "She was always sad",
+    "She could not read",
+    "She was too noisy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Lily always say when her mother woke her?",
+   "options": [
+    "I'm hungry",
+    "Just five more minutes",
+    "I'm already up",
+    "Good morning"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Grandma give Lily?",
+   "options": [
+    "A teddy bear",
+    "A special flower seed",
+    "A book",
+    "A broom"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Grandma say the seed needs?",
+   "options": [
+    "Lots of candy",
+    "Someone patient and hardworking to care for it every day",
+    "Nothing at all",
+    "Only sunlight once a week"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Lily's messy room look like?",
+   "options": [
+    "Very tidy",
+    "Like a tornado had danced through it",
+    "Empty",
+    "Full of flowers"
+   ],
+   "answer": 1
+  }
+ ]
+}

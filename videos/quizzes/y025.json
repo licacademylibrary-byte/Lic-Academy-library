@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where does the dog find a bone?",
+   "options": [
+    "In the park",
+    "In a trash can",
+    "At the school",
+    "On the bridge"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the dog see in the water?",
+   "options": [
+    "A fish",
+    "Another dog with a bone — really his own reflection",
+    "A boat",
+    "A cat"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why does the dog jump into the water?",
+   "options": [
+    "To swim",
+    "To steal the other dog's bigger bone",
+    "To cool down",
+    "To catch a fish"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happens to his bone when he barks for help?",
+   "options": [
+    "He eats it",
+    "It drops and sinks to the bottom",
+    "A bird takes it",
+    "It floats away to shore"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the moral of the story?",
+   "options": [
+    "Always walk on bridges",
+    "Be happy with what you have; greed can make you lose everything",
+    "Dogs love water",
+    "Bones are dangerous"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What was the grasshopper doing on the summer day?",
+   "options": [
+    "Gathering food",
+    "Singing a happy tune",
+    "Sleeping",
+    "Building a house"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the ant carrying home?",
+   "options": [
+    "Leaves",
+    "Crumbs of food",
+    "Sticks",
+    "Stones"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the grasshopper say about winter?",
+   "options": [
+    "It is far away; there is plenty of time",
+    "It is coming tomorrow",
+    "He loves winter",
+    "He is ready for it"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the grasshopper do when the snow came?",
+   "options": [
+    "He went skating",
+    "He knocked on the ant's door asking for food",
+    "He flew south",
+    "He slept"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the ant tell him?",
+   "options": [
+    "Go away",
+    "Next time, remember to work before you play",
+    "Come and sing",
+    "Winter is fun"
+   ],
+   "answer": 1
+  }
+ ]
+}

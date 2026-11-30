@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What does the tortoise carry on his back?",
+   "options": [
+    "A bag",
+    "His house",
+    "A stick",
+    "His food"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the tortoise wish he could do?",
+   "options": [
+    "Swim in the sea",
+    "See the world",
+    "Eat more food",
+    "Sleep all day"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the ducks help the tortoise fly?",
+   "options": [
+    "He held a stick with his teeth while they carried it",
+    "He sat on their backs",
+    "He used wings",
+    "They put him in a basket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What warning did the ducks give him?",
+   "options": [
+    "Don't look down",
+    "Keep quiet or you will be sorry",
+    "Hold on with your feet",
+    "Close your eyes"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did the tortoise fall?",
+   "options": [
+    "The stick broke",
+    "He opened his mouth to answer the crow",
+    "The ducks got tired",
+    "It started raining"
+   ],
+   "answer": 1
+  }
+ ]
+}

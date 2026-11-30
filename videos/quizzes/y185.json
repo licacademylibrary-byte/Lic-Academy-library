@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is a 'revelation' talk?",
+   "options": [
+    "A talk that reveals something to the audience in a way that delights and inspires",
+    "A talk read from a book",
+    "A talk with no audience",
+    "A talk only about numbers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a 'wonder walk'?",
+   "options": [
+    "A dance performance",
+    "A talk built on a series of images or wonder moments",
+    "A long hike",
+    "A cooking show"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did David Gallo show in his brief talk?",
+   "options": [
+    "Ancient coins",
+    "Mountains",
+    "Cars",
+    "Bioluminescent sea creatures"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What does a wonder walk need so it doesn't get boring?",
+   "options": [
+    "Loud music",
+    "A clear through-line linking all pieces",
+    "Very long slides",
+    "No pictures"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did illustrator David Macaulay share besides finished works?",
+   "options": [
+    "His mistakes and dead ends",
+    "Nothing else",
+    "His holiday photos",
+    "His shopping list"
+   ],
+   "answer": 0
+  }
+ ]
+}

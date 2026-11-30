@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What are the children's names?",
+   "options": [
+    "Manu and Minu",
+    "Tia and Tofu",
+    "Bini and Bella",
+    "Leo and Lily"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did the children greet people on the way?",
+   "options": [
+    "They ignored them",
+    "They greeted them warmly",
+    "They ran away",
+    "They shouted"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who was tired?",
+   "options": [
+    "Their dog",
+    "Grandpa",
+    "Their teacher",
+    "Chechi"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the children help Grandpa?",
+   "options": [
+    "They cooked for him",
+    "They brought the firewood from the shed",
+    "They cleaned his car",
+    "They read him a book"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Grandpa give them?",
+   "options": [
+    "Biscuits",
+    "Jackfruit",
+    "Money",
+    "A toy"
+   ],
+   "answer": 1
+  }
+ ]
+}

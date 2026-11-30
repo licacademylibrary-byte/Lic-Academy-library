@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Why did the jackal go into the village?",
+   "options": [
+    "To find friends",
+    "He was hungry and looking for food",
+    "To sell things",
+    "To see the dyer"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did the jackal turn blue?",
+   "options": [
+    "He painted himself",
+    "He fell into a tub of blue dye",
+    "He ate blue berries",
+    "The rain changed him"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the blue jackal tell the animals?",
+   "options": [
+    "That he was sent to rule over them",
+    "That he was sick",
+    "That he was leaving",
+    "That he was a dog"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did he drive the other jackals out of the forest?",
+   "options": [
+    "They were noisy",
+    "He was afraid they would recognize him",
+    "They were hungry",
+    "The lion told him to"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How was the blue jackal discovered?",
+   "options": [
+    "The rain washed him",
+    "He howled when other jackals howled",
+    "The lion found out",
+    "A dog barked"
+   ],
+   "answer": 1
+  }
+ ]
+}

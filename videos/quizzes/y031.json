@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What can't Mr. Bear find in his cupboard?",
+   "options": [
+    "Bread",
+    "Honey",
+    "Fish",
+    "Milk"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where does he find honey?",
+   "options": [
+    "At the shop",
+    "In a beehive in a tree",
+    "At his friend's house",
+    "By the river"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does the bee tell the bear?",
+   "options": [
+    "Take all the honey",
+    "Go away, this is not your honey",
+    "Let's be friends",
+    "I am sleeping"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where does the bee sting the bear?",
+   "options": [
+    "On his paw",
+    "Right on his nose",
+    "On his ear",
+    "On his tail"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why does the bear think he can take the honey?",
+   "options": [
+    "He is bigger and stronger",
+    "He asked nicely",
+    "He paid for it",
+    "The bee gave it to him"
+   ],
+   "answer": 0
+  }
+ ]
+}

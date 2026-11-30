@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What record did Walter Cavanagh hold?",
+   "options": [
+    "Most credit cards held by one person",
+    "Most money saved",
+    "Fastest runner",
+    "Biggest house"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which cardholders actually benefit from rewards like cashback?",
+   "options": [
+    "Those who never pay",
+    "Everyone equally",
+    "Those who pay off their entire balance every month",
+    "Those with the most cards"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What does APR stand for as described in the video?",
+   "options": [
+    "A store discount",
+    "The cost of borrowing money from the card company",
+    "A bank holiday",
+    "A type of reward"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "If you carry a balance, what happens with new purchases?",
+   "options": [
+    "They are free",
+    "They start accruing interest immediately",
+    "They are cancelled",
+    "They are paid by the bank"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do experts recommend for people who may carry a balance?",
+   "options": [
+    "As many cards as possible",
+    "A card with the most rewards",
+    "A card with the lowest APR",
+    "Never paying the bill"
+   ],
+   "answer": 2
+  }
+ ]
+}

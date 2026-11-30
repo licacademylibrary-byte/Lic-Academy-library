@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the lion's name?",
+   "options": [
+    "Golden Lion",
+    "Simba",
+    "King Leo",
+    "Big Roar"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the mouse's name?",
+   "options": [
+    "Tiny",
+    "Milo",
+    "Squeaky",
+    "Jerry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did Tiny wake the lion?",
+   "options": [
+    "He sang loudly",
+    "He tripped over the lion's paw",
+    "He pulled his tail",
+    "He threw a nut"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the lion say when Tiny offered to help one day?",
+   "options": [
+    "Thank you",
+    "You? Help me? Never",
+    "Yes please",
+    "Let's be friends"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What trapped the Golden Lion?",
+   "options": [
+    "A hunter's net",
+    "A deep hole",
+    "A fence",
+    "A flood"
+   ],
+   "answer": 0
+  }
+ ]
+}

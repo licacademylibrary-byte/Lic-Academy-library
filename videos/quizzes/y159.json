@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Which compound gives black pepper its spicy kick?",
+   "options": [
+    "Piperine",
+    "Chlorophyll",
+    "Capsaicin",
+    "Glucose"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did people first grow Piper nigrum, the black pepper we eat today?",
+   "options": [
+    "Northern Europe",
+    "Egypt",
+    "Mexico",
+    "The Malabar coast of India"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "How are black peppercorns made?",
+   "options": [
+    "By picking the fruit before it ripens and drying it in the sun",
+    "By mixing chili and salt",
+    "By grinding the leaves",
+    "By boiling ripe fruit"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the Visigoths demand when they captured Rome in 410 AD?",
+   "options": [
+    "Silk and horses",
+    "Salt from the sea",
+    "Gold coins only",
+    "Over 3,000 pounds of black peppercorns"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What did Christopher Columbus actually find when he thought he had found pepper?",
+   "options": [
+    "Vanilla",
+    "Chili",
+    "Cinnamon",
+    "Ginger"
+   ],
+   "answer": 1
+  }
+ ]
+}

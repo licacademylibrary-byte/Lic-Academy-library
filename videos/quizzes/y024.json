@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the girl waiting for at her window?",
+   "options": [
+    "Her friend",
+    "Summer",
+    "Her birthday",
+    "The school bus"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is she tired of?",
+   "options": [
+    "Ice cream and swimming",
+    "Winter jackets, gloves, grey skies and snow",
+    "Her toys",
+    "Summer holidays"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does she see driving down the street?",
+   "options": [
+    "A school bus",
+    "An ice cream truck",
+    "A fire truck",
+    "A taxi"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happens when she runs outside in her bathing suit?",
+   "options": [
+    "She goes swimming",
+    "Her bare feet land in icy grass",
+    "She buys an ice cream",
+    "She meets her friends"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is the moral of the story?",
+   "options": [
+    "Ice cream is the best food",
+    "Don't decide something from just one sign",
+    "Always wear a hat",
+    "Winter never ends"
+   ],
+   "answer": 1
+  }
+ ]
+}

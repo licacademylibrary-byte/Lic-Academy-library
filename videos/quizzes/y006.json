@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where was the Bull sleeping?",
+   "options": [
+    "In a barn",
+    "Under a big oak tree",
+    "Next to a river",
+    "On a hill"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the Mouse wake the Bull?",
+   "options": [
+    "He shouted",
+    "He ran right over the Bull's nose",
+    "He threw a stone",
+    "He sang a song"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the Bull think when the Mouse offered to help him one day?",
+   "options": [
+    "He thanked him",
+    "He laughed, thinking a little mouse could never help him",
+    "He cried",
+    "He gave him food"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What trapped the Bull a few days later?",
+   "options": [
+    "A deep hole",
+    "A strong net set by hunters",
+    "A fence",
+    "A flood"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did the Mouse free the Bull?",
+   "options": [
+    "He called the farmer",
+    "He chewed through the ropes with his teeth",
+    "He untied a knot with his paws",
+    "He pushed the net away"
+   ],
+   "answer": 1
+  }
+ ]
+}

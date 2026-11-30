@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What were Bini and Bella drawing?",
+   "options": [
+    "A house",
+    "A rainbow",
+    "A tree",
+    "A cat"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What happened to Bini's favorite crayon?",
+   "options": [
+    "It was lost",
+    "It broke",
+    "It was stolen",
+    "It melted"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why was Max sad?",
+   "options": [
+    "His paper ripped",
+    "He was hungry",
+    "He lost his dog",
+    "He fell down"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did Bini and Bella help Max?",
+   "options": [
+    "They gave him their paper and drew together",
+    "They called the teacher",
+    "They bought him a new box",
+    "They told him to stop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the lesson of the story?",
+   "options": [
+    "Never share your things",
+    "Helping others makes the world shine brighter",
+    "Rainbows are only blue",
+    "Drawing is boring"
+   ],
+   "answer": 1
+  }
+ ]
+}

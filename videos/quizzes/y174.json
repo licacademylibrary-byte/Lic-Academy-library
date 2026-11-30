@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "How long did Queen Victoria reign?",
+   "options": [
+    "63 years",
+    "10 years",
+    "100 years",
+    "25 years"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How old was Victoria when she became queen?",
+   "options": [
+    "12",
+    "40",
+    "30",
+    "18"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which fashion trend did her wedding start?",
+   "options": [
+    "Wearing a pure white wedding dress",
+    "Wearing red shoes",
+    "Golden crowns for guests",
+    "Short hair for brides"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did Victoria change attitudes to childbirth?",
+   "options": [
+    "She used anesthesia, making pain relief socially acceptable",
+    "She refused all medicine",
+    "She closed nursing schools",
+    "She banned hospitals"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was her view on women's right to vote?",
+   "options": [
+    "She never spoke about women",
+    "She made it law",
+    "She strongly supported it",
+    "She opposed it"
+   ],
+   "answer": 3
+  }
+ ]
+}
