@@ -1,0 +1,5 @@
+Alteix Sans (Regular, demo) by Pedro Teixeira Foundry.
+Source: https://www.fontspace.com/alteix-sans-font-f156935
+Licence given with the download: "Demo". The demo's digits and punctuation are watermark
+blocks, so the site uses this font only for the letters A-Z and a-z (see src/index.css).
+For anything beyond demo use, buy a licence from the foundry.
