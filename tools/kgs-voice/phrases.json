@@ -1,0 +1,6936 @@
+{
+ "en": [
+  {
+   "id": "en-0001",
+   "key": "Listen and tap the letter. Then trace a letter with your finger!",
+   "say": "Listen and tap the letter. Then trace a letter with your finger!",
+   "section": "General"
+  },
+  {
+   "id": "en-0002",
+   "key": "Match big and small letters, find letter sounds, and trace!",
+   "say": "Match big and small letters, find letter sounds, and trace!",
+   "section": "General"
+  },
+  {
+   "id": "en-0003",
+   "key": "Find first sounds, missing letters and tricky letters, then trace a word.",
+   "say": "Find first sounds, missing letters and tricky letters, then trace a word.",
+   "section": "General"
+  },
+  {
+   "id": "en-0004",
+   "key": "Put the letters in the boxes to build the word.",
+   "say": "Put the letters in the boxes to build the word.",
+   "section": "General"
+  },
+  {
+   "id": "en-0005",
+   "key": "Build three-letter words, find the missing letter, and read!",
+   "say": "Build three-letter words, find the missing letter, and read!",
+   "section": "General"
+  },
+  {
+   "id": "en-0006",
+   "key": "Build longer words, read by yourself and spot the right spelling.",
+   "say": "Build longer words, read by yourself and spot the right spelling.",
+   "section": "General"
+  },
+  {
+   "id": "en-0007",
+   "key": "Listen to the word and tap the right picture.",
+   "say": "Listen to the word and tap the right picture.",
+   "section": "General"
+  },
+  {
+   "id": "en-0008",
+   "key": "Listen carefully: animals, food, things and colours.",
+   "say": "Listen carefully: animals, food, things and colours.",
+   "section": "General"
+  },
+  {
+   "id": "en-0009",
+   "key": "Listen to the question and find the answer.",
+   "say": "Listen to the question and find the answer.",
+   "section": "General"
+  },
+  {
+   "id": "en-0010",
+   "key": "Count the pictures and feed the hungry animals!",
+   "say": "Count the pictures and feed the hungry animals!",
+   "section": "General"
+  },
+  {
+   "id": "en-0011",
+   "key": "Count up to ten, feed the animals and find missing numbers.",
+   "say": "Count up to ten, feed the animals and find missing numbers.",
+   "section": "General"
+  },
+  {
+   "id": "en-0012",
+   "key": "Count up to twenty, skip count and count backwards!",
+   "say": "Count up to twenty, skip count and count backwards!",
+   "section": "General"
+  },
+  {
+   "id": "en-0013",
+   "key": "Find numbers and find which group has more.",
+   "say": "Find numbers and find which group has more.",
+   "section": "General"
+  },
+  {
+   "id": "en-0014",
+   "key": "Find numbers, what comes next, bigger and smaller.",
+   "say": "Find numbers, what comes next, bigger and smaller.",
+   "section": "General"
+  },
+  {
+   "id": "en-0015",
+   "key": "Add, take away, and compare numbers.",
+   "say": "Add, take away, and compare numbers.",
+   "section": "General"
+  },
+  {
+   "id": "en-0016",
+   "key": "Sort the shapes by colour, and find the shapes.",
+   "say": "Sort the shapes by colour, and find the shapes.",
+   "section": "General"
+  },
+  {
+   "id": "en-0017",
+   "key": "Sort by shape and by colour, and learn new shapes.",
+   "say": "Sort by shape and by colour, and learn new shapes.",
+   "section": "General"
+  },
+  {
+   "id": "en-0018",
+   "key": "Shape AND colour must match! Then count sides and find patterns.",
+   "say": "Shape AND colour must match! Then count sides and find patterns.",
+   "section": "General"
+  },
+  {
+   "id": "en-0019",
+   "key": "Turn over two cards. Find the pictures that are the same!",
+   "say": "Turn over two cards. Find the pictures that are the same!",
+   "section": "General"
+  },
+  {
+   "id": "en-0020",
+   "key": "Find all the matching pairs. Try to remember where each card is!",
+   "say": "Find all the matching pairs. Try to remember where each card is!",
+   "section": "General"
+  },
+  {
+   "id": "en-0021",
+   "key": "Match big with small letters, numbers with dots, and words with pictures.",
+   "say": "Match big with small letters, numbers with dots, and words with pictures.",
+   "section": "General"
+  },
+  {
+   "id": "en-0022",
+   "key": "Put the puzzle pieces in the right places.",
+   "say": "Put the puzzle pieces in the right places.",
+   "section": "General"
+  },
+  {
+   "id": "en-0023",
+   "key": "Nine pieces! Look at the picture and put them back together.",
+   "say": "Nine pieces! Look at the picture and put them back together.",
+   "section": "General"
+  },
+  {
+   "id": "en-0024",
+   "key": "Sixteen pieces! Use Peek if you need to see the picture.",
+   "say": "Sixteen pieces! Use Peek if you need to see the picture.",
+   "section": "General"
+  },
+  {
+   "id": "en-0025",
+   "key": "What happens first? Put the three pictures in order.",
+   "say": "What happens first? Put the three pictures in order.",
+   "section": "General"
+  },
+  {
+   "id": "en-0026",
+   "key": "Put the four pictures in the right order.",
+   "say": "Put the four pictures in the right order.",
+   "section": "General"
+  },
+  {
+   "id": "en-0027",
+   "key": "Order longer stories, then guess what happens next.",
+   "say": "Order longer stories, then guess what happens next.",
+   "section": "General"
+  },
+  {
+   "id": "en-0028",
+   "key": "Look at the picture clue and find it in the scene!",
+   "say": "Look at the picture clue and find it in the scene!",
+   "section": "General"
+  },
+  {
+   "id": "en-0029",
+   "key": "Read the clue and find the right thing. Look under bushes too!",
+   "say": "Read the clue and find the right thing. Look under bushes too!",
+   "section": "General"
+  },
+  {
+   "id": "en-0030",
+   "key": "Solve the riddle or the sum, then find the treasure!",
+   "say": "Solve the riddle or the sum, then find the treasure!",
+   "section": "General"
+  },
+  {
+   "id": "en-0031",
+   "key": "Do real experiments: float or sink, grow a plant, day and night, weather, colours and senses!",
+   "say": "Do real experiments: float or sink, grow a plant, day and night, weather, colours and senses!",
+   "section": "General"
+  },
+  {
+   "id": "en-0032",
+   "key": "Experiment and sort: what plants need, day or night, mixing colours and your five senses.",
+   "say": "Experiment and sort: what plants need, day or night, mixing colours and your five senses.",
+   "section": "General"
+  },
+  {
+   "id": "en-0033",
+   "key": "Predict, test and explain why! Read the thermometer and mix new colours.",
+   "say": "Predict, test and explain why! Read the thermometer and mix new colours.",
+   "section": "General"
+  },
+  {
+   "id": "en-0034",
+   "key": "Colour the picture and draw anything you like!",
+   "say": "Colour the picture and draw anything you like!",
+   "section": "General"
+  },
+  {
+   "id": "en-0035",
+   "key": "Colour the whole picture, mix new paint colours and draw.",
+   "say": "Colour the whole picture, mix new paint colours and draw.",
+   "section": "General"
+  },
+  {
+   "id": "en-0036",
+   "key": "Colour by numbers, mix colours and draw your own picture.",
+   "say": "Colour by numbers, mix colours and draw your own picture.",
+   "section": "General"
+  },
+  {
+   "id": "en-0037",
+   "key": "Play the xylophone, copy the light patterns, and listen: loud or soft?",
+   "say": "Play the xylophone, copy the light patterns, and listen: loud or soft?",
+   "section": "General"
+  },
+  {
+   "id": "en-0038",
+   "key": "Play a song, copy longer patterns, and listen: high or low?",
+   "say": "Play a song, copy longer patterns, and listen: high or low?",
+   "section": "General"
+  },
+  {
+   "id": "en-0039",
+   "key": "Play a longer song, copy long patterns, count the beats!",
+   "say": "Play a longer song, copy long patterns, count the beats!",
+   "section": "General"
+  },
+  {
+   "id": "en-0040",
+   "key": "Look at the weather. What should you wear?",
+   "say": "Look at the weather. What should you wear?",
+   "section": "General"
+  },
+  {
+   "id": "en-0041",
+   "key": "Dress the child for the weather, then press Ready!",
+   "say": "Dress the child for the weather, then press Ready!",
+   "section": "General"
+  },
+  {
+   "id": "en-0042",
+   "key": "Read the thermometer. Wear everything you need, and nothing you don’t!",
+   "say": "Read the thermometer. Wear everything you need, and nothing you don’t!",
+   "section": "General"
+  },
+  {
+   "id": "en-0043",
+   "key": "Put the food from your list in the basket!",
+   "say": "Put the food from your list in the basket!",
+   "section": "General"
+  },
+  {
+   "id": "en-0044",
+   "key": "Shop for two things, count, and sort fruits and vegetables.",
+   "say": "Shop for two things, count, and sort fruits and vegetables.",
+   "section": "General"
+  },
+  {
+   "id": "en-0045",
+   "key": "Shop with prices and pay with the right coins!",
+   "say": "Shop with prices and pay with the right coins!",
+   "section": "General"
+  },
+  {
+   "id": "en-0046",
+   "key": "Find the feeling faces: happy, sad, angry and scared.",
+   "say": "Find the feeling faces: happy, sad, angry and scared.",
+   "section": "General"
+  },
+  {
+   "id": "en-0047",
+   "key": "What would you feel? Match the feeling to what happened.",
+   "say": "What would you feel? Match the feeling to what happened.",
+   "section": "General"
+  },
+  {
+   "id": "en-0048",
+   "key": "Feelings and kind choices: what is the best thing to do?",
+   "say": "Feelings and kind choices: what is the best thing to do?",
+   "section": "General"
+  },
+  {
+   "id": "en-0049",
+   "key": "Hooray! You won 1 star!",
+   "say": "Hooray! You won 1 star!",
+   "section": "General"
+  },
+  {
+   "id": "en-0050",
+   "key": "Hooray! You won 2 stars!",
+   "say": "Hooray! You won 2 stars!",
+   "section": "General"
+  },
+  {
+   "id": "en-0051",
+   "key": "Hooray! You won 3 stars!",
+   "say": "Hooray! You won 3 stars!",
+   "section": "General"
+  },
+  {
+   "id": "en-0052",
+   "key": "Let's play!",
+   "say": "Let's play!",
+   "section": "General"
+  },
+  {
+   "id": "en-0053",
+   "key": "0",
+   "say": "0",
+   "section": "General"
+  },
+  {
+   "id": "en-0054",
+   "key": "1",
+   "say": "1",
+   "section": "General"
+  },
+  {
+   "id": "en-0055",
+   "key": "2",
+   "say": "2",
+   "section": "General"
+  },
+  {
+   "id": "en-0056",
+   "key": "3",
+   "say": "3",
+   "section": "General"
+  },
+  {
+   "id": "en-0057",
+   "key": "4",
+   "say": "4",
+   "section": "General"
+  },
+  {
+   "id": "en-0058",
+   "key": "5",
+   "say": "5",
+   "section": "General"
+  },
+  {
+   "id": "en-0059",
+   "key": "6",
+   "say": "6",
+   "section": "General"
+  },
+  {
+   "id": "en-0060",
+   "key": "7",
+   "say": "7",
+   "section": "General"
+  },
+  {
+   "id": "en-0061",
+   "key": "8",
+   "say": "8",
+   "section": "General"
+  },
+  {
+   "id": "en-0062",
+   "key": "9",
+   "say": "9",
+   "section": "General"
+  },
+  {
+   "id": "en-0063",
+   "key": "10",
+   "say": "10",
+   "section": "General"
+  },
+  {
+   "id": "en-0064",
+   "key": "11",
+   "say": "11",
+   "section": "General"
+  },
+  {
+   "id": "en-0065",
+   "key": "12",
+   "say": "12",
+   "section": "General"
+  },
+  {
+   "id": "en-0066",
+   "key": "13",
+   "say": "13",
+   "section": "General"
+  },
+  {
+   "id": "en-0067",
+   "key": "14",
+   "say": "14",
+   "section": "General"
+  },
+  {
+   "id": "en-0068",
+   "key": "15",
+   "say": "15",
+   "section": "General"
+  },
+  {
+   "id": "en-0069",
+   "key": "16",
+   "say": "16",
+   "section": "General"
+  },
+  {
+   "id": "en-0070",
+   "key": "17",
+   "say": "17",
+   "section": "General"
+  },
+  {
+   "id": "en-0071",
+   "key": "18",
+   "say": "18",
+   "section": "General"
+  },
+  {
+   "id": "en-0072",
+   "key": "19",
+   "say": "19",
+   "section": "General"
+  },
+  {
+   "id": "en-0073",
+   "key": "20",
+   "say": "20",
+   "section": "General"
+  },
+  {
+   "id": "en-0074",
+   "key": "a",
+   "say": "A.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0075",
+   "key": "b",
+   "say": "B.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0076",
+   "key": "c",
+   "say": "C.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0077",
+   "key": "d",
+   "say": "D.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0078",
+   "key": "e",
+   "say": "E.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0079",
+   "key": "f",
+   "say": "F.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0080",
+   "key": "g",
+   "say": "G.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0081",
+   "key": "h",
+   "say": "H.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0082",
+   "key": "i",
+   "say": "I.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0083",
+   "key": "j",
+   "say": "J.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0084",
+   "key": "k",
+   "say": "K.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0085",
+   "key": "l",
+   "say": "L.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0086",
+   "key": "m",
+   "say": "M.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0087",
+   "key": "n",
+   "say": "N.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0088",
+   "key": "o",
+   "say": "O.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0089",
+   "key": "p",
+   "say": "P.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0090",
+   "key": "q",
+   "say": "Q.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0091",
+   "key": "r",
+   "say": "R.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0092",
+   "key": "s",
+   "say": "S.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0093",
+   "key": "t",
+   "say": "T.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0094",
+   "key": "u",
+   "say": "U.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0095",
+   "key": "v",
+   "say": "V.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0096",
+   "key": "w",
+   "say": "W.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0097",
+   "key": "x",
+   "say": "X.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0098",
+   "key": "y",
+   "say": "Y.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0099",
+   "key": "z",
+   "say": "Z.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0100",
+   "key": "Find the letter A",
+   "say": "Find the letter A",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0101",
+   "key": "Find the letter B",
+   "say": "Find the letter B",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0102",
+   "key": "Find the letter C",
+   "say": "Find the letter C",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0103",
+   "key": "Find the letter D",
+   "say": "Find the letter D",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0104",
+   "key": "Find the letter E",
+   "say": "Find the letter E",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0105",
+   "key": "Find the letter F",
+   "say": "Find the letter F",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0106",
+   "key": "Find the letter G",
+   "say": "Find the letter G",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0107",
+   "key": "Find the letter H",
+   "say": "Find the letter H",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0108",
+   "key": "Find the letter I",
+   "say": "Find the letter I",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0109",
+   "key": "Find the letter J",
+   "say": "Find the letter J",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0110",
+   "key": "Find the letter K",
+   "say": "Find the letter K",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0111",
+   "key": "Find the letter L",
+   "say": "Find the letter L",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0112",
+   "key": "A is for… which picture?",
+   "say": "A is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0113",
+   "key": "B is for… which picture?",
+   "say": "B is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0114",
+   "key": "C is for… which picture?",
+   "say": "C is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0115",
+   "key": "D is for… which picture?",
+   "say": "D is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0116",
+   "key": "E is for… which picture?",
+   "say": "E is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0117",
+   "key": "F is for… which picture?",
+   "say": "F is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0118",
+   "key": "G is for… which picture?",
+   "say": "G is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0119",
+   "key": "H is for… which picture?",
+   "say": "H is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0120",
+   "key": "I is for… which picture?",
+   "say": "I is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0121",
+   "key": "J is for… which picture?",
+   "say": "J is for... which picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0122",
+   "key": "Trace the letter L with your finger",
+   "say": "Trace the letter L with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0123",
+   "key": "Trace the letter T with your finger",
+   "say": "Trace the letter T with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0124",
+   "key": "Trace the letter O with your finger",
+   "say": "Trace the letter O with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0125",
+   "key": "Trace the letter C with your finger",
+   "say": "Trace the letter C with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0126",
+   "key": "Trace the letter I with your finger",
+   "say": "Trace the letter I with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0127",
+   "key": "Trace the letter V with your finger",
+   "say": "Trace the letter V with your finger",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0128",
+   "key": "Find the small letter for big A",
+   "say": "Find the small letter for big A",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0129",
+   "key": "Find the small letter for big B",
+   "say": "Find the small letter for big B",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0130",
+   "key": "Find the small letter for big C",
+   "say": "Find the small letter for big C",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0131",
+   "key": "Find the small letter for big D",
+   "say": "Find the small letter for big D",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0132",
+   "key": "Find the small letter for big E",
+   "say": "Find the small letter for big E",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0133",
+   "key": "Find the small letter for big F",
+   "say": "Find the small letter for big F",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0134",
+   "key": "Find the small letter for big G",
+   "say": "Find the small letter for big G",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0135",
+   "key": "Find the small letter for big H",
+   "say": "Find the small letter for big H",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0136",
+   "key": "Find the small letter for big I",
+   "say": "Find the small letter for big I",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0137",
+   "key": "Find the small letter for big J",
+   "say": "Find the small letter for big J",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0138",
+   "key": "Find the small letter for big K",
+   "say": "Find the small letter for big K",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0139",
+   "key": "Find the small letter for big L",
+   "say": "Find the small letter for big L",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0140",
+   "key": "Find the small letter for big M",
+   "say": "Find the small letter for big M",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0141",
+   "key": "Find the small letter for big N",
+   "say": "Find the small letter for big N",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0142",
+   "key": "Find the small letter for big O",
+   "say": "Find the small letter for big O",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0143",
+   "key": "Find the small letter for big P",
+   "say": "Find the small letter for big P",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0144",
+   "key": "Find the small letter for big Q",
+   "say": "Find the small letter for big Q",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0145",
+   "key": "Find the small letter for big R",
+   "say": "Find the small letter for big R",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0146",
+   "key": "Find the small letter for big S",
+   "say": "Find the small letter for big S",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0147",
+   "key": "Find the small letter for big T",
+   "say": "Find the small letter for big T",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0148",
+   "key": "Find the small letter for big U",
+   "say": "Find the small letter for big U",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0149",
+   "key": "Find the small letter for big V",
+   "say": "Find the small letter for big V",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0150",
+   "key": "Find the small letter for big W",
+   "say": "Find the small letter for big W",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0151",
+   "key": "Find the small letter for big X",
+   "say": "Find the small letter for big X",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0152",
+   "key": "Find the small letter for big Y",
+   "say": "Find the small letter for big Y",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0153",
+   "key": "Find the small letter for big Z",
+   "say": "Find the small letter for big Z",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0154",
+   "key": "apple. apple starts with which letter?",
+   "say": "apple. apple starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0155",
+   "key": "apple starts with…",
+   "say": "apple starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0156",
+   "key": "apple",
+   "say": "apple",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0157",
+   "key": "ball. ball starts with which letter?",
+   "say": "ball. ball starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0158",
+   "key": "ball starts with…",
+   "say": "ball starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0159",
+   "key": "ball",
+   "say": "ball",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0160",
+   "key": "cat. cat starts with which letter?",
+   "say": "cat. cat starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0161",
+   "key": "cat starts with…",
+   "say": "cat starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0162",
+   "key": "cat",
+   "say": "cat",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0163",
+   "key": "dog. dog starts with which letter?",
+   "say": "dog. dog starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0164",
+   "key": "dog starts with…",
+   "say": "dog starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0165",
+   "key": "dog",
+   "say": "dog",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0166",
+   "key": "egg. egg starts with which letter?",
+   "say": "egg. egg starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0167",
+   "key": "egg starts with…",
+   "say": "egg starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0168",
+   "key": "egg",
+   "say": "egg",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0169",
+   "key": "fish. fish starts with which letter?",
+   "say": "fish. fish starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0170",
+   "key": "fish starts with…",
+   "say": "fish starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0171",
+   "key": "fish",
+   "say": "fish",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0172",
+   "key": "grapes. grapes starts with which letter?",
+   "say": "grapes. grapes starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0173",
+   "key": "grapes starts with…",
+   "say": "grapes starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0174",
+   "key": "grapes",
+   "say": "grapes",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0175",
+   "key": "house. house starts with which letter?",
+   "say": "house. house starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0176",
+   "key": "house starts with…",
+   "say": "house starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0177",
+   "key": "house",
+   "say": "house",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0178",
+   "key": "ice cream. ice cream starts with which letter?",
+   "say": "ice cream. ice cream starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0179",
+   "key": "ice cream starts with…",
+   "say": "ice cream starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0180",
+   "key": "ice cream",
+   "say": "ice cream",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0181",
+   "key": "juice. juice starts with which letter?",
+   "say": "juice. juice starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0182",
+   "key": "juice starts with…",
+   "say": "juice starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0183",
+   "key": "juice",
+   "say": "juice",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0184",
+   "key": "key. key starts with which letter?",
+   "say": "key. key starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0185",
+   "key": "key starts with…",
+   "say": "key starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0186",
+   "key": "key",
+   "say": "key",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0187",
+   "key": "lion. lion starts with which letter?",
+   "say": "lion. lion starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0188",
+   "key": "lion starts with…",
+   "say": "lion starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0189",
+   "key": "lion",
+   "say": "lion",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0190",
+   "key": "monkey. monkey starts with which letter?",
+   "say": "monkey. monkey starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0191",
+   "key": "monkey starts with…",
+   "say": "monkey starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0192",
+   "key": "monkey",
+   "say": "monkey",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0193",
+   "key": "nest. nest starts with which letter?",
+   "say": "nest. nest starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0194",
+   "key": "nest starts with…",
+   "say": "nest starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0195",
+   "key": "nest",
+   "say": "nest",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0196",
+   "key": "orange. orange starts with which letter?",
+   "say": "orange. orange starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0197",
+   "key": "orange starts with…",
+   "say": "orange starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0198",
+   "key": "orange",
+   "say": "orange",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0199",
+   "key": "pig. pig starts with which letter?",
+   "say": "pig. pig starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0200",
+   "key": "pig starts with…",
+   "say": "pig starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0201",
+   "key": "pig",
+   "say": "pig",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0202",
+   "key": "queen. queen starts with which letter?",
+   "say": "queen. queen starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0203",
+   "key": "queen starts with…",
+   "say": "queen starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0204",
+   "key": "queen",
+   "say": "queen",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0205",
+   "key": "rabbit. rabbit starts with which letter?",
+   "say": "rabbit. rabbit starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0206",
+   "key": "rabbit starts with…",
+   "say": "rabbit starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0207",
+   "key": "rabbit",
+   "say": "rabbit",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0208",
+   "key": "sun. sun starts with which letter?",
+   "say": "sun. sun starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0209",
+   "key": "sun starts with…",
+   "say": "sun starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0210",
+   "key": "sun",
+   "say": "sun",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0211",
+   "key": "tree. tree starts with which letter?",
+   "say": "tree. tree starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0212",
+   "key": "tree starts with…",
+   "say": "tree starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0213",
+   "key": "tree",
+   "say": "tree",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0214",
+   "key": "umbrella. umbrella starts with which letter?",
+   "say": "umbrella. umbrella starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0215",
+   "key": "umbrella starts with…",
+   "say": "umbrella starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0216",
+   "key": "umbrella",
+   "say": "umbrella",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0217",
+   "key": "violin. violin starts with which letter?",
+   "say": "violin. violin starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0218",
+   "key": "violin starts with…",
+   "say": "violin starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0219",
+   "key": "violin",
+   "say": "violin",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0220",
+   "key": "watermelon. watermelon starts with which letter?",
+   "say": "watermelon. watermelon starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0221",
+   "key": "watermelon starts with…",
+   "say": "watermelon starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0222",
+   "key": "watermelon",
+   "say": "watermelon",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0223",
+   "key": "yo-yo. yo-yo starts with which letter?",
+   "say": "yo-yo. yo-yo starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0224",
+   "key": "yo-yo starts with…",
+   "say": "yo-yo starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0225",
+   "key": "yo-yo",
+   "say": "yo-yo",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0226",
+   "key": "zebra. zebra starts with which letter?",
+   "say": "zebra. zebra starts with which letter?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0227",
+   "key": "zebra starts with…",
+   "say": "zebra starts with...",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0228",
+   "key": "zebra",
+   "say": "zebra",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0229",
+   "key": "Trace the small letter a",
+   "say": "Trace the small letter A",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0230",
+   "key": "Trace the small letter b",
+   "say": "Trace the small letter B",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0231",
+   "key": "Trace the small letter c",
+   "say": "Trace the small letter C",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0232",
+   "key": "Trace the small letter d",
+   "say": "Trace the small letter D",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0233",
+   "key": "Trace the small letter e",
+   "say": "Trace the small letter E",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0234",
+   "key": "Trace the small letter m",
+   "say": "Trace the small letter M",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0235",
+   "key": "Trace the small letter n",
+   "say": "Trace the small letter N",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0236",
+   "key": "Trace the small letter s",
+   "say": "Trace the small letter S",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0237",
+   "key": "Find small b",
+   "say": "Find small B",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0238",
+   "key": "Find small d",
+   "say": "Find small D",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0239",
+   "key": "Find small p",
+   "say": "Find small P",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0240",
+   "key": "Find small q",
+   "say": "Find small Q",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0241",
+   "key": "Find small m",
+   "say": "Find small M",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0242",
+   "key": "Find small n",
+   "say": "Find small N",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0243",
+   "key": "Find small w",
+   "say": "Find small W",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0244",
+   "key": "Find small u",
+   "say": "Find small U",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0245",
+   "key": "Find small i",
+   "say": "Find small I",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0246",
+   "key": "Find small l",
+   "say": "Find small L",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0247",
+   "key": "Find small j",
+   "say": "Find small J",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0248",
+   "key": "Find small t",
+   "say": "Find small T",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0249",
+   "key": "Which letter is missing?",
+   "say": "Which letter is missing?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0250",
+   "key": "What is the first letter of this picture?",
+   "say": "What is the first letter of this picture?",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0251",
+   "key": "Trace the word cat",
+   "say": "Trace the word cat",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0252",
+   "key": "Trace the word sun",
+   "say": "Trace the word sun",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0253",
+   "key": "Trace the word dog",
+   "say": "Trace the word dog",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0254",
+   "key": "Trace the word bus",
+   "say": "Trace the word bus",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0255",
+   "key": "Trace the word pen",
+   "say": "Trace the word pen",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0256",
+   "key": "Trace the word hat",
+   "say": "Trace the word hat",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0257",
+   "key": "Find big A",
+   "say": "Find big A",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0258",
+   "key": "Find big B",
+   "say": "Find big B",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0259",
+   "key": "Find big C",
+   "say": "Find big C",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0260",
+   "key": "Find big D",
+   "say": "Find big D",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0261",
+   "key": "Find big E",
+   "say": "Find big E",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0262",
+   "key": "Find big F",
+   "say": "Find big F",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0263",
+   "key": "Find big G",
+   "say": "Find big G",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0264",
+   "key": "Find big H",
+   "say": "Find big H",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0265",
+   "key": "Find big I",
+   "say": "Find big I",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0266",
+   "key": "Find big J",
+   "say": "Find big J",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0267",
+   "key": "Find big K",
+   "say": "Find big K",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0268",
+   "key": "Find big L",
+   "say": "Find big L",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0269",
+   "key": "Find big M",
+   "say": "Find big M",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0270",
+   "key": "Find big N",
+   "say": "Find big N",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0271",
+   "key": "Find big O",
+   "say": "Find big O",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0272",
+   "key": "Find big P",
+   "say": "Find big P",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0273",
+   "key": "Find big Q",
+   "say": "Find big Q",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0274",
+   "key": "Find big R",
+   "say": "Find big R",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0275",
+   "key": "Find big S",
+   "say": "Find big S",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0276",
+   "key": "Find big T",
+   "say": "Find big T",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0277",
+   "key": "Find big U",
+   "say": "Find big U",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0278",
+   "key": "Find big V",
+   "say": "Find big V",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0279",
+   "key": "Find big W",
+   "say": "Find big W",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0280",
+   "key": "Find big X",
+   "say": "Find big X",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0281",
+   "key": "Find big Y",
+   "say": "Find big Y",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0282",
+   "key": "Find big Z",
+   "say": "Find big Z",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "en-0283",
+   "key": "cat. Which letter is missing?",
+   "say": "cat. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0284",
+   "key": "Build the word cat",
+   "say": "Build the word cat",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0285",
+   "key": "Which spelling of cat is right?",
+   "say": "Which spelling of cat is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0286",
+   "key": "dog. Which letter is missing?",
+   "say": "dog. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0287",
+   "key": "Build the word dog",
+   "say": "Build the word dog",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0288",
+   "key": "Which spelling of dog is right?",
+   "say": "Which spelling of dog is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0289",
+   "key": "sun. Which letter is missing?",
+   "say": "sun. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0290",
+   "key": "Build the word sun",
+   "say": "Build the word sun",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0291",
+   "key": "Which spelling of sun is right?",
+   "say": "Which spelling of sun is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0292",
+   "key": "bus",
+   "say": "bus",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0293",
+   "key": "bus. Which letter is missing?",
+   "say": "bus. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0294",
+   "key": "Build the word bus",
+   "say": "Build the word bus",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0295",
+   "key": "Which spelling of bus is right?",
+   "say": "Which spelling of bus is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0296",
+   "key": "pig. Which letter is missing?",
+   "say": "pig. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0297",
+   "key": "Build the word pig",
+   "say": "Build the word pig",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0298",
+   "key": "Which spelling of pig is right?",
+   "say": "Which spelling of pig is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0299",
+   "key": "hen",
+   "say": "hen",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0300",
+   "key": "hen. Which letter is missing?",
+   "say": "hen. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0301",
+   "key": "Build the word hen",
+   "say": "Build the word hen",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0302",
+   "key": "Which spelling of hen is right?",
+   "say": "Which spelling of hen is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0303",
+   "key": "cup",
+   "say": "cup",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0304",
+   "key": "cup. Which letter is missing?",
+   "say": "cup. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0305",
+   "key": "Build the word cup",
+   "say": "Build the word cup",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0306",
+   "key": "Which spelling of cup is right?",
+   "say": "Which spelling of cup is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0307",
+   "key": "bed",
+   "say": "bed",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0308",
+   "key": "bed. Which letter is missing?",
+   "say": "bed. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0309",
+   "key": "Build the word bed",
+   "say": "Build the word bed",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0310",
+   "key": "Which spelling of bed is right?",
+   "say": "Which spelling of bed is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0311",
+   "key": "egg. Which letter is missing?",
+   "say": "egg. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0312",
+   "key": "Build the word egg",
+   "say": "Build the word egg",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0313",
+   "key": "Which spelling of egg is right?",
+   "say": "Which spelling of egg is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0314",
+   "key": "car",
+   "say": "car",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0315",
+   "key": "car. Which letter is missing?",
+   "say": "car. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0316",
+   "key": "Build the word car",
+   "say": "Build the word car",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0317",
+   "key": "Which spelling of car is right?",
+   "say": "Which spelling of car is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0318",
+   "key": "cow",
+   "say": "cow",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0319",
+   "key": "cow. Which letter is missing?",
+   "say": "cow. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0320",
+   "key": "Build the word cow",
+   "say": "Build the word cow",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0321",
+   "key": "Which spelling of cow is right?",
+   "say": "Which spelling of cow is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0322",
+   "key": "bee",
+   "say": "bee",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0323",
+   "key": "bee. Which letter is missing?",
+   "say": "bee. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0324",
+   "key": "Build the word bee",
+   "say": "Build the word bee",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0325",
+   "key": "Which spelling of bee is right?",
+   "say": "Which spelling of bee is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0326",
+   "key": "fish. Which letter is missing?",
+   "say": "fish. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0327",
+   "key": "Build the word fish",
+   "say": "Build the word fish",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0328",
+   "key": "Which spelling of fish is right?",
+   "say": "Which spelling of fish is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0329",
+   "key": "frog",
+   "say": "frog",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0330",
+   "key": "frog. Which letter is missing?",
+   "say": "frog. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0331",
+   "key": "Build the word frog",
+   "say": "Build the word frog",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0332",
+   "key": "Which spelling of frog is right?",
+   "say": "Which spelling of frog is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0333",
+   "key": "duck",
+   "say": "duck",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0334",
+   "key": "duck. Which letter is missing?",
+   "say": "duck. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0335",
+   "key": "Build the word duck",
+   "say": "Build the word duck",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0336",
+   "key": "Which spelling of duck is right?",
+   "say": "Which spelling of duck is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0337",
+   "key": "cake",
+   "say": "cake",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0338",
+   "key": "cake. Which letter is missing?",
+   "say": "cake. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0339",
+   "key": "Build the word cake",
+   "say": "Build the word cake",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0340",
+   "key": "Which spelling of cake is right?",
+   "say": "Which spelling of cake is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0341",
+   "key": "star",
+   "say": "star",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0342",
+   "key": "star. Which letter is missing?",
+   "say": "star. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0343",
+   "key": "Build the word star",
+   "say": "Build the word star",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0344",
+   "key": "Which spelling of star is right?",
+   "say": "Which spelling of star is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0345",
+   "key": "tree. Which letter is missing?",
+   "say": "tree. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0346",
+   "key": "Build the word tree",
+   "say": "Build the word tree",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0347",
+   "key": "Which spelling of tree is right?",
+   "say": "Which spelling of tree is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0348",
+   "key": "book",
+   "say": "book",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0349",
+   "key": "book. Which letter is missing?",
+   "say": "book. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0350",
+   "key": "Build the word book",
+   "say": "Build the word book",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0351",
+   "key": "Which spelling of book is right?",
+   "say": "Which spelling of book is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0352",
+   "key": "moon",
+   "say": "moon",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0353",
+   "key": "moon. Which letter is missing?",
+   "say": "moon. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0354",
+   "key": "Build the word moon",
+   "say": "Build the word moon",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0355",
+   "key": "Which spelling of moon is right?",
+   "say": "Which spelling of moon is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0356",
+   "key": "ball. Which letter is missing?",
+   "say": "ball. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0357",
+   "key": "Build the word ball",
+   "say": "Build the word ball",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0358",
+   "key": "Which spelling of ball is right?",
+   "say": "Which spelling of ball is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0359",
+   "key": "lion. Which letter is missing?",
+   "say": "lion. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0360",
+   "key": "Build the word lion",
+   "say": "Build the word lion",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0361",
+   "key": "Which spelling of lion is right?",
+   "say": "Which spelling of lion is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0362",
+   "key": "apple. Which letter is missing?",
+   "say": "apple. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0363",
+   "key": "Build the word apple",
+   "say": "Build the word apple",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0364",
+   "key": "Which spelling of apple is right?",
+   "say": "Which spelling of apple is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0365",
+   "key": "house. Which letter is missing?",
+   "say": "house. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0366",
+   "key": "Build the word house",
+   "say": "Build the word house",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0367",
+   "key": "Which spelling of house is right?",
+   "say": "Which spelling of house is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0368",
+   "key": "horse",
+   "say": "horse",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0369",
+   "key": "horse. Which letter is missing?",
+   "say": "horse. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0370",
+   "key": "Build the word horse",
+   "say": "Build the word horse",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0371",
+   "key": "Which spelling of horse is right?",
+   "say": "Which spelling of horse is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0372",
+   "key": "bread",
+   "say": "bread",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0373",
+   "key": "bread. Which letter is missing?",
+   "say": "bread. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0374",
+   "key": "Build the word bread",
+   "say": "Build the word bread",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0375",
+   "key": "Which spelling of bread is right?",
+   "say": "Which spelling of bread is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0376",
+   "key": "sheep",
+   "say": "sheep",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0377",
+   "key": "sheep. Which letter is missing?",
+   "say": "sheep. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0378",
+   "key": "Build the word sheep",
+   "say": "Build the word sheep",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0379",
+   "key": "Which spelling of sheep is right?",
+   "say": "Which spelling of sheep is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0380",
+   "key": "grapes. Which letter is missing?",
+   "say": "grapes. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0381",
+   "key": "Build the word grapes",
+   "say": "Build the word grapes",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0382",
+   "key": "Which spelling of grapes is right?",
+   "say": "Which spelling of grapes is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0383",
+   "key": "flower",
+   "say": "flower",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0384",
+   "key": "flower. Which letter is missing?",
+   "say": "flower. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0385",
+   "key": "Build the word flower",
+   "say": "Build the word flower",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0386",
+   "key": "Which spelling of flower is right?",
+   "say": "Which spelling of flower is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0387",
+   "key": "banana",
+   "say": "banana",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0388",
+   "key": "banana. Which letter is missing?",
+   "say": "banana. Which letter is missing?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0389",
+   "key": "Build the word banana",
+   "say": "Build the word banana",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0390",
+   "key": "Which spelling of banana is right?",
+   "say": "Which spelling of banana is right?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0391",
+   "key": "Read the word. Which picture is it?",
+   "say": "Read the word. Which picture is it?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0392",
+   "key": "Read the word by yourself. Which picture is it?",
+   "say": "Read the word by yourself. Which picture is it?",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "en-0393",
+   "key": "Find the cat",
+   "say": "Find the cat",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0394",
+   "key": "Find the dog",
+   "say": "Find the dog",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0395",
+   "key": "Find the cow",
+   "say": "Find the cow",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0396",
+   "key": "Find the pig",
+   "say": "Find the pig",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0397",
+   "key": "Find the hen",
+   "say": "Find the hen",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0398",
+   "key": "Find the fish",
+   "say": "Find the fish",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0399",
+   "key": "Find the lion",
+   "say": "Find the lion",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0400",
+   "key": "Find the elephant",
+   "say": "Find the elephant",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0401",
+   "key": "Find the frog",
+   "say": "Find the frog",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0402",
+   "key": "Find the rabbit",
+   "say": "Find the rabbit",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0403",
+   "key": "Find the duck",
+   "say": "Find the duck",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0404",
+   "key": "Find the bear",
+   "say": "Find the bear",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0405",
+   "key": "Find the monkey",
+   "say": "Find the monkey",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0406",
+   "key": "Find the horse",
+   "say": "Find the horse",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0407",
+   "key": "Find the sheep",
+   "say": "Find the sheep",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0408",
+   "key": "Find the giraffe",
+   "say": "Find the giraffe",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0409",
+   "key": "Find the turtle",
+   "say": "Find the turtle",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0410",
+   "key": "Find the bee",
+   "say": "Find the bee",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0411",
+   "key": "Find the apple",
+   "say": "Find the apple",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0412",
+   "key": "Find the banana",
+   "say": "Find the banana",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0413",
+   "key": "Find the orange",
+   "say": "Find the orange",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0414",
+   "key": "Find the grapes",
+   "say": "Find the grapes",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0415",
+   "key": "Find the strawberry",
+   "say": "Find the strawberry",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0416",
+   "key": "Find the watermelon",
+   "say": "Find the watermelon",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0417",
+   "key": "Find the pear",
+   "say": "Find the pear",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0418",
+   "key": "Find the lemon",
+   "say": "Find the lemon",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0419",
+   "key": "Find the cherries",
+   "say": "Find the cherries",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0420",
+   "key": "Find the pineapple",
+   "say": "Find the pineapple",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0421",
+   "key": "Find the carrot",
+   "say": "Find the carrot",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0422",
+   "key": "Find the tomato",
+   "say": "Find the tomato",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0423",
+   "key": "Find the cucumber",
+   "say": "Find the cucumber",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0424",
+   "key": "Find the corn",
+   "say": "Find the corn",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0425",
+   "key": "Find the potato",
+   "say": "Find the potato",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0426",
+   "key": "Find the broccoli",
+   "say": "Find the broccoli",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0427",
+   "key": "Find the onion",
+   "say": "Find the onion",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0428",
+   "key": "Find the pepper",
+   "say": "Find the pepper",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0429",
+   "key": "Find the ball",
+   "say": "Find the ball",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0430",
+   "key": "Find the car",
+   "say": "Find the car",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0431",
+   "key": "Find the bus",
+   "say": "Find the bus",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0432",
+   "key": "Find the plane",
+   "say": "Find the plane",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0433",
+   "key": "Find the bike",
+   "say": "Find the bike",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0434",
+   "key": "Find the house",
+   "say": "Find the house",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0435",
+   "key": "Find the book",
+   "say": "Find the book",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0436",
+   "key": "Find the pencil",
+   "say": "Find the pencil",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0437",
+   "key": "Find the sun",
+   "say": "Find the sun",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0438",
+   "key": "Find the moon",
+   "say": "Find the moon",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0439",
+   "key": "Find the star",
+   "say": "Find the star",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0440",
+   "key": "Find the tree",
+   "say": "Find the tree",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0441",
+   "key": "Find the flower",
+   "say": "Find the flower",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0442",
+   "key": "Find the umbrella",
+   "say": "Find the umbrella",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0443",
+   "key": "Find the balloon",
+   "say": "Find the balloon",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0444",
+   "key": "Find the key",
+   "say": "Find the key",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0445",
+   "key": "Find the bed",
+   "say": "Find the bed",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0446",
+   "key": "Find the milk",
+   "say": "Find the milk",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0447",
+   "key": "Find the bread",
+   "say": "Find the bread",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0448",
+   "key": "Find the egg",
+   "say": "Find the egg",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0449",
+   "key": "Find the cake",
+   "say": "Find the cake",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0450",
+   "key": "Find the shoe",
+   "say": "Find the shoe",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0451",
+   "key": "Find the cap",
+   "say": "Find the cap",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0452",
+   "key": "Find the watch",
+   "say": "Find the watch",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0453",
+   "key": "Find red",
+   "say": "Find red",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0454",
+   "key": "Find blue",
+   "say": "Find blue",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0455",
+   "key": "Find yellow",
+   "say": "Find yellow",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0456",
+   "key": "Find green",
+   "say": "Find green",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0457",
+   "key": "Find orange",
+   "say": "Find orange",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0458",
+   "key": "Find purple",
+   "say": "Find purple",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0459",
+   "key": "Find pink",
+   "say": "Find pink",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0460",
+   "key": "Find brown",
+   "say": "Find brown",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0461",
+   "key": "Find the animal that can fly.",
+   "say": "Find the animal that can fly.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0462",
+   "key": "Find the yellow fruit.",
+   "say": "Find the yellow fruit.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0463",
+   "key": "Find something you wear on your feet.",
+   "say": "Find something you wear on your feet.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0464",
+   "key": "Find the animal that lives in water.",
+   "say": "Find the animal that lives in water.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0465",
+   "key": "Find something that shines at night.",
+   "say": "Find something that shines at night.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0466",
+   "key": "Find the vegetable that is orange.",
+   "say": "Find the vegetable that is orange.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0467",
+   "key": "Find the biggest animal.",
+   "say": "Find the biggest animal.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0468",
+   "key": "Find something you can read.",
+   "say": "Find something you can read.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0469",
+   "key": "Find something that flies in the sky.",
+   "say": "Find something that flies in the sky.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0470",
+   "key": "Find the drink that comes from a cow.",
+   "say": "Find the drink that comes from a cow.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "en-0471",
+   "key": "How many can you count?",
+   "say": "How many can you count?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0472",
+   "key": "Which number is missing?",
+   "say": "Which number is missing?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0473",
+   "key": "Give the rabbit one carrots",
+   "say": "Give the rabbit one carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0474",
+   "key": "Yum! 1 carrots. Thank you!",
+   "say": "Yum! 1 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0475",
+   "key": "Give the rabbit two carrots",
+   "say": "Give the rabbit two carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0476",
+   "key": "Yum! 2 carrots. Thank you!",
+   "say": "Yum! 2 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0477",
+   "key": "Give the rabbit three carrots",
+   "say": "Give the rabbit three carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0478",
+   "key": "Yum! 3 carrots. Thank you!",
+   "say": "Yum! 3 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0479",
+   "key": "Give the rabbit four carrots",
+   "say": "Give the rabbit four carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0480",
+   "key": "Yum! 4 carrots. Thank you!",
+   "say": "Yum! 4 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0481",
+   "key": "Give the rabbit five carrots",
+   "say": "Give the rabbit five carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0482",
+   "key": "Yum! 5 carrots. Thank you!",
+   "say": "Yum! 5 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0483",
+   "key": "Give the rabbit six carrots",
+   "say": "Give the rabbit six carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0484",
+   "key": "Yum! 6 carrots. Thank you!",
+   "say": "Yum! 6 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0485",
+   "key": "Give the rabbit seven carrots",
+   "say": "Give the rabbit seven carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0486",
+   "key": "Yum! 7 carrots. Thank you!",
+   "say": "Yum! 7 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0487",
+   "key": "Give the rabbit eight carrots",
+   "say": "Give the rabbit eight carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0488",
+   "key": "Yum! 8 carrots. Thank you!",
+   "say": "Yum! 8 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0489",
+   "key": "Give the rabbit nine carrots",
+   "say": "Give the rabbit nine carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0490",
+   "key": "Yum! 9 carrots. Thank you!",
+   "say": "Yum! 9 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0491",
+   "key": "Give the rabbit ten carrots",
+   "say": "Give the rabbit ten carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0492",
+   "key": "Yum! 10 carrots. Thank you!",
+   "say": "Yum! 10 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0493",
+   "key": "Give the rabbit eleven carrots",
+   "say": "Give the rabbit eleven carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0494",
+   "key": "Yum! 11 carrots. Thank you!",
+   "say": "Yum! 11 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0495",
+   "key": "Give the rabbit twelve carrots",
+   "say": "Give the rabbit twelve carrots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0496",
+   "key": "Yum! 12 carrots. Thank you!",
+   "say": "Yum! 12 carrots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0497",
+   "key": "Give the monkey one bananas",
+   "say": "Give the monkey one bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0498",
+   "key": "Yum! 1 bananas. Thank you!",
+   "say": "Yum! 1 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0499",
+   "key": "Give the monkey two bananas",
+   "say": "Give the monkey two bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0500",
+   "key": "Yum! 2 bananas. Thank you!",
+   "say": "Yum! 2 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0501",
+   "key": "Give the monkey three bananas",
+   "say": "Give the monkey three bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0502",
+   "key": "Yum! 3 bananas. Thank you!",
+   "say": "Yum! 3 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0503",
+   "key": "Give the monkey four bananas",
+   "say": "Give the monkey four bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0504",
+   "key": "Yum! 4 bananas. Thank you!",
+   "say": "Yum! 4 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0505",
+   "key": "Give the monkey five bananas",
+   "say": "Give the monkey five bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0506",
+   "key": "Yum! 5 bananas. Thank you!",
+   "say": "Yum! 5 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0507",
+   "key": "Give the monkey six bananas",
+   "say": "Give the monkey six bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0508",
+   "key": "Yum! 6 bananas. Thank you!",
+   "say": "Yum! 6 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0509",
+   "key": "Give the monkey seven bananas",
+   "say": "Give the monkey seven bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0510",
+   "key": "Yum! 7 bananas. Thank you!",
+   "say": "Yum! 7 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0511",
+   "key": "Give the monkey eight bananas",
+   "say": "Give the monkey eight bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0512",
+   "key": "Yum! 8 bananas. Thank you!",
+   "say": "Yum! 8 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0513",
+   "key": "Give the monkey nine bananas",
+   "say": "Give the monkey nine bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0514",
+   "key": "Yum! 9 bananas. Thank you!",
+   "say": "Yum! 9 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0515",
+   "key": "Give the monkey ten bananas",
+   "say": "Give the monkey ten bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0516",
+   "key": "Yum! 10 bananas. Thank you!",
+   "say": "Yum! 10 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0517",
+   "key": "Give the monkey eleven bananas",
+   "say": "Give the monkey eleven bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0518",
+   "key": "Yum! 11 bananas. Thank you!",
+   "say": "Yum! 11 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0519",
+   "key": "Give the monkey twelve bananas",
+   "say": "Give the monkey twelve bananas",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0520",
+   "key": "Yum! 12 bananas. Thank you!",
+   "say": "Yum! 12 bananas. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0521",
+   "key": "Give the squirrel one nuts",
+   "say": "Give the squirrel one nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0522",
+   "key": "Yum! 1 nuts. Thank you!",
+   "say": "Yum! 1 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0523",
+   "key": "Give the squirrel two nuts",
+   "say": "Give the squirrel two nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0524",
+   "key": "Yum! 2 nuts. Thank you!",
+   "say": "Yum! 2 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0525",
+   "key": "Give the squirrel three nuts",
+   "say": "Give the squirrel three nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0526",
+   "key": "Yum! 3 nuts. Thank you!",
+   "say": "Yum! 3 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0527",
+   "key": "Give the squirrel four nuts",
+   "say": "Give the squirrel four nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0528",
+   "key": "Yum! 4 nuts. Thank you!",
+   "say": "Yum! 4 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0529",
+   "key": "Give the squirrel five nuts",
+   "say": "Give the squirrel five nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0530",
+   "key": "Yum! 5 nuts. Thank you!",
+   "say": "Yum! 5 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0531",
+   "key": "Give the squirrel six nuts",
+   "say": "Give the squirrel six nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0532",
+   "key": "Yum! 6 nuts. Thank you!",
+   "say": "Yum! 6 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0533",
+   "key": "Give the squirrel seven nuts",
+   "say": "Give the squirrel seven nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0534",
+   "key": "Yum! 7 nuts. Thank you!",
+   "say": "Yum! 7 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0535",
+   "key": "Give the squirrel eight nuts",
+   "say": "Give the squirrel eight nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0536",
+   "key": "Yum! 8 nuts. Thank you!",
+   "say": "Yum! 8 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0537",
+   "key": "Give the squirrel nine nuts",
+   "say": "Give the squirrel nine nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0538",
+   "key": "Yum! 9 nuts. Thank you!",
+   "say": "Yum! 9 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0539",
+   "key": "Give the squirrel ten nuts",
+   "say": "Give the squirrel ten nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0540",
+   "key": "Yum! 10 nuts. Thank you!",
+   "say": "Yum! 10 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0541",
+   "key": "Give the squirrel eleven nuts",
+   "say": "Give the squirrel eleven nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0542",
+   "key": "Yum! 11 nuts. Thank you!",
+   "say": "Yum! 11 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0543",
+   "key": "Give the squirrel twelve nuts",
+   "say": "Give the squirrel twelve nuts",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0544",
+   "key": "Yum! 12 nuts. Thank you!",
+   "say": "Yum! 12 nuts. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0545",
+   "key": "Give the bird one seeds",
+   "say": "Give the bird one seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0546",
+   "key": "Yum! 1 seeds. Thank you!",
+   "say": "Yum! 1 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0547",
+   "key": "Give the bird two seeds",
+   "say": "Give the bird two seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0548",
+   "key": "Yum! 2 seeds. Thank you!",
+   "say": "Yum! 2 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0549",
+   "key": "Give the bird three seeds",
+   "say": "Give the bird three seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0550",
+   "key": "Yum! 3 seeds. Thank you!",
+   "say": "Yum! 3 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0551",
+   "key": "Give the bird four seeds",
+   "say": "Give the bird four seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0552",
+   "key": "Yum! 4 seeds. Thank you!",
+   "say": "Yum! 4 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0553",
+   "key": "Give the bird five seeds",
+   "say": "Give the bird five seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0554",
+   "key": "Yum! 5 seeds. Thank you!",
+   "say": "Yum! 5 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0555",
+   "key": "Give the bird six seeds",
+   "say": "Give the bird six seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0556",
+   "key": "Yum! 6 seeds. Thank you!",
+   "say": "Yum! 6 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0557",
+   "key": "Give the bird seven seeds",
+   "say": "Give the bird seven seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0558",
+   "key": "Yum! 7 seeds. Thank you!",
+   "say": "Yum! 7 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0559",
+   "key": "Give the bird eight seeds",
+   "say": "Give the bird eight seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0560",
+   "key": "Yum! 8 seeds. Thank you!",
+   "say": "Yum! 8 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0561",
+   "key": "Give the bird nine seeds",
+   "say": "Give the bird nine seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0562",
+   "key": "Yum! 9 seeds. Thank you!",
+   "say": "Yum! 9 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0563",
+   "key": "Give the bird ten seeds",
+   "say": "Give the bird ten seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0564",
+   "key": "Yum! 10 seeds. Thank you!",
+   "say": "Yum! 10 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0565",
+   "key": "Give the bird eleven seeds",
+   "say": "Give the bird eleven seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0566",
+   "key": "Yum! 11 seeds. Thank you!",
+   "say": "Yum! 11 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0567",
+   "key": "Give the bird twelve seeds",
+   "say": "Give the bird twelve seeds",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0568",
+   "key": "Yum! 12 seeds. Thank you!",
+   "say": "Yum! 12 seeds. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0569",
+   "key": "Give the bear one honey pots",
+   "say": "Give the bear one honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0570",
+   "key": "Yum! 1 honey pots. Thank you!",
+   "say": "Yum! 1 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0571",
+   "key": "Give the bear two honey pots",
+   "say": "Give the bear two honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0572",
+   "key": "Yum! 2 honey pots. Thank you!",
+   "say": "Yum! 2 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0573",
+   "key": "Give the bear three honey pots",
+   "say": "Give the bear three honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0574",
+   "key": "Yum! 3 honey pots. Thank you!",
+   "say": "Yum! 3 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0575",
+   "key": "Give the bear four honey pots",
+   "say": "Give the bear four honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0576",
+   "key": "Yum! 4 honey pots. Thank you!",
+   "say": "Yum! 4 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0577",
+   "key": "Give the bear five honey pots",
+   "say": "Give the bear five honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0578",
+   "key": "Yum! 5 honey pots. Thank you!",
+   "say": "Yum! 5 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0579",
+   "key": "Give the bear six honey pots",
+   "say": "Give the bear six honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0580",
+   "key": "Yum! 6 honey pots. Thank you!",
+   "say": "Yum! 6 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0581",
+   "key": "Give the bear seven honey pots",
+   "say": "Give the bear seven honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0582",
+   "key": "Yum! 7 honey pots. Thank you!",
+   "say": "Yum! 7 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0583",
+   "key": "Give the bear eight honey pots",
+   "say": "Give the bear eight honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0584",
+   "key": "Yum! 8 honey pots. Thank you!",
+   "say": "Yum! 8 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0585",
+   "key": "Give the bear nine honey pots",
+   "say": "Give the bear nine honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0586",
+   "key": "Yum! 9 honey pots. Thank you!",
+   "say": "Yum! 9 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0587",
+   "key": "Give the bear ten honey pots",
+   "say": "Give the bear ten honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0588",
+   "key": "Yum! 10 honey pots. Thank you!",
+   "say": "Yum! 10 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0589",
+   "key": "Give the bear eleven honey pots",
+   "say": "Give the bear eleven honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0590",
+   "key": "Yum! 11 honey pots. Thank you!",
+   "say": "Yum! 11 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0591",
+   "key": "Give the bear twelve honey pots",
+   "say": "Give the bear twelve honey pots",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0592",
+   "key": "Yum! 12 honey pots. Thank you!",
+   "say": "Yum! 12 honey pots. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0593",
+   "key": "Give the hen one corn",
+   "say": "Give the hen one corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0594",
+   "key": "Yum! 1 corn. Thank you!",
+   "say": "Yum! 1 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0595",
+   "key": "Give the hen two corn",
+   "say": "Give the hen two corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0596",
+   "key": "Yum! 2 corn. Thank you!",
+   "say": "Yum! 2 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0597",
+   "key": "Give the hen three corn",
+   "say": "Give the hen three corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0598",
+   "key": "Yum! 3 corn. Thank you!",
+   "say": "Yum! 3 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0599",
+   "key": "Give the hen four corn",
+   "say": "Give the hen four corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0600",
+   "key": "Yum! 4 corn. Thank you!",
+   "say": "Yum! 4 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0601",
+   "key": "Give the hen five corn",
+   "say": "Give the hen five corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0602",
+   "key": "Yum! 5 corn. Thank you!",
+   "say": "Yum! 5 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0603",
+   "key": "Give the hen six corn",
+   "say": "Give the hen six corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0604",
+   "key": "Yum! 6 corn. Thank you!",
+   "say": "Yum! 6 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0605",
+   "key": "Give the hen seven corn",
+   "say": "Give the hen seven corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0606",
+   "key": "Yum! 7 corn. Thank you!",
+   "say": "Yum! 7 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0607",
+   "key": "Give the hen eight corn",
+   "say": "Give the hen eight corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0608",
+   "key": "Yum! 8 corn. Thank you!",
+   "say": "Yum! 8 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0609",
+   "key": "Give the hen nine corn",
+   "say": "Give the hen nine corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0610",
+   "key": "Yum! 9 corn. Thank you!",
+   "say": "Yum! 9 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0611",
+   "key": "Give the hen ten corn",
+   "say": "Give the hen ten corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0612",
+   "key": "Yum! 10 corn. Thank you!",
+   "say": "Yum! 10 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0613",
+   "key": "Give the hen eleven corn",
+   "say": "Give the hen eleven corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0614",
+   "key": "Yum! 11 corn. Thank you!",
+   "say": "Yum! 11 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0615",
+   "key": "Give the hen twelve corn",
+   "say": "Give the hen twelve corn",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0616",
+   "key": "Yum! 12 corn. Thank you!",
+   "say": "Yum! 12 corn. Thank you!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0617",
+   "key": "I want 1. That is not enough!",
+   "say": "I want 1. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0618",
+   "key": "Too many! I want 1.",
+   "say": "Too many! I want 1.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0619",
+   "key": "I want 2. That is not enough!",
+   "say": "I want 2. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0620",
+   "key": "Too many! I want 2.",
+   "say": "Too many! I want 2.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0621",
+   "key": "I want 3. That is not enough!",
+   "say": "I want 3. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0622",
+   "key": "Too many! I want 3.",
+   "say": "Too many! I want 3.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0623",
+   "key": "I want 4. That is not enough!",
+   "say": "I want 4. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0624",
+   "key": "Too many! I want 4.",
+   "say": "Too many! I want 4.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0625",
+   "key": "I want 5. That is not enough!",
+   "say": "I want 5. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0626",
+   "key": "Too many! I want 5.",
+   "say": "Too many! I want 5.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0627",
+   "key": "I want 6. That is not enough!",
+   "say": "I want 6. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0628",
+   "key": "Too many! I want 6.",
+   "say": "Too many! I want 6.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0629",
+   "key": "I want 7. That is not enough!",
+   "say": "I want 7. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0630",
+   "key": "Too many! I want 7.",
+   "say": "Too many! I want 7.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0631",
+   "key": "I want 8. That is not enough!",
+   "say": "I want 8. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0632",
+   "key": "Too many! I want 8.",
+   "say": "Too many! I want 8.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0633",
+   "key": "I want 9. That is not enough!",
+   "say": "I want 9. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0634",
+   "key": "Too many! I want 9.",
+   "say": "Too many! I want 9.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0635",
+   "key": "I want 10. That is not enough!",
+   "say": "I want 10. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0636",
+   "key": "Too many! I want 10.",
+   "say": "Too many! I want 10.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0637",
+   "key": "I want 11. That is not enough!",
+   "say": "I want 11. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0638",
+   "key": "Too many! I want 11.",
+   "say": "Too many! I want 11.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0639",
+   "key": "I want 12. That is not enough!",
+   "say": "I want 12. That is not enough!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0640",
+   "key": "Too many! I want 12.",
+   "say": "Too many! I want 12.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0641",
+   "key": "Count by 2s. Which number is missing?",
+   "say": "Count by 2s. Which number is missing?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0642",
+   "key": "Count by 5s. Which number is missing?",
+   "say": "Count by 5s. Which number is missing?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0643",
+   "key": "Count by 10s. Which number is missing?",
+   "say": "Count by 10s. Which number is missing?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0644",
+   "key": "Count backwards. Which number is missing?",
+   "say": "Count backwards. Which number is missing?",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "en-0645",
+   "key": "Find number 1",
+   "say": "Find number 1",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0646",
+   "key": "Find number 2",
+   "say": "Find number 2",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0647",
+   "key": "Find number 3",
+   "say": "Find number 3",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0648",
+   "key": "Find number 4",
+   "say": "Find number 4",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0649",
+   "key": "Find number 5",
+   "say": "Find number 5",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0650",
+   "key": "Find number 6",
+   "say": "Find number 6",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0651",
+   "key": "Find number 7",
+   "say": "Find number 7",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0652",
+   "key": "Find number 8",
+   "say": "Find number 8",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0653",
+   "key": "Find number 9",
+   "say": "Find number 9",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0654",
+   "key": "Find number 10",
+   "say": "Find number 10",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0655",
+   "key": "Find number 11",
+   "say": "Find number 11",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0656",
+   "key": "Find number 12",
+   "say": "Find number 12",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0657",
+   "key": "Find number 13",
+   "say": "Find number 13",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0658",
+   "key": "Find number 14",
+   "say": "Find number 14",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0659",
+   "key": "Find number 15",
+   "say": "Find number 15",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0660",
+   "key": "Find number 16",
+   "say": "Find number 16",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0661",
+   "key": "Find number 17",
+   "say": "Find number 17",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0662",
+   "key": "Find number 18",
+   "say": "Find number 18",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0663",
+   "key": "Find number 19",
+   "say": "Find number 19",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0664",
+   "key": "Find number 20",
+   "say": "Find number 20",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0665",
+   "key": "Which group has more?",
+   "say": "Which group has more?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0666",
+   "key": "What comes next?",
+   "say": "What comes next?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0667",
+   "key": "Which number is bigger?",
+   "say": "Which number is bigger?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0668",
+   "key": "Which number is smaller?",
+   "say": "Which number is smaller?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0669",
+   "key": "1 plus 1 equals?",
+   "say": "1 plus 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0670",
+   "key": "1 plus 2 equals?",
+   "say": "1 plus 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0671",
+   "key": "1 plus 3 equals?",
+   "say": "1 plus 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0672",
+   "key": "1 plus 4 equals?",
+   "say": "1 plus 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0673",
+   "key": "2 plus 1 equals?",
+   "say": "2 plus 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0674",
+   "key": "2 plus 2 equals?",
+   "say": "2 plus 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0675",
+   "key": "2 plus 3 equals?",
+   "say": "2 plus 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0676",
+   "key": "2 plus 4 equals?",
+   "say": "2 plus 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0677",
+   "key": "3 plus 1 equals?",
+   "say": "3 plus 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0678",
+   "key": "3 plus 2 equals?",
+   "say": "3 plus 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0679",
+   "key": "3 plus 3 equals?",
+   "say": "3 plus 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0680",
+   "key": "3 plus 4 equals?",
+   "say": "3 plus 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0681",
+   "key": "4 plus 1 equals?",
+   "say": "4 plus 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0682",
+   "key": "4 plus 2 equals?",
+   "say": "4 plus 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0683",
+   "key": "4 plus 3 equals?",
+   "say": "4 plus 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0684",
+   "key": "4 plus 4 equals?",
+   "say": "4 plus 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0685",
+   "key": "5 plus 1 equals?",
+   "say": "5 plus 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0686",
+   "key": "5 plus 2 equals?",
+   "say": "5 plus 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0687",
+   "key": "5 plus 3 equals?",
+   "say": "5 plus 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0688",
+   "key": "5 plus 4 equals?",
+   "say": "5 plus 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0689",
+   "key": "4 take away 1 equals?",
+   "say": "4 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0690",
+   "key": "4 take away 2 equals?",
+   "say": "4 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0691",
+   "key": "4 take away 3 equals?",
+   "say": "4 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0692",
+   "key": "5 take away 1 equals?",
+   "say": "5 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0693",
+   "key": "5 take away 2 equals?",
+   "say": "5 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0694",
+   "key": "5 take away 3 equals?",
+   "say": "5 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0695",
+   "key": "5 take away 4 equals?",
+   "say": "5 take away 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0696",
+   "key": "6 take away 1 equals?",
+   "say": "6 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0697",
+   "key": "6 take away 2 equals?",
+   "say": "6 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0698",
+   "key": "6 take away 3 equals?",
+   "say": "6 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0699",
+   "key": "6 take away 4 equals?",
+   "say": "6 take away 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0700",
+   "key": "6 take away 5 equals?",
+   "say": "6 take away 5 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0701",
+   "key": "7 take away 1 equals?",
+   "say": "7 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0702",
+   "key": "7 take away 2 equals?",
+   "say": "7 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0703",
+   "key": "7 take away 3 equals?",
+   "say": "7 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0704",
+   "key": "7 take away 4 equals?",
+   "say": "7 take away 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0705",
+   "key": "7 take away 5 equals?",
+   "say": "7 take away 5 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0706",
+   "key": "7 take away 6 equals?",
+   "say": "7 take away 6 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0707",
+   "key": "8 take away 1 equals?",
+   "say": "8 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0708",
+   "key": "8 take away 2 equals?",
+   "say": "8 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0709",
+   "key": "8 take away 3 equals?",
+   "say": "8 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0710",
+   "key": "8 take away 4 equals?",
+   "say": "8 take away 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0711",
+   "key": "8 take away 5 equals?",
+   "say": "8 take away 5 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0712",
+   "key": "8 take away 6 equals?",
+   "say": "8 take away 6 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0713",
+   "key": "8 take away 7 equals?",
+   "say": "8 take away 7 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0714",
+   "key": "9 take away 1 equals?",
+   "say": "9 take away 1 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0715",
+   "key": "9 take away 2 equals?",
+   "say": "9 take away 2 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0716",
+   "key": "9 take away 3 equals?",
+   "say": "9 take away 3 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0717",
+   "key": "9 take away 4 equals?",
+   "say": "9 take away 4 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0718",
+   "key": "9 take away 5 equals?",
+   "say": "9 take away 5 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0719",
+   "key": "9 take away 6 equals?",
+   "say": "9 take away 6 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0720",
+   "key": "9 take away 7 equals?",
+   "say": "9 take away 7 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0721",
+   "key": "9 take away 8 equals?",
+   "say": "9 take away 8 equals?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0722",
+   "key": "Greater than, less than, or equal?",
+   "say": "Greater than, less than, or equal?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0723",
+   "key": "What number comes just before 5?",
+   "say": "What number comes just before 5?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0724",
+   "key": "What number comes just after 5?",
+   "say": "What number comes just after 5?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0725",
+   "key": "What number comes just before 6?",
+   "say": "What number comes just before 6?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0726",
+   "key": "What number comes just after 6?",
+   "say": "What number comes just after 6?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0727",
+   "key": "What number comes just before 7?",
+   "say": "What number comes just before 7?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0728",
+   "key": "What number comes just after 7?",
+   "say": "What number comes just after 7?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0729",
+   "key": "What number comes just before 8?",
+   "say": "What number comes just before 8?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0730",
+   "key": "What number comes just after 8?",
+   "say": "What number comes just after 8?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0731",
+   "key": "What number comes just before 9?",
+   "say": "What number comes just before 9?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0732",
+   "key": "What number comes just after 9?",
+   "say": "What number comes just after 9?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0733",
+   "key": "What number comes just before 10?",
+   "say": "What number comes just before 10?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0734",
+   "key": "What number comes just after 10?",
+   "say": "What number comes just after 10?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0735",
+   "key": "What number comes just before 11?",
+   "say": "What number comes just before 11?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0736",
+   "key": "What number comes just after 11?",
+   "say": "What number comes just after 11?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0737",
+   "key": "What number comes just before 12?",
+   "say": "What number comes just before 12?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0738",
+   "key": "What number comes just after 12?",
+   "say": "What number comes just after 12?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0739",
+   "key": "What number comes just before 13?",
+   "say": "What number comes just before 13?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0740",
+   "key": "What number comes just after 13?",
+   "say": "What number comes just after 13?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0741",
+   "key": "What number comes just before 14?",
+   "say": "What number comes just before 14?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0742",
+   "key": "What number comes just after 14?",
+   "say": "What number comes just after 14?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0743",
+   "key": "What number comes just before 15?",
+   "say": "What number comes just before 15?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0744",
+   "key": "What number comes just after 15?",
+   "say": "What number comes just after 15?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0745",
+   "key": "What number comes just before 16?",
+   "say": "What number comes just before 16?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0746",
+   "key": "What number comes just after 16?",
+   "say": "What number comes just after 16?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0747",
+   "key": "What number comes just before 17?",
+   "say": "What number comes just before 17?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0748",
+   "key": "What number comes just after 17?",
+   "say": "What number comes just after 17?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0749",
+   "key": "What number comes just before 18?",
+   "say": "What number comes just before 18?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0750",
+   "key": "What number comes just after 18?",
+   "say": "What number comes just after 18?",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "en-0751",
+   "key": "Put the red shapes and the blue shapes in their boxes",
+   "say": "Put the red shapes and the blue shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0752",
+   "key": "Put the red shapes and the yellow shapes in their boxes",
+   "say": "Put the red shapes and the yellow shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0753",
+   "key": "Put the red shapes and the green shapes in their boxes",
+   "say": "Put the red shapes and the green shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0754",
+   "key": "Put the blue shapes and the red shapes in their boxes",
+   "say": "Put the blue shapes and the red shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0755",
+   "key": "Put the blue shapes and the yellow shapes in their boxes",
+   "say": "Put the blue shapes and the yellow shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0756",
+   "key": "Put the blue shapes and the green shapes in their boxes",
+   "say": "Put the blue shapes and the green shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0757",
+   "key": "Put the yellow shapes and the red shapes in their boxes",
+   "say": "Put the yellow shapes and the red shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0758",
+   "key": "Put the yellow shapes and the blue shapes in their boxes",
+   "say": "Put the yellow shapes and the blue shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0759",
+   "key": "Put the yellow shapes and the green shapes in their boxes",
+   "say": "Put the yellow shapes and the green shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0760",
+   "key": "Put the green shapes and the red shapes in their boxes",
+   "say": "Put the green shapes and the red shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0761",
+   "key": "Put the green shapes and the blue shapes in their boxes",
+   "say": "Put the green shapes and the blue shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0762",
+   "key": "Put the green shapes and the yellow shapes in their boxes",
+   "say": "Put the green shapes and the yellow shapes in their boxes",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0763",
+   "key": "Find the circle",
+   "say": "Find the circle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0764",
+   "key": "Find the square",
+   "say": "Find the square",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0765",
+   "key": "Find the triangle",
+   "say": "Find the triangle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0766",
+   "key": "Find the rectangle",
+   "say": "Find the rectangle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0767",
+   "key": "Find the heart",
+   "say": "Find the heart",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0768",
+   "key": "Find the oval",
+   "say": "Find the oval",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0769",
+   "key": "Find the diamond",
+   "say": "Find the diamond",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0770",
+   "key": "Find the hexagon",
+   "say": "Find the hexagon",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0771",
+   "key": "Find the pentagon",
+   "say": "Find the pentagon",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0772",
+   "key": "Which shape is red?",
+   "say": "Which shape is red?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0773",
+   "key": "Which shape is blue?",
+   "say": "Which shape is blue?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0774",
+   "key": "Which shape is yellow?",
+   "say": "Which shape is yellow?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0775",
+   "key": "Which shape is green?",
+   "say": "Which shape is green?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0776",
+   "key": "Put every shape in the box with the same shape",
+   "say": "Put every shape in the box with the same shape",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0777",
+   "key": "Now sort them by colour",
+   "say": "Now sort them by colour",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0778",
+   "key": "Sort carefully. The shape and the colour must both match. Everything else goes in the last box.",
+   "say": "Sort carefully. The shape and the colour must both match. Everything else goes in the last box.",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0779",
+   "key": "How many sides does this shape have?",
+   "say": "How many sides does this shape have?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0780",
+   "key": "Look at the pattern. What comes next?",
+   "say": "Look at the pattern. What comes next?",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0781",
+   "key": "red",
+   "say": "red",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0782",
+   "key": "blue",
+   "say": "blue",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0783",
+   "key": "yellow",
+   "say": "yellow",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0784",
+   "key": "green",
+   "say": "green",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0785",
+   "key": "purple",
+   "say": "purple",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0786",
+   "key": "pink",
+   "say": "pink",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0787",
+   "key": "brown",
+   "say": "brown",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0788",
+   "key": "circle",
+   "say": "circle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0789",
+   "key": "square",
+   "say": "square",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0790",
+   "key": "triangle",
+   "say": "triangle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0791",
+   "key": "rectangle",
+   "say": "rectangle",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0792",
+   "key": "heart",
+   "say": "heart",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0793",
+   "key": "oval",
+   "say": "oval",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0794",
+   "key": "diamond",
+   "say": "diamond",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0795",
+   "key": "hexagon",
+   "say": "hexagon",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0796",
+   "key": "pentagon",
+   "say": "pentagon",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0797",
+   "key": "red triangles",
+   "say": "red triangles",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0798",
+   "key": "blue circles",
+   "say": "blue circles",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0799",
+   "key": "yellow squares",
+   "say": "yellow squares",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0800",
+   "key": "everything else",
+   "say": "everything else",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "en-0801",
+   "key": "Find 2 pairs",
+   "say": "Find 2 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0802",
+   "key": "Find 3 pairs",
+   "say": "Find 3 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0803",
+   "key": "Find 4 pairs",
+   "say": "Find 4 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0804",
+   "key": "Find 6 pairs",
+   "say": "Find 6 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0805",
+   "key": "Find 8 pairs",
+   "say": "Find 8 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0806",
+   "key": "Find 10 pairs",
+   "say": "Find 10 pairs",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "en-0807",
+   "key": "Put the farm back together",
+   "say": "Put the farm back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0808",
+   "key": "You finished the farm!",
+   "say": "You finished the farm!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0809",
+   "key": "Put the sea back together",
+   "say": "Put the sea back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0810",
+   "key": "You finished the sea!",
+   "say": "You finished the sea!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0811",
+   "key": "Put the busy road back together",
+   "say": "Put the busy road back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0812",
+   "key": "You finished the busy road!",
+   "say": "You finished the busy road!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0813",
+   "key": "Put the garden back together",
+   "say": "Put the garden back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0814",
+   "key": "You finished the garden!",
+   "say": "You finished the garden!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0815",
+   "key": "Put outer space back together",
+   "say": "Put outer space back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0816",
+   "key": "You finished outer space!",
+   "say": "You finished outer space!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0817",
+   "key": "Put the park back together",
+   "say": "Put the park back together",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0818",
+   "key": "You finished the park!",
+   "say": "You finished the park!",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "en-0819",
+   "key": "Growing a flower. Put the pictures in order.",
+   "say": "Growing a flower. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0820",
+   "key": "Growing a flower. Put all the steps in order.",
+   "say": "Growing a flower. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0821",
+   "key": "Growing a flower. Put the steps in order.",
+   "say": "Growing a flower. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0822",
+   "key": "Plant a seed, then The plant gets big, then Pick the flowers",
+   "say": "Plant a seed, then The plant gets big, then Pick the flowers",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0823",
+   "key": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens",
+   "say": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0824",
+   "key": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens, then Pick the flowers",
+   "say": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens, then Pick the flowers",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0825",
+   "key": "Plant a seed. What happens next?",
+   "say": "Plant a seed. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0826",
+   "key": "Plant a seed, then A sprout grows. What happens next?",
+   "say": "Plant a seed, then A sprout grows. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0827",
+   "key": "Plant a seed, then A sprout grows, then The plant gets big. What happens next?",
+   "say": "Plant a seed, then A sprout grows, then The plant gets big. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0828",
+   "key": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens. What happens next?",
+   "say": "Plant a seed, then A sprout grows, then The plant gets big, then A flower opens. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0829",
+   "key": "From egg to hen. Put the pictures in order.",
+   "say": "From egg to hen. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0830",
+   "key": "From egg to hen. Put all the steps in order.",
+   "say": "From egg to hen. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0831",
+   "key": "From egg to hen. Put the steps in order.",
+   "say": "From egg to hen. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0832",
+   "key": "An egg, then A little chick, then A big hen",
+   "say": "An egg, then A little chick, then A big hen",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0833",
+   "key": "An egg, then It hatches, then A little chick, then A big hen",
+   "say": "An egg, then It hatches, then A little chick, then A big hen",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0834",
+   "key": "An egg. What happens next?",
+   "say": "An egg. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0835",
+   "key": "An egg, then It hatches. What happens next?",
+   "say": "An egg, then It hatches. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0836",
+   "key": "An egg, then It hatches, then A little chick. What happens next?",
+   "say": "An egg, then It hatches, then A little chick. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0837",
+   "key": "My morning. Put the pictures in order.",
+   "say": "My morning. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0838",
+   "key": "My morning. Put all the steps in order.",
+   "say": "My morning. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0839",
+   "key": "My morning. Put the steps in order.",
+   "say": "My morning. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0840",
+   "key": "Wake up, then Eat breakfast, then Go to school",
+   "say": "Wake up, then Eat breakfast, then Go to school",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0841",
+   "key": "Wake up, then Brush my teeth, then Eat breakfast, then Go to school",
+   "say": "Wake up, then Brush my teeth, then Eat breakfast, then Go to school",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0842",
+   "key": "Wake up. What happens next?",
+   "say": "Wake up. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0843",
+   "key": "Wake up, then Brush my teeth. What happens next?",
+   "say": "Wake up, then Brush my teeth. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0844",
+   "key": "Wake up, then Brush my teeth, then Eat breakfast. What happens next?",
+   "say": "Wake up, then Brush my teeth, then Eat breakfast. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0845",
+   "key": "Making a cake. Put the pictures in order.",
+   "say": "Making a cake. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0846",
+   "key": "Making a cake. Put all the steps in order.",
+   "say": "Making a cake. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0847",
+   "key": "Making a cake. Put the steps in order.",
+   "say": "Making a cake. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0848",
+   "key": "Crack the eggs, then Bake it, then Eat it!",
+   "say": "Crack the eggs, then Bake it, then Eat it!",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0849",
+   "key": "Crack the eggs, then Mix everything, then Bake it, then Add candles",
+   "say": "Crack the eggs, then Mix everything, then Bake it, then Add candles",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0850",
+   "key": "Crack the eggs, then Mix everything, then Bake it, then Add candles, then Eat it!",
+   "say": "Crack the eggs, then Mix everything, then Bake it, then Add candles, then Eat it!",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0851",
+   "key": "Crack the eggs. What happens next?",
+   "say": "Crack the eggs. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0852",
+   "key": "Crack the eggs, then Mix everything. What happens next?",
+   "say": "Crack the eggs, then Mix everything. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0853",
+   "key": "Crack the eggs, then Mix everything, then Bake it. What happens next?",
+   "say": "Crack the eggs, then Mix everything, then Bake it. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0854",
+   "key": "Crack the eggs, then Mix everything, then Bake it, then Add candles. What happens next?",
+   "say": "Crack the eggs, then Mix everything, then Bake it, then Add candles. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0855",
+   "key": "Apple tree. Put the pictures in order.",
+   "say": "Apple tree. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0856",
+   "key": "Apple tree. Put all the steps in order.",
+   "say": "Apple tree. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0857",
+   "key": "Apple tree. Put the steps in order.",
+   "say": "Apple tree. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0858",
+   "key": "Blossom, then A big red apple, then Pick the apples",
+   "say": "Blossom, then A big red apple, then Pick the apples",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0859",
+   "key": "Blossom, then A small green apple, then A big red apple, then Pick the apples",
+   "say": "Blossom, then A small green apple, then A big red apple, then Pick the apples",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0860",
+   "key": "Blossom. What happens next?",
+   "say": "Blossom. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0861",
+   "key": "Blossom, then A small green apple. What happens next?",
+   "say": "Blossom, then A small green apple. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0862",
+   "key": "Blossom, then A small green apple, then A big red apple. What happens next?",
+   "say": "Blossom, then A small green apple, then A big red apple. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0863",
+   "key": "A whole day. Put the pictures in order.",
+   "say": "A whole day. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0864",
+   "key": "A whole day. Put all the steps in order.",
+   "say": "A whole day. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0865",
+   "key": "A whole day. Put the steps in order.",
+   "say": "A whole day. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0866",
+   "key": "Sunrise, then Sunset, then Night",
+   "say": "Sunrise, then Sunset, then Night",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0867",
+   "key": "Sunrise, then Midday, then Sunset, then Night",
+   "say": "Sunrise, then Midday, then Sunset, then Night",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0868",
+   "key": "Sunrise. What happens next?",
+   "say": "Sunrise. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0869",
+   "key": "Sunrise, then Midday. What happens next?",
+   "say": "Sunrise, then Midday. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0870",
+   "key": "Sunrise, then Midday, then Sunset. What happens next?",
+   "say": "Sunrise, then Midday, then Sunset. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0871",
+   "key": "After the rain. Put the pictures in order.",
+   "say": "After the rain. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0872",
+   "key": "After the rain. Put all the steps in order.",
+   "say": "After the rain. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0873",
+   "key": "After the rain. Put the steps in order.",
+   "say": "After the rain. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0874",
+   "key": "Sunny, then It rains, then A rainbow",
+   "say": "Sunny, then It rains, then A rainbow",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0875",
+   "key": "Sunny, then Clouds come, then It rains, then A rainbow",
+   "say": "Sunny, then Clouds come, then It rains, then A rainbow",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0876",
+   "key": "Sunny. What happens next?",
+   "say": "Sunny. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0877",
+   "key": "Sunny, then Clouds come. What happens next?",
+   "say": "Sunny, then Clouds come. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0878",
+   "key": "Sunny, then Clouds come, then It rains. What happens next?",
+   "say": "Sunny, then Clouds come, then It rains. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0879",
+   "key": "Melting ice. Put the pictures in order.",
+   "say": "Melting ice. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0880",
+   "key": "Melting ice. Put all the steps in order.",
+   "say": "Melting ice. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0881",
+   "key": "Melting ice. Put the steps in order.",
+   "say": "Melting ice. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0882",
+   "key": "Ice cube, then It melts into water, then Hot water steams",
+   "say": "Ice cube, then It melts into water, then Hot water steams",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0883",
+   "key": "Ice cube. What happens next?",
+   "say": "Ice cube. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0884",
+   "key": "Ice cube, then It melts into water. What happens next?",
+   "say": "Ice cube, then It melts into water. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0885",
+   "key": "Making a sandwich. Put the pictures in order.",
+   "say": "Making a sandwich. Put the pictures in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0886",
+   "key": "Making a sandwich. Put all the steps in order.",
+   "say": "Making a sandwich. Put all the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0887",
+   "key": "Making a sandwich. Put the steps in order.",
+   "say": "Making a sandwich. Put the steps in order.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0888",
+   "key": "Take bread, then Close the sandwich, then Eat it",
+   "say": "Take bread, then Close the sandwich, then Eat it",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0889",
+   "key": "Take bread, then Add cheese, then Close the sandwich, then Eat it",
+   "say": "Take bread, then Add cheese, then Close the sandwich, then Eat it",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0890",
+   "key": "Take bread. What happens next?",
+   "say": "Take bread. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0891",
+   "key": "Take bread, then Add cheese. What happens next?",
+   "say": "Take bread, then Add cheese. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0892",
+   "key": "Take bread, then Add cheese, then Close the sandwich. What happens next?",
+   "say": "Take bread, then Add cheese, then Close the sandwich. What happens next?",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "en-0893",
+   "key": "Find the zebra",
+   "say": "Find the zebra",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0894",
+   "key": "Find the crown",
+   "say": "Find the crown",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0895",
+   "key": "Find the gem",
+   "say": "Find the gem",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0896",
+   "key": "Find something red you can eat",
+   "say": "Find something red you can eat",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0897",
+   "key": "Find an animal that says moo",
+   "say": "Find an animal that says moo",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0898",
+   "key": "Find something that can fly",
+   "say": "Find something that can fly",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0899",
+   "key": "Find a yellow fruit",
+   "say": "Find a yellow fruit",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0900",
+   "key": "Find the treasure crown",
+   "say": "Find the treasure crown",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0901",
+   "key": "Find an animal that swims",
+   "say": "Find an animal that swims",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0902",
+   "key": "Find the animal whose name starts with Z",
+   "say": "Find the animal whose name starts with Z",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0903",
+   "key": "Riddle: I am orange, I grow in the ground, rabbits love me!",
+   "say": "Riddle: I am orange, I grow in the ground, rabbits love me!",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0904",
+   "key": "Riddle: I open doors and I am made of metal.",
+   "say": "Riddle: I open doors and I am made of metal.",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0905",
+   "key": "Find the treasure: a shiny blue gem!",
+   "say": "Find the treasure: a shiny blue gem!",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0906",
+   "key": "Find the animal that says woof",
+   "say": "Find the animal that says woof",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0907",
+   "key": "Find the number that is 1 + 1",
+   "say": "Find the number that is 1 plus 1",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0908",
+   "key": "Find the number that is 1 + 2",
+   "say": "Find the number that is 1 plus 2",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0909",
+   "key": "Find the number that is 1 + 3",
+   "say": "Find the number that is 1 plus 3",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0910",
+   "key": "Find the number that is 1 + 4",
+   "say": "Find the number that is 1 plus 4",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0911",
+   "key": "Find the number that is 2 + 1",
+   "say": "Find the number that is 2 plus 1",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0912",
+   "key": "Find the number that is 2 + 2",
+   "say": "Find the number that is 2 plus 2",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0913",
+   "key": "Find the number that is 2 + 3",
+   "say": "Find the number that is 2 plus 3",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0914",
+   "key": "Find the number that is 2 + 4",
+   "say": "Find the number that is 2 plus 4",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0915",
+   "key": "Find the number that is 3 + 1",
+   "say": "Find the number that is 3 plus 1",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0916",
+   "key": "Find the number that is 3 + 2",
+   "say": "Find the number that is 3 plus 2",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0917",
+   "key": "Find the number that is 3 + 3",
+   "say": "Find the number that is 3 plus 3",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0918",
+   "key": "Find the number that is 3 + 4",
+   "say": "Find the number that is 3 plus 4",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0919",
+   "key": "Find the number that is 4 + 1",
+   "say": "Find the number that is 4 plus 1",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0920",
+   "key": "Find the number that is 4 + 2",
+   "say": "Find the number that is 4 plus 2",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0921",
+   "key": "Find the number that is 4 + 3",
+   "say": "Find the number that is 4 plus 3",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0922",
+   "key": "Find the number that is 4 + 4",
+   "say": "Find the number that is 4 plus 4",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0923",
+   "key": "Find the number that comes after 5",
+   "say": "Find the number that comes after 5",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0924",
+   "key": "Find the number that comes after 6",
+   "say": "Find the number that comes after 6",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0925",
+   "key": "Find the number that comes after 7",
+   "say": "Find the number that comes after 7",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0926",
+   "key": "Find the number that comes after 8",
+   "say": "Find the number that comes after 8",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "en-0927",
+   "key": "Float or sink? Make a guess!",
+   "say": "Float or sink? Make a guess!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0928",
+   "key": "Help the seed grow. Give it water and sun.",
+   "say": "Help the seed grow. Give it water and sun.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0929",
+   "key": "Grow a flower. Give it only what plants need.",
+   "say": "Grow a flower. Give it only what plants need.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0930",
+   "key": "Move the sun across the sky. See what happens.",
+   "say": "Move the sun across the sky. See what happens.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0931",
+   "key": "Mix two paints to make a new colour.",
+   "say": "Mix two paints to make a new colour.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0932",
+   "key": "Look! The rubber duck floats.",
+   "say": "Look! The rubber duck floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0933",
+   "key": "Yes! The rubber duck floats.",
+   "say": "Yes! The rubber duck floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0934",
+   "key": "Look! The apple floats.",
+   "say": "Look! The apple floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0935",
+   "key": "Yes! The apple floats.",
+   "say": "Yes! The apple floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0936",
+   "key": "Look! The piece of wood floats.",
+   "say": "Look! The piece of wood floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0937",
+   "key": "Yes! The piece of wood floats.",
+   "say": "Yes! The piece of wood floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0938",
+   "key": "Look! The leaf floats.",
+   "say": "Look! The leaf floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0939",
+   "key": "Yes! The leaf floats.",
+   "say": "Yes! The leaf floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0940",
+   "key": "Look! The ball floats.",
+   "say": "Look! The ball floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0941",
+   "key": "Yes! The ball floats.",
+   "say": "Yes! The ball floats.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0942",
+   "key": "Look! The stone sinks.",
+   "say": "Look! The stone sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0943",
+   "key": "Yes! The stone sinks.",
+   "say": "Yes! The stone sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0944",
+   "key": "Look! The key sinks.",
+   "say": "Look! The key sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0945",
+   "key": "Yes! The key sinks.",
+   "say": "Yes! The key sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0946",
+   "key": "Look! The coin sinks.",
+   "say": "Look! The coin sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0947",
+   "key": "Yes! The coin sinks.",
+   "say": "Yes! The coin sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0948",
+   "key": "Look! The anchor sinks.",
+   "say": "Look! The anchor sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0949",
+   "key": "Yes! The anchor sinks.",
+   "say": "Yes! The anchor sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0950",
+   "key": "Look! The bolt sinks.",
+   "say": "Look! The bolt sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0951",
+   "key": "Yes! The bolt sinks.",
+   "say": "Yes! The bolt sinks.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0952",
+   "key": "Plants don't need candy!",
+   "say": "Plants don't need candy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0953",
+   "key": "Plants don't need television!",
+   "say": "Plants don't need television!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0954",
+   "key": "Plants don't need darkness!",
+   "say": "Plants don't need darkness!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0955",
+   "key": "Your flower is blooming! Plants need water, sunlight and soil.",
+   "say": "Your flower is blooming! Plants need water, sunlight and soil.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0956",
+   "key": "Glug glug!",
+   "say": "Glug glug!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0957",
+   "key": "Warm sunshine!",
+   "say": "Warm sunshine!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0958",
+   "key": "Good soil!",
+   "say": "Good soil!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0959",
+   "key": "It's daytime. The sun is up!",
+   "say": "It's daytime. The sun is up!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0960",
+   "key": "It's night time. Look at the moon and stars!",
+   "say": "It's night time. Look at the moon and stars!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0961",
+   "key": "Make it sunny!",
+   "say": "Make it sunny!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0962",
+   "key": "The thermometer says 30°C. Make that weather!",
+   "say": "The thermometer says 30 degrees. Make that weather!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0963",
+   "key": "Make it rainy!",
+   "say": "Make it rainy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0964",
+   "key": "The thermometer says 14°C. Make that weather!",
+   "say": "The thermometer says 14 degrees. Make that weather!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0965",
+   "key": "Make it snowy!",
+   "say": "Make it snowy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0966",
+   "key": "The thermometer says -2°C. Make that weather!",
+   "say": "The thermometer says -2 degrees. Make that weather!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0967",
+   "key": "Make it windy!",
+   "say": "Make it windy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0968",
+   "key": "The thermometer says 18°C and the trees are bending. Make that weather!",
+   "say": "The thermometer says 18 degrees and the trees are bending. Make that weather!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0969",
+   "key": "Make the weather that needs an umbrella!",
+   "say": "Make the weather that needs an umbrella!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0970",
+   "key": "Make weather for building a snowman!",
+   "say": "Make weather for building a snowman!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0971",
+   "key": "Make weather for the beach!",
+   "say": "Make weather for the beach!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0972",
+   "key": "Make weather for flying a kite!",
+   "say": "Make weather for flying a kite!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0973",
+   "key": "Sunny!",
+   "say": "Sunny!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0974",
+   "key": "Rainy!",
+   "say": "Rainy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0975",
+   "key": "Snowy!",
+   "say": "Snowy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0976",
+   "key": "Windy!",
+   "say": "Windy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0977",
+   "key": "Cloudy!",
+   "say": "Cloudy!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0978",
+   "key": "red and red make red!",
+   "say": "red and red make red!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0979",
+   "key": "red and yellow make orange!",
+   "say": "red and yellow make orange!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0980",
+   "key": "red and blue make purple!",
+   "say": "red and blue make purple!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0981",
+   "key": "red and white make pink!",
+   "say": "red and white make pink!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0982",
+   "key": "yellow and red make orange!",
+   "say": "yellow and red make orange!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0983",
+   "key": "yellow and yellow make yellow!",
+   "say": "yellow and yellow make yellow!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0984",
+   "key": "yellow and blue make green!",
+   "say": "yellow and blue make green!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0985",
+   "key": "yellow and white make light yellow!",
+   "say": "yellow and white make light yellow!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0986",
+   "key": "blue and red make purple!",
+   "say": "blue and red make purple!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0987",
+   "key": "blue and yellow make green!",
+   "say": "blue and yellow make green!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0988",
+   "key": "blue and blue make blue!",
+   "say": "blue and blue make blue!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0989",
+   "key": "blue and white make light blue!",
+   "say": "blue and white make light blue!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0990",
+   "key": "white and red make pink!",
+   "say": "white and red make pink!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0991",
+   "key": "white and yellow make light yellow!",
+   "say": "white and yellow make light yellow!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0992",
+   "key": "white and blue make light blue!",
+   "say": "white and blue make light blue!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0993",
+   "key": "white and white make white!",
+   "say": "white and white make white!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0994",
+   "key": "Now make orange",
+   "say": "Now make orange",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0995",
+   "key": "Now make green",
+   "say": "Now make green",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0996",
+   "key": "Now make purple",
+   "say": "Now make purple",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0997",
+   "key": "Now make pink",
+   "say": "Now make pink",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0998",
+   "key": "Which sense do you use for a ringing bell?",
+   "say": "Which sense do you use for a ringing bell?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-0999",
+   "key": "Which sense do you use for a rainbow?",
+   "say": "Which sense do you use for a rainbow?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1000",
+   "key": "Which sense do you use for a flower?",
+   "say": "Which sense do you use for a flower?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1001",
+   "key": "Which sense do you use for a sour lemon?",
+   "say": "Which sense do you use for a sour lemon?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1002",
+   "key": "Which sense do you use for a soft teddy?",
+   "say": "Which sense do you use for a soft teddy?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1003",
+   "key": "Which sense do you use for a loud drum?",
+   "say": "Which sense do you use for a loud drum?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1004",
+   "key": "Which sense do you use for sweet ice cream?",
+   "say": "Which sense do you use for sweet ice cream?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1005",
+   "key": "Which sense do you use for a prickly cactus?",
+   "say": "Which sense do you use for a prickly cactus?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1006",
+   "key": "Which sense do you use for fireworks in the sky?",
+   "say": "Which sense do you use for fireworks in the sky?",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "en-1007",
+   "key": "This part is number 1",
+   "say": "This part is number 1",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "en-1008",
+   "key": "This part is number 2",
+   "say": "This part is number 2",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "en-1009",
+   "key": "This part is number 3",
+   "say": "This part is number 3",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "en-1010",
+   "key": "This part is number 4",
+   "say": "This part is number 4",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "en-1011",
+   "key": "This part is number 5",
+   "say": "This part is number 5",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "en-1012",
+   "key": "Play the xylophone. Tap the coloured bars!",
+   "say": "Play the xylophone. Tap the coloured bars!",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "en-1013",
+   "key": "Watch the lights, then copy me!",
+   "say": "Watch the lights, then copy me!",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "en-1014",
+   "key": "Play the song. Tap the shining bar each time.",
+   "say": "Play the song. Tap the shining bar each time.",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "en-1015",
+   "key": "Play the whole first part of the song.",
+   "say": "Play the whole first part of the song.",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "en-1016",
+   "key": "You played Twinkle Twinkle Little Star!",
+   "say": "You played Twinkle Twinkle Little Star!",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "en-1017",
+   "key": "It is sunny. What should you wear?",
+   "say": "It is sunny. What should you wear?",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1018",
+   "key": "It is sunny. Put on the right clothes, then press ready.",
+   "say": "It is sunny. Put on the right clothes, then press ready.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1019",
+   "key": "Look at the weather and the thermometer: 32 degrees. Wear everything you need, and nothing you don't.",
+   "say": "Look at the weather and the thermometer: 32 degrees. Wear everything you need, and nothing you don't.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1020",
+   "key": "Perfect! You are ready for hot and sunny weather.",
+   "say": "Perfect! You are ready for hot and sunny weather.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1021",
+   "key": "It is rainy. What should you wear?",
+   "say": "It is rainy. What should you wear?",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1022",
+   "key": "It is rainy. Put on the right clothes, then press ready.",
+   "say": "It is rainy. Put on the right clothes, then press ready.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1023",
+   "key": "Look at the weather and the thermometer: 15 degrees. Wear everything you need, and nothing you don't.",
+   "say": "Look at the weather and the thermometer: 15 degrees. Wear everything you need, and nothing you don't.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1024",
+   "key": "Perfect! You are ready for rainy weather.",
+   "say": "Perfect! You are ready for rainy weather.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1025",
+   "key": "It is snowy. What should you wear?",
+   "say": "It is snowy. What should you wear?",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1026",
+   "key": "It is snowy. Put on the right clothes, then press ready.",
+   "say": "It is snowy. Put on the right clothes, then press ready.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1027",
+   "key": "Look at the weather and the thermometer: -3 degrees. Wear everything you need, and nothing you don't.",
+   "say": "Look at the weather and the thermometer: -3 degrees. Wear everything you need, and nothing you don't.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1028",
+   "key": "Perfect! You are ready for snowy and freezing weather.",
+   "say": "Perfect! You are ready for snowy and freezing weather.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1029",
+   "key": "It is windy. What should you wear?",
+   "say": "It is windy. What should you wear?",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1030",
+   "key": "It is windy. Put on the right clothes, then press ready.",
+   "say": "It is windy. Put on the right clothes, then press ready.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1031",
+   "key": "Look at the weather and the thermometer: 12 degrees. Wear everything you need, and nothing you don't.",
+   "say": "Look at the weather and the thermometer: 12 degrees. Wear everything you need, and nothing you don't.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1032",
+   "key": "Perfect! You are ready for cool and windy weather.",
+   "say": "Perfect! You are ready for cool and windy weather.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1033",
+   "key": "Hmm, you don't need t-shirt today.",
+   "say": "Hmm, you don't need t-shirt today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1034",
+   "key": "Hmm, you don't need shorts today.",
+   "say": "Hmm, you don't need shorts today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1035",
+   "key": "Hmm, you don't need sunglasses today.",
+   "say": "Hmm, you don't need sunglasses today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1036",
+   "key": "Hmm, you don't need sun hat today.",
+   "say": "Hmm, you don't need sun hat today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1037",
+   "key": "Hmm, you don't need sandals today.",
+   "say": "Hmm, you don't need sandals today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1038",
+   "key": "Hmm, you don't need umbrella today.",
+   "say": "Hmm, you don't need umbrella today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1039",
+   "key": "Hmm, you don't need boots today.",
+   "say": "Hmm, you don't need boots today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1040",
+   "key": "Hmm, you don't need warm coat today.",
+   "say": "Hmm, you don't need warm coat today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1041",
+   "key": "Hmm, you don't need scarf today.",
+   "say": "Hmm, you don't need scarf today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1042",
+   "key": "Hmm, you don't need gloves today.",
+   "say": "Hmm, you don't need gloves today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1043",
+   "key": "Hmm, you don't need swimsuit today.",
+   "say": "Hmm, you don't need swimsuit today.",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1044",
+   "key": "Something is still missing!",
+   "say": "Something is still missing!",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "en-1045",
+   "key": "Here is your shopping list. Put everything in the basket.",
+   "say": "Here is your shopping list. Put everything in the basket.",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1046",
+   "key": "Thank you for shopping!",
+   "say": "Thank you for shopping!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1047",
+   "key": "Check your list again!",
+   "say": "Check your list again!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1048",
+   "key": "How many are in the basket?",
+   "say": "How many are in the basket?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1049",
+   "key": "Pay for your shopping. Give exactly the right coins.",
+   "say": "Pay for your shopping. Give exactly the right coins.",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1050",
+   "key": "Exactly right!",
+   "say": "Exactly right!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1051",
+   "key": "Not enough coins yet!",
+   "say": "Not enough coins yet!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1052",
+   "key": "That is too many coins!",
+   "say": "That is too many coins!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1053",
+   "key": "Which one costs more?",
+   "say": "Which one costs more?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1054",
+   "key": "apple. Is it a fruit or a vegetable?",
+   "say": "apple. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1055",
+   "key": "banana. Is it a fruit or a vegetable?",
+   "say": "banana. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1056",
+   "key": "orange. Is it a fruit or a vegetable?",
+   "say": "orange. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1057",
+   "key": "grapes. Is it a fruit or a vegetable?",
+   "say": "grapes. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1058",
+   "key": "strawberry. Is it a fruit or a vegetable?",
+   "say": "strawberry. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1059",
+   "key": "watermelon. Is it a fruit or a vegetable?",
+   "say": "watermelon. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1060",
+   "key": "pear. Is it a fruit or a vegetable?",
+   "say": "pear. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1061",
+   "key": "lemon. Is it a fruit or a vegetable?",
+   "say": "lemon. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1062",
+   "key": "carrot. Is it a fruit or a vegetable?",
+   "say": "carrot. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1063",
+   "key": "tomato. Is it a fruit or a vegetable?",
+   "say": "tomato. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1064",
+   "key": "cucumber. Is it a fruit or a vegetable?",
+   "say": "cucumber. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1065",
+   "key": "corn. Is it a fruit or a vegetable?",
+   "say": "corn. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1066",
+   "key": "potato. Is it a fruit or a vegetable?",
+   "say": "potato. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1067",
+   "key": "broccoli. Is it a fruit or a vegetable?",
+   "say": "broccoli. Is it a fruit or a vegetable?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1068",
+   "key": "Which coin is worth 1?",
+   "say": "Which coin is worth 1?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1069",
+   "key": "Which coin is worth 2?",
+   "say": "Which coin is worth 2?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1070",
+   "key": "Which coin is worth 5?",
+   "say": "Which coin is worth 5?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1071",
+   "key": "Which coin is worth 10?",
+   "say": "Which coin is worth 10?",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "en-1072",
+   "key": "Find the happy face",
+   "say": "Find the happy face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1073",
+   "key": "Find the sad face",
+   "say": "Find the sad face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1074",
+   "key": "Find the angry face",
+   "say": "Find the angry face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1075",
+   "key": "Find the scared face",
+   "say": "Find the scared face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1076",
+   "key": "Find the surprised face",
+   "say": "Find the surprised face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1077",
+   "key": "Find the tired face",
+   "say": "Find the tired face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1078",
+   "key": "Find the excited face",
+   "say": "Find the excited face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1079",
+   "key": "Find the worried face",
+   "say": "Find the worried face",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1080",
+   "key": "Find the face that feels the same",
+   "say": "Find the face that feels the same",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1081",
+   "key": "You got a birthday present! How do you feel?",
+   "say": "You got a birthday present! How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1082",
+   "key": "You got a birthday present! How would you feel?",
+   "say": "You got a birthday present! How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1083",
+   "key": "Your ice cream fell on the floor. How do you feel?",
+   "say": "Your ice cream fell on the floor. How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1084",
+   "key": "Your ice cream fell on the floor. How would you feel?",
+   "say": "Your ice cream fell on the floor. How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1085",
+   "key": "There is loud thunder at night. How do you feel?",
+   "say": "There is loud thunder at night. How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1086",
+   "key": "There is loud thunder at night. How would you feel?",
+   "say": "There is loud thunder at night. How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1087",
+   "key": "Someone knocked down your tower on purpose. How do you feel?",
+   "say": "Someone knocked down your tower on purpose. How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1088",
+   "key": "Someone knocked down your tower on purpose. How would you feel?",
+   "say": "Someone knocked down your tower on purpose. How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1089",
+   "key": "You played all day and it is bedtime. How do you feel?",
+   "say": "You played all day and it is bedtime. How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1090",
+   "key": "You played all day and it is bedtime. How would you feel?",
+   "say": "You played all day and it is bedtime. How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1091",
+   "key": "Tomorrow you are going to the fun park! How do you feel?",
+   "say": "Tomorrow you are going to the fun park! How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1092",
+   "key": "Tomorrow you are going to the fun park! How would you feel?",
+   "say": "Tomorrow you are going to the fun park! How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1093",
+   "key": "Your friends jump out and shout “Surprise!” How do you feel?",
+   "say": "Your friends jump out and shout “Surprise!” How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1094",
+   "key": "Your friends jump out and shout “Surprise!” How would you feel?",
+   "say": "Your friends jump out and shout “Surprise!” How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1095",
+   "key": "Your puppy is lost. How do you feel?",
+   "say": "Your puppy is lost. How do you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1096",
+   "key": "Your puppy is lost. How would you feel?",
+   "say": "Your puppy is lost. How would you feel?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1097",
+   "key": "Your friend fell down and is crying. What should you do?",
+   "say": "Your friend fell down and is crying. What should you do?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1098",
+   "key": "You feel very angry. What can help you?",
+   "say": "You feel very angry. What can help you?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1099",
+   "key": "A friend shares a toy with you. What do you say?",
+   "say": "A friend shares a toy with you. What do you say?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1100",
+   "key": "A new child sits alone at lunch. What can you do?",
+   "say": "A new child sits alone at lunch. What can you do?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1101",
+   "key": "You broke your sister’s crayon by mistake. What do you do?",
+   "say": "You broke your sister’s crayon by mistake. What do you do?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1102",
+   "key": "You feel scared of the dark. What can help?",
+   "say": "You feel scared of the dark. What can help?",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "en-1103",
+   "key": "Read the words. How does this face feel?",
+   "say": "Read the words. How does this face feel?",
+   "section": "16 · Emotions Detective"
+  }
+ ],
+ "ar": [
+  {
+   "id": "ar-001",
+   "key": "استمع واضغط على الحرف، ثم تتبّع الحرف بإصبعك!",
+   "say": "استمع واضغط على الحرف، ثم تتبّع الحرف بإصبعك!",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "ar-002",
+   "key": "طابق الحروف الكبيرة والصغيرة، واعرف أصوات الحروف، وتتبّع!",
+   "say": "طابق الحروف الكبيرة والصغيرة، واعرف أصوات الحروف، وتتبّع!",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "ar-003",
+   "key": "اعرف الصوت الأول والحرف الناقص والحروف المتشابهة، ثم تتبّع كلمة.",
+   "say": "اعرف الصوت الأول والحرف الناقص والحروف المتشابهة، ثم تتبّع كلمة.",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
+   "id": "ar-004",
+   "key": "ضع الحروف في المربعات لتبني الكلمة.",
+   "say": "ضع الحروف في المربعات لتبني الكلمة.",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "ar-005",
+   "key": "ابنِ كلمات من ثلاثة حروف، وجد الحرف الناقص، واقرأ!",
+   "say": "ابنِ كلمات من ثلاثة حروف، وجد الحرف الناقص، واقرأ!",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "ar-006",
+   "key": "ابنِ كلمات أطول، واقرأ وحدك، واختر الكتابة الصحيحة.",
+   "say": "ابنِ كلمات أطول، واقرأ وحدك، واختر الكتابة الصحيحة.",
+   "section": "2 · Word Builder"
+  },
+  {
+   "id": "ar-007",
+   "key": "استمع إلى الكلمة واضغط على الصورة الصحيحة.",
+   "say": "استمع إلى الكلمة واضغط على الصورة الصحيحة.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "ar-008",
+   "key": "استمع جيداً: حيوانات وطعام وأشياء وألوان.",
+   "say": "استمع جيداً: حيوانات وطعام وأشياء وألوان.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "ar-009",
+   "key": "استمع إلى السؤال وجد الجواب.",
+   "say": "استمع إلى السؤال وجد الجواب.",
+   "section": "3 · Listen and Choose"
+  },
+  {
+   "id": "ar-010",
+   "key": "عُدّ الصور وأطعم الحيوانات الجائعة!",
+   "say": "عُدّ الصور وأطعم الحيوانات الجائعة!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "ar-011",
+   "key": "عُدّ حتى عشرة، وأطعم الحيوانات، وجد الأرقام الناقصة.",
+   "say": "عُدّ حتى عشرة، وأطعم الحيوانات، وجد الأرقام الناقصة.",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "ar-012",
+   "key": "عُدّ حتى عشرين، وعُدّ بالقفز، وعُدّ إلى الوراء!",
+   "say": "عُدّ حتى عشرين، وعُدّ بالقفز، وعُدّ إلى الوراء!",
+   "section": "4 · Counting Mission"
+  },
+  {
+   "id": "ar-013",
+   "key": "جد الأرقام، واعرف أيّ مجموعة أكثر.",
+   "say": "جد الأرقام، واعرف أيّ مجموعة أكثر.",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "ar-014",
+   "key": "جد الأرقام، وما الرقم التالي، والأكبر والأصغر.",
+   "say": "جد الأرقام، وما الرقم التالي، والأكبر والأصغر.",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "ar-015",
+   "key": "اجمع واطرح وقارن الأرقام.",
+   "say": "اجمع واطرح وقارن الأرقام.",
+   "section": "5 · Number Adventure"
+  },
+  {
+   "id": "ar-016",
+   "key": "افرز الأشكال حسب اللون، وجد الأشكال.",
+   "say": "افرز الأشكال حسب اللون، وجد الأشكال.",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "ar-017",
+   "key": "افرز حسب الشكل واللون، وتعلّم أشكالاً جديدة.",
+   "say": "افرز حسب الشكل واللون، وتعلّم أشكالاً جديدة.",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "ar-018",
+   "key": "يجب أن يتطابق الشكل واللون! ثم عُدّ الأضلاع وأكمل النمط.",
+   "say": "يجب أن يتطابق الشكل واللون! ثم عُدّ الأضلاع وأكمل النمط.",
+   "section": "6 · Shape and Color Sorter"
+  },
+  {
+   "id": "ar-019",
+   "key": "اقلب بطاقتين، وجد الصور المتشابهة!",
+   "say": "اقلب بطاقتين، وجد الصور المتشابهة!",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "ar-020",
+   "key": "جد كل الأزواج المتطابقة. تذكّر مكان كل بطاقة!",
+   "say": "جد كل الأزواج المتطابقة. تذكّر مكان كل بطاقة!",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "ar-021",
+   "key": "طابق الحرف الكبير بالصغير، والرقم بالنقاط، والكلمة بالصورة.",
+   "say": "طابق الحرف الكبير بالصغير، والرقم بالنقاط، والكلمة بالصورة.",
+   "section": "7 · Memory Challenge"
+  },
+  {
+   "id": "ar-022",
+   "key": "ضع قطع الأحجية في أماكنها الصحيحة.",
+   "say": "ضع قطع الأحجية في أماكنها الصحيحة.",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "ar-023",
+   "key": "تسع قطع! انظر إلى الصورة وأعد تركيبها.",
+   "say": "تسع قطع! انظر إلى الصورة وأعد تركيبها.",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "ar-024",
+   "key": "ست عشرة قطعة! اضغط \"انظر\" لترى الصورة.",
+   "say": "ست عشرة قطعة! اضغط \"انظر\" لترى الصورة.",
+   "section": "8 · Puzzle World"
+  },
+  {
+   "id": "ar-025",
+   "key": "ماذا يحدث أولاً؟ رتّب الصور الثلاث.",
+   "say": "ماذا يحدث أولاً؟ رتّب الصور الثلاث.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "ar-026",
+   "key": "رتّب الصور الأربع بالترتيب الصحيح.",
+   "say": "رتّب الصور الأربع بالترتيب الصحيح.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "ar-027",
+   "key": "رتّب قصصاً أطول، ثم توقّع ماذا يحدث بعد ذلك.",
+   "say": "رتّب قصصاً أطول، ثم توقّع ماذا يحدث بعد ذلك.",
+   "section": "9 · What Happens Next?"
+  },
+  {
+   "id": "ar-028",
+   "key": "انظر إلى الصورة وجدها في المشهد!",
+   "say": "انظر إلى الصورة وجدها في المشهد!",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "ar-029",
+   "key": "اقرأ الدليل وجد الشيء الصحيح. ابحث تحت الشجيرات أيضاً!",
+   "say": "اقرأ الدليل وجد الشيء الصحيح. ابحث تحت الشجيرات أيضاً!",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "ar-030",
+   "key": "حلّ اللغز أو المسألة، ثم جد الكنز!",
+   "say": "حلّ اللغز أو المسألة، ثم جد الكنز!",
+   "section": "10 · Treasure Hunt"
+  },
+  {
+   "id": "ar-031",
+   "key": "قم بتجارب حقيقية: يطفو أم يغرق، ازرع نبتة، الليل والنهار، الطقس، الألوان والحواس!",
+   "say": "قم بتجارب حقيقية: يطفو أم يغرق، ازرع نبتة، الليل والنهار، الطقس، الألوان والحواس!",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "ar-032",
+   "key": "جرّب وافرز: ما تحتاجه النباتات، الليل أو النهار، مزج الألوان وحواسك الخمس.",
+   "say": "جرّب وافرز: ما تحتاجه النباتات، الليل أو النهار، مزج الألوان وحواسك الخمس.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "ar-033",
+   "key": "توقّع وجرّب واشرح السبب! اقرأ ميزان الحرارة وامزج ألواناً جديدة.",
+   "say": "توقّع وجرّب واشرح السبب! اقرأ ميزان الحرارة وامزج ألواناً جديدة.",
+   "section": "11 · Little Scientists"
+  },
+  {
+   "id": "ar-034",
+   "key": "لوّن الصورة وارسم ما تحب!",
+   "say": "لوّن الصورة وارسم ما تحب!",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "ar-035",
+   "key": "لوّن الصورة كلها، وامزج ألواناً جديدة، وارسم.",
+   "say": "لوّن الصورة كلها، وامزج ألواناً جديدة، وارسم.",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "ar-036",
+   "key": "لوّن حسب الأرقام، وامزج الألوان، وارسم صورتك الخاصة.",
+   "say": "لوّن حسب الأرقام، وامزج الألوان، وارسم صورتك الخاصة.",
+   "section": "12 · Little Artists Studio"
+  },
+  {
+   "id": "ar-037",
+   "key": "اعزف على الإكسيلفون، وقلّد الأضواء، واستمع: عالٍ أم منخفض؟",
+   "say": "اعزف على الإكسيلفون، وقلّد الأضواء، واستمع: عالٍ أم منخفض؟",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "ar-038",
+   "key": "اعزف أغنية، وقلّد أنماطاً أطول، واستمع: حاد أم غليظ؟",
+   "say": "اعزف أغنية، وقلّد أنماطاً أطول، واستمع: حاد أم غليظ؟",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "ar-039",
+   "key": "اعزف أغنية أطول، وقلّد أنماطاً طويلة، وعُدّ الدقات!",
+   "say": "اعزف أغنية أطول، وقلّد أنماطاً طويلة، وعُدّ الدقات!",
+   "section": "13 · Music Playground"
+  },
+  {
+   "id": "ar-040",
+   "key": "انظر إلى الطقس. ماذا يجب أن تلبس؟",
+   "say": "انظر إلى الطقس. ماذا يجب أن تلبس؟",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "ar-041",
+   "key": "ألبس الطفل حسب الطقس، ثم اضغط جاهز!",
+   "say": "ألبس الطفل حسب الطقس، ثم اضغط جاهز!",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "ar-042",
+   "key": "اقرأ ميزان الحرارة. البس كل ما تحتاجه فقط!",
+   "say": "اقرأ ميزان الحرارة. البس كل ما تحتاجه فقط!",
+   "section": "14 · Dress for the Weather"
+  },
+  {
+   "id": "ar-043",
+   "key": "ضع الطعام الموجود في قائمتك في السلة!",
+   "say": "ضع الطعام الموجود في قائمتك في السلة!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "ar-044",
+   "key": "تسوّق شيئين، وعُدّ، وافرز الفواكه والخضار.",
+   "say": "تسوّق شيئين، وعُدّ، وافرز الفواكه والخضار.",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "ar-045",
+   "key": "تسوّق بالأسعار وادفع بالقطع النقدية الصحيحة!",
+   "say": "تسوّق بالأسعار وادفع بالقطع النقدية الصحيحة!",
+   "section": "15 · Little Supermarket"
+  },
+  {
+   "id": "ar-046",
+   "key": "جد وجوه المشاعر: سعيد وحزين وغاضب وخائف.",
+   "say": "جد وجوه المشاعر: سعيد وحزين وغاضب وخائف.",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "ar-047",
+   "key": "بماذا تشعر؟ طابق الشعور بما حدث.",
+   "say": "بماذا تشعر؟ طابق الشعور بما حدث.",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "ar-048",
+   "key": "المشاعر والتصرفات اللطيفة: ما أفضل شيء نفعله؟",
+   "say": "المشاعر والتصرفات اللطيفة: ما أفضل شيء نفعله؟",
+   "section": "16 · Emotions Detective"
+  },
+  {
+   "id": "ar-049",
+   "key": "أحسنت! ربحت نجمة واحدة",
+   "say": "أحسنت! ربحت نجمة واحدة",
+   "section": "عام"
+  },
+  {
+   "id": "ar-050",
+   "key": "أحسنت! ربحت نجمتين",
+   "say": "أحسنت! ربحت نجمتين",
+   "section": "عام"
+  },
+  {
+   "id": "ar-051",
+   "key": "أحسنت! ربحت ثلاث نجوم",
+   "say": "أحسنت! ربحت ثلاث نجوم",
+   "section": "عام"
+  },
+  {
+   "id": "ar-052",
+   "key": "هيا نلعب!",
+   "say": "هيا نلعب!",
+   "section": "عام"
+  }
+ ]
+}

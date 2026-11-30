@@ -120,7 +120,7 @@ export function MemoryChallenge({ level, api }: GameProps) {
 
 // ---------------- 8 · Puzzle World ----------------
 type Scene = 'farm' | 'sea' | 'road' | 'garden' | 'space' | 'park';
-const SCENES: Record<Scene, { name: string; draw: (g: CanvasRenderingContext2D, S: number) => void }> = {
+export const SCENES: Record<Scene, { name: string; draw: (g: CanvasRenderingContext2D, S: number) => void }> = {
   farm: { name: 'the farm', draw: (g, S) => { sky(g, S, '#7dd3fc', '#e0f2fe'); ground(g, S, '#4ade80', 0.62); emoji(g, '☀️', S * 0.82, S * 0.17, S * 0.16); emoji(g, '🏡', S * 0.3, S * 0.5, S * 0.3); emoji(g, '🐮', S * 0.7, S * 0.76, S * 0.22); emoji(g, '🐔', S * 0.24, S * 0.84, S * 0.14); emoji(g, '🌳', S * 0.86, S * 0.52, S * 0.22); } },
   sea: { name: 'the sea', draw: (g, S) => { sky(g, S, '#38bdf8', '#1e3a8a'); emoji(g, '🐠', S * 0.3, S * 0.3, S * 0.2); emoji(g, '🐙', S * 0.7, S * 0.62, S * 0.24); emoji(g, '🐬', S * 0.72, S * 0.22, S * 0.22); emoji(g, '🐚', S * 0.22, S * 0.86, S * 0.14); emoji(g, '🌿', S * 0.45, S * 0.84, S * 0.18); } },
   road: { name: 'the busy road', draw: (g, S) => { sky(g, S, '#bae6fd', '#f0f9ff'); g.fillStyle = '#475569'; g.fillRect(0, S * 0.6, S, S * 0.4); g.fillStyle = '#facc15'; for (let x = 0; x < S; x += S / 6) g.fillRect(x, S * 0.79, S / 12, S * 0.02); emoji(g, '🚌', S * 0.3, S * 0.68, S * 0.26); emoji(g, '🚗', S * 0.74, S * 0.9, S * 0.2); emoji(g, '✈️', S * 0.7, S * 0.2, S * 0.18); emoji(g, '🏢', S * 0.2, S * 0.36, S * 0.22); } },
@@ -213,7 +213,7 @@ export function PuzzleWorld({ level, api }: GameProps) {
 
 // ---------------- 9 · What Happens Next? ----------------
 type Step = { e: string; t: string };
-const STORIES: Array<{ name: string; steps: Step[] }> = [
+export const STORIES: Array<{ name: string; steps: Step[] }> = [
   { name: 'Growing a flower', steps: [{ e: '🌰', t: 'Plant a seed' }, { e: '🌱', t: 'A sprout grows' }, { e: '🪴', t: 'The plant gets big' }, { e: '🌷', t: 'A flower opens' }, { e: '💐', t: 'Pick the flowers' }] },
   { name: 'From egg to hen', steps: [{ e: '🥚', t: 'An egg' }, { e: '🐣', t: 'It hatches' }, { e: '🐥', t: 'A little chick' }, { e: '🐔', t: 'A big hen' }] },
   { name: 'My morning', steps: [{ e: '🛏️', t: 'Wake up' }, { e: '🪥', t: 'Brush my teeth' }, { e: '🥣', t: 'Eat breakfast' }, { e: '🎒', t: 'Go to school' }] },
@@ -313,18 +313,18 @@ export function WhatHappensNext({ level, api }: GameProps) {
 
 // ---------------- 10 · Treasure Hunt ----------------
 interface Spot { id: number; e: string; x: number; y: number; hidden: boolean; tags: string[] }
-const HUNT_ITEMS: Array<{ e: string; tags: string[] }> = [
-  { e: '🍎', tags: ['red', 'food', 'fruit', 'apple', 'a'] }, { e: '🍌', tags: ['yellow', 'food', 'fruit', 'banana', 'b'] },
-  { e: '🐶', tags: ['animal', 'dog', 'd', 'woof'] }, { e: '🐱', tags: ['animal', 'cat', 'c', 'meow'] }, { e: '🐮', tags: ['animal', 'cow', 'moo'] },
-  { e: '🐸', tags: ['animal', 'green', 'frog', 'f'] }, { e: '⚽', tags: ['toy', 'ball', 'round'] }, { e: '🚗', tags: ['red', 'car', 'vehicle'] },
-  { e: '🎈', tags: ['red', 'toy', 'balloon', 'fly'] }, { e: '🔑', tags: ['key', 'metal', 'k'] }, { e: '⭐', tags: ['yellow', 'star', 's'] },
-  { e: '🌸', tags: ['pink', 'flower'] }, { e: '🦓', tags: ['animal', 'zebra', 'z'] }, { e: '🐝', tags: ['animal', 'yellow', 'bee', 'fly'] },
-  { e: '🥕', tags: ['orange', 'food', 'vegetable', 'carrot'] }, { e: '👑', tags: ['crown', 'yellow', 'treasure'] }, { e: '💎', tags: ['blue', 'treasure', 'gem'] },
-  { e: '📚', tags: ['book', 'read'] }, { e: '✈️', tags: ['vehicle', 'fly', 'plane'] }, { e: '🐟', tags: ['animal', 'fish', 'swim'] },
+export const HUNT_ITEMS: Array<{ e: string; n: string; tags: string[] }> = [
+  { e: '🍎', n: 'apple', tags: ['red', 'food', 'fruit', 'apple', 'a'] }, { e: '🍌', n: 'banana', tags: ['yellow', 'food', 'fruit', 'banana', 'b'] },
+  { e: '🐶', n: 'dog', tags: ['animal', 'dog', 'd', 'woof'] }, { e: '🐱', n: 'cat', tags: ['animal', 'cat', 'c', 'meow'] }, { e: '🐮', n: 'cow', tags: ['animal', 'cow', 'moo'] },
+  { e: '🐸', n: 'frog', tags: ['animal', 'green', 'frog', 'f'] }, { e: '⚽', n: 'ball', tags: ['toy', 'ball', 'round'] }, { e: '🚗', n: 'car', tags: ['red', 'car', 'vehicle'] },
+  { e: '🎈', n: 'balloon', tags: ['red', 'toy', 'balloon', 'fly'] }, { e: '🔑', n: 'key', tags: ['key', 'metal', 'k'] }, { e: '⭐', n: 'star', tags: ['yellow', 'star', 's'] },
+  { e: '🌸', n: 'flower', tags: ['pink', 'flower'] }, { e: '🦓', n: 'zebra', tags: ['animal', 'zebra', 'z'] }, { e: '🐝', n: 'bee', tags: ['animal', 'yellow', 'bee', 'fly'] },
+  { e: '🥕', n: 'carrot', tags: ['orange', 'food', 'vegetable', 'carrot'] }, { e: '👑', n: 'crown', tags: ['crown', 'yellow', 'treasure'] }, { e: '💎', n: 'gem', tags: ['blue', 'treasure', 'gem'] },
+  { e: '📚', n: 'book', tags: ['book', 'read'] }, { e: '✈️', n: 'plane', tags: ['vehicle', 'fly', 'plane'] }, { e: '🐟', n: 'fish', tags: ['animal', 'fish', 'swim'] },
 ];
 const NUMBERS_E = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
 
-function Hunt({ count, coverShare, target, clue, done, api }: { count: number; coverShare: number; target: (s: Spot) => boolean; clue: { e: string; text: string; items: Array<{ e: string; tags: string[] }> }; done: (ok: boolean) => void; api: GameApi }) {
+function Hunt({ count, coverShare, target, clue, done, api }: { count: number; coverShare: number; target: (s: Spot) => boolean; clue: { e: string; text: string; items: Array<{ e: string; n?: string; tags: string[] }> }; done: (ok: boolean) => void; api: GameApi }) {
   const [spots] = useState<Spot[]>(() => {
     const cells = shuffle(Array.from({ length: 24 }, (_, k) => k)).slice(0, count);
     const items = shuffle(clue.items).slice(0, count);
@@ -381,7 +381,7 @@ export function TreasureHunt({ level, api }: GameProps) {
       for (let k = 0; k < 4; k++) {
         const items = sample(HUNT_ITEMS, 8);
         const t = pick(items);
-        R.push({ speak: `Find the ${t.tags.find((x) => x.length > 2) ?? 'picture'}`, custom: (done, a) => <Hunt count={8} coverShare={0} target={(s) => s.e === t.e} clue={{ e: t.e, text: 'Find this!', items }} done={done} api={a} /> });
+        R.push({ speak: `Find the ${t.n}`, custom: (done, a) => <Hunt count={8} coverShare={0} target={(s) => s.e === t.e} clue={{ e: t.e, text: 'Find this!', items }} done={done} api={a} /> });
       }
     } else if (level === 2) {
       const clues: Array<{ text: string; ok: (tags: string[]) => boolean; e: string }> = [
@@ -399,7 +399,7 @@ export function TreasureHunt({ level, api }: GameProps) {
         R.push({ speak: c.text, custom: (done, a) => <Hunt count={14} coverShare={0.3} target={(s) => c.ok(s.tags)} clue={{ e: c.e, text: c.text, items }} done={done} api={a} /> });
       });
     } else {
-      const challenges: Array<() => { text: string; e: string; ok: (s: Spot) => boolean; items: Array<{ e: string; tags: string[] }> }> = [
+      const challenges: Array<() => { text: string; e: string; ok: (s: Spot) => boolean; items: Array<{ e: string; n?: string; tags: string[] }> }> = [
         () => { const a = 1 + rand(4), b = 1 + rand(4); const ans = String(a + b); return { text: `Find the number that is ${a} + ${b}`, e: '🔢', ok: (s) => s.tags.includes(`n${ans}`), items: [{ e: NUMBERS_E[a + b], tags: [`n${ans}`] }, ...sample(NUMBERS_E.map((e, k) => ({ e, tags: [`n${k}`] })).filter((x) => !x.tags.includes(`n${ans}`)), 5), ...sample(HUNT_ITEMS, 12)] }; },
         () => ({ text: 'Find the animal whose name starts with Z', e: '🔤', ok: (s) => s.tags.includes('z'), items: [HUNT_ITEMS.find((i) => i.tags.includes('z'))!, ...sample(HUNT_ITEMS.filter((i) => !i.tags.includes('z')), 17)] }),
         () => ({ text: 'Riddle: I am orange, I grow in the ground, rabbits love me!', e: '🤔', ok: (s) => s.tags.includes('carrot'), items: [HUNT_ITEMS.find((i) => i.tags.includes('carrot'))!, ...sample(HUNT_ITEMS.filter((i) => !i.tags.includes('carrot')), 17)] }),

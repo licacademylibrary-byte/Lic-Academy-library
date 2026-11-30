@@ -8,7 +8,7 @@ import { WeatherScene } from './science';
 
 // ---------------- 14 · Dress for the Weather ----------------
 type W = 'sunny' | 'rainy' | 'snowy' | 'windy';
-const CLOTHES = [
+export const CLOTHES = [
   { id: 'tshirt', e: '👕', t: 'T-shirt', ok: ['sunny'] }, { id: 'shorts', e: '🩳', t: 'Shorts', ok: ['sunny'] },
   { id: 'glasses', e: '🕶️', t: 'Sunglasses', ok: ['sunny'] }, { id: 'sunhat', e: '👒', t: 'Sun hat', ok: ['sunny'] },
   { id: 'sandals', e: '🩴', t: 'Sandals', ok: ['sunny'] }, { id: 'umbrella', e: '☂️', t: 'Umbrella', ok: ['rainy'] },
@@ -16,9 +16,9 @@ const CLOTHES = [
   { id: 'scarf', e: '🧣', t: 'Scarf', ok: ['snowy', 'windy'] }, { id: 'gloves', e: '🧤', t: 'Gloves', ok: ['snowy'] },
   { id: 'swim', e: '🩱', t: 'Swimsuit', ok: ['sunny'] },
 ];
-const NEEDED: Record<W, string[]> = { sunny: ['sunhat', 'glasses', 'tshirt'], rainy: ['umbrella', 'boots', 'coat'], snowy: ['coat', 'gloves', 'scarf', 'boots'], windy: ['coat', 'scarf'] };
-const TEMP: Record<W, number> = { sunny: 32, rainy: 15, snowy: -3, windy: 12 };
-const WNAME: Record<W, string> = { sunny: 'hot and sunny', rainy: 'rainy', snowy: 'snowy and freezing', windy: 'cool and windy' };
+export const NEEDED: Record<W, string[]> = { sunny: ['sunhat', 'glasses', 'tshirt'], rainy: ['umbrella', 'boots', 'coat'], snowy: ['coat', 'gloves', 'scarf', 'boots'], windy: ['coat', 'scarf'] };
+export const TEMP: Record<W, number> = { sunny: 32, rainy: 15, snowy: -3, windy: 12 };
+export const WNAME: Record<W, string> = { sunny: 'hot and sunny', rainy: 'rainy', snowy: 'snowy and freezing', windy: 'cool and windy' };
 
 function DressUp({ w, need, wardrobe, thermo, done, api }: { w: W; need: string[]; wardrobe: typeof CLOTHES; thermo: boolean; done: (ok: boolean) => void; api: GameApi }) {
   const [on, setOn] = useState<string[]>([]);
@@ -98,8 +98,8 @@ export function DressForWeather({ level, api }: GameProps) {
 
 // ---------------- 15 · Little Supermarket ----------------
 interface Product { e: string; en: string; kind: 'fruit' | 'veg'; price: number }
-const SHOP: Product[] = [...FRUITS.slice(0, 8), ...VEGGIES.slice(0, 6)].map((p, k) => ({ e: p.e, en: p.en, kind: p.cat === 'fruit' ? 'fruit' : 'veg', price: 1 + ((k * 3) % 5) }));
-const COINS = [1, 2, 5, 10];
+export const SHOP: Product[] = [...FRUITS.slice(0, 8), ...VEGGIES.slice(0, 6)].map((p, k) => ({ e: p.e, en: p.en, kind: p.cat === 'fruit' ? 'fruit' : 'veg', price: 1 + ((k * 3) % 5) }));
+export const COINS = [1, 2, 5, 10];
 
 function Shop({ list, shelf, prices, done, api }: { list: Array<{ p: Product; n: number }>; shelf: Product[]; prices: boolean; done: (ok: boolean) => void; api: GameApi }) {
   const [basket, setBasket] = useState<Product[]>([]);
@@ -162,7 +162,7 @@ function Pay({ items, done, api }: { items: Product[]; done: (ok: boolean) => vo
   const sum = paid.reduce((a, b) => a + b, 0);
   function pay() {
     if (sum === total) {
-      api.say(`${total} coins. Exactly right!`);
+      api.say('Exactly right!');
       done(miss === 0);
     } else {
       setMiss((m) => m + 1);
@@ -197,7 +197,7 @@ export function LittleSupermarket({ level, api }: GameProps) {
       const want = sample(SHOP, items);
       const list = want.map((p) => ({ p, n: 1 + rand(maxN) }));
       const shelf = shuffle([...want, ...sample(SHOP.filter((p) => !want.includes(p)), shelfSize - items)]);
-      return { speak: `Shopping list: ${list.map((l) => `${l.n} ${l.p.en}`).join(', ')}`, custom: (done, a) => <Shop list={list} shelf={shelf} prices={prices} done={done} api={a} /> };
+      return { speak: 'Here is your shopping list. Put everything in the basket.', custom: (done, a) => <Shop list={list} shelf={shelf} prices={prices} done={done} api={a} /> };
     };
     const fruitOrVeg = (): ChoiceRound => {
       const p = pick(SHOP);
@@ -235,19 +235,19 @@ export function LittleSupermarket({ level, api }: GameProps) {
 }
 
 // ---------------- 16 · Emotions Detective ----------------
-const FEEL = [
+export const FEEL = [
   { id: 'happy', faces: ['😄', '😊', '🙂'], ar: 'سعيد' }, { id: 'sad', faces: ['😢', '😭', '☹️'], ar: 'حزين' },
   { id: 'angry', faces: ['😠', '😡'], ar: 'غاضب' }, { id: 'scared', faces: ['😨', '😱'], ar: 'خائف' },
   { id: 'surprised', faces: ['😲', '😮'], ar: 'متفاجئ' }, { id: 'tired', faces: ['😴', '🥱'], ar: 'متعب' },
   { id: 'excited', faces: ['🤩', '🥳'], ar: 'متحمس' }, { id: 'worried', faces: ['😟', '😧'], ar: 'قلق' },
 ];
-const SITUATIONS = [
+export const SITUATIONS = [
   { e: '🎁', t: 'You got a birthday present!', f: 'happy' }, { e: '🍦', t: 'Your ice cream fell on the floor.', f: 'sad' },
   { e: '⛈️', t: 'There is loud thunder at night.', f: 'scared' }, { e: '🧱', t: 'Someone knocked down your tower on purpose.', f: 'angry' },
   { e: '🌙', t: 'You played all day and it is bedtime.', f: 'tired' }, { e: '🎢', t: 'Tomorrow you are going to the fun park!', f: 'excited' },
   { e: '🎉', t: 'Your friends jump out and shout “Surprise!”', f: 'surprised' }, { e: '🐶', t: 'Your puppy is lost.', f: 'worried' },
 ];
-const RESPONSES = [
+export const RESPONSES = [
   { q: 'Your friend fell down and is crying. What should you do?', e: '🧒😢', ok: { e: '🤗', t: 'Help and comfort them' }, bad: [{ e: '😂', t: 'Laugh at them' }, { e: '🚶', t: 'Walk away' }] },
   { q: 'You feel very angry. What can help you?', e: '😠', ok: { e: '🌬️', t: 'Take slow deep breaths' }, bad: [{ e: '👊', t: 'Hit someone' }, { e: '📢', t: 'Scream at everyone' }] },
   { q: 'A friend shares a toy with you. What do you say?', e: '🧸', ok: { e: '🙏', t: 'Thank you!' }, bad: [{ e: '🙄', t: 'Nothing' }, { e: '😤', t: 'Give me more!' }] },

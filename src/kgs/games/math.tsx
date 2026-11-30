@@ -24,7 +24,7 @@ function Frames({ e, n }: { e: string; n: number }) {
 }
 
 // ---------------- Feed the animal ----------------
-const MEALS = [
+export const MEALS = [
   { animal: '🐰', name: 'rabbit', food: '🥕', foods: 'carrots' },
   { animal: '🐵', name: 'monkey', food: '🍌', foods: 'bananas' },
   { animal: '🐿️', name: 'squirrel', food: '🌰', foods: 'nuts' },
@@ -188,7 +188,7 @@ export function NumberAdventure({ level, api }: GameProps) {
       let y = 1 + rand(19);
       if (rand(4) === 0) y = x;
       const sign = x > y ? '>' : x < y ? '<' : '=';
-      R.push({ prompt: <p className="kgs-q kgs-seq"><span className="kgs-num">{x}</span><span className="kgs-num is-gap">?</span><span className="kgs-num">{y}</span></p>, speak: `${x}, and ${y}. Greater than, less than, or equal?`, options: ['>', '<', '='].map((s) => ({ id: s, view: <span className="kgs-num">{s}</span>, label: s === '>' ? 'greater than' : s === '<' ? 'less than' : 'equal' })), answer: sign, textOptions: true });
+      R.push({ prompt: <p className="kgs-q kgs-seq"><span className="kgs-num">{x}</span><span className="kgs-num is-gap">?</span><span className="kgs-num">{y}</span></p>, speak: 'Greater than, less than, or equal?', options: ['>', '<', '='].map((s) => ({ id: s, view: <span className="kgs-num">{s}</span>, label: s === '>' ? 'greater than' : s === '<' ? 'less than' : 'equal' })), answer: sign, textOptions: true });
       const n = 5 + rand(14);
       const before = rand(2) === 0;
       R.push({ prompt: <p className="kgs-q">What comes {before ? 'just BEFORE' : 'just AFTER'} <span className="kgs-num">{n}</span>?</p>, speak: `What number comes just ${before ? 'before' : 'after'} ${n}?`, options: withDistractors(before ? n - 1 : n + 1, range(1, 20), 4).map(numTile), answer: String(before ? n - 1 : n + 1), textOptions: true });

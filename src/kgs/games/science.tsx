@@ -8,7 +8,7 @@ import type { GameApi } from '../types';
 import type { GameProps } from '../types';
 
 // ---------- Floating and sinking ----------
-const FLOATERS = [
+export const FLOATERS = [
   { e: '🦆', n: 'rubber duck', f: true }, { e: '🍎', n: 'apple', f: true }, { e: '🪵', n: 'piece of wood', f: true }, { e: '🍃', n: 'leaf', f: true }, { e: '🏐', n: 'ball', f: true },
   { e: '🪨', n: 'stone', f: false }, { e: '🔑', n: 'key', f: false }, { e: '🪙', n: 'coin', f: false }, { e: '⚓', n: 'anchor', f: false }, { e: '🔩', n: 'bolt', f: false },
 ];
@@ -80,7 +80,7 @@ function GrowPlant({ level, done, api }: { level: number; done: (ok: boolean) =>
     if (!NEEDS.includes(id)) {
       setMiss((m) => m + 1);
       api.wrong();
-      api.say(`Plants don't need ${id === 'tv' ? 'television' : id}!`);
+      api.say(`Plants don't need ${id === 'tv' ? 'television' : id === 'dark' ? 'darkness' : id}!`);
       return;
     }
     const g = [...gave, id];
@@ -192,7 +192,7 @@ function DayNight({ level, done, api }: { level: number; done: (ok: boolean) => 
 }
 
 // ---------- Weather ----------
-const WEATHER = [
+export const WEATHER = [
   { id: 'sunny', e: '☀️', t: 'Sunny' }, { id: 'rainy', e: '🌧️', t: 'Rainy' }, { id: 'snowy', e: '❄️', t: 'Snowy' }, { id: 'windy', e: '🌬️', t: 'Windy' }, { id: 'cloudy', e: '☁️', t: 'Cloudy' },
 ] as const;
 type WeatherId = (typeof WEATHER)[number]['id'];
@@ -244,9 +244,9 @@ function WeatherMachine({ level, done, api }: { level: number; done: (ok: boolea
 }
 
 // ---------- Mixing colours ----------
-const PAINTS = { red: '#ef4444', yellow: '#facc15', blue: '#3b82f6', white: '#ffffff' } as const;
+export const PAINTS = { red: '#ef4444', yellow: '#facc15', blue: '#3b82f6', white: '#ffffff' } as const;
 type Paint = keyof typeof PAINTS;
-const MIXES: Record<string, { name: string; hex: string }> = {
+export const MIXES: Record<string, { name: string; hex: string }> = {
   'red+yellow': { name: 'orange', hex: '#f97316' }, 'blue+yellow': { name: 'green', hex: '#22c55e' }, 'blue+red': { name: 'purple', hex: '#9333ea' },
   'red+white': { name: 'pink', hex: '#f9a8d4' }, 'blue+white': { name: 'light blue', hex: '#93c5fd' }, 'white+yellow': { name: 'light yellow', hex: '#fef08a' },
 };
@@ -305,7 +305,7 @@ export const MixColoursTask = MixColours;
 const SENSES = [
   { id: 'see', e: '👁️', t: 'see' }, { id: 'hear', e: '👂', t: 'hear' }, { id: 'smell', e: '👃', t: 'smell' }, { id: 'taste', e: '👅', t: 'taste' }, { id: 'touch', e: '✋', t: 'touch' },
 ];
-const SENSE_Q = [
+export const SENSE_Q = [
   { e: '🔔', q: 'a ringing bell', s: 'hear' }, { e: '🌈', q: 'a rainbow', s: 'see' }, { e: '🌸', q: 'a flower', s: 'smell' }, { e: '🍋', q: 'a sour lemon', s: 'taste' },
   { e: '🧸', q: 'a soft teddy', s: 'touch' }, { e: '🥁', q: 'a loud drum', s: 'hear' }, { e: '🍦', q: 'sweet ice cream', s: 'taste' }, { e: '🌵', q: 'a prickly cactus', s: 'touch' }, { e: '🎆', q: 'fireworks in the sky', s: 'see' },
 ];

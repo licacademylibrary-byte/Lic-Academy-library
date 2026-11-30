@@ -10,6 +10,7 @@ import type { GameApi, GameDef, Lang } from './types';
 
 const PRAISE = ['Great job!', 'Super!', 'Well done!', 'Amazing!', 'You got it!', 'Fantastic!', 'Brilliant!'];
 const PRAISE_AR = ['أحسنت!', 'رائع!', 'ممتاز!', 'برافو!', 'شاطر!'];
+export const AR_STARS: Record<number, string> = { 1: 'نجمة واحدة', 2: 'نجمتين', 3: 'ثلاث نجوم' };
 export const LEVEL_NAME: Record<Level, string> = { 1: 'KG1', 2: 'KG2', 3: 'KG3' };
 
 export function starsFor(score: number, total: number) {
@@ -60,7 +61,7 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         const r = recordPlay(user?.username, game.id, level, stars, dailyIds);
         window.setTimeout(() => {
           sfx.win();
-          say(lang === 'ar' ? `أحسنت! ربحت ${stars} نجوم` : `Hooray! You won ${stars} star${stars > 1 ? 's' : ''}!`, lang);
+          say(lang === 'ar' ? `أحسنت! ربحت ${AR_STARS[stars]}` : `Hooray! You won ${stars} star${stars > 1 ? 's' : ''}!`, lang);
           setResult({ stars, score, total, badges: r.newBadges, daily: r.dailyComplete, improved: r.improved });
         }, 700);
         // KG teachers see activity results in the Teacher Hub, like story quizzes.

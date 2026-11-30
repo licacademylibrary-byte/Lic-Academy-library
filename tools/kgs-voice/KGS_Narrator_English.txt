@@ -1,0 +1,1136 @@
+### General
+en-0001	Listen and tap the letter. Then trace a letter with your finger!
+en-0002	Match big and small letters, find letter sounds, and trace!
+en-0003	Find first sounds, missing letters and tricky letters, then trace a word.
+en-0004	Put the letters in the boxes to build the word.
+en-0005	Build three-letter words, find the missing letter, and read!
+en-0006	Build longer words, read by yourself and spot the right spelling.
+en-0007	Listen to the word and tap the right picture.
+en-0008	Listen carefully: animals, food, things and colours.
+en-0009	Listen to the question and find the answer.
+en-0010	Count the pictures and feed the hungry animals!
+en-0011	Count up to ten, feed the animals and find missing numbers.
+en-0012	Count up to twenty, skip count and count backwards!
+en-0013	Find numbers and find which group has more.
+en-0014	Find numbers, what comes next, bigger and smaller.
+en-0015	Add, take away, and compare numbers.
+en-0016	Sort the shapes by colour, and find the shapes.
+en-0017	Sort by shape and by colour, and learn new shapes.
+en-0018	Shape AND colour must match! Then count sides and find patterns.
+en-0019	Turn over two cards. Find the pictures that are the same!
+en-0020	Find all the matching pairs. Try to remember where each card is!
+en-0021	Match big with small letters, numbers with dots, and words with pictures.
+en-0022	Put the puzzle pieces in the right places.
+en-0023	Nine pieces! Look at the picture and put them back together.
+en-0024	Sixteen pieces! Use Peek if you need to see the picture.
+en-0025	What happens first? Put the three pictures in order.
+en-0026	Put the four pictures in the right order.
+en-0027	Order longer stories, then guess what happens next.
+en-0028	Look at the picture clue and find it in the scene!
+en-0029	Read the clue and find the right thing. Look under bushes too!
+en-0030	Solve the riddle or the sum, then find the treasure!
+en-0031	Do real experiments: float or sink, grow a plant, day and night, weather, colours and senses!
+en-0032	Experiment and sort: what plants need, day or night, mixing colours and your five senses.
+en-0033	Predict, test and explain why! Read the thermometer and mix new colours.
+en-0034	Colour the picture and draw anything you like!
+en-0035	Colour the whole picture, mix new paint colours and draw.
+en-0036	Colour by numbers, mix colours and draw your own picture.
+en-0037	Play the xylophone, copy the light patterns, and listen: loud or soft?
+en-0038	Play a song, copy longer patterns, and listen: high or low?
+en-0039	Play a longer song, copy long patterns, count the beats!
+en-0040	Look at the weather. What should you wear?
+en-0041	Dress the child for the weather, then press Ready!
+en-0042	Read the thermometer. Wear everything you need, and nothing you don’t!
+en-0043	Put the food from your list in the basket!
+en-0044	Shop for two things, count, and sort fruits and vegetables.
+en-0045	Shop with prices and pay with the right coins!
+en-0046	Find the feeling faces: happy, sad, angry and scared.
+en-0047	What would you feel? Match the feeling to what happened.
+en-0048	Feelings and kind choices: what is the best thing to do?
+en-0049	Hooray! You won 1 star!
+en-0050	Hooray! You won 2 stars!
+en-0051	Hooray! You won 3 stars!
+en-0052	Let's play!
+en-0053	0
+en-0054	1
+en-0055	2
+en-0056	3
+en-0057	4
+en-0058	5
+en-0059	6
+en-0060	7
+en-0061	8
+en-0062	9
+en-0063	10
+en-0064	11
+en-0065	12
+en-0066	13
+en-0067	14
+en-0068	15
+en-0069	16
+en-0070	17
+en-0071	18
+en-0072	19
+en-0073	20
+
+### 1 · Alphabet Adventure
+en-0074	A.
+en-0075	B.
+en-0076	C.
+en-0077	D.
+en-0078	E.
+en-0079	F.
+en-0080	G.
+en-0081	H.
+en-0082	I.
+en-0083	J.
+en-0084	K.
+en-0085	L.
+en-0086	M.
+en-0087	N.
+en-0088	O.
+en-0089	P.
+en-0090	Q.
+en-0091	R.
+en-0092	S.
+en-0093	T.
+en-0094	U.
+en-0095	V.
+en-0096	W.
+en-0097	X.
+en-0098	Y.
+en-0099	Z.
+en-0100	Find the letter A
+en-0101	Find the letter B
+en-0102	Find the letter C
+en-0103	Find the letter D
+en-0104	Find the letter E
+en-0105	Find the letter F
+en-0106	Find the letter G
+en-0107	Find the letter H
+en-0108	Find the letter I
+en-0109	Find the letter J
+en-0110	Find the letter K
+en-0111	Find the letter L
+en-0112	A is for... which picture?
+en-0113	B is for... which picture?
+en-0114	C is for... which picture?
+en-0115	D is for... which picture?
+en-0116	E is for... which picture?
+en-0117	F is for... which picture?
+en-0118	G is for... which picture?
+en-0119	H is for... which picture?
+en-0120	I is for... which picture?
+en-0121	J is for... which picture?
+en-0122	Trace the letter L with your finger
+en-0123	Trace the letter T with your finger
+en-0124	Trace the letter O with your finger
+en-0125	Trace the letter C with your finger
+en-0126	Trace the letter I with your finger
+en-0127	Trace the letter V with your finger
+en-0128	Find the small letter for big A
+en-0129	Find the small letter for big B
+en-0130	Find the small letter for big C
+en-0131	Find the small letter for big D
+en-0132	Find the small letter for big E
+en-0133	Find the small letter for big F
+en-0134	Find the small letter for big G
+en-0135	Find the small letter for big H
+en-0136	Find the small letter for big I
+en-0137	Find the small letter for big J
+en-0138	Find the small letter for big K
+en-0139	Find the small letter for big L
+en-0140	Find the small letter for big M
+en-0141	Find the small letter for big N
+en-0142	Find the small letter for big O
+en-0143	Find the small letter for big P
+en-0144	Find the small letter for big Q
+en-0145	Find the small letter for big R
+en-0146	Find the small letter for big S
+en-0147	Find the small letter for big T
+en-0148	Find the small letter for big U
+en-0149	Find the small letter for big V
+en-0150	Find the small letter for big W
+en-0151	Find the small letter for big X
+en-0152	Find the small letter for big Y
+en-0153	Find the small letter for big Z
+en-0154	apple. apple starts with which letter?
+en-0155	apple starts with...
+en-0156	apple
+en-0157	ball. ball starts with which letter?
+en-0158	ball starts with...
+en-0159	ball
+en-0160	cat. cat starts with which letter?
+en-0161	cat starts with...
+en-0162	cat
+en-0163	dog. dog starts with which letter?
+en-0164	dog starts with...
+en-0165	dog
+en-0166	egg. egg starts with which letter?
+en-0167	egg starts with...
+en-0168	egg
+en-0169	fish. fish starts with which letter?
+en-0170	fish starts with...
+en-0171	fish
+en-0172	grapes. grapes starts with which letter?
+en-0173	grapes starts with...
+en-0174	grapes
+en-0175	house. house starts with which letter?
+en-0176	house starts with...
+en-0177	house
+en-0178	ice cream. ice cream starts with which letter?
+en-0179	ice cream starts with...
+en-0180	ice cream
+en-0181	juice. juice starts with which letter?
+en-0182	juice starts with...
+en-0183	juice
+en-0184	key. key starts with which letter?
+en-0185	key starts with...
+en-0186	key
+en-0187	lion. lion starts with which letter?
+en-0188	lion starts with...
+en-0189	lion
+en-0190	monkey. monkey starts with which letter?
+en-0191	monkey starts with...
+en-0192	monkey
+en-0193	nest. nest starts with which letter?
+en-0194	nest starts with...
+en-0195	nest
+en-0196	orange. orange starts with which letter?
+en-0197	orange starts with...
+en-0198	orange
+en-0199	pig. pig starts with which letter?
+en-0200	pig starts with...
+en-0201	pig
+en-0202	queen. queen starts with which letter?
+en-0203	queen starts with...
+en-0204	queen
+en-0205	rabbit. rabbit starts with which letter?
+en-0206	rabbit starts with...
+en-0207	rabbit
+en-0208	sun. sun starts with which letter?
+en-0209	sun starts with...
+en-0210	sun
+en-0211	tree. tree starts with which letter?
+en-0212	tree starts with...
+en-0213	tree
+en-0214	umbrella. umbrella starts with which letter?
+en-0215	umbrella starts with...
+en-0216	umbrella
+en-0217	violin. violin starts with which letter?
+en-0218	violin starts with...
+en-0219	violin
+en-0220	watermelon. watermelon starts with which letter?
+en-0221	watermelon starts with...
+en-0222	watermelon
+en-0223	yo-yo. yo-yo starts with which letter?
+en-0224	yo-yo starts with...
+en-0225	yo-yo
+en-0226	zebra. zebra starts with which letter?
+en-0227	zebra starts with...
+en-0228	zebra
+en-0229	Trace the small letter A
+en-0230	Trace the small letter B
+en-0231	Trace the small letter C
+en-0232	Trace the small letter D
+en-0233	Trace the small letter E
+en-0234	Trace the small letter M
+en-0235	Trace the small letter N
+en-0236	Trace the small letter S
+en-0237	Find small B
+en-0238	Find small D
+en-0239	Find small P
+en-0240	Find small Q
+en-0241	Find small M
+en-0242	Find small N
+en-0243	Find small W
+en-0244	Find small U
+en-0245	Find small I
+en-0246	Find small L
+en-0247	Find small J
+en-0248	Find small T
+en-0249	Which letter is missing?
+en-0250	What is the first letter of this picture?
+en-0251	Trace the word cat
+en-0252	Trace the word sun
+en-0253	Trace the word dog
+en-0254	Trace the word bus
+en-0255	Trace the word pen
+en-0256	Trace the word hat
+en-0257	Find big A
+en-0258	Find big B
+en-0259	Find big C
+en-0260	Find big D
+en-0261	Find big E
+en-0262	Find big F
+en-0263	Find big G
+en-0264	Find big H
+en-0265	Find big I
+en-0266	Find big J
+en-0267	Find big K
+en-0268	Find big L
+en-0269	Find big M
+en-0270	Find big N
+en-0271	Find big O
+en-0272	Find big P
+en-0273	Find big Q
+en-0274	Find big R
+en-0275	Find big S
+en-0276	Find big T
+en-0277	Find big U
+en-0278	Find big V
+en-0279	Find big W
+en-0280	Find big X
+en-0281	Find big Y
+en-0282	Find big Z
+
+### 2 · Word Builder
+en-0283	cat. Which letter is missing?
+en-0284	Build the word cat
+en-0285	Which spelling of cat is right?
+en-0286	dog. Which letter is missing?
+en-0287	Build the word dog
+en-0288	Which spelling of dog is right?
+en-0289	sun. Which letter is missing?
+en-0290	Build the word sun
+en-0291	Which spelling of sun is right?
+en-0292	bus
+en-0293	bus. Which letter is missing?
+en-0294	Build the word bus
+en-0295	Which spelling of bus is right?
+en-0296	pig. Which letter is missing?
+en-0297	Build the word pig
+en-0298	Which spelling of pig is right?
+en-0299	hen
+en-0300	hen. Which letter is missing?
+en-0301	Build the word hen
+en-0302	Which spelling of hen is right?
+en-0303	cup
+en-0304	cup. Which letter is missing?
+en-0305	Build the word cup
+en-0306	Which spelling of cup is right?
+en-0307	bed
+en-0308	bed. Which letter is missing?
+en-0309	Build the word bed
+en-0310	Which spelling of bed is right?
+en-0311	egg. Which letter is missing?
+en-0312	Build the word egg
+en-0313	Which spelling of egg is right?
+en-0314	car
+en-0315	car. Which letter is missing?
+en-0316	Build the word car
+en-0317	Which spelling of car is right?
+en-0318	cow
+en-0319	cow. Which letter is missing?
+en-0320	Build the word cow
+en-0321	Which spelling of cow is right?
+en-0322	bee
+en-0323	bee. Which letter is missing?
+en-0324	Build the word bee
+en-0325	Which spelling of bee is right?
+en-0326	fish. Which letter is missing?
+en-0327	Build the word fish
+en-0328	Which spelling of fish is right?
+en-0329	frog
+en-0330	frog. Which letter is missing?
+en-0331	Build the word frog
+en-0332	Which spelling of frog is right?
+en-0333	duck
+en-0334	duck. Which letter is missing?
+en-0335	Build the word duck
+en-0336	Which spelling of duck is right?
+en-0337	cake
+en-0338	cake. Which letter is missing?
+en-0339	Build the word cake
+en-0340	Which spelling of cake is right?
+en-0341	star
+en-0342	star. Which letter is missing?
+en-0343	Build the word star
+en-0344	Which spelling of star is right?
+en-0345	tree. Which letter is missing?
+en-0346	Build the word tree
+en-0347	Which spelling of tree is right?
+en-0348	book
+en-0349	book. Which letter is missing?
+en-0350	Build the word book
+en-0351	Which spelling of book is right?
+en-0352	moon
+en-0353	moon. Which letter is missing?
+en-0354	Build the word moon
+en-0355	Which spelling of moon is right?
+en-0356	ball. Which letter is missing?
+en-0357	Build the word ball
+en-0358	Which spelling of ball is right?
+en-0359	lion. Which letter is missing?
+en-0360	Build the word lion
+en-0361	Which spelling of lion is right?
+en-0362	apple. Which letter is missing?
+en-0363	Build the word apple
+en-0364	Which spelling of apple is right?
+en-0365	house. Which letter is missing?
+en-0366	Build the word house
+en-0367	Which spelling of house is right?
+en-0368	horse
+en-0369	horse. Which letter is missing?
+en-0370	Build the word horse
+en-0371	Which spelling of horse is right?
+en-0372	bread
+en-0373	bread. Which letter is missing?
+en-0374	Build the word bread
+en-0375	Which spelling of bread is right?
+en-0376	sheep
+en-0377	sheep. Which letter is missing?
+en-0378	Build the word sheep
+en-0379	Which spelling of sheep is right?
+en-0380	grapes. Which letter is missing?
+en-0381	Build the word grapes
+en-0382	Which spelling of grapes is right?
+en-0383	flower
+en-0384	flower. Which letter is missing?
+en-0385	Build the word flower
+en-0386	Which spelling of flower is right?
+en-0387	banana
+en-0388	banana. Which letter is missing?
+en-0389	Build the word banana
+en-0390	Which spelling of banana is right?
+en-0391	Read the word. Which picture is it?
+en-0392	Read the word by yourself. Which picture is it?
+
+### 3 · Listen and Choose
+en-0393	Find the cat
+en-0394	Find the dog
+en-0395	Find the cow
+en-0396	Find the pig
+en-0397	Find the hen
+en-0398	Find the fish
+en-0399	Find the lion
+en-0400	Find the elephant
+en-0401	Find the frog
+en-0402	Find the rabbit
+en-0403	Find the duck
+en-0404	Find the bear
+en-0405	Find the monkey
+en-0406	Find the horse
+en-0407	Find the sheep
+en-0408	Find the giraffe
+en-0409	Find the turtle
+en-0410	Find the bee
+en-0411	Find the apple
+en-0412	Find the banana
+en-0413	Find the orange
+en-0414	Find the grapes
+en-0415	Find the strawberry
+en-0416	Find the watermelon
+en-0417	Find the pear
+en-0418	Find the lemon
+en-0419	Find the cherries
+en-0420	Find the pineapple
+en-0421	Find the carrot
+en-0422	Find the tomato
+en-0423	Find the cucumber
+en-0424	Find the corn
+en-0425	Find the potato
+en-0426	Find the broccoli
+en-0427	Find the onion
+en-0428	Find the pepper
+en-0429	Find the ball
+en-0430	Find the car
+en-0431	Find the bus
+en-0432	Find the plane
+en-0433	Find the bike
+en-0434	Find the house
+en-0435	Find the book
+en-0436	Find the pencil
+en-0437	Find the sun
+en-0438	Find the moon
+en-0439	Find the star
+en-0440	Find the tree
+en-0441	Find the flower
+en-0442	Find the umbrella
+en-0443	Find the balloon
+en-0444	Find the key
+en-0445	Find the bed
+en-0446	Find the milk
+en-0447	Find the bread
+en-0448	Find the egg
+en-0449	Find the cake
+en-0450	Find the shoe
+en-0451	Find the cap
+en-0452	Find the watch
+en-0453	Find red
+en-0454	Find blue
+en-0455	Find yellow
+en-0456	Find green
+en-0457	Find orange
+en-0458	Find purple
+en-0459	Find pink
+en-0460	Find brown
+en-0461	Find the animal that can fly.
+en-0462	Find the yellow fruit.
+en-0463	Find something you wear on your feet.
+en-0464	Find the animal that lives in water.
+en-0465	Find something that shines at night.
+en-0466	Find the vegetable that is orange.
+en-0467	Find the biggest animal.
+en-0468	Find something you can read.
+en-0469	Find something that flies in the sky.
+en-0470	Find the drink that comes from a cow.
+
+### 4 · Counting Mission
+en-0471	How many can you count?
+en-0472	Which number is missing?
+en-0473	Give the rabbit one carrots
+en-0474	Yum! 1 carrots. Thank you!
+en-0475	Give the rabbit two carrots
+en-0476	Yum! 2 carrots. Thank you!
+en-0477	Give the rabbit three carrots
+en-0478	Yum! 3 carrots. Thank you!
+en-0479	Give the rabbit four carrots
+en-0480	Yum! 4 carrots. Thank you!
+en-0481	Give the rabbit five carrots
+en-0482	Yum! 5 carrots. Thank you!
+en-0483	Give the rabbit six carrots
+en-0484	Yum! 6 carrots. Thank you!
+en-0485	Give the rabbit seven carrots
+en-0486	Yum! 7 carrots. Thank you!
+en-0487	Give the rabbit eight carrots
+en-0488	Yum! 8 carrots. Thank you!
+en-0489	Give the rabbit nine carrots
+en-0490	Yum! 9 carrots. Thank you!
+en-0491	Give the rabbit ten carrots
+en-0492	Yum! 10 carrots. Thank you!
+en-0493	Give the rabbit eleven carrots
+en-0494	Yum! 11 carrots. Thank you!
+en-0495	Give the rabbit twelve carrots
+en-0496	Yum! 12 carrots. Thank you!
+en-0497	Give the monkey one bananas
+en-0498	Yum! 1 bananas. Thank you!
+en-0499	Give the monkey two bananas
+en-0500	Yum! 2 bananas. Thank you!
+en-0501	Give the monkey three bananas
+en-0502	Yum! 3 bananas. Thank you!
+en-0503	Give the monkey four bananas
+en-0504	Yum! 4 bananas. Thank you!
+en-0505	Give the monkey five bananas
+en-0506	Yum! 5 bananas. Thank you!
+en-0507	Give the monkey six bananas
+en-0508	Yum! 6 bananas. Thank you!
+en-0509	Give the monkey seven bananas
+en-0510	Yum! 7 bananas. Thank you!
+en-0511	Give the monkey eight bananas
+en-0512	Yum! 8 bananas. Thank you!
+en-0513	Give the monkey nine bananas
+en-0514	Yum! 9 bananas. Thank you!
+en-0515	Give the monkey ten bananas
+en-0516	Yum! 10 bananas. Thank you!
+en-0517	Give the monkey eleven bananas
+en-0518	Yum! 11 bananas. Thank you!
+en-0519	Give the monkey twelve bananas
+en-0520	Yum! 12 bananas. Thank you!
+en-0521	Give the squirrel one nuts
+en-0522	Yum! 1 nuts. Thank you!
+en-0523	Give the squirrel two nuts
+en-0524	Yum! 2 nuts. Thank you!
+en-0525	Give the squirrel three nuts
+en-0526	Yum! 3 nuts. Thank you!
+en-0527	Give the squirrel four nuts
+en-0528	Yum! 4 nuts. Thank you!
+en-0529	Give the squirrel five nuts
+en-0530	Yum! 5 nuts. Thank you!
+en-0531	Give the squirrel six nuts
+en-0532	Yum! 6 nuts. Thank you!
+en-0533	Give the squirrel seven nuts
+en-0534	Yum! 7 nuts. Thank you!
+en-0535	Give the squirrel eight nuts
+en-0536	Yum! 8 nuts. Thank you!
+en-0537	Give the squirrel nine nuts
+en-0538	Yum! 9 nuts. Thank you!
+en-0539	Give the squirrel ten nuts
+en-0540	Yum! 10 nuts. Thank you!
+en-0541	Give the squirrel eleven nuts
+en-0542	Yum! 11 nuts. Thank you!
+en-0543	Give the squirrel twelve nuts
+en-0544	Yum! 12 nuts. Thank you!
+en-0545	Give the bird one seeds
+en-0546	Yum! 1 seeds. Thank you!
+en-0547	Give the bird two seeds
+en-0548	Yum! 2 seeds. Thank you!
+en-0549	Give the bird three seeds
+en-0550	Yum! 3 seeds. Thank you!
+en-0551	Give the bird four seeds
+en-0552	Yum! 4 seeds. Thank you!
+en-0553	Give the bird five seeds
+en-0554	Yum! 5 seeds. Thank you!
+en-0555	Give the bird six seeds
+en-0556	Yum! 6 seeds. Thank you!
+en-0557	Give the bird seven seeds
+en-0558	Yum! 7 seeds. Thank you!
+en-0559	Give the bird eight seeds
+en-0560	Yum! 8 seeds. Thank you!
+en-0561	Give the bird nine seeds
+en-0562	Yum! 9 seeds. Thank you!
+en-0563	Give the bird ten seeds
+en-0564	Yum! 10 seeds. Thank you!
+en-0565	Give the bird eleven seeds
+en-0566	Yum! 11 seeds. Thank you!
+en-0567	Give the bird twelve seeds
+en-0568	Yum! 12 seeds. Thank you!
+en-0569	Give the bear one honey pots
+en-0570	Yum! 1 honey pots. Thank you!
+en-0571	Give the bear two honey pots
+en-0572	Yum! 2 honey pots. Thank you!
+en-0573	Give the bear three honey pots
+en-0574	Yum! 3 honey pots. Thank you!
+en-0575	Give the bear four honey pots
+en-0576	Yum! 4 honey pots. Thank you!
+en-0577	Give the bear five honey pots
+en-0578	Yum! 5 honey pots. Thank you!
+en-0579	Give the bear six honey pots
+en-0580	Yum! 6 honey pots. Thank you!
+en-0581	Give the bear seven honey pots
+en-0582	Yum! 7 honey pots. Thank you!
+en-0583	Give the bear eight honey pots
+en-0584	Yum! 8 honey pots. Thank you!
+en-0585	Give the bear nine honey pots
+en-0586	Yum! 9 honey pots. Thank you!
+en-0587	Give the bear ten honey pots
+en-0588	Yum! 10 honey pots. Thank you!
+en-0589	Give the bear eleven honey pots
+en-0590	Yum! 11 honey pots. Thank you!
+en-0591	Give the bear twelve honey pots
+en-0592	Yum! 12 honey pots. Thank you!
+en-0593	Give the hen one corn
+en-0594	Yum! 1 corn. Thank you!
+en-0595	Give the hen two corn
+en-0596	Yum! 2 corn. Thank you!
+en-0597	Give the hen three corn
+en-0598	Yum! 3 corn. Thank you!
+en-0599	Give the hen four corn
+en-0600	Yum! 4 corn. Thank you!
+en-0601	Give the hen five corn
+en-0602	Yum! 5 corn. Thank you!
+en-0603	Give the hen six corn
+en-0604	Yum! 6 corn. Thank you!
+en-0605	Give the hen seven corn
+en-0606	Yum! 7 corn. Thank you!
+en-0607	Give the hen eight corn
+en-0608	Yum! 8 corn. Thank you!
+en-0609	Give the hen nine corn
+en-0610	Yum! 9 corn. Thank you!
+en-0611	Give the hen ten corn
+en-0612	Yum! 10 corn. Thank you!
+en-0613	Give the hen eleven corn
+en-0614	Yum! 11 corn. Thank you!
+en-0615	Give the hen twelve corn
+en-0616	Yum! 12 corn. Thank you!
+en-0617	I want 1. That is not enough!
+en-0618	Too many! I want 1.
+en-0619	I want 2. That is not enough!
+en-0620	Too many! I want 2.
+en-0621	I want 3. That is not enough!
+en-0622	Too many! I want 3.
+en-0623	I want 4. That is not enough!
+en-0624	Too many! I want 4.
+en-0625	I want 5. That is not enough!
+en-0626	Too many! I want 5.
+en-0627	I want 6. That is not enough!
+en-0628	Too many! I want 6.
+en-0629	I want 7. That is not enough!
+en-0630	Too many! I want 7.
+en-0631	I want 8. That is not enough!
+en-0632	Too many! I want 8.
+en-0633	I want 9. That is not enough!
+en-0634	Too many! I want 9.
+en-0635	I want 10. That is not enough!
+en-0636	Too many! I want 10.
+en-0637	I want 11. That is not enough!
+en-0638	Too many! I want 11.
+en-0639	I want 12. That is not enough!
+en-0640	Too many! I want 12.
+en-0641	Count by 2s. Which number is missing?
+en-0642	Count by 5s. Which number is missing?
+en-0643	Count by 10s. Which number is missing?
+en-0644	Count backwards. Which number is missing?
+
+### 5 · Number Adventure
+en-0645	Find number 1
+en-0646	Find number 2
+en-0647	Find number 3
+en-0648	Find number 4
+en-0649	Find number 5
+en-0650	Find number 6
+en-0651	Find number 7
+en-0652	Find number 8
+en-0653	Find number 9
+en-0654	Find number 10
+en-0655	Find number 11
+en-0656	Find number 12
+en-0657	Find number 13
+en-0658	Find number 14
+en-0659	Find number 15
+en-0660	Find number 16
+en-0661	Find number 17
+en-0662	Find number 18
+en-0663	Find number 19
+en-0664	Find number 20
+en-0665	Which group has more?
+en-0666	What comes next?
+en-0667	Which number is bigger?
+en-0668	Which number is smaller?
+en-0669	1 plus 1 equals?
+en-0670	1 plus 2 equals?
+en-0671	1 plus 3 equals?
+en-0672	1 plus 4 equals?
+en-0673	2 plus 1 equals?
+en-0674	2 plus 2 equals?
+en-0675	2 plus 3 equals?
+en-0676	2 plus 4 equals?
+en-0677	3 plus 1 equals?
+en-0678	3 plus 2 equals?
+en-0679	3 plus 3 equals?
+en-0680	3 plus 4 equals?
+en-0681	4 plus 1 equals?
+en-0682	4 plus 2 equals?
+en-0683	4 plus 3 equals?
+en-0684	4 plus 4 equals?
+en-0685	5 plus 1 equals?
+en-0686	5 plus 2 equals?
+en-0687	5 plus 3 equals?
+en-0688	5 plus 4 equals?
+en-0689	4 take away 1 equals?
+en-0690	4 take away 2 equals?
+en-0691	4 take away 3 equals?
+en-0692	5 take away 1 equals?
+en-0693	5 take away 2 equals?
+en-0694	5 take away 3 equals?
+en-0695	5 take away 4 equals?
+en-0696	6 take away 1 equals?
+en-0697	6 take away 2 equals?
+en-0698	6 take away 3 equals?
+en-0699	6 take away 4 equals?
+en-0700	6 take away 5 equals?
+en-0701	7 take away 1 equals?
+en-0702	7 take away 2 equals?
+en-0703	7 take away 3 equals?
+en-0704	7 take away 4 equals?
+en-0705	7 take away 5 equals?
+en-0706	7 take away 6 equals?
+en-0707	8 take away 1 equals?
+en-0708	8 take away 2 equals?
+en-0709	8 take away 3 equals?
+en-0710	8 take away 4 equals?
+en-0711	8 take away 5 equals?
+en-0712	8 take away 6 equals?
+en-0713	8 take away 7 equals?
+en-0714	9 take away 1 equals?
+en-0715	9 take away 2 equals?
+en-0716	9 take away 3 equals?
+en-0717	9 take away 4 equals?
+en-0718	9 take away 5 equals?
+en-0719	9 take away 6 equals?
+en-0720	9 take away 7 equals?
+en-0721	9 take away 8 equals?
+en-0722	Greater than, less than, or equal?
+en-0723	What number comes just before 5?
+en-0724	What number comes just after 5?
+en-0725	What number comes just before 6?
+en-0726	What number comes just after 6?
+en-0727	What number comes just before 7?
+en-0728	What number comes just after 7?
+en-0729	What number comes just before 8?
+en-0730	What number comes just after 8?
+en-0731	What number comes just before 9?
+en-0732	What number comes just after 9?
+en-0733	What number comes just before 10?
+en-0734	What number comes just after 10?
+en-0735	What number comes just before 11?
+en-0736	What number comes just after 11?
+en-0737	What number comes just before 12?
+en-0738	What number comes just after 12?
+en-0739	What number comes just before 13?
+en-0740	What number comes just after 13?
+en-0741	What number comes just before 14?
+en-0742	What number comes just after 14?
+en-0743	What number comes just before 15?
+en-0744	What number comes just after 15?
+en-0745	What number comes just before 16?
+en-0746	What number comes just after 16?
+en-0747	What number comes just before 17?
+en-0748	What number comes just after 17?
+en-0749	What number comes just before 18?
+en-0750	What number comes just after 18?
+
+### 6 · Shape and Color Sorter
+en-0751	Put the red shapes and the blue shapes in their boxes
+en-0752	Put the red shapes and the yellow shapes in their boxes
+en-0753	Put the red shapes and the green shapes in their boxes
+en-0754	Put the blue shapes and the red shapes in their boxes
+en-0755	Put the blue shapes and the yellow shapes in their boxes
+en-0756	Put the blue shapes and the green shapes in their boxes
+en-0757	Put the yellow shapes and the red shapes in their boxes
+en-0758	Put the yellow shapes and the blue shapes in their boxes
+en-0759	Put the yellow shapes and the green shapes in their boxes
+en-0760	Put the green shapes and the red shapes in their boxes
+en-0761	Put the green shapes and the blue shapes in their boxes
+en-0762	Put the green shapes and the yellow shapes in their boxes
+en-0763	Find the circle
+en-0764	Find the square
+en-0765	Find the triangle
+en-0766	Find the rectangle
+en-0767	Find the heart
+en-0768	Find the oval
+en-0769	Find the diamond
+en-0770	Find the hexagon
+en-0771	Find the pentagon
+en-0772	Which shape is red?
+en-0773	Which shape is blue?
+en-0774	Which shape is yellow?
+en-0775	Which shape is green?
+en-0776	Put every shape in the box with the same shape
+en-0777	Now sort them by colour
+en-0778	Sort carefully. The shape and the colour must both match. Everything else goes in the last box.
+en-0779	How many sides does this shape have?
+en-0780	Look at the pattern. What comes next?
+en-0781	red
+en-0782	blue
+en-0783	yellow
+en-0784	green
+en-0785	purple
+en-0786	pink
+en-0787	brown
+en-0788	circle
+en-0789	square
+en-0790	triangle
+en-0791	rectangle
+en-0792	heart
+en-0793	oval
+en-0794	diamond
+en-0795	hexagon
+en-0796	pentagon
+en-0797	red triangles
+en-0798	blue circles
+en-0799	yellow squares
+en-0800	everything else
+
+### 7 · Memory Challenge
+en-0801	Find 2 pairs
+en-0802	Find 3 pairs
+en-0803	Find 4 pairs
+en-0804	Find 6 pairs
+en-0805	Find 8 pairs
+en-0806	Find 10 pairs
+
+### 8 · Puzzle World
+en-0807	Put the farm back together
+en-0808	You finished the farm!
+en-0809	Put the sea back together
+en-0810	You finished the sea!
+en-0811	Put the busy road back together
+en-0812	You finished the busy road!
+en-0813	Put the garden back together
+en-0814	You finished the garden!
+en-0815	Put outer space back together
+en-0816	You finished outer space!
+en-0817	Put the park back together
+en-0818	You finished the park!
+
+### 9 · What Happens Next?
+en-0819	Growing a flower. Put the pictures in order.
+en-0820	Growing a flower. Put all the steps in order.
+en-0821	Growing a flower. Put the steps in order.
+en-0822	Plant a seed, then The plant gets big, then Pick the flowers
+en-0823	Plant a seed, then A sprout grows, then The plant gets big, then A flower opens
+en-0824	Plant a seed, then A sprout grows, then The plant gets big, then A flower opens, then Pick the flowers
+en-0825	Plant a seed. What happens next?
+en-0826	Plant a seed, then A sprout grows. What happens next?
+en-0827	Plant a seed, then A sprout grows, then The plant gets big. What happens next?
+en-0828	Plant a seed, then A sprout grows, then The plant gets big, then A flower opens. What happens next?
+en-0829	From egg to hen. Put the pictures in order.
+en-0830	From egg to hen. Put all the steps in order.
+en-0831	From egg to hen. Put the steps in order.
+en-0832	An egg, then A little chick, then A big hen
+en-0833	An egg, then It hatches, then A little chick, then A big hen
+en-0834	An egg. What happens next?
+en-0835	An egg, then It hatches. What happens next?
+en-0836	An egg, then It hatches, then A little chick. What happens next?
+en-0837	My morning. Put the pictures in order.
+en-0838	My morning. Put all the steps in order.
+en-0839	My morning. Put the steps in order.
+en-0840	Wake up, then Eat breakfast, then Go to school
+en-0841	Wake up, then Brush my teeth, then Eat breakfast, then Go to school
+en-0842	Wake up. What happens next?
+en-0843	Wake up, then Brush my teeth. What happens next?
+en-0844	Wake up, then Brush my teeth, then Eat breakfast. What happens next?
+en-0845	Making a cake. Put the pictures in order.
+en-0846	Making a cake. Put all the steps in order.
+en-0847	Making a cake. Put the steps in order.
+en-0848	Crack the eggs, then Bake it, then Eat it!
+en-0849	Crack the eggs, then Mix everything, then Bake it, then Add candles
+en-0850	Crack the eggs, then Mix everything, then Bake it, then Add candles, then Eat it!
+en-0851	Crack the eggs. What happens next?
+en-0852	Crack the eggs, then Mix everything. What happens next?
+en-0853	Crack the eggs, then Mix everything, then Bake it. What happens next?
+en-0854	Crack the eggs, then Mix everything, then Bake it, then Add candles. What happens next?
+en-0855	Apple tree. Put the pictures in order.
+en-0856	Apple tree. Put all the steps in order.
+en-0857	Apple tree. Put the steps in order.
+en-0858	Blossom, then A big red apple, then Pick the apples
+en-0859	Blossom, then A small green apple, then A big red apple, then Pick the apples
+en-0860	Blossom. What happens next?
+en-0861	Blossom, then A small green apple. What happens next?
+en-0862	Blossom, then A small green apple, then A big red apple. What happens next?
+en-0863	A whole day. Put the pictures in order.
+en-0864	A whole day. Put all the steps in order.
+en-0865	A whole day. Put the steps in order.
+en-0866	Sunrise, then Sunset, then Night
+en-0867	Sunrise, then Midday, then Sunset, then Night
+en-0868	Sunrise. What happens next?
+en-0869	Sunrise, then Midday. What happens next?
+en-0870	Sunrise, then Midday, then Sunset. What happens next?
+en-0871	After the rain. Put the pictures in order.
+en-0872	After the rain. Put all the steps in order.
+en-0873	After the rain. Put the steps in order.
+en-0874	Sunny, then It rains, then A rainbow
+en-0875	Sunny, then Clouds come, then It rains, then A rainbow
+en-0876	Sunny. What happens next?
+en-0877	Sunny, then Clouds come. What happens next?
+en-0878	Sunny, then Clouds come, then It rains. What happens next?
+en-0879	Melting ice. Put the pictures in order.
+en-0880	Melting ice. Put all the steps in order.
+en-0881	Melting ice. Put the steps in order.
+en-0882	Ice cube, then It melts into water, then Hot water steams
+en-0883	Ice cube. What happens next?
+en-0884	Ice cube, then It melts into water. What happens next?
+en-0885	Making a sandwich. Put the pictures in order.
+en-0886	Making a sandwich. Put all the steps in order.
+en-0887	Making a sandwich. Put the steps in order.
+en-0888	Take bread, then Close the sandwich, then Eat it
+en-0889	Take bread, then Add cheese, then Close the sandwich, then Eat it
+en-0890	Take bread. What happens next?
+en-0891	Take bread, then Add cheese. What happens next?
+en-0892	Take bread, then Add cheese, then Close the sandwich. What happens next?
+
+### 10 · Treasure Hunt
+en-0893	Find the zebra
+en-0894	Find the crown
+en-0895	Find the gem
+en-0896	Find something red you can eat
+en-0897	Find an animal that says moo
+en-0898	Find something that can fly
+en-0899	Find a yellow fruit
+en-0900	Find the treasure crown
+en-0901	Find an animal that swims
+en-0902	Find the animal whose name starts with Z
+en-0903	Riddle: I am orange, I grow in the ground, rabbits love me!
+en-0904	Riddle: I open doors and I am made of metal.
+en-0905	Find the treasure: a shiny blue gem!
+en-0906	Find the animal that says woof
+en-0907	Find the number that is 1 plus 1
+en-0908	Find the number that is 1 plus 2
+en-0909	Find the number that is 1 plus 3
+en-0910	Find the number that is 1 plus 4
+en-0911	Find the number that is 2 plus 1
+en-0912	Find the number that is 2 plus 2
+en-0913	Find the number that is 2 plus 3
+en-0914	Find the number that is 2 plus 4
+en-0915	Find the number that is 3 plus 1
+en-0916	Find the number that is 3 plus 2
+en-0917	Find the number that is 3 plus 3
+en-0918	Find the number that is 3 plus 4
+en-0919	Find the number that is 4 plus 1
+en-0920	Find the number that is 4 plus 2
+en-0921	Find the number that is 4 plus 3
+en-0922	Find the number that is 4 plus 4
+en-0923	Find the number that comes after 5
+en-0924	Find the number that comes after 6
+en-0925	Find the number that comes after 7
+en-0926	Find the number that comes after 8
+
+### 11 · Little Scientists
+en-0927	Float or sink? Make a guess!
+en-0928	Help the seed grow. Give it water and sun.
+en-0929	Grow a flower. Give it only what plants need.
+en-0930	Move the sun across the sky. See what happens.
+en-0931	Mix two paints to make a new colour.
+en-0932	Look! The rubber duck floats.
+en-0933	Yes! The rubber duck floats.
+en-0934	Look! The apple floats.
+en-0935	Yes! The apple floats.
+en-0936	Look! The piece of wood floats.
+en-0937	Yes! The piece of wood floats.
+en-0938	Look! The leaf floats.
+en-0939	Yes! The leaf floats.
+en-0940	Look! The ball floats.
+en-0941	Yes! The ball floats.
+en-0942	Look! The stone sinks.
+en-0943	Yes! The stone sinks.
+en-0944	Look! The key sinks.
+en-0945	Yes! The key sinks.
+en-0946	Look! The coin sinks.
+en-0947	Yes! The coin sinks.
+en-0948	Look! The anchor sinks.
+en-0949	Yes! The anchor sinks.
+en-0950	Look! The bolt sinks.
+en-0951	Yes! The bolt sinks.
+en-0952	Plants don't need candy!
+en-0953	Plants don't need television!
+en-0954	Plants don't need darkness!
+en-0955	Your flower is blooming! Plants need water, sunlight and soil.
+en-0956	Glug glug!
+en-0957	Warm sunshine!
+en-0958	Good soil!
+en-0959	It's daytime. The sun is up!
+en-0960	It's night time. Look at the moon and stars!
+en-0961	Make it sunny!
+en-0962	The thermometer says 30 degrees. Make that weather!
+en-0963	Make it rainy!
+en-0964	The thermometer says 14 degrees. Make that weather!
+en-0965	Make it snowy!
+en-0966	The thermometer says -2 degrees. Make that weather!
+en-0967	Make it windy!
+en-0968	The thermometer says 18 degrees and the trees are bending. Make that weather!
+en-0969	Make the weather that needs an umbrella!
+en-0970	Make weather for building a snowman!
+en-0971	Make weather for the beach!
+en-0972	Make weather for flying a kite!
+en-0973	Sunny!
+en-0974	Rainy!
+en-0975	Snowy!
+en-0976	Windy!
+en-0977	Cloudy!
+en-0978	red and red make red!
+en-0979	red and yellow make orange!
+en-0980	red and blue make purple!
+en-0981	red and white make pink!
+en-0982	yellow and red make orange!
+en-0983	yellow and yellow make yellow!
+en-0984	yellow and blue make green!
+en-0985	yellow and white make light yellow!
+en-0986	blue and red make purple!
+en-0987	blue and yellow make green!
+en-0988	blue and blue make blue!
+en-0989	blue and white make light blue!
+en-0990	white and red make pink!
+en-0991	white and yellow make light yellow!
+en-0992	white and blue make light blue!
+en-0993	white and white make white!
+en-0994	Now make orange
+en-0995	Now make green
+en-0996	Now make purple
+en-0997	Now make pink
+en-0998	Which sense do you use for a ringing bell?
+en-0999	Which sense do you use for a rainbow?
+en-1000	Which sense do you use for a flower?
+en-1001	Which sense do you use for a sour lemon?
+en-1002	Which sense do you use for a soft teddy?
+en-1003	Which sense do you use for a loud drum?
+en-1004	Which sense do you use for sweet ice cream?
+en-1005	Which sense do you use for a prickly cactus?
+en-1006	Which sense do you use for fireworks in the sky?
+
+### 12 · Little Artists Studio
+en-1007	This part is number 1
+en-1008	This part is number 2
+en-1009	This part is number 3
+en-1010	This part is number 4
+en-1011	This part is number 5
+
+### 13 · Music Playground
+en-1012	Play the xylophone. Tap the coloured bars!
+en-1013	Watch the lights, then copy me!
+en-1014	Play the song. Tap the shining bar each time.
+en-1015	Play the whole first part of the song.
+en-1016	You played Twinkle Twinkle Little Star!
+
+### 14 · Dress for the Weather
+en-1017	It is sunny. What should you wear?
+en-1018	It is sunny. Put on the right clothes, then press ready.
+en-1019	Look at the weather and the thermometer: 32 degrees. Wear everything you need, and nothing you don't.
+en-1020	Perfect! You are ready for hot and sunny weather.
+en-1021	It is rainy. What should you wear?
+en-1022	It is rainy. Put on the right clothes, then press ready.
+en-1023	Look at the weather and the thermometer: 15 degrees. Wear everything you need, and nothing you don't.
+en-1024	Perfect! You are ready for rainy weather.
+en-1025	It is snowy. What should you wear?
+en-1026	It is snowy. Put on the right clothes, then press ready.
+en-1027	Look at the weather and the thermometer: -3 degrees. Wear everything you need, and nothing you don't.
+en-1028	Perfect! You are ready for snowy and freezing weather.
+en-1029	It is windy. What should you wear?
+en-1030	It is windy. Put on the right clothes, then press ready.
+en-1031	Look at the weather and the thermometer: 12 degrees. Wear everything you need, and nothing you don't.
+en-1032	Perfect! You are ready for cool and windy weather.
+en-1033	Hmm, you don't need t-shirt today.
+en-1034	Hmm, you don't need shorts today.
+en-1035	Hmm, you don't need sunglasses today.
+en-1036	Hmm, you don't need sun hat today.
+en-1037	Hmm, you don't need sandals today.
+en-1038	Hmm, you don't need umbrella today.
+en-1039	Hmm, you don't need boots today.
+en-1040	Hmm, you don't need warm coat today.
+en-1041	Hmm, you don't need scarf today.
+en-1042	Hmm, you don't need gloves today.
+en-1043	Hmm, you don't need swimsuit today.
+en-1044	Something is still missing!
+
+### 15 · Little Supermarket
+en-1045	Here is your shopping list. Put everything in the basket.
+en-1046	Thank you for shopping!
+en-1047	Check your list again!
+en-1048	How many are in the basket?
+en-1049	Pay for your shopping. Give exactly the right coins.
+en-1050	Exactly right!
+en-1051	Not enough coins yet!
+en-1052	That is too many coins!
+en-1053	Which one costs more?
+en-1054	apple. Is it a fruit or a vegetable?
+en-1055	banana. Is it a fruit or a vegetable?
+en-1056	orange. Is it a fruit or a vegetable?
+en-1057	grapes. Is it a fruit or a vegetable?
+en-1058	strawberry. Is it a fruit or a vegetable?
+en-1059	watermelon. Is it a fruit or a vegetable?
+en-1060	pear. Is it a fruit or a vegetable?
+en-1061	lemon. Is it a fruit or a vegetable?
+en-1062	carrot. Is it a fruit or a vegetable?
+en-1063	tomato. Is it a fruit or a vegetable?
+en-1064	cucumber. Is it a fruit or a vegetable?
+en-1065	corn. Is it a fruit or a vegetable?
+en-1066	potato. Is it a fruit or a vegetable?
+en-1067	broccoli. Is it a fruit or a vegetable?
+en-1068	Which coin is worth 1?
+en-1069	Which coin is worth 2?
+en-1070	Which coin is worth 5?
+en-1071	Which coin is worth 10?
+
+### 16 · Emotions Detective
+en-1072	Find the happy face
+en-1073	Find the sad face
+en-1074	Find the angry face
+en-1075	Find the scared face
+en-1076	Find the surprised face
+en-1077	Find the tired face
+en-1078	Find the excited face
+en-1079	Find the worried face
+en-1080	Find the face that feels the same
+en-1081	You got a birthday present! How do you feel?
+en-1082	You got a birthday present! How would you feel?
+en-1083	Your ice cream fell on the floor. How do you feel?
+en-1084	Your ice cream fell on the floor. How would you feel?
+en-1085	There is loud thunder at night. How do you feel?
+en-1086	There is loud thunder at night. How would you feel?
+en-1087	Someone knocked down your tower on purpose. How do you feel?
+en-1088	Someone knocked down your tower on purpose. How would you feel?
+en-1089	You played all day and it is bedtime. How do you feel?
+en-1090	You played all day and it is bedtime. How would you feel?
+en-1091	Tomorrow you are going to the fun park! How do you feel?
+en-1092	Tomorrow you are going to the fun park! How would you feel?
+en-1093	Your friends jump out and shout “Surprise!” How do you feel?
+en-1094	Your friends jump out and shout “Surprise!” How would you feel?
+en-1095	Your puppy is lost. How do you feel?
+en-1096	Your puppy is lost. How would you feel?
+en-1097	Your friend fell down and is crying. What should you do?
+en-1098	You feel very angry. What can help you?
+en-1099	A friend shares a toy with you. What do you say?
+en-1100	A new child sits alone at lunch. What can you do?
+en-1101	You broke your sister’s crayon by mistake. What do you do?
+en-1102	You feel scared of the dark. What can help?
+en-1103	Read the words. How does this face feel?
