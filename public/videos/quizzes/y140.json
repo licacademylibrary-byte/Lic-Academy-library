@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who is the song saying goodnight to?",
+   "options": [
+    "A cat",
+    "A duck",
+    "A fox"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What is shining bright in the night?",
+   "options": [
+    "A lamp",
+    "The sun",
+    "The moon"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What do we do at bedtime?",
+   "options": [
+    "Eat lunch",
+    "Run and jump",
+    "Close our eyes"
+   ],
+   "answer": 2
+  }
+ ]
+}

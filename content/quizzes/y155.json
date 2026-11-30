@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where do we say goodnight first?",
+   "options": [
+    "At school",
+    "At the park",
+    "At the zoo"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who leaps through the waves in the ocean?",
+   "options": [
+    "The dolphin",
+    "The tiger",
+    "The crab"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which places are in this story?",
+   "options": [
+    "A forest, a desert and a river",
+    "A zoo, an ocean and a farm",
+    "A city, a school and a shop"
+   ],
+   "answer": 1
+  }
+ ]
+}

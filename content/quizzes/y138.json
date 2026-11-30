@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is rising high in the sky?",
+   "options": [
+    "The sun",
+    "A kite",
+    "The moon"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What does the panda eat?",
+   "options": [
+    "Bamboo",
+    "Fish",
+    "Carrots"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do we say to each animal?",
+   "options": [
+    "Good morning",
+    "Goodnight",
+    "Happy birthday"
+   ],
+   "answer": 1
+  }
+ ]
+}

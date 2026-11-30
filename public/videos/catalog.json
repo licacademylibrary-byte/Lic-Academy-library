@@ -9,7 +9,7 @@
    "durationSec": 165,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y135",
@@ -20,7 +20,7 @@
    "durationSec": 139,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y136",
@@ -31,7 +31,7 @@
    "durationSec": 172,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y137",
@@ -42,7 +42,7 @@
    "durationSec": 74,
    "vertical": false,
    "channel": "غيمة القصص - Ghaymat Al Qisas",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y138",
@@ -53,7 +53,7 @@
    "durationSec": 355,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y139",
@@ -64,7 +64,7 @@
    "durationSec": 208,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y140",
@@ -75,7 +75,7 @@
    "durationSec": 175,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y141",
@@ -86,7 +86,7 @@
    "durationSec": 169,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y142",
@@ -97,7 +97,7 @@
    "durationSec": 52,
    "vertical": false,
    "channel": "CloudTime Chronicles",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y143",
@@ -108,7 +108,7 @@
    "durationSec": 208,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y144",
@@ -119,7 +119,7 @@
    "durationSec": 75,
    "vertical": false,
    "channel": "حكايات نجمة القمر Tales of the Moon Star",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y145",
@@ -130,7 +130,7 @@
    "durationSec": 132,
    "vertical": false,
    "channel": "Baby2Space",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y146",
@@ -141,7 +141,7 @@
    "durationSec": 272,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y147",
@@ -152,7 +152,7 @@
    "durationSec": 313,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y148",
@@ -163,7 +163,7 @@
    "durationSec": 233,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y149",
@@ -174,7 +174,7 @@
    "durationSec": 309,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y150",
@@ -185,7 +185,7 @@
    "durationSec": 590,
    "vertical": false,
    "channel": "Cozy Bedtime Stories",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y151",
@@ -196,7 +196,7 @@
    "durationSec": 267,
    "vertical": false,
    "channel": "مدرسة زاد الحروف",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y152",
@@ -207,7 +207,7 @@
    "durationSec": 100,
    "vertical": false,
    "channel": "Lila Stories | قصص ليلا",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y153",
@@ -218,7 +218,7 @@
    "durationSec": 404,
    "vertical": false,
    "channel": "Lila Stories | قصص ليلا",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y154",
@@ -229,7 +229,7 @@
    "durationSec": 358,
    "vertical": false,
    "channel": "Lila Stories | قصص ليلا",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y155",
@@ -240,7 +240,7 @@
    "durationSec": 1324,
    "vertical": false,
    "channel": "Bedtime Story Co",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y156",
@@ -251,7 +251,7 @@
    "durationSec": 234,
    "vertical": false,
    "channel": "Behind the bedtime",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y157",
@@ -262,7 +262,7 @@
    "durationSec": 63,
    "vertical": false,
    "channel": "Pearls Valley Academy",
-   "hasQuiz": false
+   "hasQuiz": true
   },
   {
    "id": "y001",

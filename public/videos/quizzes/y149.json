@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What do we say to the animals in this story?",
+   "options": [
+    "Goodbye",
+    "Goodnight",
+    "Good morning"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which animal stands on one leg?",
+   "options": [
+    "The bear",
+    "The flamingo",
+    "The tiger"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "The tiger is brave. What can you do when something feels big?",
+   "options": [
+    "Run away",
+    "Be brave, one little step at a time",
+    "Cry loudly"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who is the song about?",
+   "options": [
+    "A little lamb",
+    "A little duck",
+    "A little bear"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What sound does the duck make?",
+   "options": [
+    "Quack, quack",
+    "Moo",
+    "Woof"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where does the little duck sleep?",
+   "options": [
+    "In a car",
+    "In her soft nest",
+    "In a tree"
+   ],
+   "answer": 1
+  }
+ ]
+}
