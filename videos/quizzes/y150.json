@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What did Benny find in the meadow?",
+   "options": [
+    "A tiny sleepy star",
+    "A lost kitten",
+    "A big apple"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the little star's name?",
+   "options": [
+    "Bella",
+    "Twilla",
+    "Luna"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did Benny wrap the star in?",
+   "options": [
+    "His soft blue blanket",
+    "A leaf",
+    "A towel"
+   ],
+   "answer": 0
+  }
+ ]
+}

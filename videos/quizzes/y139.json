@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What animal is Benny?",
+   "options": [
+    "A bear",
+    "A fox",
+    "A bunny"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who helped Benny when he was scared?",
+   "options": [
+    "A frog",
+    "A wise old owl",
+    "A deer"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What made the strange noise?",
+   "options": [
+    "A bird",
+    "A monster",
+    "The wind in the leaves"
+   ],
+   "answer": 2
+  }
+ ]
+}

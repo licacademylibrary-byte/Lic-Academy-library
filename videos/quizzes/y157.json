@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "What is the bunny's name?",
+   "options": [
+    "Lulu",
+    "Bella",
+    "Benny"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who told Lulu where to sleep?",
+   "options": [
+    "The moon",
+    "Her teddy",
+    "The owl"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where is the coziest place to sleep?",
+   "options": [
+    "On the rug",
+    "In your own bed",
+    "On the floor"
+   ],
+   "answer": 1
+  }
+ ]
+}

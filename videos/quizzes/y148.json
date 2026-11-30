@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Where are the animals in this story?",
+   "options": [
+    "On a farm",
+    "In the sea",
+    "At the zoo"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who splashed in the water all day?",
+   "options": [
+    "The tiger",
+    "The zebra",
+    "The elephant"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who waddled around all day?",
+   "options": [
+    "The bear",
+    "The giraffe",
+    "The penguin"
+   ],
+   "answer": 2
+  }
+ ]
+}

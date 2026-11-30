@@ -1,0 +1,32 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who is going to sleep in this story?",
+   "options": [
+    "Cars",
+    "Boats",
+    "Trains"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which car charges up while it sleeps?",
+   "options": [
+    "The race car",
+    "The electric car",
+    "The rally car"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which car was covered in mud?",
+   "options": [
+    "The classic car",
+    "The supercar",
+    "The rally car"
+   ],
+   "answer": 2
+  }
+ ]
+}
