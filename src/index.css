@@ -866,7 +866,30 @@ html.dark .transcript-line.is-active { background: #fed7aa; color: #431407; }
   padding: 2rem 1rem; border-radius: 18px; border: 1px dashed var(--border-strong); background: var(--surface-1);
 }
 html.dark .lang-switch-count { background: rgb(255 255 255 / 0.1); }
+/* Science jump button: sits beside the language switch, scrolls to the grade's Science section. */
+.science-jump {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 48px; padding: 0 1.05rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 700; white-space: nowrap; color: #0f5132;
+  background: linear-gradient(180deg, #e8f8ef, #d1f0de); border: 1px solid #a7dcbc;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 6px 16px -10px rgb(15 81 50 / 0.6);
+  transition: transform .15s var(--ease-out), box-shadow .25s ease, background-color .25s ease;
+}
+.science-jump:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 8px 20px -10px rgb(15 81 50 / 0.75); }
+.science-jump:active { transform: scale(0.97); }
+.science-jump:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.science-jump .lang-switch-count { background: rgb(15 81 50 / 0.1); }
+html.dark .science-jump { color: #b7f0cf; background: linear-gradient(180deg, #16352a, #0f281f); border-color: #2c5e47; }
+html.dark .science-jump .lang-switch-count { background: rgb(255 255 255 / 0.1); }
+@media (max-width: 380px) { .science-jump { padding: 0 0.75rem; gap: 0.35rem; font-size: 0.8rem; } }
+/* The section the button lands on: clears the sticky header, then glows briefly. */
+.science-section { scroll-margin-top: 96px; }
+.section-flash { animation: section-flash 1.6s var(--ease-out); }
+@keyframes section-flash {
+  0%, 30% { box-shadow: 0 0 0 3px rgb(34 160 95 / 0.55), 0 12px 30px -12px rgb(34 160 95 / 0.6); }
+  100% { box-shadow: 0 0 0 0 rgb(34 160 95 / 0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .transcript-glass, .lang-swap { animation: none; }
+  .transcript-glass, .lang-swap, .section-flash { animation: none; }
+  .science-jump { transition: none; }
   .lang-switch-btn, .transcript-toggle { transition: none; }
 }

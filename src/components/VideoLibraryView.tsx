@@ -321,6 +321,17 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
   const seen = shown.filter((v) => watched.has(v.id)).length;
   const isAr = lang === 'ar';
   const science = list.filter((v) => v.subject === 'science');
+  const scienceRef = useRef<HTMLElement>(null);
+  const goToScience = () => {
+    const el = scienceRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    el.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+    el.classList.remove('section-flash');
+    void el.offsetWidth;
+    el.classList.add('section-flash');
+  };
   return (
     <section aria-labelledby={`shelf-${grade}`}>
       <h2 id={`shelf-${grade}`} className="mb-4 font-display text-lg font-bold text-slate-900">
@@ -344,6 +355,19 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
               </button>
             ))}
           </div>
+          {grade >= 1 && (
+            <button
+              type="button"
+              onClick={goToScience}
+              aria-controls={`science-section-${grade}`}
+              className="science-jump"
+              title={`Go to ${gradeLabel(grade)} Science`}
+            >
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />
+              <span>Science</span>
+              <span className="lang-switch-count">{science.length}</span>
+            </button>
+          )}
           {showProgress && shown.length > 0 && (
             <span className="ms-auto flex items-center gap-2 text-xs font-semibold text-slate-600">
               <span aria-hidden="true" className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200 sm:w-24">
@@ -373,9 +397,13 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
       </section>
 
       {grade >= 1 && (
-        <section aria-labelledby={`science-${grade}`} className="mt-5 rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
+        <section
+          ref={scienceRef}
+          id={`science-section-${grade}`}
+          aria-labelledby={`science-${grade}`}
+          className="science-section mt-5 rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
           <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-slate-200 pb-3">
-            <h3 id={`science-${grade}`} className="flex items-center gap-2 font-display text-base font-bold text-[#8B1E24] sm:text-lg">
+            <h3 id={`science-${grade}`} tabIndex={-1} className="outline-none flex items-center gap-2 font-display text-base font-bold text-[#8B1E24] sm:text-lg">
               <FlaskConical className="h-5 w-5" aria-hidden="true" /> Science
             </h3>
             <span lang="ar" className="font-arabic text-xs font-medium text-slate-500">العلوم · {science.length}</span>
