@@ -32,7 +32,7 @@ export function ChoiceGame({ make, api }: { make: () => ChoiceRound[]; api: Game
   useEffect(() => api.progress(i, rounds.length), [i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!r?.speak) return;
-    const t = window.setTimeout(() => api.say(r.speak!, r.speakLang ?? 'en'), i === 0 ? 2600 : 350);
+    const t = window.setTimeout(() => api.say(r.speak!, r.speakLang ?? 'en', { queue: true }), i === 0 ? 900 : 350);
     return () => window.clearTimeout(t);
   }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -50,8 +50,8 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         setShake(false);
         requestAnimationFrame(() => setShake(true));
       },
-      say: (text, l) => {
-        say(text, l ?? 'en');
+      say: (text, l, opts) => {
+        say(text, l ?? 'en', opts);
       },
       progress: (d, t) => setProg([d, t]),
       finish: (score, total) => {

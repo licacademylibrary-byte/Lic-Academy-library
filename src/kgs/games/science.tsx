@@ -215,7 +215,7 @@ function WeatherMachine({ level, done, api }: { level: number; done: (ok: boolea
   const [miss, setMiss] = useState(0);
   const label = WEATHER.find((x) => x.id === goal)!.t.toLowerCase();
   const ask = level === 1 ? `Make it ${label}!` : level === 2 ? (goal === 'rainy' ? 'Make the weather that needs an umbrella!' : goal === 'snowy' ? 'Make weather for building a snowman!' : goal === 'sunny' ? 'Make weather for the beach!' : 'Make weather for flying a kite!') : `The thermometer says ${temp}°C${goal === 'windy' ? ' and the trees are bending' : ''}. Make that weather!`;
-  useEffect(() => api.say(ask), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => api.say(ask, 'en', { queue: true }), []); // eslint-disable-line react-hooks/exhaustive-deps
   function choose(id: WeatherId) {
     setW(id);
     sfx.tap();

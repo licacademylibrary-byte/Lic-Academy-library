@@ -12,7 +12,8 @@ export interface GameApi {
   /** A wrong try: gentle sound and shake (no penalty beyond the score the game keeps). */
   wrong: () => void;
   /** Speak a line (respects the voice switch). */
-  say: (text: string, lang?: Lang) => void;
+  /** `queue`: an automatic prompt that waits for the sentence being spoken to finish instead of cutting it off. */
+  say: (text: string, lang?: Lang, opts?: { queue?: boolean }) => void;
   /** Rounds done / total, for the progress track. */
   progress: (done: number, total: number) => void;
   /** The activity is complete: score out of total decides the stars. */

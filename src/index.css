@@ -84,7 +84,8 @@ html.dark {
 /* ---------- School typefaces ----------
    Arabic: "Fun Play Arabic" for all Arabic text. It is the free DEMO, whose digits are "DEMO" blocks, so it is
    used only for Arabic letters (no digits); numbers come from Cairo. The font file itself is not modified.
-   English headings: "Arabic Ramadan" (display face). Body text stays in Plus Jakarta Sans for easy reading.
+   English headings: "Alteix Sans" (also a free DEMO: only its letters A-Z/a-z are real, digits and
+   punctuation are watermark blocks, so it is limited to those letters and the rest comes from Plus Jakarta Sans). Body text stays in Plus Jakarta Sans for easy reading.
    Both fonts are free for personal use only: see brand-fonts/*-licence.txt. */
 @font-face {
   font-family: "Fun Play Arabic";
@@ -108,15 +109,16 @@ html.dark {
   unicode-range: U+0600-065F, U+066A-06EF, U+06FA-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
 }
 @font-face {
-  font-family: "Arabic Ramadan";
-  src: url("/brand-fonts/ArabicRamadan.ttf") format("truetype");
-  font-weight: 100 900; /* one weight: never let the browser fake a bold version */
+  font-family: "Alteix Sans";
+  src: url("/brand-fonts/AlteixSans-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
+  unicode-range: U+0041-005A, U+0061-007A; /* plain English letters only */
 }
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Fun Play Arabic", "Cairo", system-ui, -apple-system, sans-serif;
-  --font-display: "Arabic Ramadan", "Fun Play Arabic", "Fraunces", Georgia, serif;
+  --font-display: "Alteix Sans", "Fun Play Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-arabic: "Fun Play Arabic", "Cairo", "Noto Naskh Arabic", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }

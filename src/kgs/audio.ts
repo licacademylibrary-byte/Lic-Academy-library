@@ -1,5 +1,5 @@
 // KGS World sound: every effect and instrument is synthesised in the browser (Web Audio), and spoken
-// instructions use the device's own voices (speech synthesis). No sound files, no internet, no services.
+// instructions use the recorded narrator clips in public/kgs-voice (device voice when a clip is missing).
 
 const PREF_KEY = 'lic-kgs-sound';
 export interface SoundPrefs { sfx: boolean; voice: boolean }
@@ -142,8 +142,53 @@ export function loadNarrator(): Promise<Manifest | null> {
   return manifestLoad;
 }
 if (typeof window !== 'undefined') void loadNarrator();
-let clip: HTMLAudioElement | null = null;
 let sayToken = 0;
+let speaking = false; // a sentence is being fetched or spoken
+let pending: (() => void) | null = null; // an automatic prompt waiting for the current sentence to end
+let pendingTimer = 0;
+
+// One audio player for every clip. Phones (iPhone above all) only let a page start sound right after a tap;
+// a player that has played once inside a tap may play again later on its own. So the first tap anywhere
+// "unlocks" this player with a tiny silent sound, and every clip after that plays through it.
+const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+let player: HTMLAudioElement | null = null;
+function getPlayer(): HTMLAudioElement | null {
+  if (!player && typeof Audio !== 'undefined') {
+    player = new Audio();
+    player.preload = 'auto';
+  }
+  return player;
+}
+if (typeof window !== 'undefined') {
+  const unlock = () => {
+    const p = getPlayer();
+    if (p && !speaking) {
+      p.src = SILENT;
+      void p.play().catch(() => undefined);
+    }
+    try {
+      if (canSpeak() && !speaking) {
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+      }
+    } catch {
+      /* no device voice */
+    }
+    ac(); // wakes the sound-effects engine too
+    ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.removeEventListener(e, unlock, true));
+  };
+  ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.addEventListener(e, unlock, true));
+}
+
+function finished(token: number) {
+  if (token !== sayToken || !speaking) return;
+  speaking = false;
+  const next = pending;
+  pending = null;
+  window.clearTimeout(pendingTimer);
+  next?.();
+}
 
 // Clips are fetched whole (no streaming range requests), so the offline helper can keep them for later.
 const clipUrls = new Map<string, Promise<string>>();
@@ -159,22 +204,27 @@ function clipUrl(path: string): Promise<string> {
   }
   return p;
 }
-function playClip(file: string, lang: 'en' | 'ar', text: string, opts: { rate?: number }) {
-  const token = sayToken;
-  const fallback = () => token === sayToken && speakDevice(text, lang, opts);
+function playClip(file: string, lang: 'en' | 'ar', text: string, opts: { rate?: number }, token: number) {
+  const fallback = () => {
+    if (token === sayToken) speakDevice(text, lang, opts, token);
+  };
   clipUrl(`${import.meta.env.BASE_URL}kgs-voice/${lang}/${file}`)
     .then((url) => {
       if (token !== sayToken) return; // something newer was said meanwhile
-      clip?.pause();
-      const a = new Audio(url);
-      clip = a;
-      return a.play();
+      const a = getPlayer();
+      if (!a) return fallback();
+      a.onended = () => finished(token);
+      a.src = url;
+      return a.play().catch(fallback);
     })
     .catch(fallback); // no clip yet (e.g. offline): use the device voice instead
 }
 
-function speakDevice(text: string, lang: 'en' | 'ar', opts: { rate?: number }): boolean {
-  if (!canSpeak()) return false;
+function speakDevice(text: string, lang: 'en' | 'ar', opts: { rate?: number }, token: number): boolean {
+  if (!canSpeak()) {
+    finished(token);
+    return false;
+  }
   try {
     const s = window.speechSynthesis;
     s.cancel();
@@ -184,31 +234,51 @@ function speakDevice(text: string, lang: 'en' | 'ar', opts: { rate?: number }): 
     if (v) u.voice = v;
     u.rate = opts.rate ?? (lang === 'ar' ? 0.85 : 0.88);
     u.pitch = 1.15;
+    u.onend = u.onerror = () => finished(token);
     s.speak(u);
     return true;
   } catch {
+    finished(token);
     return false;
   }
 }
 
-/** Says the text with the recorded narrator when there is a clip for it, otherwise with the device voice. */
-export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: boolean; rate?: number } = {}): boolean {
+/** Says the text with the recorded narrator when there is a clip for it, otherwise with the device voice.
+ *  `queue`: wait for the sentence being spoken to finish instead of cutting it off (automatic prompts). */
+export function say(text: string, lang: 'en' | 'ar' = 'en', opts: { force?: boolean; rate?: number; queue?: boolean } = {}): boolean {
   if ((!prefs.voice && !opts.force) || !text) return false;
+  if (opts.queue && speaking) {
+    pending = () => say(text, lang, { ...opts, queue: false });
+    window.clearTimeout(pendingTimer);
+    pendingTimer = window.setTimeout(() => {
+      // never wait forever (e.g. a clip that stalls)
+      const next = pending;
+      pending = null;
+      speaking = false;
+      next?.();
+    }, 12000);
+    return true;
+  }
   stopSpeaking();
   const token = ++sayToken;
+  speaking = true;
   const go = (m: Manifest | null) => {
     if (token !== sayToken) return; // something newer was said meanwhile
     const file = m?.[lang]?.[text];
-    if (file) playClip(file, lang, text, opts);
-    else speakDevice(text, lang, opts);
+    if (file) playClip(file, lang, text, opts, token);
+    else speakDevice(text, lang, opts, token);
   };
   if (manifest || !manifestLoad) go(manifest);
   else void manifestLoad.then(go);
   return true;
 }
 export function stopSpeaking() {
+  sayToken++; // anything still loading for the old sentence is dropped
+  pending = null;
+  speaking = false;
   try {
-    clip?.pause();
+    window.clearTimeout(pendingTimer);
+    player?.pause();
     window.speechSynthesis?.cancel();
   } catch {
     /* nothing to stop */
