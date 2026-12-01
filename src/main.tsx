@@ -7,6 +7,9 @@ import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/fraunces/600.css';
 import '@fontsource/fraunces/700.css';
+// Andika: made for children learning to read (l has a tail so it is never confused with I; a and g as taught).
+import '@fontsource/andika/400.css';
+import '@fontsource/andika/700.css';
 import '@fontsource/cairo/400.css';
 import '@fontsource/cairo/500.css';
 import '@fontsource/cairo/600.css';

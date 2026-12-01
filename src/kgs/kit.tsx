@@ -209,7 +209,7 @@ export function useSetup<T>(make: () => T): T {
 // ---------- Tracing ----------
 export const isArabic = (t: string) => /[\u0600-\u06FF]/.test(t);
 const traceFontSize = (text: string) => (isArabic(text) ? (text.length > 1 ? 150 / Math.max(1, text.length * 0.5) : 200) : text.length > 1 ? 130 / Math.max(1, text.length * 0.55) : 230);
-const traceFont = (text: string, size: number) => (isArabic(text) ? `700 ${size}px "Cairo", "Noto Naskh Arabic", system-ui, sans-serif` : `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`);
+const traceFont = (text: string, size: number) => (isArabic(text) ? `700 ${size}px "Cairo", "Noto Naskh Arabic", system-ui, sans-serif` : `700 ${size}px "Andika", "Plus Jakarta Sans", system-ui, sans-serif`);
 /**
  * Trace a letter (or short word) with a finger or mouse. It counts as done when most of the grey letter
  * is covered and most of the ink is on the letter.
