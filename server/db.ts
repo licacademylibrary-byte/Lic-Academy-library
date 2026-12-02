@@ -120,7 +120,7 @@ export function initDatabase(): void {
       password_hash TEXT,
       is_active INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      scope TEXT -- admins only: grades they manage, e.g. "1,2,3" or "-3,-2,-1" (KG); NULL = every grade
+      scope TEXT -- admins: grades they manage; teachers: grades they teach. e.g. "1,2,3" or "-3,-2,-1" (KG); NULL = every grade
     );
 
     CREATE TABLE IF NOT EXISTS stories (
@@ -449,9 +449,9 @@ export interface DbUserRow {
   scope?: string | null;
 }
 
-/** Grades an admin manages (null = every grade). Teachers and students have no scope. */
+/** Grades an admin manages or a teacher teaches (null = every grade). Students have no scope. */
 export function scopeGrades(row: Pick<DbUserRow, 'role' | 'scope'> | null | undefined): number[] | null {
-  if (!row || row.role !== 'admin' || !row.scope) return null;
+  if (!row || (row.role !== 'admin' && row.role !== 'teacher') || !row.scope) return null;
   const list = row.scope.split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n));
   return list.length ? list : null;
 }

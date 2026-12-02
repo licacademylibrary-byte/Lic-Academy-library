@@ -17,8 +17,9 @@ export function gradeLabel(g: number | null | undefined, arabic = false): string
 }
 
 /** The grades an account manages: an admin's scope, or null for every grade. */
+/** Grades an admin manages or a teacher teaches (null = every grade). */
 export function managedGrades(user: { role: string; scope?: string | null } | null | undefined): number[] | null {
-  if (!user || user.role !== 'admin' || !user.scope) return null;
+  if (!user || (user.role !== 'admin' && user.role !== 'teacher') || !user.scope) return null;
   const list = user.scope.split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n));
   return list.length ? list : null;
 }
