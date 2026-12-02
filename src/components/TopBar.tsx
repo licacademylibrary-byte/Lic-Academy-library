@@ -23,10 +23,11 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
     {
       id: 'kgs',
       label: 'KGS World 🌈',
-      // KG children, and teachers/admins who teach or look after KG (or every grade).
-      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || ((user!.role === 'teacher' || user!.role === 'admin') && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
+      // KG children, and admins who look after KG (or every grade).
+      // Teachers' menu is just Library and Teacher Hub; KG teachers still reach KGS World from the KG shelves' banner.
+      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
     },
-    { id: 'profile', label: 'My Dashboard', visible: Boolean(user) },
+    { id: 'profile', label: 'My Dashboard', visible: Boolean(user) && user!.role !== 'teacher' },
     {
       id: 'teacher',
       label: 'Teacher Hub',
