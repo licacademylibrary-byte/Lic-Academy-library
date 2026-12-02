@@ -1,4 +1,5 @@
 import { AlertCircle, ChevronDown, Download, ListChecks, RefreshCw, Search, Users } from 'lucide-react';
+import { afterReset } from '../activityReset';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { loadAllMarks, loadQuiz, type MarkRow, type MarksLoad, type Quiz } from '../quizzes';
@@ -65,7 +66,7 @@ export function MarksDashboardView({ token, managed = null }: Props) {
   }, [token]);
 
   const rows = useMemo(() => {
-    const all = (marks?.rows ?? []).filter((r) => !managed || managed.includes((r.studentGrade ?? r.grade) as number));
+    const all = (marks?.rows ?? []).filter((r) => afterReset(r.at) && (!managed || managed.includes((r.studentGrade ?? r.grade) as number)));
     return grade === 'all' ? all : all.filter((r) => (r.studentGrade ?? r.grade) === grade);
   }, [marks, grade, managed]);
 

@@ -6,6 +6,7 @@
 import { Buffer } from 'buffer';
 import initSqlJs from 'sql.js/dist/sql-asm-memory-growth.js';
 import { scryptAsync } from '@noble/hashes/scrypt';
+import { applyActivityReset } from '../src/activityReset.ts';
 
 const g = globalThis as any;
 g.Buffer = Buffer;
@@ -81,6 +82,7 @@ async function loadSharedOps(shared: any): Promise<Array<{ id: string; ts: numbe
 const realFetchBoot = window.fetch.bind(window);
 
 async function boot() {
+  applyActivityReset(); // a school-wide reset clears this device's old activity once
   setStatus('Opening the library…');
   const SQL = await initSqlJs();
   // The database ships as gzip + base64 text (academy.db.gz.txt), since artifacts serve text but not .db files.
