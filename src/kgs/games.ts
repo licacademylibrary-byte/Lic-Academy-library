@@ -18,12 +18,12 @@ export const GAMES: GameDef[] = [
   {
     id: 'alphabet', n: 1, title: 'Alphabet Adventure', titleAr: 'مغامرة الحروف', cat: 'english', emoji: '🔤', colors: ['#f472b6', '#a855f7'],
     howTo: {
-      1: { en: 'Listen and tap the letter. Then trace a letter with your finger!', ar: 'استمع واضغط على الحرف العربي، وجد صورته، ثم تتبّعه بإصبعك!' },
+      1: { en: 'Listen and tap the letter, find the same letter, then trace it with your finger!', ar: 'استمع واضغط على الحرف العربي، وجد الحرف نفسه، ثم تتبّعه بإصبعك!' },
       2: { en: 'Match big and small letters, find letter sounds, and trace!', ar: 'جد الحرف الأول من الكلمة، وميّز الحروف المتشابهة بنقاطها، وتتبّع!' },
       3: { en: 'Find first sounds, missing letters and tricky letters, then trace a word.', ar: 'جد الحرف الناقص بالترتيب الهجائي وفي الكلمات، واقرأ، ثم تتبّع كلمة.' },
     },
-    skills: { 1: 'Letters A–L, letter pictures, tracing', 2: 'Big & small letters, letter sounds', 3: 'First sounds, ABC order, word tracing' },
-    skillsAr: { 1: 'الحروف من أ إلى ذ، صورة كل حرف، التتبّع', 2: 'الحرف الأول، الحروف المتشابهة بالنقاط', 3: 'الترتيب الهجائي، الحرف الناقص، قراءة الكلمات' },
+    skills: { 1: 'Letters A–L: hear, match and trace', 2: 'Big & small letters, letter sounds', 3: 'First sounds, ABC order, word tracing' },
+    skillsAr: { 1: 'الحروف من أ إلى ذ: استمع وطابق وتتبّع', 2: 'الحرف الأول، الحروف المتشابهة بالنقاط', 3: 'الترتيب الهجائي، الحرف الناقص، قراءة الكلمات' },
     Component: byLang(AlphabetAdventure, ArabicAlphabet),
   },
   {

@@ -11,6 +11,23 @@ import { CATEGORIES, progressId, type GameDef, type Lang } from './types';
 
 setCategories(Object.fromEntries(CATEGORIES.map((c) => [c.id, GAMES.filter((g) => g.cat === c.id).map((g) => g.id)])));
 
+// What each level plays, following the school's progression: KG1 = letters only (English A–Z and Arabic أ–ي,
+// no words); KG2 = words and numbers; KG3 = every activity. KG1/KG2 cards each fix their language.
+interface Slot { id: string; lang?: Lang }
+interface LevelSection { id: string; title: string; titleAr: string; emoji: string; games: Slot[] }
+const LEVEL_SECTIONS: Partial<Record<Level, LevelSection[]>> = {
+  1: [
+    { id: 'en-letters', title: 'English Letters (A–Z)', titleAr: 'الحروف الإنجليزية (A–Z)', emoji: '🔤', games: [{ id: 'alphabet', lang: 'en' }] },
+    { id: 'ar-letters', title: 'Arabic Letters (أ–ي)', titleAr: 'الحروف العربية (أ–ي)', emoji: '🔤', games: [{ id: 'alphabet', lang: 'ar' }] },
+  ],
+  2: [
+    { id: 'en-words', title: 'English Word Activities', titleAr: 'أنشطة الكلمات الإنجليزية', emoji: '🍎', games: [{ id: 'words', lang: 'en' }, { id: 'listen', lang: 'en' }] },
+    { id: 'ar-words', title: 'Arabic Word Activities', titleAr: 'أنشطة الكلمات العربية', emoji: '🐫', games: [{ id: 'words', lang: 'ar' }, { id: 'listen', lang: 'ar' }] },
+    { id: 'numbers', title: 'Number Activities', titleAr: 'أنشطة الأرقام', emoji: '🔢', games: [{ id: 'counting' }, { id: 'numbers' }] },
+  ],
+};
+const levelGameIds = (level: Level) => (LEVEL_SECTIONS[level] ? [...new Set(LEVEL_SECTIONS[level]!.flatMap((s) => s.games.map((g) => g.id)))] : GAMES.map((g) => g.id));
+
 const LEVEL_KEY = 'lic-kgs-level';
 const LANG_KEY = 'lic-kgs-lang';
 
@@ -34,7 +51,7 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
     }
   });
   const [tab, setTab] = useState<'play' | 'trophies'>('play');
-  const [open, setOpen] = useState<GameDef | null>(null);
+  const [open, setOpen] = useState<{ game: GameDef; lang: Lang } | null>(null);
   const [book, setBook] = useState(() => loadBook(u));
   const [prefs, setP] = useState(getPrefs());
   useEffect(() => onPrefs(() => setP(getPrefs())), []);
@@ -48,21 +65,21 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
     }
   }, [level, lang, ownLevel]);
 
-  const daily = useMemo(() => dailyChallenge(GAMES.map((g) => g.id), book.daily.date), [book.daily.date]);
+  const daily = useMemo(() => dailyChallenge(levelGameIds(level), book.daily.date), [book.daily.date, level]);
   const stars = totalStars(book);
   const badges = badgesFor(book);
   const T = (en: string, ar: string) => (lang === 'ar' ? ar : en);
 
-  function start(g: GameDef) {
+  function start(g: GameDef, gameLang: Lang = lang) {
     sfx.pop();
-    setOpen(g);
+    setOpen({ game: g, lang: gameLang });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }
 
   if (open) {
     return (
       <div className="kgs-world mx-auto max-w-6xl px-3 py-5 sm:px-6">
-        <GameShell game={open} level={level} lang={lang} user={user} dailyIds={daily} onBack={() => setOpen(null)} />
+        <GameShell game={open.game} level={level} lang={open.lang} user={user} dailyIds={daily} onBack={() => setOpen(null)} />
       </div>
     );
   }
@@ -131,29 +148,33 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
             </div>
           </section>
 
-          {CATEGORIES.map((c) => (
+          {(LEVEL_SECTIONS[level] ?? CATEGORIES.map((c) => ({ ...c, games: GAMES.filter((g) => g.cat === c.id).map((g): Slot => ({ id: g.id })) }))).map((c) => (
             <section key={c.id} className="kgs-cat" aria-labelledby={`kgs-cat-${c.id}`}>
               <h2 id={`kgs-cat-${c.id}`} className="kgs-h2">
                 <span aria-hidden="true">{c.emoji}</span> {lang === 'ar' ? c.titleAr : c.title}
               </h2>
               <div className="kgs-cards">
-                {GAMES.filter((g) => g.cat === c.id).map((g, i) => {
-                  const s = bestStars(book, progressId(g, lang), level);
+                {c.games.map((slot, i) => {
+                  const g = GAMES.find((x) => x.id === slot.id)!;
+                  const gl: Lang = slot.lang ?? lang;
+                  const s = bestStars(book, progressId(g, gl), level);
+                  const title = gl === 'ar' ? g.titleAr : g.title;
+                  const skill = gl === 'ar' && g.skillsAr ? g.skillsAr[level] : g.skills[level];
                   return (
                     <button
-                      key={g.id}
+                      key={`${g.id}-${gl}`}
                       type="button"
-                      onClick={() => start(g)}
-                      onMouseEnter={() => undefined}
+                      onClick={() => start(g, gl)}
                       className="kgs-card"
-                      data-game={g.id}
+                      data-game={slot.lang ? `${g.id}-${slot.lang}` : g.id}
+                      dir={gl === 'ar' ? 'rtl' : 'ltr'}
                       style={{ '--kg-a': g.colors[0], '--kg-b': g.colors[1], '--i': i } as React.CSSProperties}
-                      aria-label={`${lang === 'ar' ? g.titleAr : g.title}. ${lang === 'ar' && g.skillsAr ? g.skillsAr[level] : g.skills[level]}. ${s} of 3 stars at ${LEVEL_NAME[level]}.`}
+                      aria-label={`${title}. ${skill}. ${s} of 3 stars at ${LEVEL_NAME[level]}.`}
                     >
                       <span className="kgs-card-num" aria-hidden="true">{g.n}</span>
                       <span className="kgs-card-emoji" aria-hidden="true">{g.emoji}</span>
-                      <span className="kgs-card-title">{lang === 'ar' ? g.titleAr : g.title}</span>
-                      <span className="kgs-card-skill">{lang === 'ar' && g.skillsAr ? g.skillsAr[level] : g.skills[level]}</span>
+                      <span className="kgs-card-title">{title}</span>
+                      <span className="kgs-card-skill">{skill}</span>
                       <span className="kgs-card-stars" aria-hidden="true">
                         {[1, 2, 3].map((k) => (
                           <span key={k} className={k <= s ? 'is-on' : ''}>★</span>

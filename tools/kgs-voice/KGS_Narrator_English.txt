@@ -1,5 +1,5 @@
 ### General
-en-0001	Listen and tap the letter. Then trace a letter with your finger!
+en-1104	Listen and tap the letter, find the same letter, then trace it with your finger!
 en-0002	Match big and small letters, find letter sounds, and trace!
 en-0003	Find first sounds, missing letters and tricky letters, then trace a word.
 en-0004	Put the letters in the boxes to build the word.
@@ -74,7 +74,7 @@ en-0072	19
 en-0073	20
 
 ### 1 · Alphabet Adventure
-en-0074	A.
+en-0074r	A.
 en-0075	B.
 en-0076	C.
 en-0077	D.
@@ -100,7 +100,7 @@ en-0096	W.
 en-0097	X.
 en-0098	Y.
 en-0099	Z.
-en-0100	Find the letter A
+en-0100r	Find the letter A
 en-0101	Find the letter B
 en-0102	Find the letter C
 en-0103	Find the letter D
@@ -112,7 +112,7 @@ en-0108	Find the letter I
 en-0109	Find the letter J
 en-0110	Find the letter K
 en-0111	Find the letter L
-en-0112	A is for... which picture?
+en-0112r	A is for... which picture?
 en-0113	B is for... which picture?
 en-0114	C is for... which picture?
 en-0115	D is for... which picture?
@@ -122,13 +122,14 @@ en-0118	G is for... which picture?
 en-0119	H is for... which picture?
 en-0120	I is for... which picture?
 en-0121	J is for... which picture?
+en-1105	Find the same letter
 en-0122	Trace the letter L with your finger
 en-0123	Trace the letter T with your finger
 en-0124	Trace the letter O with your finger
 en-0125	Trace the letter C with your finger
 en-0126	Trace the letter I with your finger
 en-0127	Trace the letter V with your finger
-en-0128	Find the small letter for big A
+en-0128r	Find the small letter for big A
 en-0129	Find the small letter for big B
 en-0130	Find the small letter for big C
 en-0131	Find the small letter for big D
@@ -229,7 +230,7 @@ en-0225	yo-yo
 en-0226	zebra. zebra starts with which letter?
 en-0227	zebra starts with...
 en-0228	zebra
-en-0229	Trace the small letter A
+en-0229r	Trace the small letter A
 en-0230	Trace the small letter B
 en-0231	Trace the small letter C
 en-0232	Trace the small letter D
@@ -257,7 +258,7 @@ en-0253	Trace the word dog
 en-0254	Trace the word bus
 en-0255	Trace the word pen
 en-0256	Trace the word hat
-en-0257	Find big A
+en-0257r	Find big A
 en-0258	Find big B
 en-0259	Find big C
 en-0260	Find big D

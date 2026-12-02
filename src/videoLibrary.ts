@@ -15,6 +15,8 @@ export interface LibraryVideo {
   vertical?: boolean;
   /** YouTube channel that made the video (credited on the player page). */
   channel?: string;
+  /** Kindergarten category (see src/kgCategories.ts); KG shelves are grouped by it. */
+  category?: string;
 }
 export interface TranscriptLine {
   start: number;

@@ -1536,3 +1536,30 @@ html.dark .kgs-basket { background: #3a2a0b; }
 /* Music Playground: the drum jumps on each counted beat */
 .kgs-drum { display: inline-block; transition: transform .12s ease-out; }
 .kgs-drum.is-hit { transform: scale(1.35) translateY(-6px) rotate(-6deg); }
+
+/* ============================================================
+   Kindergarten shelves: one titled section per category (KG1 letters · KG2 words + numbers · KG3 all four)
+   ============================================================ */
+.kg-cat-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.9rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.kg-cat-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem; border-radius: 999px; max-width: 100%;
+  font-size: 0.85rem; font-weight: 700; color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+  transition: transform .15s var(--ease-out), border-color .2s ease, box-shadow .2s ease;
+}
+.kg-cat-chip > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .kg-cat-chip:hover { border-color: #a8323a; box-shadow: 0 6px 16px -10px rgb(139 30 36 / 0.6); } }
+.kg-cat-chip:active { transform: scale(0.97); }
+.kg-cat-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.kg-cat-group {
+  margin: 1.4rem 0 0.2rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8b1e24;
+}
+html.dark .kg-cat-group { color: #fca5a5; }
+.kg-cat { scroll-margin-top: 90px; padding-top: 1.1rem; }
+.kg-cat + .kg-cat, div + div > .kg-cat { border-top: 1px dashed var(--border); margin-top: 1.1rem; }
+.kg-cat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.9rem; }
+.kg-cat-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--text); outline: none; }
+.kg-cat-ar .kg-cat-title { font-family: var(--font-arabic); font-size: 1.25rem; }
+.kg-cat-emoji { font-size: 1.3rem; }
+.kg-cat-sub { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+.kg-cat-en .kg-cat-sub, .kg-cat-both .kg-cat-sub { font-family: var(--font-arabic); font-size: 0.9rem; }
+.kg-cat-progress { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }

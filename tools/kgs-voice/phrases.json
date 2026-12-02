@@ -1,9 +1,9 @@
 {
  "en": [
   {
-   "id": "en-0001",
-   "key": "Listen and tap the letter. Then trace a letter with your finger!",
-   "say": "Listen and tap the letter. Then trace a letter with your finger!",
+   "id": "en-1104",
+   "key": "Listen and tap the letter, find the same letter, then trace it with your finger!",
+   "say": "Listen and tap the letter, find the same letter, then trace it with your finger!",
    "section": "General"
   },
   {
@@ -439,7 +439,7 @@
    "section": "General"
   },
   {
-   "id": "en-0074",
+   "id": "en-0074r",
    "key": "a",
    "say": "A.",
    "section": "1 · Alphabet Adventure"
@@ -595,7 +595,7 @@
    "section": "1 · Alphabet Adventure"
   },
   {
-   "id": "en-0100",
+   "id": "en-0100r",
    "key": "Find the letter A",
    "say": "Find the letter A",
    "section": "1 · Alphabet Adventure"
@@ -667,7 +667,7 @@
    "section": "1 · Alphabet Adventure"
   },
   {
-   "id": "en-0112",
+   "id": "en-0112r",
    "key": "A is for… which picture?",
    "say": "A is for... which picture?",
    "section": "1 · Alphabet Adventure"
@@ -727,6 +727,12 @@
    "section": "1 · Alphabet Adventure"
   },
   {
+   "id": "en-1105",
+   "key": "Find the same letter",
+   "say": "Find the same letter",
+   "section": "1 · Alphabet Adventure"
+  },
+  {
    "id": "en-0122",
    "key": "Trace the letter L with your finger",
    "say": "Trace the letter L with your finger",
@@ -763,7 +769,7 @@
    "section": "1 · Alphabet Adventure"
   },
   {
-   "id": "en-0128",
+   "id": "en-0128r",
    "key": "Find the small letter for big A",
    "say": "Find the small letter for big A",
    "section": "1 · Alphabet Adventure"
@@ -1369,7 +1375,7 @@
    "section": "1 · Alphabet Adventure"
   },
   {
-   "id": "en-0229",
+   "id": "en-0229r",
    "key": "Trace the small letter a",
    "say": "Trace the small letter A",
    "section": "1 · Alphabet Adventure"
@@ -1537,7 +1543,7 @@
    "section": "1 · Alphabet Adventure"
   },
   {
-   "id": "en-0257",
+   "id": "en-0257r",
    "key": "Find big A",
    "say": "Find big A",
    "section": "1 · Alphabet Adventure"
@@ -6621,9 +6627,9 @@
  ],
  "ar": [
   {
-   "id": "ar-001",
-   "key": "استمع واضغط على الحرف العربي، وجد صورته، ثم تتبّعه بإصبعك!",
-   "say": "اِسْتَمِعْ وَاضْغَطْ عَلَى الْحَرْفِ الْعَرَبِيِّ، وَجِدْ صُورَتَهُ، ثُمَّ تَتَبَّعْهُ بِإِصْبَعِكَ!",
+   "id": "ar-460",
+   "key": "استمع واضغط على الحرف العربي، وجد الحرف نفسه، ثم تتبّعه بإصبعك!",
+   "say": "اِسْتَمِعْ وَاضْغَطْ عَلَى الْحَرْفِ الْعَرَبِيِّ، وَجِدِ الْحَرْفَ نَفْسَهُ، ثُمَّ تَتَبَّعْهُ بِإِصْبَعِكَ!",
    "section": "1 · Alphabet Adventure"
   },
   {
@@ -6931,6 +6937,12 @@
    "key": "هيا نلعب!",
    "say": "هَيَّا نَلْعَبْ!",
    "section": "عام"
+  },
+  {
+   "id": "ar-461",
+   "key": "جد الحرف نفسه",
+   "say": "جِدِ الْحَرْفَ نَفْسَهُ",
+   "section": "مغامرة الحروف"
   },
   {
    "id": "ar-053",

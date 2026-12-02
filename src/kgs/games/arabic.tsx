@@ -40,11 +40,8 @@ export function ArabicAlphabet({ level, api }: GameProps) {
     if (level === 1) {
       const pool = AR_ABC.slice(0, 10);
       sample(pool, 2).forEach((l) => R.push({ prompt: <p className="kgs-q" dir="rtl">اضغط على الحرف الذي تسمعه 👂</p>, speak: `أين حرف ${nameOf(l)}؟`, speakLang: 'ar', options: withDistractors(l, pool, 3).map(arTile), answer: l, big: true, textOptions: true }));
-      sample(AR_LETTERS.slice(0, 12), 2).forEach((x) => R.push({
-        prompt: <p className="kgs-q" dir="rtl"><span className="kgs-letter is-ar is-big">{x.l}</span> أيّ صورة تبدأ بهذا الحرف؟</p>,
-        speak: `حرف ${x.name}. أيّ صورة تبدأ بحرف ${x.name}؟`, speakLang: 'ar',
-        options: withDistractors(x, AR_LETTERS.slice(0, 14), 3, (a, b) => a.l === b.l).map(picTile), answer: x.e, big: true,
-      }));
+      // Match identical letters (KG1 is letters only: no words or pictures).
+      sample(pool, 2).forEach((l) => R.push({ prompt: <p className="kgs-q" dir="rtl">جِد الحرف نفسه <span className="kgs-letter is-ar is-big">{l}</span></p>, speak: 'جد الحرف نفسه', speakLang: 'ar', options: withDistractors(l, pool, 3).map(arTile), answer: l, big: true, textOptions: true }));
       R.push(trace(pick(['ا', 'ب', 'د', 'ر', 'س', 'و'])));
     } else if (level === 2) {
       sample(AR_LETTERS, 2).forEach((x) => R.push({ prompt: <p className="kgs-q" dir="rtl"><Big>{x.e}</Big> بأيّ حرف تبدأ كلمة «{x.w}»؟</p>, speak: `${x.w}. بأيّ حرف تبدأ؟`, speakLang: 'ar', options: withDistractors(x.l, AR_ABC, 4).map(arTile), answer: x.l, textOptions: true }));

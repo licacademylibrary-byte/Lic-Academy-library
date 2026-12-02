@@ -37,7 +37,8 @@ range(0, 20).forEach((n) => add(String(n)));
 sec('1 · Alphabet Adventure');
 LETTERS.forEach((L) => add(L.toLowerCase(), `${L}.`)); // letter names (also said by Word Builder tiles)
 LETTERS.slice(0, 12).forEach((L) => add(`Find the letter ${L}`));
-FIRST_LETTERS.slice(0, 10).forEach((L) => add(`${L} is for… which picture?`, `${L} is for... which picture?`));
+FIRST_LETTERS.slice(0, 10).forEach((L) => add(`${L} is for… which picture?`, `${L} is for... which picture?`)); // (no longer used: KG1 is letters only)
+add('Find the same letter');
 ['L', 'T', 'O', 'C', 'I', 'V'].forEach((T) => add(`Trace the letter ${T} with your finger`));
 LETTERS.forEach((L) => add(`Find the small letter for big ${L}`));
 FIRST_LETTERS.forEach((L) => { const w = LETTER_PICS[L].w; add(`${w}. ${w} starts with which letter?`); add(`${w} starts with…`, `${w} starts with...`); add(w); });
@@ -185,6 +186,7 @@ const arSeen = new Set(ar.map((x) => x.key));
 const addAr = (key: string, section: string) => { if (!arSeen.has(key)) { arSeen.add(key); ar.push({ key, say: key, section }); } };
 // Arabic letters game
 const A1 = 'مغامرة الحروف';
+addAr('جد الحرف نفسه', A1);
 AR_LETTERS.forEach((x) => { addAr(x.name, A1); addAr(`أين حرف ${x.name}؟`, A1); addAr(`أين حرف ${x.name}؟ انتبه إلى النقاط`, A1); addAr(`حرف ${x.name}. أيّ صورة تبدأ بحرف ${x.name}؟`, A1); addAr(`${x.w}. بأيّ حرف تبدأ؟`, A1); addAr(`${x.w}. ما الحرف الأول الناقص؟`, A1); addAr(`أيّ كلمة تبدأ بحرف ${x.name}؟`, A1); addAr(`تتبّع حرف ${x.name} بإصبعك`, A1); });
 addAr('تاء مربوطة', A1);
 addAr('ما الحرف الناقص؟', A1);
@@ -204,9 +206,23 @@ COLORS.forEach((c) => addAr(`أين اللون ${c.ar}؟`, A3));
 
 // ---------- write ----------
 const dir = 'tools/kgs-voice';
-const en = out.map((l, i) => ({ id: `en-${String(i + 1).padStart(4, '0')}`, ...l }));
+// Ids stay tied to the recordings: a sentence that already has a clip keeps that clip's file name as its id (so
+// install_clips.py can never pair a sentence with another sentence's audio); new sentences get the next free number.
+const manifestPath = path.join(dir, '..', '..', 'public', 'kgs-voice', 'manifest.json');
+const recorded: Record<'en' | 'ar', Record<string, string>> = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { en: {}, ar: {} };
+function stableIds<T extends { key: string }>(lang: 'en' | 'ar', lines: T[], width: number) {
+  const have = recorded[lang] ?? {};
+  const used = new Set(Object.values(have).map((f) => f.replace(/\.[a-z0-9]+$/, '')));
+  let n = Math.max(0, ...[...used].map((id) => Number(id.slice(3).replace(/\D.*$/, '')) || 0));
+  return lines.map((l) => {
+    const f = have[l.key];
+    const id = f ? f.replace(/\.[a-z0-9]+$/, '') : `${lang}-${String(++n).padStart(width, '0')}`;
+    return { id, ...l };
+  });
+}
+const en = stableIds('en', out, 4);
 // The narrator reads fully vowelled Arabic (تشكيل); keys stay as the games show them.
-const arx = ar.map((l, i) => ({ id: `ar-${String(i + 1).padStart(3, '0')}`, ...l, say: tashkeel(l.key) }));
+const arx = stableIds('ar', ar.map((l) => ({ ...l, say: tashkeel(l.key) })), 3);
 fs.writeFileSync(path.join(dir, 'phrases.json'), JSON.stringify({ en, ar: arx }, null, 1));
 const txt = (list: typeof en) => {
   let cur = '';

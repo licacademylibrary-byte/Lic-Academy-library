@@ -1,4 +1,5 @@
 import { SCHOOL_GRADES, gradeLabel } from '../grades';
+import { kgCategoriesFor } from '../kgCategories';
 import { ArrowUpDown, FlaskConical, Heart, Search } from 'lucide-react';
 import { loadActivity, onActivityChange } from '../activity';
 import { localResults } from '../quizzes';
@@ -335,6 +336,80 @@ interface GradeShelfProps {
 }
 
 /** One grade: its videos with an Arabic / English switch (own choice per grade), then its Science section. */
+const KGS_BANNER: Record<number, string> = {
+  [-3]: 'Alphabet games: English and Arabic letters',
+  [-2]: 'Word and number games in English and Arabic',
+  [-1]: 'Letters, words, numbers and more',
+};
+
+/** A kindergarten grade's videos, grouped into its categories (KG1 letters; KG2 words + numbers; KG3 all four). */
+function KgShelf({ grade, list, showProgress, watched, renderCard }: {
+  grade: number;
+  list: LibraryVideo[];
+  showProgress: boolean;
+  watched: Set<string>;
+  renderCard: (v: LibraryVideo, i: number) => React.ReactNode;
+}) {
+  const cats = kgCategoriesFor(grade).map((c) => ({ ...c, videos: list.filter((v) => v.category === c.id) })).filter((c) => c.videos.length > 0);
+  const jump = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    el.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+  };
+  if (!cats.length) {
+    return (
+      <div className="empty-state">
+        <span aria-hidden="true" className="text-3xl">🔎</span>
+        <p className="font-semibold text-slate-800">No videos match these filters</p>
+      </div>
+    );
+  }
+  let lastGroup: string | undefined;
+  return (
+    <section aria-label={`${gradeLabel(grade)} videos`} className="kg-shelf rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
+      <nav aria-label={`${gradeLabel(grade)} categories`} className="kg-cat-nav">
+        {cats.map((c) => (
+          <button key={c.id} type="button" className="kg-cat-chip" onClick={() => jump(`kg-${grade}-${c.id}`)}>
+            <span aria-hidden="true">{c.emoji}</span>
+            <span>{c.title}</span>
+            <span className="lang-switch-count">{c.videos.length}</span>
+          </button>
+        ))}
+      </nav>
+      {cats.map((c) => {
+        const head = c.group && c.group !== lastGroup ? c.group : null;
+        lastGroup = c.group;
+        const seen = c.videos.filter((v) => watched.has(v.id)).length;
+        const rtl = c.lang === 'ar';
+        return (
+          <div key={c.id}>
+            {head && <p className="kg-cat-group">{head}</p>}
+            <section id={`kg-${grade}-${c.id}`} aria-labelledby={`kg-${grade}-${c.id}-h`} className={`kg-cat kg-cat-${c.lang}`}>
+              <div className="kg-cat-head" dir={rtl ? 'rtl' : 'ltr'}>
+                <h3 id={`kg-${grade}-${c.id}-h`} tabIndex={-1} className="kg-cat-title">
+                  <span aria-hidden="true" className="kg-cat-emoji">{c.emoji}</span>
+                  {rtl ? c.titleAr : c.title}
+                  <span lang={rtl ? 'en' : 'ar'} dir={rtl ? 'ltr' : 'rtl'} className="kg-cat-sub">{rtl ? c.title : c.titleAr}</span>
+                </h3>
+                {showProgress && (
+                  <span className="kg-cat-progress" dir="ltr">{seen} of {c.videos.length} watched</span>
+                )}
+              </div>
+              <div dir={rtl ? 'rtl' : 'ltr'} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {c.videos.map((v, i) => (
+                  <div key={v.id} dir={v.language === 'ar' ? 'rtl' : 'ltr'} className="contents">{renderCard(v, i)}</div>
+                ))}
+              </div>
+            </section>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs }: GradeShelfProps) {
   const stories = list.filter((v) => v.subject !== 'science');
   const shown = stories.filter((v) => sectionLanguage(v) === lang);
@@ -364,10 +439,13 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
           <span className="kgs-banner-friends" aria-hidden="true">🦁 🐰 🦄 🐻</span>
           <span className="kgs-banner-title">🌈 KGS Interactive World</span>
           <span lang="ar" dir="rtl" className="font-arabic kgs-banner-ar">عالم الروضة التفاعلي</span>
-          <span className="kgs-banner-sub">16 games: letters, numbers, puzzles, music, art and more · Play now ▶</span>
+          <span className="kgs-banner-sub">{KGS_BANNER[grade] ?? 'Games for little learners'} · Play now ▶</span>
         </button>
       )}
 
+      {grade < 0 ? (
+        <KgShelf grade={grade} list={stories} showProgress={showProgress} watched={watched} renderCard={renderCard} />
+      ) : (
       <section aria-label={`${gradeLabel(grade)} videos`} className="rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">
           <div role="group" aria-label={`Language for ${gradeLabel(grade)}`} className="lang-switch">
@@ -425,6 +503,7 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
           )}
         </div>
       </section>
+      )}
 
       {grade >= 1 && (
         <section

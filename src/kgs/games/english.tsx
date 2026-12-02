@@ -16,14 +16,9 @@ export function AlphabetAdventure({ level, api }: GameProps) {
       sample(pool, 2).forEach((L) =>
         R.push({ prompt: <p className="kgs-q">Find the letter you hear</p>, speak: `Find the letter ${L}`, options: withDistractors(L, pool, 3).map(letterTile), answer: L, big: true, textOptions: true }),
       );
-      sample(FIRST_LETTERS.slice(0, 10), 2).forEach((L) =>
-        R.push({
-          prompt: <p className="kgs-q"><span className="kgs-letter is-big">{L}</span> is for…</p>,
-          speak: `${L} is for… which picture?`,
-          options: withDistractors(L, FIRST_LETTERS.slice(0, 12), 3).map((k) => picTile(LETTER_PICS[k])),
-          answer: LETTER_PICS[L].e,
-          big: true,
-        }),
+      // Match identical letters (KG1 is letters only: no words or pictures).
+      sample(pool, 2).forEach((L) =>
+        R.push({ prompt: <p className="kgs-q">Find the same letter <span className="kgs-letter is-big">{L}</span></p>, speak: 'Find the same letter', options: withDistractors(L, pool, 3).map(letterTile), answer: L, big: true, textOptions: true }),
       );
       const T = pick(['L', 'T', 'O', 'C', 'I', 'V']);
       R.push({ prompt: <p className="kgs-q">Trace the letter {T}</p>, speak: `Trace the letter ${T} with your finger`, custom: (done, a) => <TracePad text={T} onDone={done} api={a} /> });
