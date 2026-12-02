@@ -34,6 +34,8 @@ interface VideoLibraryViewProps {
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
   /** Opens the KGS Interactive World (shown on kindergarten shelves). */
   onOpenKgs?: () => void;
+  /** A teacher's own grades: the library shows only these (null = every grade). */
+  allowedGrades?: number[] | null;
 }
 
 type LengthFilter = 'any' | 'short' | 'medium' | 'long';
@@ -53,7 +55,7 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 ];
 
 /** Grade shelves of animated story videos. Students see only their own grade. */
-export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs }: VideoLibraryViewProps) {
+export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
   const isStudent = userRole === 'student' && studentGrade !== null;
@@ -144,6 +146,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
     const list = (videos ?? []).filter((v) => {
       if (!v.youtubeId && !isStaff) return false; // students only see playable videos
       if (grade !== 'all' && v.grade !== grade) return false;
+      if (allowedGrades && !allowedGrades.includes(v.grade)) return false; // a teacher sees only the grades they teach
       if (!LENGTHS.find((l) => l.id === length)!.test(v.durationSec)) return false;
       if (unwatchedOnly && watched.has(v.id)) return false;
       if (favOnly && !favs.has(v.id)) return false;
@@ -151,9 +154,9 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
     });
     const by = SORTS.find((x) => x.id === sort)!.compare;
     return by ? [...list].sort(by) : list;
-  }, [videos, grade, search, isStaff, length, unwatchedOnly, watched, favOnly, favs, sort]);
+  }, [videos, grade, search, isStaff, length, unwatchedOnly, watched, favOnly, favs, sort, allowedGrades]);
 
-  const grades = SCHOOL_GRADES;
+  const grades = allowedGrades ? SCHOOL_GRADES.filter((g) => allowedGrades.includes(g)) : SCHOOL_GRADES;
   const shelves = grade === 'all' ? grades : [grade];
 
   return (
@@ -182,7 +185,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                     grade === g ? 'bg-[#8B1E24] text-white' : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  {g === 'all' ? 'All grades' : gradeLabel(g as number)}
+                  {g === 'all' ? (allowedGrades ? 'All my grades' : 'All grades') : gradeLabel(g as number)}
                 </button>
               ))}
             </div>

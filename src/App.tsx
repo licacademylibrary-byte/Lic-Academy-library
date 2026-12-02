@@ -205,6 +205,7 @@ export default function App() {
         username={user?.username ?? null}
         onOpenLab={handleOpenLab}
         onOpenKgs={() => handleNavigate('kgs')}
+        allowedGrades={user?.role === 'teacher' ? managedGrades(user) : null}
       />
     );
   }
