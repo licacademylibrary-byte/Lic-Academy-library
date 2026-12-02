@@ -1563,3 +1563,23 @@ html.dark .kg-cat-group { color: #fca5a5; }
 .kg-cat-sub { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
 .kg-cat-en .kg-cat-sub, .kg-cat-both .kg-cat-sub { font-family: var(--font-arabic); font-size: 0.9rem; }
 .kg-cat-progress { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+/* ============================================================
+   Language standard labels, language filter, and finished stories
+   ============================================================ */
+.lib-lang-filter { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+.lang-label {
+  display: inline-flex; align-items: center; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1.5;
+}
+.lang-label.is-ar { font-family: var(--font-arabic); font-size: 11.5px; color: #8b1e24; background: #fdecec; }
+.lang-label.is-en { color: #1e3a8a; background: #e8eefc; }
+html.dark .lang-label.is-ar { color: #fecaca; background: rgb(139 30 36 / 0.35); }
+html.dark .lang-label.is-en { color: #c7d2fe; background: rgb(30 58 138 / 0.4); }
+.accent-review { display: inline-flex; align-items: center; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px dashed #f59e0b; }
+html.dark .accent-review { color: #fde68a; background: rgb(120 53 15 / 0.45); }
+/* A story the child finished (watched + quiz): greyed out, still openable to watch again. */
+.story-card.is-completed .story-card-img { filter: grayscale(1) brightness(0.92); opacity: 0.85; }
+.story-card.is-completed .surface-card { background: var(--surface-2); }
+.story-card.is-completed .surface-card p { color: var(--text-muted) !important; }
+.story-card.is-completed .lang-label { filter: grayscale(1); }
+.story-done-badge { color: #fff; background: rgb(71 85 105 / 0.95); }

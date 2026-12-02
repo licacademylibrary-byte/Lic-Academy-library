@@ -19,6 +19,7 @@ import {
   peekCatalog,
   sectionLanguage,
   thumbnailFor,
+  LANGUAGE_LABEL,
   type LibraryVideo,
 } from '../videoLibrary';
 
@@ -64,6 +65,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
   const [grade, setGrade] = useState<number | 'all'>(isStudent ? (studentGrade as number) : 'all');
   const [search, setSearch] = useState('');
   const [length, setLength] = useState<LengthFilter>('any');
+  const [langFilter, setLangFilter] = useState<'all' | 'ar' | 'en'>('all');
   const [unwatchedOnly, setUnwatchedOnly] = useState(false);
   const [favOnly, setFavOnly] = useState(false);
   const [sort, setSort] = useState<SortId>('shelf');
@@ -147,6 +149,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
     const list = (videos ?? []).filter((v) => {
       if (!v.youtubeId && !isStaff) return false; // students only see playable videos
       if (grade !== 'all' && v.grade !== grade) return false;
+      if (langFilter !== 'all' && v.language !== langFilter) return false;
       if (allowedGrades && !allowedGrades.includes(v.grade)) return false; // a teacher sees only the grades they teach
       if (!LENGTHS.find((l) => l.id === length)!.test(v.durationSec)) return false;
       if (unwatchedOnly && watched.has(v.id)) return false;
@@ -155,7 +158,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
     });
     const by = SORTS.find((x) => x.id === sort)!.compare;
     return by ? [...list].sort(by) : list;
-  }, [videos, grade, search, isStaff, length, unwatchedOnly, watched, favOnly, favs, sort, allowedGrades]);
+  }, [videos, grade, search, isStaff, length, unwatchedOnly, watched, favOnly, favs, sort, allowedGrades, langFilter]);
 
   const grades = allowedGrades ? SCHOOL_GRADES.filter((g) => allowedGrades.includes(g)) : SCHOOL_GRADES;
   const shelves = grade === 'all' ? grades : [grade];
@@ -212,6 +215,23 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
           style={{ animationDelay: '330ms' }}
           className={`${returnTo ? '' : 'rise'} mt-3 flex flex-wrap items-center gap-1.5`}
         >
+          <div role="group" aria-label="Language" className="lib-lang-filter">
+            {([['all', 'All languages'], ['ar', LANGUAGE_LABEL.ar], ['en', LANGUAGE_LABEL.en]] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={langFilter === id}
+                onClick={() => setLangFilter(id)}
+                lang={id === 'ar' ? 'ar' : undefined}
+                className={`min-h-[34px] rounded-full px-3 text-xs font-semibold transition-colors ${id === 'ar' ? 'font-arabic' : ''} ${
+                  langFilter === id ? 'bg-[#8b1e24] text-white' : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {id === 'en' ? '🇺🇸 ' : id === 'all' ? '🌐 ' : ''}{label}
+              </button>
+            ))}
+          </div>
+          <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" />
           {LENGTHS.map((l) => (
             <button
               key={l.id}
@@ -283,8 +303,8 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 key={g}
                 grade={g}
                 list={list}
-                lang={langFor(g)}
-                onLang={(l) => setLangByGrade((prev) => ({ ...prev, [g]: l }))}
+                lang={langFilter !== 'all' ? langFilter : langFor(g)}
+                onLang={(l) => { setLangFilter('all'); setLangByGrade((prev) => ({ ...prev, [g]: l })); }}
                 showProgress={!isStaff}
                 labs={filtering ? [] : experimentsFor(g)}
                 labBook={labBook}
@@ -302,6 +322,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                     username={username}
                     progress={v.durationSec > 0 ? (positions.get(v.id) ?? 0) / v.durationSec : 0}
                     onOpen={(from) => onOpenVideo(v, from)}
+                    staff={isStaff}
                   />
                 )}
                 watched={watched}

@@ -1,0 +1,132 @@
+{
+ "removedOn": "2026-12-02",
+ "reason": "Removed by the language standard: Arabic must be Modern Standard Arabic (Fusha), English must be American English.",
+ "videos": [
+  {
+   "id": "y144",
+   "grade": -2,
+   "title": "الدب الصغير وقطرة العسل",
+   "language": "ar",
+   "youtubeId": "H5Ft52OE1M4",
+   "durationSec": 75,
+   "vertical": false,
+   "channel": "حكايات نجمة القمر Tales of the Moon Star",
+   "hasQuiz": true,
+   "category": "bedtime",
+   "removedFor": "Egyptian dialect"
+  },
+  {
+   "id": "y152",
+   "grade": -1,
+   "title": "قصة الأرنب والسلحفاة",
+   "language": "ar",
+   "youtubeId": "CqrxNduQ5sU",
+   "durationSec": 100,
+   "vertical": false,
+   "channel": "Lila Stories | قصص ليلا",
+   "hasQuiz": true,
+   "category": "bedtime",
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y153",
+   "grade": -1,
+   "title": "قصة الأمير الصغير",
+   "language": "ar",
+   "youtubeId": "27C9IFkqK2k",
+   "durationSec": 404,
+   "vertical": false,
+   "channel": "Lila Stories | قصص ليلا",
+   "hasQuiz": true,
+   "category": "bedtime",
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y154",
+   "grade": -1,
+   "title": "قصة حورية البحر",
+   "language": "ar",
+   "youtubeId": "bVa1KK_2KtQ",
+   "durationSec": 358,
+   "vertical": false,
+   "channel": "Lila Stories | قصص ليلا",
+   "hasQuiz": true,
+   "category": "bedtime",
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y120",
+   "grade": 1,
+   "title": "قصة وردات عيدة",
+   "language": "ar",
+   "youtubeId": "fcjDGjtOYno",
+   "durationSec": 184,
+   "vertical": false,
+   "channel": "قصص ليلا",
+   "hasQuiz": true,
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y121",
+   "grade": 1,
+   "title": "الطنجرة السحرية",
+   "language": "ar",
+   "youtubeId": "PxelMtpccVQ",
+   "durationSec": 293,
+   "vertical": false,
+   "channel": "قصص ليلا",
+   "hasQuiz": true,
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y128",
+   "grade": 3,
+   "title": "السنجاب زكي",
+   "language": "ar",
+   "youtubeId": "CUfHYdUQSeE",
+   "durationSec": 247,
+   "vertical": false,
+   "channel": "قصص ليلا",
+   "hasQuiz": true,
+   "removedFor": "Lebanese dialect"
+  },
+  {
+   "id": "y168",
+   "grade": 7,
+   "title": "سلحفاة عالقة بين الصخور",
+   "language": "ar",
+   "youtubeId": "AlQXz1DStvg",
+   "durationSec": 26,
+   "vertical": false,
+   "channel": "National Geographic العربية",
+   "hasQuiz": true,
+   "removedFor": "colloquial narration"
+  },
+  {
+   "id": "k003",
+   "grade": -3,
+   "title": "The Alphabet from A to Z",
+   "language": "en",
+   "youtubeId": "xg4_gWt8N_Q",
+   "durationSec": 155,
+   "vertical": false,
+   "channel": "Alphablocks",
+   "hasQuiz": false,
+   "category": "en-songs",
+   "removedFor": "British English (Alphablocks, BBC)"
+  },
+  {
+   "id": "k040",
+   "grade": -1,
+   "title": "CVC Words with Alphablocks",
+   "language": "en",
+   "youtubeId": "Y7ClQc_4Txg",
+   "durationSec": 981,
+   "vertical": false,
+   "channel": "Alphablocks",
+   "hasQuiz": false,
+   "category": "en-words",
+   "removedFor": "British English (Alphablocks, BBC)"
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import { Check, Clock, PlayCircle, Star } from 'lucide-react';
 import { useState } from 'react';
 import { preloadStory, warmYouTube } from '../cinema';
 import { passed, type QuizResult } from '../quizzes';
-import { formatDuration, thumbnailFor, type LibraryVideo } from '../videoLibrary';
+import { LANGUAGE_LABEL, formatDuration, thumbnailFor, type LibraryVideo } from '../videoLibrary';
 import { FavoriteButton } from './FavoriteButton';
 import { gradeLabel } from '../grades';
 
@@ -19,6 +19,8 @@ export interface VideoCardProps {
   progress?: number;
   /** Smaller card for dashboard rows. */
   compact?: boolean;
+  /** Teachers and admins also see videos whose accent still needs checking. */
+  staff?: boolean;
 }
 
 /** A story video card: picture, badges (watched, quiz), favourite heart, length, grade and title. */
@@ -33,11 +35,14 @@ export function VideoCard({
   result,
   progress = 0,
   compact = false,
+  staff = false,
 }: VideoCardProps) {
   const [thumbFailed, setThumbFailed] = useState(false);
   const thumb = thumbFailed ? null : thumbnailFor(video);
   const playable = Boolean(video.youtubeId);
   const ar = video.language === 'ar';
+  // Finished: watched to the end and, when the story has a quiz, the quiz done too. The card then turns grey.
+  const completed = watched && (!video.hasQuiz || Boolean(result));
   const warm = () => {
     if (!playable) return;
     preloadStory(video);
@@ -46,7 +51,7 @@ export function VideoCard({
   return (
     <div
       style={{ transitionDelay: returning ? undefined : `${(order % 4) * 70}ms` }}
-      className={`story-card relative min-w-0 rounded-2xl ${playable ? '' : 'is-disabled'} ${returning ? '' : 'reveal'} ${
+      className={`story-card relative min-w-0 rounded-2xl ${completed ? 'is-completed' : ''} ${playable ? '' : 'is-disabled'} ${returning ? '' : 'reveal'} ${
         landed ? 'card-land' : ''
       }`}
     >
@@ -81,7 +86,11 @@ export function VideoCard({
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
           {(watched || result) && (
             <span dir="ltr" className="absolute left-2 top-2 flex flex-wrap gap-1">
-              {watched && (
+              {completed ? (
+                <span className="story-done-badge inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold shadow">
+                  <Check className="h-3 w-3" strokeWidth={3} /> Completed · مكتمل
+                </span>
+              ) : watched && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/95 px-2 py-0.5 text-[11px] font-bold text-white shadow">
                   <Check className="h-3 w-3" strokeWidth={3} /> Watched
                 </span>
@@ -118,7 +127,13 @@ export function VideoCard({
           )}
         </div>
         <div className={compact ? 'p-3' : 'p-3.5'}>
-          <p className="text-[11px] font-semibold text-slate-500">{gradeLabel(video.grade, ar)}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-slate-500">
+            <span>{gradeLabel(video.grade, ar)}</span>
+            <span lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'} className={`lang-label ${ar ? 'is-ar' : 'is-en'}`}>{LANGUAGE_LABEL[ar ? 'ar' : 'en']}</span>
+            {staff && video.accent === 'review' && (
+              <span className="accent-review" title={video.accentNote || 'Listen to confirm the accent'}>🎧 Check accent</span>
+            )}
+          </p>
           <p
             className={`mt-0.5 line-clamp-2 font-semibold text-slate-900 ${compact ? 'text-[13px]' : 'text-sm'} ${ar ? 'font-arabic' : ''}`}
             dir={ar ? 'rtl' : 'ltr'}
