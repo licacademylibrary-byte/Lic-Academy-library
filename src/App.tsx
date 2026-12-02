@@ -8,6 +8,7 @@ import { AdminPanelView } from './components/AdminPanelView';
 import { AuthModal } from './components/AuthModal';
 import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
+import { QuizPage } from './components/QuizPage';
 import { inShelfOrder, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
@@ -22,6 +23,7 @@ export default function App() {
   const [view, setView] = useState<AppView>('library');
   const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
   const [openVideo, setOpenVideo] = useState<LibraryVideo | null>(null);
+  const [openQuiz, setOpenQuiz] = useState<LibraryVideo | null>(null);
   const [openLab, setOpenLab] = useState<Experiment | null>(null);
 
   // Cinematic scene changes: how the next change should look, where a story zooms from, and the card to return to.
@@ -104,6 +106,7 @@ export default function App() {
   function handleLogout() {
     (globalThis as { __licMarksKey?: string }).__licMarksKey = undefined; // the marks key leaves with the teacher
     setOpenVideo(null);
+    setOpenQuiz(null);
     setOpenLab(null);
     setToken(null);
     setUser(null);
@@ -141,6 +144,7 @@ export default function App() {
     setReturnTo({ id: openVideo.id, y: zoomPoint?.y ?? window.innerHeight / 2 });
     setSweep((n) => n + 1);
     setOpenVideo(null);
+    setOpenQuiz(null);
   }
 
   function handleOpenLab(ex: Experiment, from: { x: number; y: number }) {
@@ -169,16 +173,19 @@ export default function App() {
     }
     setSelectedStoryId(null);
     setOpenVideo(null);
+    setOpenQuiz(null);
     setOpenLab(null);
     setView(nextView);
   }
 
-  const sceneKey = openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
+  const sceneKey = openQuiz ? `quiz-${openQuiz.id}` : openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
   let scene: ReactNode;
-  if (openVideo) {
+  if (openQuiz) {
+    scene = <QuizPage video={openQuiz} user={user} onBack={() => setOpenQuiz(null)} />;
+  } else if (openVideo) {
     scene = (
       <StoryBook video={openVideo} playlist={playlist} onTurn={setOpenVideo}>
-        {(nav) => <VideoPlayerView key={openVideo.id} video={openVideo} user={user} onBack={handleCloseVideo} nav={nav} />}
+        {(nav) => <VideoPlayerView key={openVideo.id} video={openVideo} user={user} onBack={handleCloseVideo} nav={nav} onOpenQuiz={() => setOpenQuiz(openVideo)} />}
       </StoryBook>
     );
   } else if (openLab) {

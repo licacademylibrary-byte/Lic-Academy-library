@@ -1,4 +1,5 @@
 import { AlertCircle, ChevronDown, Download, ListChecks, RefreshCw, Search, Users } from 'lucide-react';
+import { downloadBlob, workbook } from '../xlsx';
 import { afterReset } from '../activityReset';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
@@ -166,20 +167,29 @@ export function MarksDashboardView({ token, managed = null }: Props) {
   const notStarted = students.filter((s) => s.quizzes === 0);
   const average = started.length ? Math.round(started.reduce((a, s) => a + (s.average ?? 0), 0) / started.length) : null;
 
-  function exportCsv() {
-    const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const lines = [
-      ['date', 'username', 'student', 'student grade', 'video', 'story', 'score', 'total', 'percent'].map(cell).join(','),
-      ...rows.map((r) =>
-        [r.at, r.username, r.name, r.studentGrade, r.videoId, r.title, r.score, r.total, pct(r.score, r.total)].map(cell).join(','),
-      ),
+  function exportXlsx() {
+    const when = (iso: string) => {
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? iso : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    };
+    const kind = (id: string) => (id.startsWith('lab-') ? 'Science Lab' : id.startsWith('kgs-') ? 'KGS World' : 'Story quiz');
+    const g = (n: number | null | undefined) => (n === null || n === undefined ? '' : gradeLabel(n));
+    const scope = grade === 'all' ? (managed ? gradesLabel(managed) : 'All grades') : gradeLabel(grade);
+    const marks = [
+      ['Date', 'Student', 'Username', 'Grade', 'Activity', 'Story / activity', 'Score', 'Out of', 'Percent'],
+      ...[...rows].sort((x, y) => y.at.localeCompare(x.at)).map((r) => [when(r.at), r.name, r.username, g(r.studentGrade ?? r.grade), kind(r.videoId), storyTitle(r), r.score, r.total, pct(r.score, r.total)]),
     ];
-    const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `quiz-marks-${grade === 'all' ? 'all-grades' : gradeLabel(grade).toLowerCase().replace(' ', '-')}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    const people = [
+      ['Student', 'Username', 'Grade', 'Quizzes done', 'Average %', 'Last activity'],
+      ...students.map((st) => [st.name, st.username, g(st.grade), st.quizzes, st.average ?? '', st.last ? when(st.last) : 'Not started']),
+    ];
+    downloadBlob(
+      workbook([
+        { name: 'Marks', rows: marks, widths: [17, 28, 24, 10, 13, 34, 8, 8, 9] },
+        { name: 'Students', rows: people, widths: [28, 24, 10, 13, 11, 17] },
+      ]),
+      `LIC-marks-${scope.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${new Date().toISOString().slice(0, 10)}.xlsx`,
+    );
   }
 
   return (
@@ -217,11 +227,11 @@ export function MarksDashboardView({ token, managed = null }: Props) {
             </button>
             <button
               type="button"
-              onClick={exportCsv}
+              onClick={exportXlsx}
               disabled={!rows.length}
               className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#8B1E24] px-3.5 text-sm font-semibold text-white hover:bg-[#73171C] disabled:opacity-50"
             >
-              <Download className="h-4 w-4" /> Download marks
+              <Download className="h-4 w-4" /> Download marks (Excel)
             </button>
           </div>
         </div>

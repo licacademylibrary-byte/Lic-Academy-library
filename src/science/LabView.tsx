@@ -33,7 +33,9 @@ export function LabView({ experiment: ex, user, onBack }: Props) {
   const best = useMemo(() => loadLabBook(u)[ex.id], [u, ex.id, submitted]);
   const topRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => markLabOpened(u, ex.id), [u, ex.id]);
+  useEffect(() => {
+    markLabOpened(u, ex.id);
+  }, [u, ex.id]);
 
   function go(s: Step) {
     setStep(s);

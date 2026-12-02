@@ -8,6 +8,8 @@ import type { LibraryVideo } from '../videoLibrary';
 interface StoryQuizProps {
   video: LibraryVideo;
   user: UserAccount | null;
+  /** Show the questions straight away (on the quiz page). */
+  autoStart?: boolean;
 }
 
 const TEXT = {
@@ -19,10 +21,10 @@ const TEXT = {
     notSent: 'حُفظت علامتك على هذا الجهاز.', best: 'أفضل علامة' },
 };
 
-/** A multiple-choice quiz about the story, shown under the video. */
-export function StoryQuiz({ video, user }: StoryQuizProps) {
+/** A multiple-choice quiz about the story (shown on its own quiz page, after the story has been watched). */
+export function StoryQuiz({ video, user, autoStart = false }: StoryQuizProps) {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(autoStart);
   const [answers, setAnswers] = useState<number[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [sent, setSent] = useState<boolean | null>(null);
@@ -32,14 +34,14 @@ export function StoryQuiz({ video, user }: StoryQuizProps) {
   useEffect(() => {
     let alive = true;
     setQuiz(null);
-    setOpen(false);
+    setOpen(autoStart);
     setSubmitted(false);
     setAnswers([]);
     loadQuiz(video.id).then((q) => alive && setQuiz(q));
     return () => {
       alive = false;
     };
-  }, [video.id]);
+  }, [video.id, autoStart]);
 
   if (!quiz) return null;
   const t = TEXT[quiz.language] ?? TEXT.en;

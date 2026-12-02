@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { markWatched } from '../progress';
+import { markWatched, watchedVideos } from '../progress';
 import { loadActivity, recordOpen, recordWatch } from '../activity';
 import { FavoriteButton } from './FavoriteButton';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
@@ -7,7 +7,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { EASE_IN_SCENE, LITE } from '../cinema';
 import type { UserAccount } from '../types';
 import { formatDuration, loadVideoTranscript, type LibraryVideo, type TranscriptLine } from '../videoLibrary';
-import { StoryQuiz } from './StoryQuiz';
 import { loadYouTubeApi } from '../youtube';
 import { gradeLabel } from '../grades';
 
@@ -18,10 +17,12 @@ interface VideoPlayerViewProps {
   onBack: () => void;
   /** Previous/next story row, shown under the video. */
   nav?: ReactNode;
+  /** Opens the story's quiz page (offered only after the story has been watched to the end). */
+  onOpenQuiz?: () => void;
 }
 
 /** Plays a story video from YouTube with its transcript underneath: the spoken line lights up; tap a line to jump. */
-export function VideoPlayerView({ video, user = null, onBack, nav = null }: VideoPlayerViewProps) {
+export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpenQuiz }: VideoPlayerViewProps) {
   const reduced = useReducedMotion();
   const holderRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<any>(null);
@@ -55,6 +56,9 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null }: Vide
         offline: 'YouTube could not be reached. Check the internet connection and try again.',
       };
   const watchedRef = useRef(false);
+  // The quiz button appears only once the story has been watched to the end (or was finished before).
+  const [finished, setFinished] = useState(() => watchedVideos(user?.username).has(video.id));
+  const [justFinished, setJustFinished] = useState(false);
   const userName = user?.username ?? null;
   // Resume where this person stopped last time (unless they had nearly finished).
   const [resumeAt] = useState(() => {
@@ -105,9 +109,13 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null }: Vide
             onError: () => setError(L.unavailable),
             onStateChange: (e: { data: number }) => {
               playing = e.data === 1;
-              if (e.data === 0 && !watchedRef.current) {
-                watchedRef.current = true; // reached the end
-                markWatched(userName, video.id);
+              if (e.data === 0) {
+                setFinished(true); // reached the end
+                setJustFinished(true);
+                if (!watchedRef.current) {
+                  watchedRef.current = true;
+                  markWatched(userName, video.id);
+                }
               }
             },
           },
@@ -120,6 +128,7 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null }: Vide
           if (++ticks % 20 === 0) flush(); // save every 5 seconds
           // Counts as watched once 80% of the story has played.
           const d = playerRef.current?.getDuration?.() || video.durationSec;
+          if (typeof t === 'number' && d > 0 && t >= d - 1.5) setFinished(true); // the last moments count as the end
           if (!watchedRef.current && typeof t === 'number' && d > 0 && t >= d * 0.8) {
             watchedRef.current = true;
             markWatched(userName, video.id);
@@ -289,9 +298,31 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null }: Vide
         </p>
       )}
 
-      {nav}
+      {video.hasQuiz && onOpenQuiz && (
+        finished ? (
+          <section role="status" aria-live="polite" className={`quiz-gate ${justFinished ? 'is-new' : ''}`}>
+            <div className="quiz-gate-text">
+              <p dir="ltr" lang="en">💡 Make sure you understand the story first. You can watch it again as many times as you like.</p>
+              <p dir="rtl" lang="ar" className="font-arabic">💡 تأكّد أنك فهمت القصة قبل الاختبار. يمكنك مشاهدتها أكثر من مرّة.</p>
+            </div>
+            <div className="quiz-gate-actions">
+              <button type="button" className="quiz-gate-again" onClick={() => { seek(0); setJustFinished(false); }}>
+                ↻ {isArabic ? 'شاهد مرة أخرى' : 'Watch again'}
+              </button>
+              <button type="button" className="quiz-gate-go" onClick={onOpenQuiz}>
+                📝 {isArabic ? 'ابدأ الاختبار' : 'Take the quiz'}
+              </button>
+            </div>
+          </section>
+        ) : (
+          <p className="quiz-locked">
+            <span dir="ltr" lang="en">🔒 The quiz opens when the story ends.</span>
+            <span dir="rtl" lang="ar" className="font-arabic">يُفتح الاختبار عند انتهاء القصة.</span>
+          </p>
+        )
+      )}
 
-      <StoryQuiz video={video} user={user} />
+      {nav}
     </div>
   );
 }
