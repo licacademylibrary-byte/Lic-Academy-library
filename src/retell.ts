@@ -63,8 +63,18 @@ async function post<T>(body: Record<string, unknown>, onProgress?: (f: number) =
 }
 
 export async function listRetells(a: RetellAuth): Promise<RetellItem[]> {
-  const d = await get<{ items: RetellItem[] }>({ action: 'retell-list', ...a });
-  return d.items;
+  const d = await get<{ items?: unknown }>({ action: 'retell-list', ...a });
+  // An older copy of the script answers something else: treat it as "not connected yet".
+  if (!Array.isArray(d.items)) throw new Error('not set up');
+  return (d.items as Partial<RetellItem>[]).filter((i) => i && typeof i === 'object' && i.id).map((i) => ({
+    id: String(i.id), at: String(i.at ?? ''), username: String(i.username ?? ''), name: String(i.name ?? ''),
+    grade: Number(i.grade), story: String(i.story ?? ''), title: String(i.title ?? i.story ?? ''), type: String(i.type ?? ''),
+    size: Number(i.size) || 0, status: i.status === 'pending' || i.status === 'hidden' ? i.status : 'approved',
+    likes: Number(i.likes) || 0, liked: !!i.liked, poster: typeof i.poster === 'string' ? i.poster : '',
+    comments: (Array.isArray(i.comments) ? i.comments : []).filter((c) => c && c.id).map((c) => ({
+      id: String(c.id), at: String(c.at ?? ''), username: String(c.username ?? ''), name: String(c.name ?? ''),
+      text: String(c.text ?? ''), status: String(c.status ?? 'visible') })),
+  }));
 }
 
 const videoCache = new Map<string, Promise<string>>();
@@ -73,6 +83,7 @@ export function retellVideoUrl(a: RetellAuth, id: string): Promise<string> {
   let p = videoCache.get(id);
   if (!p) {
     p = get<{ type: string; data: string }>({ action: 'retell-video', id, ...a }).then((d) => {
+      if (typeof d.data !== 'string') throw new Error('no video');
       const bin = atob(d.data);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);

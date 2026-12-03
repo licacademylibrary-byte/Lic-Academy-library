@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, EyeOff, Heart, Loader2, MessageCircle, Play, Send, Trash2, Upload, Video } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { gradeLabel } from '../grades';
 import {
   MAX_SECONDS, MAX_VIDEO_BYTES, commentRetell, durationOf, likeRetell, listRetells, moderateRetell, posterOf, retellAuth,
@@ -15,6 +15,23 @@ const when = (iso: string) => {
 };
 
 /** A grade's story-retelling page: students share a video of themselves retelling a story; classmates watch, like, comment. */
+/** Shows a message instead of a blank screen if anything on the page goes wrong. */
+export class RetellSafe extends Component<{ children: ReactNode; onBack: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+        <button type="button" onClick={this.props.onBack} className="quiz-back">← Back to the library · العودة إلى المكتبة</button>
+        <p className="retell-note mt-4">Something went wrong on this page. Please go back and try again. · حدث خطأ، ارجع وحاول مرة أخرى.</p>
+      </div>
+    );
+  }
+}
+
 export function RetellPage({ grade, user, onBack }: { grade: number; user: UserAccount | null; onBack: () => void }) {
   const auth = useMemo(() => retellAuth(user, grade), [user, grade]);
   const staff = user?.role === 'teacher' || user?.role === 'admin';

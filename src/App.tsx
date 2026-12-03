@@ -9,7 +9,7 @@ import { AuthModal } from './components/AuthModal';
 import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
 import { QuizPage } from './components/QuizPage';
-import { RetellPage } from './components/RetellPage';
+import { RetellPage, RetellSafe } from './components/RetellPage';
 import { inShelfOrder, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
@@ -187,7 +187,7 @@ export default function App() {
   const sceneKey = openRetell !== null ? `retell-${openRetell}` : openQuiz ? `quiz-${openQuiz.id}` : openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
   let scene: ReactNode;
   if (openRetell !== null) {
-    scene = <RetellPage grade={openRetell} user={user} onBack={() => setOpenRetell(null)} />;
+    scene = <RetellSafe onBack={() => setOpenRetell(null)}><RetellPage grade={openRetell} user={user} onBack={() => setOpenRetell(null)} /></RetellSafe>;
   } else if (openQuiz) {
     scene = <QuizPage video={openQuiz} user={user} onBack={() => setOpenQuiz(null)} />;
   } else if (openVideo) {
