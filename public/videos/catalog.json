@@ -2985,6 +2985,32 @@
    "hasQuiz": false,
    "accent": "review",
    "accentNote": "Accent not verifiable from text: listen to confirm a US accent"
+  },
+  {
+   "id": "y192",
+   "grade": 7,
+   "title": "The Last Leaf (O. Henry)",
+   "language": "en",
+   "youtubeId": "0jZ2wNEY2M0",
+   "durationSec": 0,
+   "vertical": false,
+   "channel": "English Natively",
+   "hasQuiz": false,
+   "accent": "review",
+   "accentNote": "Accent not verifiable from text: listen to confirm a US accent"
+  },
+  {
+   "id": "y193",
+   "grade": 1,
+   "title": "The Frightened Lion",
+   "language": "en",
+   "youtubeId": "17o2rPGryuk",
+   "durationSec": 0,
+   "vertical": false,
+   "channel": "The Fable Cottage",
+   "hasQuiz": false,
+   "accent": "approved",
+   "accentNote": "US English accent version (as labelled by The Fable Cottage)"
   }
  ]
 }
