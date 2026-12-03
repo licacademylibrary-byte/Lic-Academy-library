@@ -25,7 +25,7 @@ export function QuizPage({ video, user, onBack }: { video: LibraryVideo; user: U
           <h1 className={`quiz-head-title ${ar ? 'font-arabic' : ''}`}>{video.title}</h1>
         </div>
       </header>
-      <StoryQuiz video={video} user={user} autoStart />
+      <StoryQuiz video={video} user={user} autoStart onBack={onBack} />
     </div>
   );
 }

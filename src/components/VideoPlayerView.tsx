@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { markWatched, watchedVideos } from '../progress';
+import { localResults } from '../quizzes';
 import { loadActivity, recordOpen, recordWatch } from '../activity';
 import { FavoriteButton } from './FavoriteButton';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
@@ -20,6 +21,9 @@ interface VideoPlayerViewProps {
   /** Opens the story's quiz page (offered only after the story has been watched to the end). */
   onOpenQuiz?: () => void;
 }
+
+// Stories finished in this visit: keeps the quiz unlocked even if this device cannot save (e.g. storage blocked).
+const FINISHED = new Set<string>();
 
 /** Plays a story video from YouTube with its transcript underneath: the spoken line lights up; tap a line to jump. */
 export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpenQuiz }: VideoPlayerViewProps) {
@@ -57,7 +61,12 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpen
       };
   const watchedRef = useRef(false);
   // The quiz button appears only once the story has been watched to the end (or was finished before).
-  const [finished, setFinished] = useState(() => watchedVideos(user?.username).has(video.id));
+  const [finished, setFinished] = useState(
+    () => FINISHED.has(video.id) || watchedVideos(user?.username).has(video.id) || Boolean(localResults(user?.username)[video.id]),
+  );
+  useEffect(() => {
+    if (finished) FINISHED.add(video.id);
+  }, [finished, video.id]);
   const [justFinished, setJustFinished] = useState(false);
   const userName = user?.username ?? null;
   // Resume where this person stopped last time (unless they had nearly finished).

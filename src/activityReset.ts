@@ -2,7 +2,7 @@
 // site opens (watched videos, favourites, quiz results, Science Lab and KGS progress), and quiz marks dated before it
 // are hidden in the Teacher Hub (the marks sheet itself is kept as a record). Settings (theme, sound, language) stay.
 // To reset again, set a new time here and publish.
-export const ACTIVITY_RESET_AT = '2026-12-02T12:32:16Z';
+export const ACTIVITY_RESET_AT = '2026-12-03T05:51:49Z';
 
 // Each is a whole key or the start of a per-user key ("lic-lab:<username>"); settings such as lic-kgs-sound never match.
 const ACTIVITY_KEYS = ['lic-library-local-ops', 'lic-activity', 'lic-watched', 'lic-quiz-results', 'lic-lab', 'lic-kgs'];

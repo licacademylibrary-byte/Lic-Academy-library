@@ -10,6 +10,8 @@ interface StoryQuizProps {
   user: UserAccount | null;
   /** Show the questions straight away (on the quiz page). */
   autoStart?: boolean;
+  /** Back to the story (shown with the score once the quiz is submitted). */
+  onBack?: () => void;
 }
 
 const TEXT = {
@@ -22,7 +24,7 @@ const TEXT = {
 };
 
 /** A multiple-choice quiz about the story (shown on its own quiz page, after the story has been watched). */
-export function StoryQuiz({ video, user, autoStart = false }: StoryQuizProps) {
+export function StoryQuiz({ video, user, autoStart = false, onBack }: StoryQuizProps) {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [open, setOpen] = useState(autoStart);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -154,6 +156,20 @@ export function StoryQuiz({ video, user, autoStart = false }: StoryQuizProps) {
             {t.score}: {score} {t.of} {quiz.questions.length}
           </p>
           {sent !== null && <p className="text-sm text-slate-600">{sent ? t.sent : t.notSent}</p>}
+          <div className="flex w-full flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => { setSubmitted(false); setSent(null); setAnswers([]); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              ↻ {t.again}
+            </button>
+            {onBack && (
+              <button type="button" onClick={onBack} className="min-h-[44px] rounded-lg bg-[#8B1E24] px-4 text-sm font-semibold text-white hover:bg-[#73171C]">
+                {isArabic ? 'العودة إلى القصة' : 'Back to the story'}
+              </button>
+            )}
+          </div>
         </div>
       )}
     </section>
