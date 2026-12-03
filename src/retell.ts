@@ -39,27 +39,36 @@ async function get<T>(params: Record<string, string | number>): Promise<T> {
   return d as T;
 }
 
-/** POST as plain text (no CORS preflight; Apps Script answers JSON). Reports upload progress when asked. */
+/** POST as plain text with fetch, exactly like quiz marks: a "simple" request, so the browser sends it straight to
+ *  Google without a permission check first. (An upload-progress listener would force that check, and Apps Script
+ *  does not answer it, so phones reported a network error.) Progress is estimated from the size while it sends. */
 async function post<T>(body: Record<string, unknown>, onProgress?: (f: number) => void): Promise<T> {
   const url = await endpoint();
   if (!url) throw new Error('not set up');
-  const d = await new Promise<{ ok?: boolean; error?: string } & T>((resolve, reject) => {
-    const x = new XMLHttpRequest();
-    x.open('POST', url);
-    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    if (onProgress) x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
-    x.onload = () => {
-      try {
-        resolve(JSON.parse(x.responseText));
-      } catch {
-        reject(new Error('bad reply'));
-      }
-    };
-    x.onerror = () => reject(new Error('network'));
-    x.send(JSON.stringify(body));
-  });
-  if (!d.ok) throw new Error(d.error || 'failed');
-  return d;
+  const text = JSON.stringify(body);
+  let timer: number | undefined;
+  if (onProgress) {
+    const started = Date.now();
+    const expectMs = 4000 + text.length / 60; // about 60 KB per second, plus Google's own time
+    timer = window.setInterval(() => onProgress(Math.min(0.95, (Date.now() - started) / expectMs)), 300);
+  }
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text });
+    let d: { ok?: boolean; error?: string } & T;
+    try {
+      d = await r.json();
+    } catch {
+      throw new Error('bad reply');
+    }
+    if (!d.ok) throw new Error(d.error || 'failed');
+    onProgress?.(1);
+    return d;
+  } catch (e) {
+    if (e instanceof TypeError) throw new Error('network');
+    throw e;
+  } finally {
+    if (timer) window.clearInterval(timer);
+  }
 }
 
 export async function listRetells(a: RetellAuth): Promise<RetellItem[]> {

@@ -193,7 +193,7 @@ function ShareBox({ auth, user, stories, staff, onDone }: { auth: RetellAuth; us
       onDone();
     } catch (e) {
       const m = e instanceof Error ? e.message : '';
-      setMsg({ kind: 'err', text: m === 'not set up' ? 'The school video storage is not connected yet.' : m === 'too big' ? 'The video is too big.' : 'Upload failed. Check the internet connection and try again. · فشل الرفع، حاول مرة أخرى.' });
+      setMsg({ kind: 'err', text: m === 'not set up' ? 'The school video storage is not connected yet.' : m === 'too big' ? 'The video is too big.' : `Upload failed. Check the internet connection and try again. · فشل الرفع، حاول مرة أخرى.${m && m !== 'network' ? ` (${m})` : ''}` });
     } finally {
       setProgress(null);
     }
