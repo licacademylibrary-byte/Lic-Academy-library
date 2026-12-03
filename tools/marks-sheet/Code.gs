@@ -164,6 +164,18 @@ function findRow_(sh, id) {
   for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
   return 0;
 }
+/**
+ * ONE-TIME SETUP: choose "setupRetelling" in the Run menu above and press ▶ Run.
+ * Google asks you to allow Google Drive; allow it. It then makes the private video folder (one folder per grade)
+ * and the Retells / RetellComments tabs. Afterwards: Deploy → Manage deployments → ✏️ → New version → Deploy.
+ */
+function setupRetelling() {
+  for (let g = -3; g <= 9; g++) if (g !== 0) folder_(g);
+  tab_('Retells', RETELL_HEADER);
+  tab_('RetellComments', COMMENT_HEADER);
+  const id = PropertiesService.getScriptProperties().getProperty('RETELL_FOLDER_ID');
+  Logger.log('Ready. Video folder: https://drive.google.com/drive/folders/' + id);
+}
 function folder_(grade) {
   const props = PropertiesService.getScriptProperties();
   let rootId = props.getProperty('RETELL_FOLDER_ID'), root;
