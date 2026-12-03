@@ -35,3 +35,18 @@ From then on every quiz mark appears in the sheet's **Marks** tab and in `lic-gr
 
 Note: anyone who knows the Web app URL could send fake rows, so keep it to the website; the sheet shows each row's
 date and username so teachers can spot anything odd.
+
+## 5. Story Retelling videos (each grade's "Story Retelling" page)
+The same script also keeps the children's retelling videos. After pasting the newest `Code.gs`:
+**Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the Web app URL stays the same).
+Google will ask once more for permission, this time to use **Google Drive** — allow it.
+
+The first video creates, by itself:
+- a private Drive folder **LIC Story Retelling Videos**, with one folder per grade (only you can open it);
+- two tabs in the sheet: **Retells** (one row per video, with its status) and **RetellComments**.
+
+How it works:
+- A student can only post, watch, like and comment in **their own grade's** page (each student account carries its own
+  key for that grade). Videos are up to 3 minutes / about 18 MB.
+- A student's video stays **pending** until a teacher presses **Approve**. Teachers can also **Hide** or **Delete** a
+  video, and hide a comment. Teachers' own videos are shared straight away.

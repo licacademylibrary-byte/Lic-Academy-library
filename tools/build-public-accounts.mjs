@@ -53,6 +53,11 @@ const entries = real.map(({ row, pw }) => {
       ...(staff ? { rosterKey: rosterKey.toString('base64') } : {}),
       // The marks sheet's TEACHER_KEY: lets staff (only) read quiz marks back in the Teacher Hub.
       ...(staff && process.env.MARKS_KEY ? { marksKey: process.env.MARKS_KEY } : {}),
+      // Story retelling: a personal key the marks sheet's script can check (HMAC of TEACHER_KEY), so a student
+      // can post, like and comment only as themselves and only in their own grade.
+      ...(!staff && row.grade !== null && process.env.MARKS_KEY
+        ? { retellKey: crypto.createHmac('sha256', process.env.MARKS_KEY).update(`retell:${row.username.toLowerCase()}:${row.grade}`).digest('base64url') }
+        : {}),
     }),
   };
 }).sort((a, b) => a.h.localeCompare(b.h));

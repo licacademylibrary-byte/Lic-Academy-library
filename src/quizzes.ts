@@ -49,7 +49,7 @@ async function fetchQuiz(videoId: string): Promise<Quiz | null | undefined> {
 }
 
 let configPromise: Promise<{ marksUrl?: string }> | null = null;
-function loadConfig() {
+export function loadConfig(): Promise<{ marksUrl?: string }> {
   if (!configPromise) {
     configPromise = fetch(`${base()}site-config.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : {}))

@@ -1,0 +1,161 @@
+// Story retelling videos: talks to the marks sheet's Google Apps Script (tools/marks-sheet/Code.gs), which keeps the
+// videos in a private Google Drive folder and the likes/comments in the sheet. Who you are is proven by a key kept in
+// memory after sign-in: students have their own retelling key, staff the teachers' key.
+import { loadConfig } from './quizzes';
+import type { UserAccount } from './types';
+
+export interface RetellComment { id: string; at: string; username: string; name: string; text: string; status: string }
+export interface RetellItem {
+  id: string; at: string; username: string; name: string; grade: number; story: string; title: string;
+  type: string; size: number; status: 'pending' | 'approved' | 'hidden'; likes: number; liked: boolean; poster: string;
+  comments: RetellComment[];
+}
+/** Largest video the school's storage accepts (the script's limit is 25 MB; base64 adds a third on the way). */
+export const MAX_VIDEO_BYTES = 18 * 1024 * 1024;
+export const MAX_SECONDS = 180;
+
+const g = globalThis as { __licRetellKey?: string; __licMarksKey?: string };
+const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
+
+export type RetellAuth = { username: string; grade: number; key: string };
+export function retellAuth(user: UserAccount | null, grade: number): RetellAuth | null {
+  if (!user) return null;
+  const key = isStaff(user) ? g.__licMarksKey : user.grade === grade ? g.__licRetellKey : undefined;
+  return key ? { username: user.username.toLowerCase(), grade, key } : null;
+}
+
+async function endpoint(): Promise<string | null> {
+  const { marksUrl } = await loadConfig();
+  return marksUrl || null;
+}
+
+async function get<T>(params: Record<string, string | number>): Promise<T> {
+  const url = await endpoint();
+  if (!url) throw new Error('not set up');
+  const q = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
+  const r = await fetch(`${url}?${q.toString()}`);
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || 'failed');
+  return d as T;
+}
+
+/** POST as plain text (no CORS preflight; Apps Script answers JSON). Reports upload progress when asked. */
+async function post<T>(body: Record<string, unknown>, onProgress?: (f: number) => void): Promise<T> {
+  const url = await endpoint();
+  if (!url) throw new Error('not set up');
+  const d = await new Promise<{ ok?: boolean; error?: string } & T>((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', url);
+    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    if (onProgress) x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    x.onload = () => {
+      try {
+        resolve(JSON.parse(x.responseText));
+      } catch {
+        reject(new Error('bad reply'));
+      }
+    };
+    x.onerror = () => reject(new Error('network'));
+    x.send(JSON.stringify(body));
+  });
+  if (!d.ok) throw new Error(d.error || 'failed');
+  return d;
+}
+
+export async function listRetells(a: RetellAuth): Promise<RetellItem[]> {
+  const d = await get<{ items: RetellItem[] }>({ action: 'retell-list', ...a });
+  return d.items;
+}
+
+const videoCache = new Map<string, Promise<string>>();
+/** The video as a local address the player can play (fetched once per visit). */
+export function retellVideoUrl(a: RetellAuth, id: string): Promise<string> {
+  let p = videoCache.get(id);
+  if (!p) {
+    p = get<{ type: string; data: string }>({ action: 'retell-video', id, ...a }).then((d) => {
+      const bin = atob(d.data);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: d.type || 'video/mp4' }));
+    });
+    p.catch(() => videoCache.delete(id));
+    videoCache.set(id, p);
+  }
+  return p;
+}
+
+const toBase64 = (blob: Blob) =>
+  new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] ?? '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+
+export async function uploadRetell(
+  a: RetellAuth, user: UserAccount, video: Blob, story: string, poster: string, onProgress: (f: number) => void,
+): Promise<{ id: string; status: string }> {
+  const data = await toBase64(video);
+  return post({ action: 'retell-upload', ...a, name: user.fullName, story, title: story, type: video.type || 'video/mp4', data, poster }, onProgress);
+}
+export const likeRetell = (a: RetellAuth, id: string) => post<{ likes: number; liked: boolean }>({ action: 'retell-like', ...a, id });
+export const commentRetell = (a: RetellAuth, user: UserAccount, id: string, text: string) =>
+  post<{ id: string }>({ action: 'retell-comment', ...a, id, name: user.fullName, text });
+export const moderateRetell = (a: RetellAuth, id: string, status: 'approved' | 'hidden' | 'deleted' | 'visible', commentId?: string) =>
+  post({ action: 'retell-moderate', ...a, id, status, ...(commentId ? { commentId } : {}) });
+
+/** A small picture of the video (a frame near the start), for the list. */
+export function posterOf(video: Blob): Promise<string> {
+  return new Promise((resolve) => {
+    const v = document.createElement('video');
+    const url = URL.createObjectURL(video);
+    let done = false;
+    const finish = (s: string) => {
+      if (done) return;
+      done = true;
+      URL.revokeObjectURL(url);
+      resolve(s);
+    };
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.src = url;
+    v.onloadeddata = () => {
+      v.currentTime = Math.min(1, (v.duration || 2) / 2);
+    };
+    v.onseeked = () => {
+      try {
+        const w = 320;
+        const h = Math.round((w * (v.videoHeight || 180)) / (v.videoWidth || 320));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        c.getContext('2d')!.drawImage(v, 0, 0, w, h);
+        finish(c.toDataURL('image/jpeg', 0.6));
+      } catch {
+        finish('');
+      }
+    };
+    v.onerror = () => finish('');
+    window.setTimeout(() => finish(''), 6000);
+  });
+}
+
+/** Length of a video file in seconds (0 when it cannot be read). */
+export function durationOf(video: Blob): Promise<number> {
+  return new Promise((resolve) => {
+    const v = document.createElement('video');
+    const url = URL.createObjectURL(video);
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => {
+      const d = Number.isFinite(v.duration) ? v.duration : 0;
+      URL.revokeObjectURL(url);
+      resolve(d);
+    };
+    v.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(0);
+    };
+    v.src = url;
+  });
+}

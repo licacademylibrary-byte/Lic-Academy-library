@@ -9,6 +9,7 @@ import { AuthModal } from './components/AuthModal';
 import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
 import { QuizPage } from './components/QuizPage';
+import { RetellPage } from './components/RetellPage';
 import { inShelfOrder, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
@@ -24,6 +25,7 @@ export default function App() {
   const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
   const [openVideo, setOpenVideo] = useState<LibraryVideo | null>(null);
   const [openQuiz, setOpenQuiz] = useState<LibraryVideo | null>(null);
+  const [openRetell, setOpenRetell] = useState<number | null>(null);
   const [openLab, setOpenLab] = useState<Experiment | null>(null);
 
   // Cinematic scene changes: how the next change should look, where a story zooms from, and the card to return to.
@@ -105,8 +107,10 @@ export default function App() {
 
   function handleLogout() {
     (globalThis as { __licMarksKey?: string }).__licMarksKey = undefined; // the marks key leaves with the teacher
+    (globalThis as { __licRetellKey?: string }).__licRetellKey = undefined;
     setOpenVideo(null);
     setOpenQuiz(null);
+    setOpenRetell(null);
     setOpenLab(null);
     setToken(null);
     setUser(null);
@@ -145,6 +149,7 @@ export default function App() {
     setSweep((n) => n + 1);
     setOpenVideo(null);
     setOpenQuiz(null);
+    setOpenRetell(null);
   }
 
   function handleOpenLab(ex: Experiment, from: { x: number; y: number }) {
@@ -174,13 +179,16 @@ export default function App() {
     setSelectedStoryId(null);
     setOpenVideo(null);
     setOpenQuiz(null);
+    setOpenRetell(null);
     setOpenLab(null);
     setView(nextView);
   }
 
-  const sceneKey = openQuiz ? `quiz-${openQuiz.id}` : openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
+  const sceneKey = openRetell !== null ? `retell-${openRetell}` : openQuiz ? `quiz-${openQuiz.id}` : openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
   let scene: ReactNode;
-  if (openQuiz) {
+  if (openRetell !== null) {
+    scene = <RetellPage grade={openRetell} user={user} onBack={() => setOpenRetell(null)} />;
+  } else if (openQuiz) {
     scene = <QuizPage video={openQuiz} user={user} onBack={() => setOpenQuiz(null)} />;
   } else if (openVideo) {
     scene = (
@@ -213,6 +221,7 @@ export default function App() {
         onOpenLab={handleOpenLab}
         onOpenKgs={() => handleNavigate('kgs')}
         allowedGrades={user?.role === 'teacher' ? managedGrades(user) : null}
+        onOpenRetell={user ? (g) => { setOpenRetell(g); window.scrollTo({ top: 0 }); } : undefined}
       />
     );
   }

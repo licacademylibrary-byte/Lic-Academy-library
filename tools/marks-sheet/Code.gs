@@ -20,6 +20,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.action && String(d.action).indexOf('retell-') === 0) return reply(retellPost_(d));
     const row = cleanRow(d);
     if (!row) return reply({ ok: false, error: 'invalid' });
     addToSheet(row);
@@ -35,6 +36,7 @@ function doPost(e) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action && String(p.action).indexOf('retell-') === 0) return reply(retellGet_(p));
   if (p.action !== 'marks') return reply({ ok: true, service: 'LIC library marks' });
   const key = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
   if (!key || p.key !== key) return reply({ ok: false, error: 'not allowed' });
@@ -115,4 +117,144 @@ function addToGitHub(row) {
 
 function reply(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+// =====================================================================================================
+// Story retelling videos: each grade's students upload a video of themselves retelling a story; classmates
+// watch, like and comment. Everything stays private:
+//   - videos are files in a PRIVATE Google Drive folder of this account ("LIC Story Retelling Videos"),
+//     never shared by link; the website fetches them through this script only;
+//   - only signed-in students of that grade (personal key, see below), teachers and admins can see them;
+//   - a new video waits for a teacher's approval before classmates can see it; teachers can hide any
+//     video or comment.
+// Personal key: the website's build gives each student HMAC-SHA256(TEACHER_KEY, "retell:<username>:<grade>"),
+// sealed inside their own account, so the script knows who is asking without storing any password.
+// Staff use TEACHER_KEY itself (already in their accounts for the Teacher Hub).
+// =====================================================================================================
+const RETELL_HEADER = ['id', 'date', 'username', 'student name', 'grade', 'story', 'title', 'file id', 'type', 'size', 'status', 'likes', 'poster'];
+const COMMENT_HEADER = ['id', 'video id', 'date', 'username', 'name', 'comment', 'status'];
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
+
+function teacherKey_() { return PropertiesService.getScriptProperties().getProperty('TEACHER_KEY'); }
+function studentKey_(username, grade) {
+  const sig = Utilities.computeHmacSha256Signature('retell:' + String(username).toLowerCase() + ':' + grade, teacherKey_(), Utilities.Charset.UTF_8);
+  return Utilities.base64EncodeWebSafe(sig).replace(/=+$/, '');
+}
+/** Who is asking: { username, grade, staff } or null. */
+function who_(p) {
+  const tk = teacherKey_();
+  if (!tk || !p.key) return null;
+  const grade = Number(p.grade);
+  if (!Number.isInteger(grade) || grade < -3 || grade > 9) return null;
+  const username = String(p.username || '').toLowerCase().slice(0, 60);
+  if (p.key === tk) return { username: username || 'staff', grade: grade, staff: true };
+  if (username && studentKey_(username, grade) === p.key) return { username: username, grade: grade, staff: false };
+  return null;
+}
+function tab_(name, header) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) sh.appendRow(header);
+  return sh;
+}
+function rows_(sh) { return sh.getLastRow() > 1 ? sh.getDataRange().getValues().slice(1) : []; }
+function findRow_(sh, id) {
+  const ids = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues() : [];
+  for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
+  return 0;
+}
+function folder_(grade) {
+  const props = PropertiesService.getScriptProperties();
+  let rootId = props.getProperty('RETELL_FOLDER_ID'), root;
+  try { root = rootId ? DriveApp.getFolderById(rootId) : null; } catch (err) { root = null; }
+  if (!root) { root = DriveApp.createFolder('LIC Story Retelling Videos'); props.setProperty('RETELL_FOLDER_ID', root.getId()); }
+  const name = grade < 0 ? 'KG' + (grade + 4) : 'Grade ' + grade;
+  const it = root.getFoldersByName(name);
+  return it.hasNext() ? it.next() : root.createFolder(name);
+}
+const clean_ = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001F]+/g, ' ').trim().slice(0, n);
+
+function retellGet_(p) {
+  const me = who_(p);
+  if (!me) return { ok: false, error: 'not allowed' };
+  const videos = tab_('Retells', RETELL_HEADER), comments = tab_('RetellComments', COMMENT_HEADER);
+  if (p.action === 'retell-list') {
+    const all = rows_(comments);
+    const items = rows_(videos).filter(function (r) {
+      return Number(r[4]) === me.grade && r[10] !== 'deleted' && (r[10] === 'approved' || me.staff || String(r[2]) === me.username);
+    }).map(function (r) {
+      const likes = String(r[11] || '').split(',').filter(String);
+      return {
+        id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), username: String(r[2]), name: String(r[3]),
+        grade: Number(r[4]), story: String(r[5]), title: String(r[6]), type: String(r[8]), size: Number(r[9]), status: String(r[10]),
+        likes: likes.length, liked: likes.indexOf(me.username) >= 0, poster: String(r[12] || ''),
+        comments: all.filter(function (c) { return String(c[1]) === String(r[0]) && c[6] !== 'deleted' && (c[6] === 'visible' || me.staff); })
+          .map(function (c) { return { id: String(c[0]), at: c[2] instanceof Date ? c[2].toISOString() : String(c[2]), username: String(c[3]), name: String(c[4]), text: String(c[5]), status: String(c[6]) }; }),
+      };
+    }).reverse();
+    return { ok: true, items: items };
+  }
+  if (p.action === 'retell-video') {
+    const row = findRow_(videos, p.id);
+    if (!row) return { ok: false, error: 'not found' };
+    const r = videos.getRange(row, 1, 1, RETELL_HEADER.length).getValues()[0];
+    const allowed = Number(r[4]) === me.grade && r[10] !== 'deleted' && (r[10] === 'approved' || me.staff || String(r[2]) === me.username);
+    if (!allowed) return { ok: false, error: 'not allowed' };
+    const blob = DriveApp.getFileById(String(r[7])).getBlob();
+    return { ok: true, type: String(r[8]), data: Utilities.base64Encode(blob.getBytes()) };
+  }
+  return { ok: false, error: 'unknown action' };
+}
+
+function retellPost_(d) {
+  const me = who_(d);
+  if (!me) return { ok: false, error: 'not allowed' };
+  const videos = tab_('Retells', RETELL_HEADER), comments = tab_('RetellComments', COMMENT_HEADER);
+  if (d.action === 'retell-upload') {
+    const type = clean_(d.type, 40);
+    if (!/^video\//.test(type) || !d.data) return { ok: false, error: 'not a video' };
+    const bytes = Utilities.base64Decode(String(d.data));
+    if (bytes.length > MAX_VIDEO_BYTES) return { ok: false, error: 'too big' };
+    const id = Utilities.getUuid().slice(0, 8);
+    const ext = type.indexOf('mp4') >= 0 ? 'mp4' : type.indexOf('quicktime') >= 0 ? 'mov' : 'webm';
+    const file = folder_(me.grade).createFile(Utilities.newBlob(bytes, type, me.username + '-' + id + '.' + ext));
+    const poster = /^data:image\/(jpeg|png|webp);base64,/.test(String(d.poster || '')) && String(d.poster).length < 45000 ? String(d.poster) : '';
+    videos.appendRow([id, new Date().toISOString(), me.username, clean_(d.name, 120), me.grade, clean_(d.story, 120), clean_(d.title, 120),
+      file.getId(), type, bytes.length, me.staff ? 'approved' : 'pending', '', poster]);
+    return { ok: true, id: id, status: me.staff ? 'approved' : 'pending' };
+  }
+  const row = findRow_(videos, d.id);
+  if (!row) return { ok: false, error: 'not found' };
+  const r = videos.getRange(row, 1, 1, RETELL_HEADER.length).getValues()[0];
+  if (Number(r[4]) !== me.grade || r[10] === 'deleted' || (r[10] !== 'approved' && !me.staff && String(r[2]) !== me.username)) return { ok: false, error: 'not allowed' };
+  if (d.action === 'retell-like') {
+    const likes = String(r[11] || '').split(',').filter(String);
+    const i = likes.indexOf(me.username);
+    if (i >= 0) likes.splice(i, 1); else likes.push(me.username);
+    videos.getRange(row, 12).setValue(likes.join(','));
+    return { ok: true, likes: likes.length, liked: i < 0 };
+  }
+  if (d.action === 'retell-comment') {
+    const text = clean_(d.text, 300);
+    if (!text) return { ok: false, error: 'empty' };
+    const id = Utilities.getUuid().slice(0, 8);
+    comments.appendRow([id, String(r[0]), new Date().toISOString(), me.username, clean_(d.name, 120), text, 'visible']);
+    return { ok: true, id: id };
+  }
+  if (d.action === 'retell-moderate') {
+    if (!me.staff) return { ok: false, error: 'not allowed' };
+    const status = ['approved', 'hidden', 'deleted', 'visible'].indexOf(d.status) >= 0 ? d.status : null;
+    if (!status) return { ok: false, error: 'bad status' };
+    if (d.commentId) {
+      const crow = findRow_(comments, d.commentId);
+      if (!crow) return { ok: false, error: 'not found' };
+      comments.getRange(crow, 7).setValue(status === 'approved' ? 'visible' : status);
+      return { ok: true };
+    }
+    videos.getRange(row, 11).setValue(status === 'visible' ? 'approved' : status);
+    if (status === 'deleted') { try { DriveApp.getFileById(String(r[7])).setTrashed(true); } catch (err) { /* already gone */ } }
+    return { ok: true };
+  }
+  return { ok: false, error: 'unknown action' };
 }

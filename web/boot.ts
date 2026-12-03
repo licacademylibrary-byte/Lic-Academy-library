@@ -165,6 +165,7 @@ async function boot() {
       putUsers([payload.row]);
       if (payload.rosterKey) putUsers(await openSealed(fromB64(payload.rosterKey), lockedAccounts.roster));
       if (payload.marksKey) g.__licMarksKey = payload.marksKey; // staff only: read quiz marks (memory only)
+      if (payload.retellKey) g.__licRetellKey = payload.retellKey; // students: their own story-retelling key (memory only)
     } catch { /* wrong password: the account stays locked and sign-in fails normally */ }
   }
 

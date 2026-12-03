@@ -38,6 +38,8 @@ interface VideoLibraryViewProps {
   onOpenKgs?: () => void;
   /** A teacher's own grades: the library shows only these (null = every grade). */
   allowedGrades?: number[] | null;
+  /** Opens a grade's Story Retelling page (students: their own grade; staff: grades they can see). */
+  onOpenRetell?: (grade: number) => void;
 }
 
 type LengthFilter = 'any' | 'short' | 'medium' | 'long';
@@ -57,7 +59,7 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 ];
 
 /** Grade shelves of animated story videos. Students see only their own grade. */
-export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null }: VideoLibraryViewProps) {
+export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null, onOpenRetell }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
   const isStudent = userRole === 'student' && studentGrade !== null;
@@ -310,6 +312,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 labBook={labBook}
                 onOpenLab={onOpenLab}
                 onOpenKgs={onOpenKgs}
+                onOpenRetell={onOpenRetell && (isStaff || (isStudent && studentGrade === g)) ? () => onOpenRetell(g) : undefined}
                 renderCard={(v, i) => (
                   <VideoCard
                     key={v.id}
@@ -350,6 +353,7 @@ interface GradeShelfProps {
   showProgress: boolean;
   watched: Set<string>;
   renderCard: (v: LibraryVideo, i: number) => React.ReactNode;
+  onOpenRetell?: () => void;
   labs: Experiment[];
   labBook: LabBook;
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
@@ -431,7 +435,7 @@ function KgShelf({ grade, list, showProgress, watched, renderCard }: {
   );
 }
 
-function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs }: GradeShelfProps) {
+function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs, onOpenRetell }: GradeShelfProps) {
   const stories = list.filter((v) => v.subject !== 'science');
   const shown = stories.filter((v) => sectionLanguage(v) === lang);
   const counts = { ar: stories.filter((v) => sectionLanguage(v) === 'ar').length, en: stories.filter((v) => sectionLanguage(v) === 'en').length };
@@ -454,6 +458,17 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
       <h2 id={`shelf-${grade}`} className="mb-4 font-display text-lg font-bold text-slate-900">
         {gradeLabel(grade)} <span className="text-sm font-medium text-slate-500">· {stories.length} videos</span>
       </h2>
+
+      {onOpenRetell && (
+        <button type="button" onClick={onOpenRetell} className="retell-jump">
+          <span aria-hidden="true" className="text-2xl">🎤</span>
+          <span className="flex min-w-0 flex-col text-start">
+            <span className="font-bold">Story Retelling · <span lang="ar" className="font-arabic">إعادة سرد القصة</span></span>
+            <span className="text-xs font-medium opacity-80">Record yourself retelling a story and watch your classmates’ videos</span>
+          </span>
+          <span aria-hidden="true" className="ms-auto text-lg">›</span>
+        </button>
+      )}
 
       {grade < 0 && onOpenKgs && (
         <button type="button" onClick={onOpenKgs} className="kgs-banner">
