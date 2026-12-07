@@ -18,6 +18,7 @@ import type { Story, StudentProfileData, UserAccount } from './types';
 import { gradeLabel, gradesLabel, managedGrades } from './grades';
 import { LabView } from './science/LabView';
 import { KgsWorld } from './kgs/KgsWorld';
+import { WorksheetsView } from './worksheets/WorksheetsView';
 import type { Experiment } from './science/types';
 
 export default function App() {
@@ -200,6 +201,8 @@ export default function App() {
     scene = <LabView experiment={openLab} user={user} onBack={handleCloseLab} />;
   } else if (view === 'kgs' && user) {
     scene = <KgsWorld user={user} />;
+  } else if (view === 'worksheets' && user) {
+    scene = <WorksheetsView user={user} />;
   } else if (view === 'profile') {
     scene = user ? (
       <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} />

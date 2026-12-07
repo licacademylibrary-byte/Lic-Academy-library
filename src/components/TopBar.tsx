@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { UserAccount } from '../types';
 import { gradeLabel, isKg, managedGrades } from '../grades';
 
-export type AppView = 'library' | 'kgs' | 'profile' | 'teacher' | 'admin';
+export type AppView = 'library' | 'kgs' | 'worksheets' | 'profile' | 'teacher' | 'admin';
 
 interface TopBarProps {
   currentView: AppView;
@@ -26,6 +26,12 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
       // KG children, and admins who look after KG (or every grade).
       // Teachers' menu is just Library and Teacher Hub; KG teachers still reach KGS World from the KG shelves' banner.
       visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
+    },
+    {
+      id: 'worksheets',
+      label: 'Worksheets',
+      // Grades 6–9 students, and every teacher and admin.
+      visible: Boolean(user) && (user!.role !== 'student' || (user!.grade !== null && user!.grade !== undefined && user!.grade >= 6 && user!.grade <= 9)),
     },
     { id: 'profile', label: 'My Dashboard', visible: Boolean(user) && user!.role !== 'teacher' },
     {
