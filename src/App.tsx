@@ -22,7 +22,7 @@ import { WorksheetsView } from './worksheets/WorksheetsView';
 import type { Experiment } from './science/types';
 
 export default function App() {
-  const [view, setView] = useState<AppView>('library');
+  const [view, setView] = useState<AppView>('profile');
   const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
   const [openVideo, setOpenVideo] = useState<LibraryVideo | null>(null);
   const [openQuiz, setOpenQuiz] = useState<LibraryVideo | null>(null);
@@ -101,8 +101,8 @@ export default function App() {
     setAuthModalOpen(false);
     loadProfile(newToken);
 
-    // Students land on their own dashboard; staff land in the library.
-    setView(loggedInUser.role === 'student' ? 'profile' : 'library');
+    // Everyone lands on their dashboard, which has a button for each section.
+    setView('profile');
     setSelectedStoryId(null);
   }
 
@@ -116,7 +116,7 @@ export default function App() {
     setToken(null);
     setUser(null);
     setStudentProfile(null);
-    setView('library');
+    setView('profile');
     setSelectedStoryId(null);
   }
 
@@ -205,7 +205,7 @@ export default function App() {
     scene = <WorksheetsView user={user} />;
   } else if (view === 'profile') {
     scene = user ? (
-      <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} />
+      <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} onNavigate={handleNavigate} />
     ) : null;
   } else if (view === 'teacher' && token && (user?.role === 'teacher' || user?.role === 'admin')) {
     scene = <MarksDashboardView token={token} managed={managedGrades(user)} />;

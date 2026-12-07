@@ -28,12 +28,16 @@ import { gradeLabel } from '../grades';
 import { EXPERIMENTS, experimentsFor } from '../science/experiments';
 import { labStats, loadLabBook, onLabChange } from '../science/labProgress';
 import type { Experiment } from '../science/types';
+import { SectionButtons } from './SectionButtons';
+import type { AppView } from './TopBar';
 
 interface Props {
   user: UserAccount;
   onOpenVideo: (video: LibraryVideo, from: { x: number; y: number }) => void;
   onBrowse: () => void;
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
+  /** Opens another section of the site from the dashboard's buttons. */
+  onNavigate?: (view: AppView) => void;
 }
 
 const ICONS: Record<Badge['icon'], LucideIcon> = {
@@ -56,7 +60,7 @@ const fromEl = (el: HTMLElement) => {
 };
 
 /** The student's own page: continue where they stopped, today's goal, real statistics, badges and their shelves. */
-export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab }: Props) {
+export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab, onNavigate }: Props) {
   const u = user.username;
   const [catalog, setCatalog] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const [activity, setActivity] = useState(() => loadActivity(u));
@@ -128,6 +132,8 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab }:
           {stats.finished === 0 ? 'Your first story is waiting for you.' : `You have finished ${stats.finished} ${stats.finished === 1 ? 'story' : 'stories'}.`}
         </p>
       </header>
+
+      {onNavigate && <SectionButtons user={user} onNavigate={onNavigate} />}
 
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Continue where you stopped */}

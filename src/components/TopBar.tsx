@@ -6,6 +6,35 @@ import { gradeLabel, isKg, managedGrades } from '../grades';
 
 export type AppView = 'library' | 'kgs' | 'worksheets' | 'profile' | 'teacher' | 'admin';
 
+export interface SectionItem {
+  id: AppView;
+  label: string;
+}
+
+/** The sections a signed-in person can open, in menu order. The top menu and the dashboard buttons both use this list. */
+export function visibleSections(user: UserAccount | null): SectionItem[] {
+  const items: Array<SectionItem & { visible: boolean }> = [
+    { id: 'profile', label: 'My Dashboard', visible: Boolean(user) },
+    { id: 'library', label: 'Library', visible: true },
+    {
+      id: 'kgs',
+      label: 'KGS World 🌈',
+      // KG children, and admins who look after KG (or every grade).
+      // KG teachers still reach KGS World from the KG shelves' banner.
+      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
+    },
+    {
+      id: 'worksheets',
+      label: 'Worksheets',
+      // Grades 6–9 students, and every teacher and admin.
+      visible: Boolean(user) && (user!.role !== 'student' || (user!.grade !== null && user!.grade !== undefined && user!.grade >= 6 && user!.grade <= 9)),
+    },
+    { id: 'teacher', label: 'Teacher Hub', visible: user?.role === 'teacher' || user?.role === 'admin' },
+    { id: 'admin', label: 'Admin Panel', visible: user?.role === 'admin' },
+  ];
+  return items.filter((i) => i.visible).map(({ id, label }) => ({ id, label }));
+}
+
 interface TopBarProps {
   currentView: AppView;
   onNavigate: (view: AppView) => void;
@@ -18,30 +47,7 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
   const [logoError, setLogoError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems: Array<{ id: AppView; label: string; visible: boolean }> = [
-    { id: 'library', label: 'Library', visible: true },
-    {
-      id: 'kgs',
-      label: 'KGS World 🌈',
-      // KG children, and admins who look after KG (or every grade).
-      // Teachers' menu is just Library and Teacher Hub; KG teachers still reach KGS World from the KG shelves' banner.
-      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
-    },
-    {
-      id: 'worksheets',
-      label: 'Worksheets',
-      // Grades 6–9 students, and every teacher and admin.
-      visible: Boolean(user) && (user!.role !== 'student' || (user!.grade !== null && user!.grade !== undefined && user!.grade >= 6 && user!.grade <= 9)),
-    },
-    { id: 'profile', label: 'My Dashboard', visible: Boolean(user) && user!.role !== 'teacher' },
-    {
-      id: 'teacher',
-      label: 'Teacher Hub',
-      visible: user?.role === 'teacher' || user?.role === 'admin',
-    },
-    { id: 'admin', label: 'Admin Panel', visible: user?.role === 'admin' },
-  ];
-  const visibleItems = navItems.filter((item) => item.visible);
+  const visibleItems = visibleSections(user);
 
   // Close the mobile menu on Escape, and when the viewport grows to the desktop layout
   useEffect(() => {
@@ -68,7 +74,8 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
         {/* Zone 1: Brand Wordmark with Official School Crest */}
         <button
           type="button"
-          onClick={() => go('library')}
+          onClick={() => go(user ? 'profile' : 'library')}
+          aria-label="LIC Adam Academy: go to my dashboard"
           className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E24] rounded-lg"
         >
           {!logoError ? (
