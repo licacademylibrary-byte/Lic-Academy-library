@@ -149,7 +149,7 @@ export const g7English: Unit = {
         { type: 'mcq', prompt: 'I ___ TV when the lights went out.', options: ['watched', 'was watching', 'were watching', 'am watching'], answer: 1, explain: 'Long background action → past continuous.' },
         { type: 'mcq', prompt: 'While they were walking home, it ___ to rain.', options: ['started', 'was starting', 'starts', 'start'], answer: 0, explain: 'The short interrupting action → past simple.' },
         { type: 'fill', prompt: 'At 9 o’clock last night, we ___ (sleep).', answers: ['were sleeping'], explain: 'In progress at a past moment.' },
-        { type: 'fill', prompt: 'What ___ you ___ (do) at 5 p.m. yesterday? (write both words: “were … doing”)', answers: ['were doing', 'were ... doing', 'were…doing'], explain: 'Question: were + subject + verb-ing.' },
+        { type: 'fill', prompt: 'What were you ___ (do) at 5 p.m. yesterday?', answers: ['doing'], explain: 'Question: were + subject + verb-ing.' },
         { type: 'mcq', prompt: '___ I was cooking, the doorbell rang.', options: ['When', 'While', 'During', 'Because'], answer: 1, explain: 'while + long action.' },
         { type: 'tf', prompt: '“She was opening the door when I was arriving.” is the best sentence.', answer: false, explain: 'The short action uses the past simple: …when I arrived.' },
         { type: 'sort', prompt: 'Which form goes with each subject?', groups: ['was', 'were'], items: [['the dog', 0], ['my friends', 1], ['I', 0], ['you', 1], ['Lina and I', 1]] },

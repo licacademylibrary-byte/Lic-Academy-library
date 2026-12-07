@@ -35,17 +35,8 @@ export type Question =
   /** Name the numbered parts of a figure. */
   | (QBase & { type: 'label'; figure: FigureId; labels: string[]; extra?: string[] });
 
-export type FigureId =
-  | 'digestive'
-  | 'circuit-series'
-  | 'circuit-parallel'
-  | 'filtration'
-  | 'water-cycle'
-  | 'respiratory'
-  | 'reflection'
-  | 'neuron'
-  | 'circuit-meters'
-  | 'atom';
+/** A diagram id from FIGURES in figures.tsx (built-in) or a file in figures/ (registered in figures/index.ts). */
+export type FigureId = string;
 
 export interface Lesson {
   id: string;
