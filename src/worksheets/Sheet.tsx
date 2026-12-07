@@ -33,7 +33,9 @@ const norm = (s: string) =>
   s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
 
 function parseNum(raw: string): number | null {
-  const s = raw.replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/,/g, '');
+  let s = raw.replace(/[−–]/g, '-').replace(/\s+/g, '');
+  // "2,5" is a decimal comma (as written in Lebanon); "1,000" is a thousands separator.
+  s = /^[+-]?\d+,\d{1,2}$|^[+-]?\d+,\d{4,}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
   if (!s) return null;
   const frac = /^([+-]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(s);
   if (frac) return Number(frac[2]) === 0 ? null : Number(frac[1]) / Number(frac[2]);

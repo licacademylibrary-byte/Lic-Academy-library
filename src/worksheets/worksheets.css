@@ -210,6 +210,31 @@ html.dark .ws-fig-paper { fill: #4a4330; }
 .ws-fig-mud { fill: #8b5a2b; }
 .ws-fig-water { fill: #8fd3ff; opacity: 0.7; }
 .ws-fig-drop { stroke: #4fa8e0; stroke-width: 4; stroke-linecap: round; }
+.ws-fig-arrow line { stroke: var(--text); stroke-width: 2.5; }
+.ws-fig-arrow polygon { fill: var(--text); }
+.ws-fig-sun { fill: #f6c445; stroke: #d89b12; stroke-width: 2; }
+.ws-fig-cloud { fill: var(--surface-1); stroke: var(--text-faint); stroke-width: 2; }
+.ws-fig-land { fill: #9bc48a; stroke: #5b8a4a; stroke-width: 2; }
+.ws-fig-sea { fill: #8fd3ff; opacity: 0.8; }
+.ws-fig-rain { stroke: #4fa8e0; stroke-width: 3; stroke-linecap: round; }
+.ws-fig-lung { fill: #f4a3b4; stroke: #c25774; stroke-width: 2; }
+.ws-fig-airway { stroke: #e2e8f0; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+html.dark .ws-fig-airway { stroke: #cbd5e1; }
+.ws-fig-trachea-rings { stroke: #94a3b8; stroke-width: 2; }
+.ws-fig-diaphragm { stroke: #c25774; stroke-width: 8; fill: none; stroke-linecap: round; }
+.ws-fig-hatch { stroke: var(--text-faint); stroke-width: 2; }
+.ws-fig-normal { stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 6 5; }
+.ws-fig-ray line { stroke: #e0a100; stroke-width: 3; }
+.ws-fig-ray polygon { fill: #e0a100; }
+.ws-fig-neuron { fill: #f9c5d8; stroke: #c25774; stroke-width: 2; }
+.ws-fig-nucleus { fill: #7e22ce; opacity: 0.75; }
+.ws-fig-dendrite { stroke: #c25774; stroke-width: 4; stroke-linecap: round; fill: none; }
+.ws-fig-axon { stroke: #c25774; stroke-width: 5; }
+.ws-fig-myelin { fill: #f5d06f; stroke: #b8902a; stroke-width: 1.5; }
+.ws-fig-orbit { fill: none; stroke: var(--text-faint); stroke-width: 2; }
+.ws-fig-proton { fill: #e0565f; stroke: #9f1f27; stroke-width: 1.5; }
+.ws-fig-neutron { fill: #94a3b8; stroke: #475569; stroke-width: 1.5; }
+.ws-fig-electron { fill: #3b82f6; stroke: #1d4ed8; stroke-width: 1.5; }
 
 /* feedback + score */
 .ws-feedback { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--surface-2); font-size: var(--text-base); }

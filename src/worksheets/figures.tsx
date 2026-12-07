@@ -132,6 +132,137 @@ function Filtration() {
   );
 }
 
+function Arrow({ x1, y1, x2, y2, cls = 'ws-fig-arrow' }: { x1: number; y1: number; x2: number; y2: number; cls?: string }) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const h = 10;
+  const p1 = `${x2 - h * Math.cos(a - 0.45)},${y2 - h * Math.sin(a - 0.45)}`;
+  const p2 = `${x2 - h * Math.cos(a + 0.45)},${y2 - h * Math.sin(a + 0.45)}`;
+  return (
+    <g className={cls}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} />
+      <polygon points={`${x2},${y2} ${p1} ${p2}`} />
+    </g>
+  );
+}
+
+function WaterCycle() {
+  return (
+    <svg viewBox="0 0 400 300" role="img" aria-label="The water cycle with 4 numbered stages">
+      <circle className="ws-fig-sun" cx={50} cy={46} r={24} />
+      <path className="ws-fig-cloud" d="M214 74c0-16 14-28 30-26 6-14 26-20 40-10 14-6 32 4 32 20 14 2 22 12 22 22 0 12-10 20-22 20H232c-14 0-24-8-24-18 0-4 2-6 6-8Z" />
+      <path className="ws-fig-sea" d="M0 232q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V300H0Z" />
+      <path className="ws-fig-land" d="M220 300l70-150 40 50 30-30 40 130Z" />
+      <Arrow x1={70} y1={220} x2={70} y2={150} />
+      <Arrow x1={110} y1={220} x2={110} y2={150} />
+      <Arrow x1={140} y1={130} x2={204} y2={90} />
+      <path className="ws-fig-rain" d="M250 118l-6 16M272 118l-6 16M294 118l-6 16M316 118l-6 16M260 144l-6 16M282 144l-6 16M304 144l-6 16" />
+      <Arrow x1={290} y1={200} x2={226} y2={240} />
+      <Leader x1={90} y1={186} x2={30} y2={186} /><Marker n={1} x={18} y={186} />
+      <Leader x1={268} y1={46} x2={268} y2={22} /><Marker n={2} x={268} y={14} />
+      <Leader x1={318} y1={136} x2={372} y2={120} /><Marker n={3} x={384} y={116} />
+      <Leader x1={120} y1={262} x2={120} y2={262} /><Marker n={4} x={120} y={268} />
+    </svg>
+  );
+}
+
+function Respiratory() {
+  return (
+    <svg viewBox="0 0 360 380" role="img" aria-label="The human respiratory system with 4 numbered parts">
+      <path className="ws-fig-lung" d="M160 150c-10-8-30-8-50 10-30 30-44 90-40 150 2 18 16 24 34 18l56-24c6-4 8-10 8-18V168c0-8-2-14-8-18Z" />
+      <path className="ws-fig-lung" d="M200 150c10-8 30-8 50 10 30 30 44 90 40 150-2 18-16 24-34 18l-56-24c-6-4-8-10-8-18V168c0-8 2-14 8-18Z" />
+      <path className="ws-fig-airway" d="M180 30v130M180 160l-34 36M146 196l-14 30M146 196l-26 18M180 160l34 36M214 196l14 30M214 196l26 18" />
+      <path className="ws-fig-trachea-rings" d="M172 50h16M172 66h16M172 82h16M172 98h16M172 114h16M172 130h16" />
+      <path className="ws-fig-diaphragm" d="M50 352q130-70 260 0" />
+      <Leader x1={188} y1={90} x2={286} y2={80} /><Marker n={1} x={300} y={80} />
+      <Leader x1={160} y1={176} x2={60} y2={130} /><Marker n={2} x={46} y={124} />
+      <Leader x1={268} y1={260} x2={324} y2={240} /><Marker n={3} x={338} y={236} />
+      <Leader x1={100} y1={330} x2={40} y2={300} /><Marker n={4} x={28} y={294} />
+    </svg>
+  );
+}
+
+function Reflection() {
+  return (
+    <svg viewBox="0 0 380 260" role="img" aria-label="Reflection of a light ray on a plane mirror with 4 numbered parts">
+      <line className="ws-fig-wire ws-fig-thick" x1={40} y1={200} x2={340} y2={200} />
+      <path className="ws-fig-hatch" d="M50 200l-14 18M80 200l-14 18M110 200l-14 18M140 200l-14 18M170 200l-14 18M200 200l-14 18M230 200l-14 18M260 200l-14 18M290 200l-14 18M320 200l-14 18" />
+      <line className="ws-fig-normal" x1={190} y1={40} x2={190} y2={200} />
+      <Arrow x1={70} y1={60} x2={186} y2={196} cls="ws-fig-ray" />
+      <Arrow x1={190} y1={200} x2={310} y2={60} cls="ws-fig-ray" />
+      <Leader x1={110} y1={108} x2={44} y2={108} /><Marker n={1} x={30} y={108} />
+      <Leader x1={270} y1={108} x2={336} y2={108} /><Marker n={2} x={350} y={108} />
+      <Leader x1={190} y1={52} x2={230} y2={26} /><Marker n={3} x={244} y={20} />
+      <Leader x1={300} y1={210} x2={330} y2={236} /><Marker n={4} x={342} y={242} />
+    </svg>
+  );
+}
+
+function Neuron() {
+  return (
+    <svg viewBox="0 0 420 220" role="img" aria-label="A nerve cell (neurone) with 4 numbered parts">
+      <path className="ws-fig-dendrite" d="M74 92l-30-34M54 70l-22 4M66 124l-34 30M46 142l-4 24M92 78l-4-44M90 50l18-18M98 140l6 40" />
+      <circle className="ws-fig-neuron" cx={90} cy={110} r={30} />
+      <circle className="ws-fig-nucleus" cx={88} cy={108} r={10} />
+      <line className="ws-fig-axon" x1={120} y1={110} x2={340} y2={110} />
+      <rect className="ws-fig-myelin" x={140} y={101} width={40} height={18} rx={9} />
+      <rect className="ws-fig-myelin" x={190} y={101} width={40} height={18} rx={9} />
+      <rect className="ws-fig-myelin" x={240} y={101} width={40} height={18} rx={9} />
+      <rect className="ws-fig-myelin" x={290} y={101} width={40} height={18} rx={9} />
+      <path className="ws-fig-dendrite" d="M340 110l30-28M340 110l36 0M340 110l30 28" />
+      <circle className="ws-fig-dot" cx={370} cy={82} r={4} /><circle className="ws-fig-dot" cx={376} cy={110} r={4} /><circle className="ws-fig-dot" cx={370} cy={138} r={4} />
+      <Leader x1={46} y1={60} x2={24} y2={30} /><Marker n={1} x={20} y={20} />
+      <Leader x1={100} y1={136} x2={130} y2={184} /><Marker n={2} x={136} y={196} />
+      <Leader x1={235} y1={120} x2={235} y2={180} /><Marker n={3} x={235} y={194} />
+      <Leader x1={374} y1={92} x2={392} y2={44} /><Marker n={4} x={396} y={30} />
+    </svg>
+  );
+}
+
+function Meter({ x, y, letter }: { x: number; y: number; letter: string }) {
+  return (
+    <g>
+      <circle className="ws-fig-part" cx={x} cy={y} r={17} />
+      <text className="ws-fig-small" x={x} y={y + 6} textAnchor="middle">{letter}</text>
+    </g>
+  );
+}
+
+function CircuitMeters() {
+  return (
+    <svg viewBox="0 0 380 300" role="img" aria-label="Circuit with a battery, an ammeter, a resistor and a voltmeter, 4 numbered parts">
+      <path className="ws-fig-wire" d="M60 50H184M196 50H300V113M300 147V190H222M158 190H60V50M130 190V250H173M207 250H250V190" />
+      <Cell x={190} y={50} />
+      <Meter x={300} y={130} letter="A" />
+      <rect className="ws-fig-part" x={158} y={178} width={64} height={24} />
+      <Meter x={190} y={250} letter="V" />
+      <Leader x1={200} y1={36} x2={236} y2={22} /><Marker n={1} x={250} y={18} />
+      <Leader x1={317} y1={130} x2={342} y2={130} /><Marker n={2} x={354} y={130} />
+      <Leader x1={190} y1={178} x2={190} y2={150} /><Marker n={3} x={190} y={140} />
+      <Leader x1={207} y1={258} x2={300} y2={272} /><Marker n={4} x={314} y={274} />
+    </svg>
+  );
+}
+
+function Atom() {
+  return (
+    <svg viewBox="0 0 320 300" role="img" aria-label="Model of an atom with 3 numbered parts">
+      <circle className="ws-fig-orbit" cx={160} cy={150} r={62} />
+      <circle className="ws-fig-orbit" cx={160} cy={150} r={112} />
+      <circle className="ws-fig-proton" cx={152} cy={144} r={9} />
+      <circle className="ws-fig-neutron" cx={168} cy={144} r={9} />
+      <circle className="ws-fig-neutron" cx={152} cy={158} r={9} />
+      <circle className="ws-fig-proton" cx={168} cy={158} r={9} />
+      <circle className="ws-fig-electron" cx={222} cy={150} r={7} />
+      <circle className="ws-fig-electron" cx={98} cy={150} r={7} />
+      <circle className="ws-fig-electron" cx={160} cy={38} r={7} />
+      <circle className="ws-fig-electron" cx={81} cy={229} r={7} />
+      <Leader x1={152} y1={144} x2={40} y2={60} /><Marker n={1} x={30} y={52} />
+      <Leader x1={167} y1={38} x2={268} y2={30} /><Marker n={2} x={282} y={28} />
+      <Leader x1={239} y1={229} x2={282} y2={270} /><Marker n={3} x={292} y={280} />
+    </svg>
+  );
+}
+
 export function Figure({ id }: { id: FigureId }) {
   switch (id) {
     case 'digestive':
@@ -142,6 +273,18 @@ export function Figure({ id }: { id: FigureId }) {
       return <CircuitParallel />;
     case 'filtration':
       return <Filtration />;
+    case 'water-cycle':
+      return <WaterCycle />;
+    case 'respiratory':
+      return <Respiratory />;
+    case 'reflection':
+      return <Reflection />;
+    case 'neuron':
+      return <Neuron />;
+    case 'circuit-meters':
+      return <CircuitMeters />;
+    case 'atom':
+      return <Atom />;
     default:
       return null;
   }

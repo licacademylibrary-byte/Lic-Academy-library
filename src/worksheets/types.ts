@@ -35,7 +35,17 @@ export type Question =
   /** Name the numbered parts of a figure. */
   | (QBase & { type: 'label'; figure: FigureId; labels: string[]; extra?: string[] });
 
-export type FigureId = 'digestive' | 'circuit-series' | 'circuit-parallel' | 'filtration';
+export type FigureId =
+  | 'digestive'
+  | 'circuit-series'
+  | 'circuit-parallel'
+  | 'filtration'
+  | 'water-cycle'
+  | 'respiratory'
+  | 'reflection'
+  | 'neuron'
+  | 'circuit-meters'
+  | 'atom';
 
 export interface Lesson {
   id: string;
