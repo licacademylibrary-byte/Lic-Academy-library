@@ -147,9 +147,12 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
         {units.length === 0 ? (
           <ComingSoon />
         ) : (
-          units.map((u) => (
+          units.map((u, n) => (
             <section key={u.id} className="ws-unit">
-              <h2>{u.title}</h2>
+              <h2>
+                {units.length > 1 && <span className="ws-unit-tag">Unit {n + 1}</span>}
+                {u.title}
+              </h2>
               <p className="ws-unit-sum">{u.summary}</p>
               <ol className="ws-lessons">
                 {u.lessons.map((l, i) => (
