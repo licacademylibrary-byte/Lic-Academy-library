@@ -84,9 +84,13 @@ const realFetchBoot = window.fetch.bind(window);
 async function boot() {
   applyActivityReset(); // a school-wide reset clears this device's old activity once
   setStatus('Opening the library…');
+  // Start both downloads at once, instead of one after the other.
+  const isPublicSite = !!document.querySelector('meta[name="lic-public"]');
+  const dbText = fetch('academy.db.gz.txt').then((r) => r.text());
+  const firstAccounts: Promise<Response | null> = realFetchBoot('accounts.json', { cache: 'no-cache' }).catch(() => null);
   const SQL = await initSqlJs();
   // The database ships as gzip + base64 text (academy.db.gz.txt), since artifacts serve text but not .db files.
-  const b64 = (await (await fetch('academy.db.gz.txt')).text()).trim();
+  const b64 = (await dbText).trim();
   const gz = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   const bytes = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const raw = new SQL.Database(bytes);
@@ -121,13 +125,16 @@ async function boot() {
   // The public site marks itself (index.html meta "lic-public"): there, the school's accounts always come from
   // accounts.json, and the first-run "create an administrator" screen must never appear, even when the phone's
   // connection drops while the list downloads. So retry, and retry again when someone signs in.
-  const isPublic = !!document.querySelector('meta[name="lic-public"]');
+  const isPublic = isPublicSite;
   let lockedAccounts: any = null;
+  let early: Promise<Response | null> | null = firstAccounts; // the download started at the top of boot()
   async function loadAccounts(tries: number): Promise<void> {
     for (let k = 0; k < tries && !lockedAccounts; k++) {
       if (k) await new Promise((r) => setTimeout(r, 800 * k));
       try {
-        const r = await realFetchBoot('accounts.json', { cache: 'no-cache' });
+        const pending = early;
+        early = null;
+        const r = (pending ? await pending : null) ?? (await realFetchBoot('accounts.json', { cache: 'no-cache' }));
         if (r.ok) lockedAccounts = await r.json();
         else if (r.status === 404 && !isPublic) return; // a local build without locked accounts
       } catch { /* offline for a moment: try again */ }
