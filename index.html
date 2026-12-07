@@ -17,80 +17,15 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="./index.css?v=20261207182033" />
+    <link rel="stylesheet" href="./index.css?v=20261207182509" />
     <script>
       // Apply the saved light/dark theme before anything paints (no white flash in dark mode).
       try { var t = localStorage.getItem('lic-theme'); if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
     <style>body{background:#f6f7f9;color:#0f172a;-webkit-font-smoothing:antialiased}html.dark body{background:#0b1120;color:#e7ecf3}</style>
-    <script type="module" src="./app.js?v=20261207182033"></script>
+    <script type="module" src="./app.js?v=20261207182509"></script>
   </head>
   <body>
-    <!-- Cinematic intro: plays once per page load, then the sign-in page is revealed (see src/intro.ts). -->
-    <div id="lic-intro" role="presentation">
-      <div class="lic-intro-frame">
-        <video id="lic-intro-video" poster="./videos/lic-intro-poster.jpg"
-          muted autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback
-          aria-hidden="true" tabindex="-1">
-          <source src="./videos/lic-intro.mp4" type="video/mp4" />
-          <source src="./videos/lic-intro.webm" type="video/webm" />
-        </video>
-      </div>
-      <p class="lic-intro-sr">Opening the LIC library…</p>
-    </div>
-    <script>
-      (function () {
-        var root = document.getElementById('lic-intro');
-        var v = document.getElementById('lic-intro-video');
-        var done = false, timers = [];
-        function clear() { timers.forEach(clearTimeout); timers = []; }
-        function finish(reason) {
-          if (done) return;
-          done = true; clear();
-          window.__licIntro = 'ended';
-          document.documentElement.classList.remove('intro-playing');
-          root.classList.add('is-leaving');
-          window.dispatchEvent(new CustomEvent('lic-intro-end', { detail: reason }));
-          setTimeout(function () { try { v.pause(); while (v.firstChild) v.removeChild(v.firstChild); v.load(); } catch (e) {} root.remove(); }, 1300);
-        }
-        // Reduced motion: no intro at all, the sign-in page shows straight away.
-        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { window.__licIntro = 'skipped'; root.remove(); return; }
-        window.__licIntro = 'playing';
-        document.documentElement.classList.add('intro-playing');
-        // The real trigger: the video's own end. Errors reveal the sign-in page at once.
-        v.addEventListener('ended', function () { finish('ended'); }, { once: true });
-        v.addEventListener('error', function () { finish('error'); }, { once: true });
-        // With <source> elements, a failed load is reported on the last source.
-        var sources = v.getElementsByTagName('source');
-        if (sources.length) sources[sources.length - 1].addEventListener('error', function () { finish('error'); }, { once: true });
-        // Safety nets only (never the normal path): nothing could load, or playback stalled far past the video's length.
-        var fallback = false;
-        timers.push(setTimeout(function () { if (!fallback) finish('no-load'); }, 4000)); // cleared as soon as it starts playing
-        v.addEventListener('playing', function () { clear(); timers.push(setTimeout(function () { finish('stalled'); }, 12000)); }, { once: true });
-        v.addEventListener('playing', function () { root.classList.add('is-playing'); });
-        // Autoplay blocked (e.g. iPhone Low Power Mode): play the same film as an animated image instead,
-        // which browsers always start on their own. No button, no tap.
-        function blocked() {
-          if (fallback || done) return;
-          fallback = true; clear();
-          var img = new Image();
-          img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.className = 'lic-intro-anim';
-          img.onload = function () {
-            clear();
-            v.replaceWith(img);
-            root.classList.add('is-playing');
-            timers.push(setTimeout(function () { finish('ended-anim'); }, 5000));
-          };
-          img.onerror = function () { finish('blocked'); };
-          timers.push(setTimeout(function () { finish('no-load'); }, 4000)); // the image never arrived
-          img.src = './videos/lic-intro.webp';
-        }
-        var p = v.play();
-        if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') blocked(); else finish('play-failed'); });
-        // Keyboard users can skip with Escape (no visible control during playback).
-        document.addEventListener('keydown', function onKey(e) { if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); finish('skipped'); } });
-      })();
-    </script>
     <div id="boot" style="min-height:60vh;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif;color:#475569;padding:0 16px;text-align:center">
       <span id="boot-status">Opening the library…</span>
     </div>
