@@ -46,7 +46,7 @@ export const g8BiologyReproduction: Unit = {
           title: 'The organs',
           points: [
             'Two *testes* make the male gametes, *sperm cells*, and the hormone testosterone.',
-            'The testes hang in a skin bag, the *scrotum*, which keeps them about 2–3 °C *cooler* than the body: good for sperm production.',
+            'The testes hang in a skin bag, the *scrotum*, which keeps them about 2–3 °C *cooler* than the body: good for sperm production.',
             'Two *sperm ducts* carry sperm from the testes to the *urethra*.',
             '*Glands* (seminal vesicles and prostate) add a liquid; sperm + liquid = *semen*.',
             'The *urethra*, inside the *penis*, carries either urine or semen out of the body (never both at the same time).',

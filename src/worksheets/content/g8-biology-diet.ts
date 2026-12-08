@@ -80,8 +80,8 @@ export const g8BiologyDiet: Unit = {
       rules: [
         {
           title: 'Energy content of nutrients',
-          points: ['Energy is measured in *kilojoules (kJ)* (or kilocalories on some labels).', '1 g of *carbohydrate* gives about *17 kJ*; 1 g of *protein* about *17 kJ*; 1 g of *lipid* about *38 kJ*.', 'Lipids give more than *twice* as much energy as the same mass of carbohydrates.'],
-          examples: ['20 g of sugar → 20 × 17 = *340 kJ*.', '10 g of oil → 10 × 38 = *380 kJ*.'],
+          points: ['Energy is measured in *kilojoules (kJ)* (or kilocalories on some labels).', '1 g of *carbohydrate* gives about *17 kJ*; 1 g of *protein* about *17 kJ*; 1 g of *lipid* about *38 kJ*.', 'Lipids give more than *twice* as much energy as the same mass of carbohydrates.'],
+          examples: ['20 g of sugar → 20 × 17 = *340 kJ*.', '10 g of oil → 10 × 38 = *380 kJ*.'],
         },
         {
           title: 'Daily energy needs',
@@ -94,8 +94,8 @@ export const g8BiologyDiet: Unit = {
         },
       ],
       questions: [
-        { type: 'num', prompt: 'A snack contains 15 g of lipids. Using 38 kJ per gram, how much energy do these lipids give?', answer: 570, unit: 'kJ', explain: '15 × 38 = 570 kJ.' },
-        { type: 'num', prompt: 'A glass of juice contains 25 g of sugar. Using 17 kJ per gram, how much energy is that?', answer: 425, unit: 'kJ', explain: '25 × 17 = 425 kJ.' },
+        { type: 'num', prompt: 'A snack contains 15 g of lipids. Using 38 kJ per gram, how much energy do these lipids give?', answer: 570, unit: 'kJ', explain: '15 × 38 = 570 kJ.' },
+        { type: 'num', prompt: 'A glass of juice contains 25 g of sugar. Using 17 kJ per gram, how much energy is that?', answer: 425, unit: 'kJ', explain: '25 × 17 = 425 kJ.' },
         { type: 'mcq', prompt: 'Which nutrient gives the most energy per gram?', options: ['Carbohydrates', 'Proteins', 'Lipids', 'Vitamins'], answer: 2 },
         { type: 'mcq', prompt: 'Who needs the most energy per day?', options: ['A 70-year-old man resting at home', 'A 16-year-old football player', 'A 5-year-old child', 'A man who sleeps all day'], answer: 1 },
         { type: 'tf', prompt: 'Vitamins are an important source of energy.', answer: false, explain: 'Vitamins give no energy; they help the body work properly.' },
@@ -139,7 +139,7 @@ export const g8BiologyDiet: Unit = {
         },
         {
           title: 'Preserving food',
-          points: ['*Cold* slows microbes: refrigerator (about 4 °C) and freezer (about −18 °C).', '*Heat* kills microbes: boiling, pasteurising milk, sterilising cans.', '*Removing water* (drying figs, apricots) or adding *salt*, *sugar* or *vinegar* (pickles, jam) stops microbes growing.'],
+          points: ['*Cold* slows microbes: refrigerator (about 4 °C) and freezer (about −18 °C).', '*Heat* kills microbes: boiling, pasteurising milk, sterilising cans.', '*Removing water* (drying figs, apricots) or adding *salt*, *sugar* or *vinegar* (pickles, jam) stops microbes growing.'],
           examples: ['Makdous and pickles are preserved with oil, salt and vinegar.', 'Dried thyme for za’atar keeps for months.'],
           tip: 'A fridge *slows* microbes down; it does not kill them. Cooked food should still be eaten within a few days.',
         },

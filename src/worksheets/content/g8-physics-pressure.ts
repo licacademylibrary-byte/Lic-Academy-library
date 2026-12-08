@@ -19,7 +19,7 @@ export const g8PhysicsPressure: Unit = {
         {
           title: 'Pressing force',
           points: ['A *pressing force* acts *perpendicular* (at right angles) to the surface it pushes on.', 'For an object resting on a horizontal floor, the pressing force is its *weight*.'],
-          tip: 'Pressure is *not* the same as force: a 600 N man presses more on the floor standing on one foot than on two, but his weight is still 600 N.',
+          tip: 'Pressure is *not* the same as force: a 600 N man presses more on the floor standing on one foot than on two, but his weight is still 600 N.',
         },
       ],
       questions: [
@@ -36,29 +36,29 @@ export const g8PhysicsPressure: Unit = {
       rules: [
         {
           title: 'The relation',
-          points: ['*P = F ÷ S*  — P: pressure in *pascals (Pa)*; F: pressing force in *N*; S: surface area in *m²*.', '*1 Pa = 1 N/m²*: a force of 1 N on 1 m².', 'Other units: *1 hPa (hectopascal) = 100 Pa*; *1 bar = 100 000 Pa*.'],
-          examples: ['A 500 N box on 0.5 m²: P = 500 ÷ 0.5 = *1000 Pa*.'],
+          points: ['*P = F ÷ S*  — P: pressure in *pascals (Pa)*; F: pressing force in *N*; S: surface area in *m²*.', '*1 Pa = 1 N/m²*: a force of 1 N on 1 m².', 'Other units: *1 hPa (hectopascal) = 100 Pa*; *1 bar = 100 000 Pa*.'],
+          examples: ['A 500 N box on 0.5 m²: P = 500 ÷ 0.5 = *1000 Pa*.'],
         },
         {
           title: 'Converting the surface',
-          points: ['*1 m² = 10 000 cm²*, so to go from cm² to m², divide by 10 000.'],
-          examples: ['S = 200 cm² = 200 ÷ 10 000 = *0.02 m²*.', 'A 40 N book on 200 cm²: P = 40 ÷ 0.02 = *2000 Pa*.'],
+          points: ['*1 m² = 10 000 cm²*, so to go from cm² to m², divide by 10 000.'],
+          examples: ['S = 200 cm² = 200 ÷ 10 000 = *0.02 m²*.', 'A 40 N book on 200 cm²: P = 40 ÷ 0.02 = *2000 Pa*.'],
           tip: 'Always put S in *m²* before dividing, or the answer will not be in pascals.',
         },
         {
           title: 'Finding F or S',
           points: ['*F = P × S*  and  *S = F ÷ P*.'],
-          examples: ['P = 3000 Pa on S = 2 m²: F = 3000 × 2 = *6000 N*.'],
+          examples: ['P = 3000 Pa on S = 2 m²: F = 3000 × 2 = *6000 N*.'],
         },
       ],
       questions: [
-        { type: 'num', prompt: 'A 600 N crate rests on 2 m² of floor. What pressure does it exert?', answer: 300, unit: 'Pa' },
-        { type: 'num', prompt: 'Convert 500 cm² into m².', answer: 0.05, unit: 'm²', explain: '500 ÷ 10 000 = 0.05 m².' },
-        { type: 'num', prompt: 'A 30 N dictionary lies on a table on a face of 600 cm². What pressure does it exert?', answer: 500, unit: 'Pa', explain: 'S = 600 ÷ 10 000 = 0.06 m², so P = 30 ÷ 0.06 = 500 Pa.' },
-        { type: 'num', prompt: 'A pressure of 2000 Pa acts on 0.5 m². What is the pressing force?', answer: 1000, unit: 'N' },
-        { type: 'num', prompt: 'How many pascals are in 3 hPa?', answer: 300, unit: 'Pa' },
+        { type: 'num', prompt: 'A 600 N crate rests on 2 m² of floor. What pressure does it exert?', answer: 300, unit: 'Pa' },
+        { type: 'num', prompt: 'Convert 500 cm² into m².', answer: 0.05, unit: 'm²', explain: '500 ÷ 10 000 = 0.05 m².' },
+        { type: 'num', prompt: 'A 30 N dictionary lies on a table on a face of 600 cm². What pressure does it exert?', answer: 500, unit: 'Pa', explain: 'S = 600 ÷ 10 000 = 0.06 m², so P = 30 ÷ 0.06 = 500 Pa.' },
+        { type: 'num', prompt: 'A pressure of 2000 Pa acts on 0.5 m². What is the pressing force?', answer: 1000, unit: 'N' },
+        { type: 'num', prompt: 'How many pascals are in 3 hPa?', answer: 300, unit: 'Pa' },
         { type: 'match', prompt: 'Match each quantity with its unit.', pairs: [['Pressure', 'Pa'], ['Pressing force', 'N'], ['Surface area', 'm²']] },
-        { type: 'mcq', prompt: 'Karim (weight 500 N) stands on two feet, then on one foot. His pressure on the floor…', options: ['stays the same', 'is divided by 2', 'is doubled', 'becomes zero'], answer: 2, explain: 'Same force, half the surface → double the pressure.' },
+        { type: 'mcq', prompt: 'Karim (weight 500 N) stands on two feet, then on one foot. His pressure on the floor…', options: ['stays the same', 'is divided by 2', 'is doubled', 'becomes zero'], answer: 2, explain: 'Same force, half the surface → double the pressure.' },
       ],
     },
     {
@@ -72,7 +72,7 @@ export const g8PhysicsPressure: Unit = {
         },
         {
           title: 'In practice',
-          points: ['A *dam* (like the Qaraoun dam on the Litani) is *thicker at the bottom*, where the water pressure is largest.', 'Each *10 m* of water adds about *100 000 Pa* (1 bar). Divers feel pressure in their ears as they go deeper.', 'The pressure also depends on the *liquid*: at the same depth, a denser liquid gives a bigger pressure.'],
+          points: ['A *dam* (like the Qaraoun dam on the Litani) is *thicker at the bottom*, where the water pressure is largest.', 'Each *10 m* of water adds about *100 000 Pa* (1 bar). Divers feel pressure in their ears as they go deeper.', 'The pressure also depends on the *liquid*: at the same depth, a denser liquid gives a bigger pressure.'],
           tip: 'Pressure depends on *depth*, not on the shape or width of the container.',
         },
       ],
@@ -81,8 +81,8 @@ export const g8PhysicsPressure: Unit = {
         { type: 'mcq', prompt: 'Why is a dam thicker at its base?', options: ['To look nicer', 'Water pressure is largest at the bottom', 'Water is lighter at the bottom', 'To store more water'], answer: 1 },
         { type: 'tf', prompt: 'In a liquid at rest, two points at the same depth have the same pressure.', answer: true },
         { type: 'tf', prompt: 'A liquid presses only on the bottom of its container, not on its walls.', answer: false, explain: 'A liquid presses on every surface it touches, including the walls.' },
-        { type: 'num', prompt: 'About how much extra pressure does a diver feel at 20 m below the sea surface (100 000 Pa for each 10 m)?', answer: 200000, unit: 'Pa' },
-        { type: 'order', prompt: 'Order these points from the smallest to the largest water pressure.', items: ['1 m below the surface of a pool', '2 m below the surface of a pool', '10 m below the sea surface', '50 m below the sea surface'] },
+        { type: 'num', prompt: 'About how much extra pressure does a diver feel at 20 m below the sea surface (100 000 Pa for each 10 m)?', answer: 200000, unit: 'Pa' },
+        { type: 'order', prompt: 'Order these points from the smallest to the largest water pressure.', items: ['1 m below the surface of a pool', '2 m below the surface of a pool', '10 m below the sea surface', '50 m below the sea surface'] },
       ],
     },
     {
@@ -91,11 +91,11 @@ export const g8PhysicsPressure: Unit = {
       rules: [
         {
           title: 'Air presses too',
-          points: ['Air has a mass and a weight, so the *atmosphere* presses on everything in it, *in all directions*: this is *atmospheric pressure*.', 'At sea level it is about *101 300 Pa*, that is about *1013 hPa*.', 'We do not feel it because the air inside our body pushes back equally.'],
+          points: ['Air has a mass and a weight, so the *atmosphere* presses on everything in it, *in all directions*: this is *atmospheric pressure*.', 'At sea level it is about *101 300 Pa*, that is about *1013 hPa*.', 'We do not feel it because the air inside our body pushes back equally.'],
         },
         {
           title: 'Measuring and changing',
-          points: ['Atmospheric pressure is measured with a *barometer*.', 'It *decreases with altitude*: there is less air above you. It is lower at the Cedars (about 2000 m) than in Beirut.', 'Weather forecasts use it: *high pressure* usually means fine weather, *low pressure* often brings clouds and rain.'],
+          points: ['Atmospheric pressure is measured with a *barometer*.', 'It *decreases with altitude*: there is less air above you. It is lower at the Cedars (about 2000 m) than in Beirut.', 'Weather forecasts use it: *high pressure* usually means fine weather, *low pressure* often brings clouds and rain.'],
         },
         {
           title: 'Everyday effects',
@@ -104,8 +104,8 @@ export const g8PhysicsPressure: Unit = {
       ],
       questions: [
         { type: 'mcq', prompt: 'Atmospheric pressure is measured with a…', options: ['thermometer', 'barometer', 'dynamometer', 'balance'], answer: 1 },
-        { type: 'num', prompt: 'Atmospheric pressure at sea level is about 1013 hPa. How many pascals is that?', answer: 101300, unit: 'Pa' },
-        { type: 'mcq', prompt: 'Where is the atmospheric pressure lowest?', options: ['On the beach in Saida', 'In Beirut', 'At the top of Qornet es-Sawda (about 3000 m)', 'In Zahle (about 950 m)'], answer: 2, explain: 'Pressure decreases with altitude; the highest place has the least air above it.' },
+        { type: 'num', prompt: 'Atmospheric pressure at sea level is about 1013 hPa. How many pascals is that?', answer: 101300, unit: 'Pa' },
+        { type: 'mcq', prompt: 'Where is the atmospheric pressure lowest?', options: ['On the beach in Saida', 'In Beirut', 'At the top of Qornet es-Sawda (about 3000 m)', 'In Zahle (about 950 m)'], answer: 2, explain: 'Pressure decreases with altitude; the highest place has the least air above it.' },
         { type: 'tf', prompt: 'When you drink with a straw, atmospheric pressure pushes the drink up into the straw.', answer: true },
         { type: 'fill', prompt: 'Atmospheric pressure ___ as you climb a mountain.', answers: ['decreases', 'falls', 'drops', 'goes down'] },
         { type: 'mcq', prompt: 'Lina closes an empty plastic bottle at the Cedars and drives down to Byblos. The bottle…', options: ['is crushed slightly', 'swells', 'does not change at all', 'explodes'], answer: 0, explain: 'At the coast the outside air pressure is bigger than the pressure of the air trapped inside.' },

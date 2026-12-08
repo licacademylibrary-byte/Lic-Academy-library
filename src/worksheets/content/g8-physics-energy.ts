@@ -13,7 +13,7 @@ export const g8PhysicsEnergy: Unit = {
       rules: [
         {
           title: 'What is energy?',
-          points: ['*Energy* is what a system needs to *move*, *heat up*, *light up*, make a sound… It makes changes possible.', 'Its SI unit is the *joule (J)*. Large amounts use the *kilojoule*: *1 kJ = 1000 J*.'],
+          points: ['*Energy* is what a system needs to *move*, *heat up*, *light up*, make a sound… It makes changes possible.', 'Its SI unit is the *joule (J)*. Large amounts use the *kilojoule*: *1 kJ = 1000 J*.'],
         },
         {
           title: 'The main forms',
@@ -26,7 +26,7 @@ export const g8PhysicsEnergy: Unit = {
         { type: 'match', prompt: 'Match each example with the form of energy it mainly has.', pairs: [['A moving bus', 'Kinetic'], ['A man’oushe you are about to eat', 'Chemical'], ['Hot tea', 'Thermal'], ['Sunlight', 'Light'], ['Current in a wire', 'Electrical']] },
         { type: 'sort', prompt: 'Kinetic or potential energy?', groups: ['Kinetic', 'Potential'], items: [['A flying bird', 0], ['A stretched rubber band', 1], ['Water held behind a dam', 1], ['A rolling football', 0], ['A book on a high shelf', 1], ['Blowing wind', 0]] },
         { type: 'mcq', prompt: 'Which form of energy is stored in petrol and in food?', options: ['Kinetic', 'Chemical', 'Light', 'Thermal'], answer: 1 },
-        { type: 'num', prompt: 'How many joules are in 4 kJ?', answer: 4000, unit: 'J' },
+        { type: 'num', prompt: 'How many joules are in 4 kJ?', answer: 4000, unit: 'J' },
         { type: 'tf', prompt: 'A new battery that is not connected stores chemical energy.', answer: true },
       ],
     },
@@ -37,7 +37,7 @@ export const g8PhysicsEnergy: Unit = {
         {
           title: 'Kinetic energy',
           points: ['Kinetic energy *increases with the speed* and *with the mass* of the moving object.', 'An object *at rest* has *no* kinetic energy.'],
-          examples: ['A lorry and a car at the same speed: the *lorry* (bigger mass) has more kinetic energy.', 'The same car at 90 km/h has more kinetic energy than at 50 km/h — that is why fast crashes are so dangerous.'],
+          examples: ['A lorry and a car at the same speed: the *lorry* (bigger mass) has more kinetic energy.', 'The same car at 90 km/h has more kinetic energy than at 50 km/h — that is why fast crashes are so dangerous.'],
         },
         {
           title: 'Gravitational potential energy',
@@ -118,14 +118,14 @@ export const g8PhysicsEnergy: Unit = {
         },
         {
           title: 'Good habits',
-          points: ['*Switch off* lights and devices you are not using; do not leave them on *standby*.', 'Use *LED lamps*: an LED of about *10 W* gives as much light as an old *60 W* filament lamp.', 'Use a *solar water heater* instead of an electric one.', '*Insulate* walls and roofs, close windows when heating or cooling, set the air conditioner to about *24 °C* in summer.', 'Walk, cycle, share a car or take a bus for short trips.'],
-          examples: ['Replacing five 60 W lamps by five 10 W LEDs saves 5 × 50 = *250 W* while they are on.'],
+          points: ['*Switch off* lights and devices you are not using; do not leave them on *standby*.', 'Use *LED lamps*: an LED of about *10 W* gives as much light as an old *60 W* filament lamp.', 'Use a *solar water heater* instead of an electric one.', '*Insulate* walls and roofs, close windows when heating or cooling, set the air conditioner to about *24 °C* in summer.', 'Walk, cycle, share a car or take a bus for short trips.'],
+          examples: ['Replacing five 60 W lamps by five 10 W LEDs saves 5 × 50 = *250 W* while they are on.'],
           tip: 'A solar panel makes electricity; a solar *water heater* only heats water. Both use the Sun’s energy.',
         },
       ],
       questions: [
-        { type: 'num', prompt: 'An old lamp uses 60 W and an LED gives the same light with 10 W. How many watts are saved for each lamp replaced?', answer: 50, unit: 'W' },
-        { type: 'num', prompt: 'Lina replaces four 60 W lamps by four 10 W LED lamps. How many watts does she save while they are on?', answer: 200, unit: 'W', explain: 'Each lamp saves 60 − 10 = 50 W, so 4 × 50 = 200 W.' },
+        { type: 'num', prompt: 'An old lamp uses 60 W and an LED gives the same light with 10 W. How many watts are saved for each lamp replaced?', answer: 50, unit: 'W' },
+        { type: 'num', prompt: 'Lina replaces four 60 W lamps by four 10 W LED lamps. How many watts does she save while they are on?', answer: 200, unit: 'W', explain: 'Each lamp saves 60 − 10 = 50 W, so 4 × 50 = 200 W.' },
         { type: 'sort', prompt: 'Does it save energy or waste energy?', groups: ['Saves energy', 'Wastes energy'], items: [['Leaving the TV on standby all night', 1], ['Using a solar water heater', 0], ['Insulating the roof', 0], ['Opening the window with the air conditioner on', 1], ['Walking to a nearby shop', 0], ['Lights on in an empty room', 1]] },
         { type: 'mcq', prompt: 'Which choice best reduces a Lebanese family’s generator bill for hot water?', options: ['A bigger electric water heater', 'A solar water heater on the roof', 'Taking longer showers', 'Leaving the heater on all day'], answer: 1 },
         { type: 'tf', prompt: 'An LED lamp wastes less energy as heat than a filament lamp.', answer: true },

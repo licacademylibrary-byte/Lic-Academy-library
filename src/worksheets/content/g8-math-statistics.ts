@@ -30,7 +30,7 @@ export const g8MathStatistics: Unit = {
         {
           title: 'Grouping into classes',
           points: ['When there are many different values, group them into *classes* such as [150 ; 160[ (from 150 included to 160 excluded).'],
-          examples: ['A height of 160 cm goes in the class [160 ; 170[, not in [150 ; 160[.'],
+          examples: ['A height of 160 cm goes in the class [160 ; 170[, not in [150 ; 160[.'],
           tip: 'Count carefully: cross out each value as you count it, then check the total.',
         },
       ],
@@ -39,7 +39,7 @@ export const g8MathStatistics: Unit = {
         { type: 'num', prompt: 'Shoe sizes in a group: 38, 40, 39, 40, 41, 40, 38, 39, 40. What is the frequency of size 40?', answer: 4 },
         { type: 'num', prompt: 'A table shows: walk 8, bus 10, car 7. How many students were surveyed?', answer: 25 },
         { type: 'mcq', prompt: 'Lina asks the 28 students of her class in Saida about their favourite season. What is the population?', options: ['The favourite season', 'The 28 students of the class', 'The four seasons', 'Lina'], answer: 1 },
-        { type: 'mcq', prompt: 'In which class does a height of 150 cm go?', options: ['[140 ; 150[', '[150 ; 160[', 'Both', 'Neither'], answer: 1, explain: '[150 ; 160[ includes 150; [140 ; 150[ excludes 150.' },
+        { type: 'mcq', prompt: 'In which class does a height of 150 cm go?', options: ['[140 ; 150[', '[150 ; 160[', 'Both', 'Neither'], answer: 1, explain: '[150 ; 160[ includes 150; [140 ; 150[ excludes 150.' },
         { type: 'num', prompt: 'A frequency table has a total of 30. The frequencies are 7, 12, x and 5. Find x.', answer: 6 },
       ],
     },
@@ -95,7 +95,7 @@ export const g8MathStatistics: Unit = {
       ],
       questions: [
         { type: 'num', prompt: 'Find the mean of 7, 8, 10, 11 and 14.', answer: 10 },
-        { type: 'num', prompt: 'The temperatures in Byblos over 4 days were 18 °C, 21 °C, 20 °C and 17 °C. Find the mean temperature.', answer: 19, unit: '°C' },
+        { type: 'num', prompt: 'The temperatures in Byblos over 4 days were 18 °C, 21 °C, 20 °C and 17 °C. Find the mean temperature.', answer: 19, unit: '°C' },
         { type: 'num', prompt: 'Goals per match: 0 goals (3 matches), 1 goal (4 matches), 2 goals (2 matches), 3 goals (1 match). Find the mean number of goals per match.', answer: 1.1, explain: '(0×3 + 1×4 + 2×2 + 3×1) ÷ 10 = 11 ÷ 10 = 1.1.' },
         { type: 'num', prompt: 'Karim has 12, 15 and 13 on three tests. What mark does he need on the 4th test for a mean of 14?', answer: 16, explain: 'Sum needed: 14 × 4 = 56. 56 − (12 + 15 + 13) = 56 − 40 = 16.' },
         { type: 'mcq', prompt: 'Values 2 (frequency 4) and 5 (frequency 1). The mean is…', options: ['3.5', '2.6', '7', '1.4'], answer: 1, explain: '(2×4 + 5×1) ÷ 5 = 13 ÷ 5 = 2.6. Divide by the total frequency 5, not by 2.' },

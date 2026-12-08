@@ -92,7 +92,7 @@ export const g8MathPowersRoots: Unit = {
         {
           title: 'Prefixes in science',
           points: ['kilo = 10³ · milli = 10⁻³ · micro = 10⁻⁶ · nano = 10⁻⁹.'],
-          examples: ['1 mm = 10⁻³ m', '1 km = 10³ m'],
+          examples: ['1 mm = 10⁻³ m', '1 km = 10³ m'],
         },
       ],
       questions: [
@@ -114,7 +114,7 @@ export const g8MathPowersRoots: Unit = {
             'A number is in *scientific notation* when it is written *a × 10ⁿ* where *1 ≤ a < 10* (one non-zero digit before the decimal point) and n is an integer.',
             'Big numbers have a positive exponent; small numbers (less than 1) have a negative exponent.',
           ],
-          examples: ['384 000 km = *3.84 × 10⁵* km', '0.000 72 = *7.2 × 10⁻⁴*'],
+          examples: ['384 000 km = *3.84 × 10⁵* km', '0.000 72 = *7.2 × 10⁻⁴*'],
           tip: '45 × 10³ is NOT in scientific notation because 45 ≥ 10. Write 4.5 × 10⁴.',
         },
         {

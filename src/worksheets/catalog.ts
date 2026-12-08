@@ -37,6 +37,31 @@ import { g8Chemistry } from './content/g8-chemistry';
 import { g8English } from './content/g8-english';
 import { g8Math } from './content/g8-math';
 import { g8Physics } from './content/g8-physics';
+import { g8EnglishFuture } from './content/g8-english-future';
+import { g8EnglishComparison } from './content/g8-english-comparison';
+import { g8EnglishGerunds } from './content/g8-english-gerunds';
+import { g8EnglishPhrasal } from './content/g8-english-phrasal';
+import { g8EnglishLinking } from './content/g8-english-linking';
+import { g8MathPowersRoots } from './content/g8-math-powers-roots';
+import { g8MathPythagoras } from './content/g8-math-pythagoras';
+import { g8MathInequalities } from './content/g8-math-inequalities';
+import { g8MathTriangles } from './content/g8-math-triangles';
+import { g8MathStatistics } from './content/g8-math-statistics';
+import { g8BiologyDiet } from './content/g8-biology-diet';
+import { g8BiologyExcretion } from './content/g8-biology-excretion';
+import { g8BiologyReproduction } from './content/g8-biology-reproduction';
+import { g8BiologyMicrobes } from './content/g8-biology-microbes';
+import { g8BiologyMovement } from './content/g8-biology-movement';
+import { g8PhysicsWeight } from './content/g8-physics-weight';
+import { g8PhysicsPressure } from './content/g8-physics-pressure';
+import { g8PhysicsEnergy } from './content/g8-physics-energy';
+import { g8PhysicsSound } from './content/g8-physics-sound';
+import { g8PhysicsMagnetism } from './content/g8-physics-magnetism';
+import { g8ChemistryPeriodic } from './content/g8-chemistry-periodic';
+import { g8ChemistryEquations } from './content/g8-chemistry-equations';
+import { g8ChemistrySolutions } from './content/g8-chemistry-solutions';
+import { g8ChemistryMetals } from './content/g8-chemistry-metals';
+import { g8ChemistryEnvironment } from './content/g8-chemistry-environment';
 import { g9Biology } from './content/g9-biology';
 import { g9Chemistry } from './content/g9-chemistry';
 import { g9English } from './content/g9-english';
@@ -104,10 +129,35 @@ export const UNITS: Unit[] = [
   g7ChemistryCombustion,
   g7ChemistryChanges,
   g8English,
+  g8EnglishFuture,
+  g8EnglishComparison,
+  g8EnglishGerunds,
+  g8EnglishPhrasal,
+  g8EnglishLinking,
+  g8MathPowersRoots,
   g8Math,
+  g8MathInequalities,
+  g8MathPythagoras,
+  g8MathTriangles,
+  g8MathStatistics,
+  g8BiologyDiet,
   g8Biology,
+  g8BiologyExcretion,
+  g8BiologyMovement,
+  g8BiologyMicrobes,
+  g8BiologyReproduction,
+  g8PhysicsWeight,
+  g8PhysicsPressure,
+  g8PhysicsEnergy,
   g8Physics,
+  g8PhysicsSound,
+  g8PhysicsMagnetism,
   g8Chemistry,
+  g8ChemistryPeriodic,
+  g8ChemistryEquations,
+  g8ChemistrySolutions,
+  g8ChemistryMetals,
+  g8ChemistryEnvironment,
   g9English,
   g9Math,
   g9Biology,

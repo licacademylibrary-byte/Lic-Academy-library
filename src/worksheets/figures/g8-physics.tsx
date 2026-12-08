@@ -34,7 +34,7 @@ function Dynamometer() {
       <rect x={157} y={266} width={36} height={28} rx={3} fill={LOAD} stroke={LOAD_EDGE} strokeWidth={2} />
       <Leader x1={163} y1={30} x2={62} y2={30} /><Marker n={1} x={48} y={30} />
       <Leader x1={162} y1={100} x2={62} y2={100} /><Marker n={2} x={48} y={100} />
-      <Leader x1={240} y1={150} x2={300} y2={150} /><Marker n={3} x={314} y={150} />
+      <Leader x1={219} y1={150} x2={300} y2={150} /><Marker n={3} x={314} y={150} />
       <Leader x1={184} y1={256} x2={300} y2={248} /><Marker n={4} x={314} y={246} />
     </svg>
   );

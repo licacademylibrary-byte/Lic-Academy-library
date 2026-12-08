@@ -121,8 +121,8 @@ export const g8BiologyMovement: Unit = {
       rules: [
         {
           title: 'Good posture',
-          points: ['Sit with your *back straight* and supported, feet flat on the floor, the screen at eye level.', 'Carry a school bag on *both shoulders*; it should weigh no more than about *10–15 %* of your body mass.', 'Lift heavy objects by *bending the knees*, keeping the back straight.', 'Bad posture over years can cause *back pain* and a curved spine (e.g. *scoliosis* is a sideways curve).'],
-          examples: ['Karim has a mass of 40 kg: his bag should weigh at most about 40 × 0.15 = *6 kg*.'],
+          points: ['Sit with your *back straight* and supported, feet flat on the floor, the screen at eye level.', 'Carry a school bag on *both shoulders*; it should weigh no more than about *10–15 %* of your body mass.', 'Lift heavy objects by *bending the knees*, keeping the back straight.', 'Bad posture over years can cause *back pain* and a curved spine (e.g. *scoliosis* is a sideways curve).'],
+          examples: ['Karim has a mass of 40 kg: his bag should weigh at most about 40 × 0.15 = *6 kg*.'],
         },
         {
           title: 'Injuries',
@@ -136,7 +136,7 @@ export const g8BiologyMovement: Unit = {
       ],
       questions: [
         { type: 'match', prompt: 'Match each injury with its description.', pairs: [['Fracture', 'A broken bone'], ['Sprain', 'A stretched or torn ligament'], ['Dislocation', 'A bone out of its joint'], ['Cramp', 'A sudden painful contraction']] },
-        { type: 'num', prompt: 'Lina has a mass of 50 kg. Her school bag should be at most 10 % of her mass. What is the maximum mass of her bag?', answer: 5, unit: 'kg', explain: '10 % of 50 kg = 50 × 0.10 = 5 kg.' },
+        { type: 'num', prompt: 'Lina has a mass of 50 kg. Her school bag should be at most 10 % of her mass. What is the maximum mass of her bag?', answer: 5, unit: 'kg', explain: '10 % of 50 kg = 50 × 0.10 = 5 kg.' },
         { type: 'sort', prompt: 'Good or bad for the back and bones?', groups: ['Good', 'Bad'], items: [['Carrying the bag on both shoulders', 0], ['Lifting a box with straight legs and a bent back', 1], ['Drinking milk', 0], ['Slouching for hours in front of a screen', 1], ['Regular exercise', 0], ['Smoking', 1]] },
         { type: 'mcq', prompt: 'What is the safest way to lift a heavy box from the floor?', options: ['Bend your back and keep your legs straight', 'Bend your knees and keep your back straight', 'Twist your body quickly', 'Lift it with one hand above your head'], answer: 1 },
         { type: 'tf', prompt: 'Warming up before sport helps prevent muscle and joint injuries.', answer: true },

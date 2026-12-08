@@ -61,21 +61,21 @@ export const g8PhysicsSound: Unit = {
       rules: [
         {
           title: 'Speed in different media',
-          points: ['In air, sound travels at about *340 m/s*.', 'It is *faster in liquids* (about *1500 m/s* in water) and *even faster in solids* (about *5000 m/s* in steel).', 'Light is much faster: about *300 000 km/s*. So we see a flash *before* we hear its sound.'],
+          points: ['In air, sound travels at about *340 m/s*.', 'It is *faster in liquids* (about *1500 m/s* in water) and *even faster in solids* (about *5000 m/s* in steel).', 'Light is much faster: about *300 000 km/s*. So we see a flash *before* we hear its sound.'],
         },
         {
           title: 'Calculations',
           points: ['*d = v × t*  — d: distance in m; v: speed in m/s; t: time in s.', 'Also *t = d ÷ v* and *v = d ÷ t*.'],
-          examples: ['Thunderstorm: the thunder is heard *3 s* after the lightning. Distance of the storm: d = 340 × 3 = *1020 m* (about 1 km).', 'Sound crosses 1500 m of sea water in t = 1500 ÷ 1500 = *1 s*.'],
+          examples: ['Thunderstorm: the thunder is heard *3 s* after the lightning. Distance of the storm: d = 340 × 3 = *1020 m* (about 1 km).', 'Sound crosses 1500 m of sea water in t = 1500 ÷ 1500 = *1 s*.'],
           tip: 'In a thunderstorm, the light reaches you almost instantly, so the delay you measure is the time taken by the *sound*.',
         },
       ],
       questions: [
         { type: 'order', prompt: 'Order the media from the slowest to the fastest speed of sound.', items: ['Air', 'Water', 'Steel'] },
-        { type: 'num', prompt: 'Karim hears thunder 5 s after seeing the lightning. How far away is the storm? (sound: 340 m/s)', answer: 1700, unit: 'm' },
-        { type: 'num', prompt: 'How long does sound take to travel 680 m in air (340 m/s)?', answer: 2, unit: 's' },
-        { type: 'num', prompt: 'A sound travels 4500 m in 3 s through sea water. What is its speed?', answer: 1500, unit: 'm/s' },
-        { type: 'mcq', prompt: 'During a storm, we see the lightning before we hear the thunder because…', options: ['the lightning happens first', 'light travels much faster than sound', 'sound travels faster than light', 'our eyes are closer than our ears'], answer: 1, explain: 'Both are produced at the same moment, but light arrives almost instantly while sound needs about 3 s per kilometre.' },
+        { type: 'num', prompt: 'Karim hears thunder 5 s after seeing the lightning. How far away is the storm? (sound: 340 m/s)', answer: 1700, unit: 'm' },
+        { type: 'num', prompt: 'How long does sound take to travel 680 m in air (340 m/s)?', answer: 2, unit: 's' },
+        { type: 'num', prompt: 'A sound travels 4500 m in 3 s through sea water. What is its speed?', answer: 1500, unit: 'm/s' },
+        { type: 'mcq', prompt: 'During a storm, we see the lightning before we hear the thunder because…', options: ['the lightning happens first', 'light travels much faster than sound', 'sound travels faster than light', 'our eyes are closer than our ears'], answer: 1, explain: 'Both are produced at the same moment, but light arrives almost instantly while sound needs about 3 s per kilometre.' },
         { type: 'tf', prompt: 'Sound travels faster in a steel rail than in air.', answer: true },
       ],
     },
@@ -85,12 +85,12 @@ export const g8PhysicsSound: Unit = {
       rules: [
         {
           title: 'What is an echo?',
-          points: ['Sound can be *reflected* when it hits a large hard surface (a cliff, a wall, a mountain).', 'The reflected sound we hear after the original sound is an *echo*.', 'Our ear separates the two sounds only if the echo arrives at least *0.1 s* later, so the obstacle must be at least about *17 m* away.'],
+          points: ['Sound can be *reflected* when it hits a large hard surface (a cliff, a wall, a mountain).', 'The reflected sound we hear after the original sound is an *echo*.', 'Our ear separates the two sounds only if the echo arrives at least *0.1 s* later, so the obstacle must be at least about *17 m* away.'],
         },
         {
           title: 'Measuring distances with echoes',
           points: ['The sound goes *to* the obstacle and *back*: it travels *twice* the distance.', '*Distance to obstacle = (v × t) ÷ 2*, where t is the time between the sound and its echo.'],
-          examples: ['Lina shouts in front of a cliff in the Qadisha valley; the echo returns after 2 s: d = (340 × 2) ÷ 2 = *340 m*.'],
+          examples: ['Lina shouts in front of a cliff in the Qadisha valley; the echo returns after 2 s: d = (340 × 2) ÷ 2 = *340 m*.'],
           tip: 'Do not forget to divide by *2*: the time measured is for the *return trip*.',
         },
         {
@@ -100,9 +100,9 @@ export const g8PhysicsSound: Unit = {
       ],
       questions: [
         { type: 'mcq', prompt: 'An echo is…', options: ['a sound that is absorbed', 'a sound that is reflected back to us', 'a sound in a vacuum', 'a very high sound'], answer: 1 },
-        { type: 'num', prompt: 'Rami claps in front of a cliff and hears the echo 1 s later. How far away is the cliff? (sound: 340 m/s)', answer: 170, unit: 'm', explain: 'The sound travels 340 × 1 = 340 m there and back, so the cliff is 340 ÷ 2 = 170 m away.' },
-        { type: 'num', prompt: 'A ship’s sonar receives the echo from the sea floor 2 s after sending the sound. How deep is the sea? (sound in water: 1500 m/s)', answer: 1500, unit: 'm', explain: '(1500 × 2) ÷ 2 = 1500 m.' },
-        { type: 'tf', prompt: 'In a small bedroom, we usually hear a clear separate echo of our voice.', answer: false, explain: 'The walls are much closer than 17 m, so the reflected sound arrives too soon to be heard separately.' },
+        { type: 'num', prompt: 'Rami claps in front of a cliff and hears the echo 1 s later. How far away is the cliff? (sound: 340 m/s)', answer: 170, unit: 'm', explain: 'The sound travels 340 × 1 = 340 m there and back, so the cliff is 340 ÷ 2 = 170 m away.' },
+        { type: 'num', prompt: 'A ship’s sonar receives the echo from the sea floor 2 s after sending the sound. How deep is the sea? (sound in water: 1500 m/s)', answer: 1500, unit: 'm', explain: '(1500 × 2) ÷ 2 = 1500 m.' },
+        { type: 'tf', prompt: 'In a small bedroom, we usually hear a clear separate echo of our voice.', answer: false, explain: 'The walls are much closer than 17 m, so the reflected sound arrives too soon to be heard separately.' },
         { type: 'sort', prompt: 'Does the surface mostly reflect or absorb sound?', groups: ['Reflects sound', 'Absorbs sound'], items: [['A bare concrete wall', 0], ['Thick curtains', 1], ['A rocky cliff', 0], ['A carpet', 1], ['Foam panels', 1]] },
         { type: 'mcq', prompt: 'Bats find insects in the dark by using…', options: ['their eyes', 'echoes of the sounds they make', 'light', 'magnetism'], answer: 1 },
       ],
@@ -113,23 +113,23 @@ export const g8PhysicsSound: Unit = {
       rules: [
         {
           title: 'Pitch and frequency',
-          points: ['The *frequency* is the number of vibrations per second, in *hertz (Hz)*.', 'High frequency → *high-pitched* (sharp) sound; low frequency → *low-pitched* (deep) sound.', 'Humans hear from about *20 Hz to 20 000 Hz*. Below: *infrasound*; above: *ultrasound* (heard by dogs and bats, used for medical scans).'],
+          points: ['The *frequency* is the number of vibrations per second, in *hertz (Hz)*.', 'High frequency → *high-pitched* (sharp) sound; low frequency → *low-pitched* (deep) sound.', 'Humans hear from about *20 Hz to 20 000 Hz*. Below: *infrasound*; above: *ultrasound* (heard by dogs and bats, used for medical scans).'],
           examples: ['A short, tight, thin string gives a *higher* note than a long, loose, thick one.'],
         },
         {
           title: 'Loudness',
-          points: ['The *bigger the vibration* (its *amplitude*), the *louder* the sound.', 'Sound level is measured in *decibels (dB)* with a *sound level meter*.', 'Whisper: about 30 dB. Conversation: about 60 dB. Busy traffic: about 80 dB. Concert or generator up close: 100 dB or more.'],
+          points: ['The *bigger the vibration* (its *amplitude*), the *louder* the sound.', 'Sound level is measured in *decibels (dB)* with a *sound level meter*.', 'Whisper: about 30 dB. Conversation: about 60 dB. Busy traffic: about 80 dB. Concert or generator up close: 100 dB or more.'],
           tip: 'Pitch and loudness are different: a soft whistle is high but quiet; a big drum hit is low but loud.',
         },
         {
           title: 'Noise and hearing protection',
-          points: ['*Noise* is unwanted or unpleasant sound. Long exposure above about *85 dB* can *damage hearing* for good; sounds above *120 dB* are *painful*.', 'Protect yourself: *ear plugs* or *ear defenders*, keep *away* from loud sources (generators, speakers), keep headphone volume low, take breaks.', 'Reduce noise: *insulate* walls and windows (double glazing), put generators in soundproof boxes, plant trees along roads.'],
+          points: ['*Noise* is unwanted or unpleasant sound. Long exposure above about *85 dB* can *damage hearing* for good; sounds above *120 dB* are *painful*.', 'Protect yourself: *ear plugs* or *ear defenders*, keep *away* from loud sources (generators, speakers), keep headphone volume low, take breaks.', 'Reduce noise: *insulate* walls and windows (double glazing), put generators in soundproof boxes, plant trees along roads.'],
         },
       ],
       questions: [
         { type: 'mcq', prompt: 'The unit of frequency is the…', options: ['decibel', 'hertz', 'newton', 'metre per second'], answer: 1 },
         { type: 'mcq', prompt: 'Which string of an oud gives the highest note?', options: ['Long and loose', 'Short and tight', 'Long and thick', 'Loose and thick'], answer: 1 },
-        { type: 'sort', prompt: 'Can a human hear it?', groups: ['Audible', 'Ultrasound', 'Infrasound'], items: [['1000 Hz', 0], ['30 000 Hz', 1], ['10 Hz', 2], ['15 000 Hz', 0], ['50 000 Hz', 1]] },
+        { type: 'sort', prompt: 'Can a human hear it?', groups: ['Audible', 'Ultrasound', 'Infrasound'], items: [['1000 Hz', 0], ['30 000 Hz', 1], ['10 Hz', 2], ['15 000 Hz', 0], ['50 000 Hz', 1]] },
         { type: 'tf', prompt: 'Hitting a drum harder makes the vibrations bigger and the sound louder.', answer: true },
         { type: 'tf', prompt: 'A loud sound is always a high-pitched sound.', answer: false, explain: 'Loudness depends on the amplitude of the vibration, pitch on its frequency: a big drum is loud but low.' },
         { type: 'order', prompt: 'Order these sounds from the quietest to the loudest.', items: ['A whisper', 'A normal conversation', 'Busy traffic in Beirut', 'A rock concert close to the speakers'] },

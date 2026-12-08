@@ -73,7 +73,7 @@ export const g8BiologyExcretion: Unit = {
             '*2. Reabsorption*: useful substances (*all the glucose*, most of the *water* and some salts) go back into the blood.',
             '*3.* What is left (water, urea, extra salts) is *urine*; it flows to the pelvis and the ureter.',
           ],
-          examples: ['The kidneys filter about 180 L of liquid a day but make only about 1.5 L of urine: about 99 % of the water is reabsorbed.'],
+          examples: ['The kidneys filter about 180 L of liquid a day but make only about 1.5 L of urine: about 99 % of the water is reabsorbed.'],
           tip: 'Glucose is filtered but normally *all* of it is reabsorbed, so healthy urine contains *no glucose*.',
         },
       ],
@@ -83,7 +83,7 @@ export const g8BiologyExcretion: Unit = {
         { type: 'tf', prompt: 'The urine of a healthy person contains glucose.', answer: false, explain: 'Glucose is filtered, but all of it is normally reabsorbed into the blood.' },
         { type: 'fill', prompt: 'The tiny tubes that make urine in the kidney are called ___.', answers: ['nephrons', 'nephron'] },
         { type: 'sort', prompt: 'After filtration, is it reabsorbed into the blood or does it stay in the urine?', groups: ['Mostly reabsorbed', 'Stays in urine'], items: [['Glucose', 0], ['Most of the water', 0], ['Urea', 1], ['Extra salts', 1]] },
-        { type: 'num', prompt: 'The kidneys filter 180 L a day and 1.5 L leaves as urine. How many litres are reabsorbed?', answer: 178.5, unit: 'L', explain: '180 − 1.5 = 178.5 L.' },
+        { type: 'num', prompt: 'The kidneys filter 180 L a day and 1.5 L leaves as urine. How many litres are reabsorbed?', answer: 178.5, unit: 'L', explain: '180 − 1.5 = 178.5 L.' },
       ],
     },
     {
@@ -92,12 +92,12 @@ export const g8BiologyExcretion: Unit = {
       rules: [
         {
           title: 'Urine',
-          points: ['An adult makes about *1.5 L* of urine a day.', 'Urine is about *95 % water*, with *urea*, *mineral salts* and other wastes.', 'Pale yellow urine means you drink enough; *dark* urine often means you need more water.'],
+          points: ['An adult makes about *1.5 L* of urine a day.', 'Urine is about *95 % water*, with *urea*, *mineral salts* and other wastes.', 'Pale yellow urine means you drink enough; *dark* urine often means you need more water.'],
           tip: 'Doctors test urine: *glucose* in the urine can be a sign of *diabetes*; *proteins* or *blood* can be a sign of kidney disease.',
         },
         {
           title: 'Sweat and the skin',
-          points: ['*Sweat glands* in the skin make *sweat*: water, salts and a little urea.', 'When sweat *evaporates* it *cools* the body: sweating helps keep the body at about *37 °C*.', 'On hot days or during sport we sweat more and make *less urine*.'],
+          points: ['*Sweat glands* in the skin make *sweat*: water, salts and a little urea.', 'When sweat *evaporates* it *cools* the body: sweating helps keep the body at about *37 °C*.', 'On hot days or during sport we sweat more and make *less urine*.'],
         },
       ],
       questions: [
@@ -123,7 +123,7 @@ export const g8BiologyExcretion: Unit = {
         },
         {
           title: 'Healthy habits',
-          points: ['*Drink enough water* (about 1.5–2 L a day, more in summer).', 'Eat *less salt*; avoid too many soft drinks.', 'Don’t hold urine for a long time; keep good hygiene.', 'Control blood pressure and blood sugar; don’t take medicines without a doctor.'],
+          points: ['*Drink enough water* (about 1.5–2 L a day, more in summer).', 'Eat *less salt*; avoid too many soft drinks.', 'Don’t hold urine for a long time; keep good hygiene.', 'Control blood pressure and blood sugar; don’t take medicines without a doctor.'],
         },
       ],
       questions: [

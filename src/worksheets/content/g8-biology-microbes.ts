@@ -47,7 +47,7 @@ export const g8BiologyMicrobes: Unit = {
         {
           title: 'Fungi and protozoa',
           points: ['*Fungi* are made of threads or cells with a nucleus; some cause skin infections such as *athlete’s foot*.', '*Protozoa* are single cells with a nucleus; for example, the parasite that causes *malaria* is carried by mosquitoes.'],
-          examples: ['Size: virus (about 0.0001 mm) < bacterium (about 0.001 mm) < animal cell (about 0.02 mm).'],
+          examples: ['Size: virus (about 0.0001 mm) < bacterium (about 0.001 mm) < animal cell (about 0.02 mm).'],
         },
       ],
       questions: [

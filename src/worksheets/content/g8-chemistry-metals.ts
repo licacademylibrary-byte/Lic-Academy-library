@@ -93,7 +93,7 @@ export const g8ChemistryMetals: Unit = {
         { type: 'mcq', prompt: 'Why is the water in tube 2 boiled and covered with oil?', figure: 'g8-chem-rusting-tubes', options: ['To remove the air (oxygen) and stop it coming back', 'To make the water hotter', 'To add salt', 'To dry the nail'], answer: 0 },
         { type: 'tf', prompt: 'Iron rusts faster near the sea.', answer: true, explain: 'Salt in the sea air speeds up rusting.' },
         { type: 'fill', prompt: 'Iron needs both oxygen and ___ to rust.', answers: ['water', 'moisture'] },
-        { type: 'mcq', prompt: 'A 10 g iron nail rusts completely. The mass of the rusty nail is…', options: ['less than 10 g', 'exactly 10 g', 'more than 10 g', '0 g'], answer: 2 },
+        { type: 'mcq', prompt: 'A 10 g iron nail rusts completely. The mass of the rusty nail is…', options: ['less than 10 g', 'exactly 10 g', 'more than 10 g', '0 g'], answer: 2 },
       ],
     },
     {
@@ -143,7 +143,7 @@ export const g8ChemistryMetals: Unit = {
           title: 'Recycling metals',
           points: [
             'Metal *ores* in the Earth are limited (*non-renewable*), and mining and extracting metals uses a lot of energy and pollutes.',
-            '*Recycling* saves ores and energy: recycled aluminium uses about *95 % less energy* than making new aluminium from its ore.',
+            '*Recycling* saves ores and energy: recycled aluminium uses about *95 % less energy* than making new aluminium from its ore.',
             'Scrap metal is sorted (iron and steel with a *magnet*), melted and reused again and again.',
           ],
           tip: 'An alloy is a mixture, not a compound: its composition can vary.',
@@ -154,7 +154,7 @@ export const g8ChemistryMetals: Unit = {
         { type: 'mcq', prompt: 'Why is jewellery usually made of 18-carat gold rather than pure gold?', options: ['Pure gold is too soft', 'Pure gold rusts', 'Pure gold is not shiny', 'Pure gold is magnetic'], answer: 0 },
         { type: 'tf', prompt: 'An alloy is a compound with a fixed formula.', answer: false, explain: 'An alloy is a mixture; its composition can vary.' },
         { type: 'mcq', prompt: 'At a recycling centre in Saida, how are steel cans separated from aluminium cans?', options: ['With a magnet', 'By colour', 'With water', 'By smell'], answer: 0 },
-        { type: 'num', prompt: 'Making a batch of new aluminium from ore needs 100 units of energy. Recycling saves 95 % of it. How many units does recycling need?', answer: 5 },
+        { type: 'num', prompt: 'Making a batch of new aluminium from ore needs 100 units of energy. Recycling saves 95 % of it. How many units does recycling need?', answer: 5 },
         { type: 'sort', prompt: 'Pure metal or alloy?', groups: ['Pure metal', 'Alloy'], items: [['Copper', 0], ['Brass', 1], ['Aluminium', 0], ['Steel', 1], ['Bronze', 1], ['Iron', 0]] },
         { type: 'fill', prompt: 'A mixture of a metal with other elements is called an ___.', answers: ['alloy'] },
       ],

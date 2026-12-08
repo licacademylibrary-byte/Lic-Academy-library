@@ -155,12 +155,12 @@ export const g8MathInequalities: Unit = {
         {
           title: 'Example',
           points: ['“A taxi charges $3 plus $1.5 per km. Nada has $15. How many whole km can she travel at most?”'],
-          examples: ['3 + 1.5x ≤ 15 → 1.5x ≤ 12 → x ≤ 8. She can travel *at most 8 km*.'],
+          examples: ['3 + 1.5x ≤ 15 → 1.5x ≤ 12 → x ≤ 8. She can travel *at most 8 km*.'],
           tip: 'Check whether the answer must be rounded down (money you can spend) or up (number of buses you need).',
         },
       ],
       questions: [
-        { type: 'mcq', prompt: 'A lift can carry at most 600 kg. Karim (80 kg) loads boxes of 25 kg each. Which inequality gives the number x of boxes?', options: ['80 + 25x ≤ 600', '80 + 25x ≥ 600', '25 + 80x ≤ 600', '80x + 25 < 600'], answer: 0 },
+        { type: 'mcq', prompt: 'A lift can carry at most 600 kg. Karim (80 kg) loads boxes of 25 kg each. Which inequality gives the number x of boxes?', options: ['80 + 25x ≤ 600', '80 + 25x ≥ 600', '25 + 80x ≤ 600', '80x + 25 < 600'], answer: 0 },
         { type: 'num', prompt: 'Using 80 + 25x ≤ 600, what is the greatest number of boxes Karim can take?', answer: 20, explain: '25x ≤ 520 → x ≤ 20.8, so at most 20 boxes.' },
         { type: 'num', prompt: 'A phone plan costs $10 per month plus $0.5 per GB. Rana does not want to pay more than $18. How many GB can she use at most?', answer: 16, unit: 'GB', explain: '10 + 0.5x ≤ 18 → 0.5x ≤ 8 → x ≤ 16.' },
         { type: 'num', prompt: 'Tarek has 52, 60 and 70 on three tests. What is the smallest mark on the 4th test for a total of at least 240?', answer: 58, explain: '182 + x ≥ 240 → x ≥ 58.' },

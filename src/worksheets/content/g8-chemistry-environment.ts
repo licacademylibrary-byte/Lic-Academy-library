@@ -48,7 +48,7 @@ export const g8ChemistryEnvironment: Unit = {
           points: [
             'The Sun warms the Earth; the Earth gives off heat (infrared radiation) back towards space.',
             '*Greenhouse gases* in the air — mainly *water vapour*, *carbon dioxide (CO₂)* and *methane (CH₄)* — trap part of this heat.',
-            'This natural *greenhouse effect* keeps the average temperature at about *15 °C*. Without it, it would be about *−18 °C*.',
+            'This natural *greenhouse effect* keeps the average temperature at about *15 °C*. Without it, it would be about *−18 °C*.',
           ],
         },
         {
@@ -67,7 +67,7 @@ export const g8ChemistryEnvironment: Unit = {
         { type: 'mcq', prompt: 'Which human activity increases the amount of CO₂ in the air the most?', options: ['Planting trees', 'Burning fossil fuels', 'Using solar panels', 'Recycling paper'], answer: 1 },
         { type: 'order', prompt: 'Put the steps of the enhanced greenhouse effect in order.', items: ['Fossil fuels are burned in cars and power stations', 'More carbon dioxide enters the atmosphere', 'More heat from the Earth is trapped', 'The average temperature of the Earth rises'] },
         { type: 'mcq', prompt: 'Which is a possible effect of global warming in Lebanon?', options: ['More snow on the mountains', 'Less snow and more forest fires', 'Colder summers', 'More oxygen in the air'], answer: 1 },
-        { type: 'num', prompt: 'With the greenhouse effect the average temperature of the Earth is about 15 °C; without it, about −18 °C. By how many degrees does the greenhouse effect warm the Earth?', answer: 33, unit: '°C' },
+        { type: 'num', prompt: 'With the greenhouse effect the average temperature of the Earth is about 15 °C; without it, about −18 °C. By how many degrees does the greenhouse effect warm the Earth?', answer: 33, unit: '°C' },
       ],
     },
     {
