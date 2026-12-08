@@ -7,6 +7,31 @@ import { g7Chemistry } from './content/g7-chemistry';
 import { g7English } from './content/g7-english';
 import { g7Math } from './content/g7-math';
 import { g7Physics } from './content/g7-physics';
+import { g7EnglishNouns } from './content/g7-english-nouns';
+import { g7EnglishPronouns } from './content/g7-english-pronouns';
+import { g7EnglishModals } from './content/g7-english-modals';
+import { g7EnglishQuestions } from './content/g7-english-questions';
+import { g7EnglishSentences } from './content/g7-english-sentences';
+import { g7MathFractionsDecimals } from './content/g7-math-fractions-decimals';
+import { g7MathPowers } from './content/g7-math-powers';
+import { g7MathProportion } from './content/g7-math-proportion';
+import { g7MathAngles } from './content/g7-math-angles';
+import { g7MathMeasure } from './content/g7-math-measure';
+import { g7BiologyCell } from './content/g7-biology-cell';
+import { g7BiologyClassification } from './content/g7-biology-classification';
+import { g7BiologyPlantNutrition } from './content/g7-biology-plant-nutrition';
+import { g7BiologyFloweringPlants } from './content/g7-biology-flowering-plants';
+import { g7BiologyEcosystems } from './content/g7-biology-ecosystems';
+import { g7PhysicsMeasurement } from './content/g7-physics-measurement';
+import { g7PhysicsMassDensity } from './content/g7-physics-mass-density';
+import { g7PhysicsForces } from './content/g7-physics-forces';
+import { g7PhysicsMotion } from './content/g7-physics-motion';
+import { g7PhysicsHeat } from './content/g7-physics-heat';
+import { g7ChemistryParticles } from './content/g7-chemistry-particles';
+import { g7ChemistryAir } from './content/g7-chemistry-air';
+import { g7ChemistryWater } from './content/g7-chemistry-water';
+import { g7ChemistryCombustion } from './content/g7-chemistry-combustion';
+import { g7ChemistryChanges } from './content/g7-chemistry-changes';
 import { g8Biology } from './content/g8-biology';
 import { g8Chemistry } from './content/g8-chemistry';
 import { g8English } from './content/g8-english';
@@ -49,10 +74,35 @@ export const UNITS: Unit[] = [
   g6Math,
   g6Sciences,
   g7English,
+  g7EnglishNouns,
+  g7EnglishPronouns,
+  g7EnglishModals,
+  g7EnglishQuestions,
+  g7EnglishSentences,
   g7Math,
+  g7MathFractionsDecimals,
+  g7MathPowers,
+  g7MathProportion,
+  g7MathAngles,
+  g7MathMeasure,
+  g7BiologyCell,
+  g7BiologyClassification,
   g7Biology,
+  g7BiologyPlantNutrition,
+  g7BiologyFloweringPlants,
+  g7BiologyEcosystems,
+  g7PhysicsMeasurement,
+  g7PhysicsMassDensity,
+  g7PhysicsForces,
+  g7PhysicsMotion,
+  g7PhysicsHeat,
   g7Physics,
+  g7ChemistryParticles,
   g7Chemistry,
+  g7ChemistryAir,
+  g7ChemistryWater,
+  g7ChemistryCombustion,
+  g7ChemistryChanges,
   g8English,
   g8Math,
   g8Biology,

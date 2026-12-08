@@ -185,6 +185,7 @@ html.dark .ws-rule strong { color: var(--ws-b); }
 .ws-label { display: grid; gap: 14px; }
 @media (min-width: 720px) { .ws-label { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 .ws-figure { border-radius: var(--radius-md); background: var(--surface-0); border: 1px solid var(--border); padding: 10px; }
+.ws-figure-inline { max-width: 420px; margin: 4px 0 12px; }
 .ws-figure svg { display: block; width: 100%; height: auto; max-height: 420px; }
 .ws-fig-num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ws-a); color: #fff; font-weight: 800; }
 

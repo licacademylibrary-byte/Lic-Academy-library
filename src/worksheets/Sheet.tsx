@@ -215,6 +215,11 @@ export function Sheet({ questions, lessonTitle }: { questions: Question[]; lesso
                 )}
               </div>
               <p className="ws-q-prompt">{rich(q.prompt)}</p>
+              {q.figure && q.type !== 'label' && (
+                <div className="ws-figure ws-figure-inline">
+                  <Figure id={q.figure} />
+                </div>
+              )}
               <QuestionBody q={q} prep={prepared[i]} value={answers[i]} onChange={(v) => set(i, v)} checked={checked} />
               {checked && (showCorrect || q.explain) && (
                 <div className="ws-feedback">

@@ -29,6 +29,8 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'es2022',
     chunkSizeWarningLimit: 8000,
-    rollupOptions: { input: path.resolve(__dirname, 'web/index.html'), output: { inlineDynamicImports: true, entryFileNames: 'app.js', assetFileNames: (info) => (/\.woff2?$/.test(info.names?.[0] ?? info.name ?? '') ? 'fonts/[name][extname]' : '[name][extname]') } },
+    // One stylesheet (index.css) for the whole site; code is split so big parts (worksheets) load only when opened.
+    cssCodeSplit: false,
+    rollupOptions: { input: path.resolve(__dirname, 'web/index.html'), output: { entryFileNames: 'app.js', chunkFileNames: 'chunks/[name]-[hash].js', assetFileNames: (info) => { const n = info.names?.[0] ?? info.name ?? ''; return /\.woff2?$/.test(n) ? 'fonts/[name][extname]' : n === 'style.css' ? 'index.css' : '[name][extname]'; } } },
   },
 });

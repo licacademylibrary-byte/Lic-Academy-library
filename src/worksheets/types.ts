@@ -11,12 +11,16 @@ export interface RuleBlock {
   examples?: string[];
   /** An optional "watch out" note. */
   tip?: string;
+  /** An optional diagram shown with this rule (a FigureId). */
+  figure?: string;
 }
 
 interface QBase {
   prompt: string;
   /** Shown after checking: why the answer is right. */
   explain?: string;
+  /** A diagram shown with the question (any type). For 'label' questions this is the diagram to label. */
+  figure?: string;
 }
 
 export type Question =

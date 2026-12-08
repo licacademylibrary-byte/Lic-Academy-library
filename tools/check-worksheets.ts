@@ -53,7 +53,10 @@ for (const u of units) {
     if (lessonIds.has(l.id)) bad(`${at}: duplicate lesson id`);
     lessonIds.add(l.id);
     if (l.rules.length < 2) bad(`${at}: fewer than 2 rule blocks`);
-    for (const r of l.rules) if (!r.points.length) bad(`${at}: rule "${r.title}" has no points`);
+    for (const r of l.rules) {
+      if (!r.points.length) bad(`${at}: rule "${r.title}" has no points`);
+      if (r.figure && !figures[r.figure]) bad(`${at}: rule "${r.title}" uses unknown figure "${r.figure}"`);
+    }
     if (l.questions.length < 5) bad(`${at}: fewer than 5 questions`);
     if (new Set(l.questions.map((q) => q.prompt)).size !== l.questions.length) bad(`${at}: two questions with the same prompt`);
     const kinds = new Set(l.questions.map((q) => q.type));
@@ -61,6 +64,7 @@ for (const u of units) {
     l.questions.forEach((q, i) => {
       qs++;
       const w = `${at}#${i + 1}`;
+      if (q.figure && q.type !== 'label' && !figures[q.figure]) bad(`${w}: unknown figure "${q.figure}"`);
       if (!q.prompt.trim()) bad(`${w}: empty prompt`);
       switch (q.type) {
         case 'mcq':

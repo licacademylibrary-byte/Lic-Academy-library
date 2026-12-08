@@ -1,5 +1,5 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DUR, EASE_IN_SCENE, EASE_OUT_SCENE, LITE, aimZoom, pageOffset, sceneVariants, type SceneTransition } from './cinema';
 import { SceneSweep, StoryBook } from './components/Cinema';
 import { useIntroStage } from './intro';
@@ -18,7 +18,8 @@ import type { Story, StudentProfileData, UserAccount } from './types';
 import { gradeLabel, gradesLabel, managedGrades } from './grades';
 import { LabView } from './science/LabView';
 import { KgsWorld } from './kgs/KgsWorld';
-import { WorksheetsView } from './worksheets/WorksheetsView';
+// Worksheets (all grades' content) download only when someone opens them.
+const WorksheetsView = lazy(() => import('./worksheets/WorksheetsView').then((m) => ({ default: m.WorksheetsView })));
 import { FloatingBack } from './components/FloatingBack';
 import { runBackStep, useHasBackStep } from './back';
 import type { Experiment } from './science/types';
@@ -224,7 +225,11 @@ export default function App() {
   } else if (view === 'kgs' && user) {
     scene = <KgsWorld user={user} />;
   } else if (view === 'worksheets' && user) {
-    scene = <WorksheetsView user={user} />;
+    scene = (
+      <Suspense fallback={<div className="py-24 text-center text-sm font-semibold text-slate-500">Loading worksheets…</div>}>
+        <WorksheetsView user={user} />
+      </Suspense>
+    );
   } else if (view === 'profile') {
     scene = user ? (
       <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} onNavigate={handleNavigate} />

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackStep } from '../back';
 import { managedGrades } from '../grades';
 import type { UserAccount } from '../types';
+import { Figure } from './figures';
 import { SUBJECTS, WORKSHEET_GRADES, subjectsFor, unitsFor } from './catalog';
 import { Sheet, rich } from './Sheet';
 import type { SubjectId, Unit } from './types';
@@ -86,6 +87,11 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
             {lesson.rules.map((r, k) => (
               <article key={k} className="ws-rule">
                 <h2>{r.title}</h2>
+                {r.figure && (
+                  <div className="ws-figure ws-figure-inline">
+                    <Figure id={r.figure} />
+                  </div>
+                )}
                 <ul>
                   {r.points.map((p, j) => (
                     <li key={j}>{rich(p)}</li>
