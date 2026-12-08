@@ -1,6 +1,7 @@
 // Worksheets: Grades 6–9 → subject → unit → lesson (rules, then an interactive sheet).
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ClipboardList, Lightbulb, PencilLine } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useBackStep } from '../back';
 import { managedGrades } from '../grades';
 import type { UserAccount } from '../types';
 import { SUBJECTS, WORKSHEET_GRADES, subjectsFor, unitsFor } from './catalog';
@@ -26,6 +27,13 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [subject, lessonRef, tab]);
+
+  // The site's Back button: lesson → its subject → Worksheets home.
+  const stepBack = useCallback(() => {
+    if (lessonRef) setLessonRef(null);
+    else setSubject(null);
+  }, [lessonRef]);
+  useBackStep(Boolean(lessonRef || subject), stepBack);
 
   if (!grades.length) {
     return (

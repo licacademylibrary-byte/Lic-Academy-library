@@ -19,6 +19,8 @@ import { gradeLabel, gradesLabel, managedGrades } from './grades';
 import { LabView } from './science/LabView';
 import { KgsWorld } from './kgs/KgsWorld';
 import { WorksheetsView } from './worksheets/WorksheetsView';
+import { FloatingBack } from './components/FloatingBack';
+import { runBackStep, useHasBackStep } from './back';
 import type { Experiment } from './science/types';
 
 export default function App() {
@@ -103,6 +105,7 @@ export default function App() {
 
     // Everyone lands on their dashboard, which has a button for each section.
     setView('profile');
+    viewHistory.current = [];
     setSelectedStoryId(null);
   }
 
@@ -171,7 +174,14 @@ export default function App() {
     setOpenLab(null);
   }
 
-  function handleNavigate(nextView: AppView) {
+  // Sections visited before this one, for the floating Back button.
+  const viewHistory = useRef<AppView[]>([]);
+  const hasInnerStep = useHasBackStep();
+
+  function handleNavigate(nextView: AppView, opts?: { back?: boolean }) {
+    if (!opts?.back && nextView !== view) {
+      viewHistory.current = [...viewHistory.current.filter((v) => v !== nextView), view].slice(-20);
+    }
     if (nextView !== view || openVideo || openLab) {
       setTx('section');
       setReturnTo(null);
@@ -184,6 +194,18 @@ export default function App() {
     setOpenLab(null);
     setView(nextView);
   }
+
+  // Back one step: close what is open on top, then a page's own inner level, then the previous section.
+  function handleBack() {
+    if (openRetell !== null) return setOpenRetell(null);
+    if (openQuiz) return setOpenQuiz(null);
+    if (openVideo) return handleCloseVideo();
+    if (openLab) return handleCloseLab();
+    if (runBackStep()) return;
+    const prev = viewHistory.current.pop();
+    handleNavigate(prev && prev !== view ? prev : 'profile', { back: true });
+  }
+  const canGoBack = openRetell !== null || Boolean(openQuiz || openVideo || openLab) || hasInnerStep || view !== 'profile';
 
   const sceneKey = openRetell !== null ? `retell-${openRetell}` : openQuiz ? `quiz-${openQuiz.id}` : openVideo ? 'player' : openLab ? `lab-${openLab.id}` : view;
   let scene: ReactNode;
@@ -306,6 +328,8 @@ export default function App() {
           </Scene>
         </AnimatePresence>
       </main>
+
+      {canGoBack && <FloatingBack onBack={handleBack} />}
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl 2xl:max-w-[1600px] flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">

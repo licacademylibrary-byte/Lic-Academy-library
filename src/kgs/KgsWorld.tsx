@@ -1,9 +1,10 @@
 // 🌈 KGS Interactive World: the kindergarten playground hub (activities, daily challenge, trophy room).
 import { Mic, MicOff, Trophy, Volume2, VolumeX } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useBackStep } from '../back';
 import { isKg } from '../grades';
 import type { UserAccount } from '../types';
-import { getPrefs, onPrefs, say, setPrefs, sfx } from './audio';
+import { getPrefs, onPrefs, say, setPrefs, sfx, stopSpeaking } from './audio';
 import { GAMES } from './games';
 import { GameShell, LEVEL_NAME } from './GameShell';
 import { badgesFor, bestStars, dailyChallenge, loadBook, onBookChange, setCategories, totalStars, type Level } from './progress';
@@ -52,6 +53,11 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
   });
   const [tab, setTab] = useState<'play' | 'trophies'>('play');
   const [open, setOpen] = useState<{ game: GameDef; lang: Lang } | null>(null);
+  const closeGame = useCallback(() => {
+    stopSpeaking();
+    setOpen(null);
+  }, []);
+  useBackStep(Boolean(open), closeGame); // the site's Back button leaves the game first
   const [book, setBook] = useState(() => loadBook(u));
   const [prefs, setP] = useState(getPrefs());
   useEffect(() => onPrefs(() => setP(getPrefs())), []);
