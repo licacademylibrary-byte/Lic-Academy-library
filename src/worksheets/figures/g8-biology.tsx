@@ -67,12 +67,12 @@ function ArmMuscles() {
       {/* elbow joint */}
       <circle cx={101} cy={192} r={12} fill="none" stroke={BONE_DARK} strokeWidth={2} strokeDasharray="4 3" />
       {/* biceps (front) */}
-      <path d="M112 46C156 80 164 150 146 180L130 180C140 140 130 90 112 46Z" fill={MUSCLE} stroke={MUSCLE_DARK} strokeWidth={2} />
+      <path d="M112 46C184 80 186 150 150 180L128 180C134 140 128 90 112 46Z" fill={MUSCLE} stroke={MUSCLE_DARK} strokeWidth={2} />
       <line x1={138} y1={180} x2={138} y2={186} stroke={BONE_DARK} strokeWidth={3} />
       {/* triceps (back) */}
-      <path d="M90 50C52 90 52 160 86 200L92 196C76 150 76 96 90 50Z" fill={MUSCLE} stroke={MUSCLE_DARK} strokeWidth={2} />
-      <Leader x1={150} y1={118} x2={218} y2={100} /><Marker n={1} x={232} y={96} />
-      <Leader x1={66} y1={124} x2={40} y2={124} /><Marker n={2} x={26} y={124} />
+      <path d="M90 50C34 90 36 165 86 200L92 194C80 150 82 96 90 50Z" fill={MUSCLE} stroke={MUSCLE_DARK} strokeWidth={2} />
+      <Leader x1={160} y1={118} x2={218} y2={100} /><Marker n={1} x={232} y={96} />
+      <Leader x1={58} y1={124} x2={30} y2={100} /><Marker n={2} x={22} y={88} />
       <Leader x1={101} y1={150} x2={210} y2={152} /><Marker n={3} x={224} y={152} />
       <Leader x1={96} y1={202} x2={60} y2={250} /><Marker n={4} x={50} y={262} />
     </svg>
