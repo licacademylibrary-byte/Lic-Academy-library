@@ -81,7 +81,7 @@ export const g9MathProbability: Unit = {
         {
           title: 'Properties',
           points: ['*0 ≤ P(A) ≤ 1*.', 'P(impossible event) = *0*; P(certain event) = *1*.', 'The probabilities of all the elementary events add up to *1*.'],
-          tip: 'A probability can be written as a fraction, a decimal or a percentage: 1/4 = 0.25 = 25 %.',
+          tip: 'A probability can be written as a fraction, a decimal or a percentage: 1/4 = 0.25 = 25 %.',
         },
       ],
       questions: [
@@ -114,7 +114,7 @@ export const g9MathProbability: Unit = {
       ],
       questions: [
         { type: 'num', prompt: 'P(A) = 0.3. Find P(not A).', answer: 0.7 },
-        { type: 'num', prompt: 'The probability that it rains tomorrow in Saida is 35 %. What is the probability that it does not rain? (Give a decimal.)', answer: 0.65 },
+        { type: 'num', prompt: 'The probability that it rains tomorrow in Saida is 35 %. What is the probability that it does not rain? (Give a decimal.)', answer: 0.65 },
         { type: 'num', prompt: 'A bag contains red, blue and green balls only. P(red) = 0.2 and P(blue) = 0.5. Find P(green).', answer: 0.3, explain: 'The three probabilities add up to 1: 1 − 0.2 − 0.5 = 0.3.' },
         { type: 'num', prompt: 'A fair die is rolled. A = "get 1" and B = "get 6". Find P(A or B).', answer: 1 / 3 },
         { type: 'tf', prompt: 'When rolling a die, "get an even number" and "get a multiple of 3" are incompatible events.', answer: false, explain: '6 is both even and a multiple of 3.' },

@@ -107,7 +107,7 @@ export const g9Chemistry: Unit = {
       rules: [
         {
           title: 'Examples',
-          points: ['*Stomach acid* (hydrochloric acid) helps digestion; too much causes heartburn, treated with *antacids* (bases).', 'A *bee sting* is acidic (soothe with a mild base like baking soda); a *wasp sting* is basic (soothe with vinegar).', '*Acid rain* (from burning fuel) damages buildings, forests and lakes.', 'Farmers add *lime* (a base) to soils that are too acidic.'],
+          points: ['*Stomach acid* (hydrochloric acid) helps digestion; too much causes heartburn, treated with *antacids* (bases).', 'A *bee sting* is acidic (soothe with a mild base like baking soda); *ant bites* and *nettle stings* contain *methanoic acid*, also soothed with a mild base.', '*Acid rain* (from burning fuel) damages buildings, forests and lakes.', 'Farmers add *lime* (a base) to soils that are too acidic.'],
         },
         {
           title: 'Safety',
@@ -119,7 +119,7 @@ export const g9Chemistry: Unit = {
         { type: 'mcq', prompt: 'A bee sting is acidic. Which helps?', options: ['Vinegar', 'Lemon juice', 'Baking soda (a mild base)', 'More acid'], answer: 2 },
         { type: 'mcq', prompt: 'Why do farmers spread lime on some fields?', options: ['To make the soil more acidic', 'To neutralise soil that is too acidic', 'To kill all plants', 'To add sugar'], answer: 1 },
         { type: 'tf', prompt: 'It is safe to mix bleach with acidic toilet cleaner.', answer: false, explain: 'It releases toxic chlorine gas.' },
-        { type: 'match', prompt: 'Match each problem with its acid–base explanation.', pairs: [['Heartburn', 'Too much stomach acid'], ['Acid rain', 'Gases from burning fuel'], ['Wasp sting', 'Basic, soothed with vinegar']] },
+        { type: 'match', prompt: 'Match each problem with its acid–base explanation.', pairs: [['Heartburn', 'Too much stomach acid'], ['Acid rain', 'Gases from burning fuel'], ['Ant bite', 'Methanoic acid, soothed with a mild base']] },
       ],
     },
   ],

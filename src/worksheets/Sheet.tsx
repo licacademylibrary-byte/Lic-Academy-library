@@ -215,7 +215,8 @@ export function Sheet({ questions, lessonTitle }: { questions: Question[]; lesso
                 )}
               </div>
               <p className="ws-q-prompt">{rich(q.prompt)}</p>
-              {q.figure && q.type !== 'label' && (
+              {/* A diagram is drawn once; the questions right after it that use the same one refer to it above. */}
+              {q.figure && q.type !== 'label' && questions[i - 1]?.figure !== q.figure && (
                 <div className="ws-figure ws-figure-inline">
                   <Figure id={q.figure} />
                 </div>

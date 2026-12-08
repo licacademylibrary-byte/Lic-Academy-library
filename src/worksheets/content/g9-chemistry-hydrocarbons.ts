@@ -61,7 +61,7 @@ export const g9ChemistryHydrocarbons: Unit = {
         { type: 'mcq', prompt: 'Which formula is NOT an alkane?', options: ['C₂H₆', 'C₃H₈', 'C₂H₄', 'C₅H₁₂'], answer: 2, explain: 'For n = 2 an alkane has 2 × 2 + 2 = 6 H. C₂H₄ has only 4.' },
         { type: 'order', prompt: 'Put these alkanes in order of increasing number of carbon atoms.', items: ['Methane', 'Ethane', 'Propane', 'Butane'] },
         { type: 'tf', prompt: 'Alkanes contain only single bonds, so they are called saturated.', answer: true },
-        { type: 'fill', prompt: 'The gas in Lebanese kitchen gas cylinders is mostly butane, formula ___.', answers: ['C4H10', 'C₄H₁₀'] },
+        { type: 'fill', prompt: 'Kitchen gas cylinders in Lebanon hold butane mixed with propane. Butane has the formula ___.', answers: ['C4H10', 'C₄H₁₀'] },
       ],
     },
     {

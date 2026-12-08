@@ -82,7 +82,7 @@ export const g9ChemistryIonic: Unit = {
             'Balance the charges as before. If you need *more than one* polyatomic ion, put it in *brackets*.',
             'A subscript after a bracket multiplies *every atom* inside the bracket.',
           ],
-          examples: ['Na⁺ and OH⁻ → *NaOH*', 'Ca²⁺ and OH⁻ → *Ca(OH)₂*', 'NH₄⁺ and SO₄²⁻ → *(NH₄)₂SO₄*', 'Mg(NO₃)₂ contains 1 Mg, 2 N and 6 O'],
+          examples: ['Na⁺ and OH⁻ → *NaOH*', 'Ca²⁺ and OH⁻ → *Ca(OH)₂*', 'NH₄⁺ and SO₄²⁻ → *(NH₄)₂SO₄*', 'Mg(NO₃)₂ contains 1 Mg, 2 N and 6 O'],
           tip: 'Never change the formula inside a polyatomic ion: CO₃²⁻ is always CO₃.',
         },
       ],
@@ -135,7 +135,7 @@ export const g9ChemistryIonic: Unit = {
             'The strong attractions in all directions need a lot of energy to break: ionic compounds have *high melting points* and are *solids* at room temperature.',
             'They are *hard but brittle*: a sharp blow shifts a layer of ions, ions with the same charge come face to face and *repel*, and the crystal shatters.',
           ],
-          examples: ['Sodium chloride melts at 801 °C; magnesium oxide at about 2850 °C.'],
+          examples: ['Sodium chloride melts at 801 °C; magnesium oxide at about 2850 °C.'],
         },
         {
           title: 'Dissolving and conducting',

@@ -8,6 +8,10 @@ import { g8BiologyFigures } from './g8-biology';
 import { g8ChemistryFigures } from './g8-chemistry';
 import { g8MathFigures } from './g8-math';
 import { g8PhysicsFigures } from './g8-physics';
+import { g9BiologyFigures } from './g9-biology';
+import { g9ChemistryFigures } from './g9-chemistry';
+import { g9MathFigures } from './g9-math';
+import { g9PhysicsFigures } from './g9-physics';
 
 export const EXTRA_FIGURES: Record<string, FigureDef> = {
   ...g7MathFigures,
@@ -18,4 +22,8 @@ export const EXTRA_FIGURES: Record<string, FigureDef> = {
   ...g8BiologyFigures,
   ...g8PhysicsFigures,
   ...g8ChemistryFigures,
+  ...g9MathFigures,
+  ...g9BiologyFigures,
+  ...g9PhysicsFigures,
+  ...g9ChemistryFigures,
 };

@@ -94,20 +94,20 @@ export const g9BiologySenses: Unit = {
       rules: [
         {
           title: 'Loudness and danger',
-          points: ['The loudness of a sound is measured in *decibels (dB)*.', 'Long exposure to sounds above about *85 dB* can damage the receptors in the cochlea *for ever*.', 'Very loud sounds (fireworks, an explosion, about 140 dB) can damage the ear at once.'],
-          examples: ['Whisper ≈ 30 dB · normal talk ≈ 60 dB · busy traffic in Beirut ≈ 85 dB · concert ≈ 110 dB.'],
+          points: ['The loudness of a sound is measured in *decibels (dB)*.', 'Long exposure to sounds above about *85 dB* can damage the receptors in the cochlea *for ever*.', 'Very loud sounds (fireworks, an explosion, about 140 dB) can damage the ear at once.'],
+          examples: ['Whisper ≈ 30 dB · normal talk ≈ 60 dB · busy traffic in Beirut ≈ 85 dB · concert ≈ 110 dB.'],
         },
         {
           title: 'Signs and protection',
-          points: ['Signs of damage: *ringing* in the ears (tinnitus), muffled hearing after a loud event.', 'Use the *60/60 rule* with earphones: at most *60 %* of the volume for at most *60 minutes* at a time.', 'Wear *ear plugs* or ear muffs at concerts and in noisy workshops; stay away from loudspeakers.', 'Do not push cotton buds or objects into the ear canal; they can push wax deeper or hurt the eardrum.'],
+          points: ['Signs of damage: *ringing* in the ears (tinnitus), muffled hearing after a loud event.', 'Use the *60/60 rule* with earphones: at most *60 %* of the volume for at most *60 minutes* at a time.', 'Wear *ear plugs* or ear muffs at concerts and in noisy workshops; stay away from loudspeakers.', 'Do not push cotton buds or objects into the ear canal; they can push wax deeper or hurt the eardrum.'],
           tip: 'Hearing damaged by noise usually does *not* come back, so prevention is the only cure.',
         },
       ],
       questions: [
         { type: 'mcq', prompt: 'The loudness of a sound is measured in…', options: ['hertz', 'decibels', 'metres', 'newtons'], answer: 1 },
-        { type: 'num', prompt: 'A concert is at 100 dB. By how many decibels is it above the 85 dB danger level?', answer: 15, unit: 'dB' },
+        { type: 'num', prompt: 'A concert is at 100 dB. By how many decibels is it above the 85 dB danger level?', answer: 15, unit: 'dB' },
         { type: 'order', prompt: 'Order these sounds from the quietest to the loudest.', items: ['A whisper', 'Normal conversation', 'Busy traffic', 'A rock concert', 'Fireworks close by'] },
-        { type: 'sort', prompt: 'Safe or harmful for your hearing?', groups: ['Safe', 'Harmful'], items: [['Earphones at 50 % volume for 30 minutes', 0], ['Standing next to a loudspeaker at a wedding', 1], ['Wearing ear plugs in a noisy workshop', 0], ['Earphones at full volume for 3 hours', 1], ['Pushing a pen into the ear canal', 1]] },
+        { type: 'sort', prompt: 'Safe or harmful for your hearing?', groups: ['Safe', 'Harmful'], items: [['Earphones at 50 % volume for 30 minutes', 0], ['Standing next to a loudspeaker at a wedding', 1], ['Wearing ear plugs in a noisy workshop', 0], ['Earphones at full volume for 3 hours', 1], ['Pushing a pen into the ear canal', 1]] },
         { type: 'tf', prompt: 'Hearing damaged by loud noise always heals by itself after a few days.', answer: false, explain: 'Damage to the receptors of the cochlea is usually permanent.' },
         { type: 'fill', prompt: 'A ringing sound in the ears after a loud event is called ___.', answers: ['tinnitus'] },
       ],

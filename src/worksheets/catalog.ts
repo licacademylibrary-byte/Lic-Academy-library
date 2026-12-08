@@ -67,6 +67,31 @@ import { g9Chemistry } from './content/g9-chemistry';
 import { g9English } from './content/g9-english';
 import { g9Math } from './content/g9-math';
 import { g9Physics } from './content/g9-physics';
+import { g9EnglishNarrative } from './content/g9-english-narrative';
+import { g9EnglishPassive } from './content/g9-english-passive';
+import { g9EnglishWishes } from './content/g9-english-wishes';
+import { g9EnglishDeduction } from './content/g9-english-deduction';
+import { g9EnglishWords } from './content/g9-english-words';
+import { g9MathFactorising } from './content/g9-math-factorising';
+import { g9MathThales } from './content/g9-math-thales';
+import { g9MathTrigonometry } from './content/g9-math-trigonometry';
+import { g9MathCircles } from './content/g9-math-circles';
+import { g9MathProbability } from './content/g9-math-probability';
+import { g9BiologySenses } from './content/g9-biology-senses';
+import { g9BiologyHormones } from './content/g9-biology-hormones';
+import { g9BiologyChromosomes } from './content/g9-biology-chromosomes';
+import { g9BiologyHeredity } from './content/g9-biology-heredity';
+import { g9BiologyEnvironment } from './content/g9-biology-environment';
+import { g9PhysicsMotion } from './content/g9-physics-motion';
+import { g9PhysicsEquilibrium } from './content/g9-physics-equilibrium';
+import { g9PhysicsMechanicalEnergy } from './content/g9-physics-mechanical-energy';
+import { g9PhysicsSafety } from './content/g9-physics-safety';
+import { g9PhysicsGenerators } from './content/g9-physics-generators';
+import { g9ChemistryBonding } from './content/g9-chemistry-bonding';
+import { g9ChemistryIonic } from './content/g9-chemistry-ionic';
+import { g9ChemistryElectrolysis } from './content/g9-chemistry-electrolysis';
+import { g9ChemistryHydrocarbons } from './content/g9-chemistry-hydrocarbons';
+import { g9ChemistryMaterials } from './content/g9-chemistry-materials';
 import type { SubjectId, Unit } from './types';
 
 export const WORKSHEET_GRADES = [6, 7, 8, 9] as const;
@@ -158,11 +183,36 @@ export const UNITS: Unit[] = [
   g8ChemistrySolutions,
   g8ChemistryMetals,
   g8ChemistryEnvironment,
+  g9EnglishNarrative,
+  g9EnglishPassive,
   g9English,
+  g9EnglishWishes,
+  g9EnglishDeduction,
+  g9EnglishWords,
+  g9MathFactorising,
   g9Math,
+  g9MathThales,
+  g9MathTrigonometry,
+  g9MathCircles,
+  g9MathProbability,
+  g9BiologySenses,
   g9Biology,
+  g9BiologyHormones,
+  g9BiologyChromosomes,
+  g9BiologyHeredity,
+  g9BiologyEnvironment,
+  g9PhysicsMotion,
+  g9PhysicsEquilibrium,
+  g9PhysicsMechanicalEnergy,
   g9Physics,
+  g9PhysicsSafety,
+  g9PhysicsGenerators,
+  g9ChemistryBonding,
+  g9ChemistryIonic,
   g9Chemistry,
+  g9ChemistryElectrolysis,
+  g9ChemistryHydrocarbons,
+  g9ChemistryMaterials,
 ];
 
 export function unitsFor(grade: number, subject: SubjectId): Unit[] {

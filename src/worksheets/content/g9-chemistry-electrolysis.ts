@@ -93,7 +93,7 @@ export const g9ChemistryElectrolysis: Unit = {
       ],
       questions: [
         { type: 'mcq', prompt: 'Which gas is collected at the cathode during the electrolysis of water?', options: ['Oxygen', 'Hydrogen', 'Chlorine', 'Nitrogen'], answer: 1 },
-        { type: 'num', prompt: 'Lina collects 30 mL of hydrogen. What volume of oxygen is collected at the same time?', answer: 15, unit: 'mL', explain: 'Hydrogen : oxygen = 2 : 1, so 30 ÷ 2 = 15 mL.' },
+        { type: 'num', prompt: 'Lina collects 30 mL of hydrogen. What volume of oxygen is collected at the same time?', answer: 15, unit: 'mL', explain: 'Hydrogen : oxygen = 2 : 1, so 30 ÷ 2 = 15 mL.' },
         { type: 'match', prompt: 'Match each gas with its test.', pairs: [['Hydrogen', 'Squeaky pop with a lit splint'], ['Oxygen', 'Relights a glowing splint'], ['Chlorine', 'Bleaches damp litmus paper']] },
         { type: 'mcq', prompt: 'Why is a little sodium sulfate added to the water?', options: ['To make the water conduct', 'To colour the gases', 'To cool the water', 'To produce chlorine'], answer: 0 },
         { type: 'fill', prompt: '2H₂O → 2H₂ + ___ (write the formula)', answers: ['O2', 'O₂'] },

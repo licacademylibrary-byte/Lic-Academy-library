@@ -66,7 +66,7 @@ export const g9BiologyHeredity: Unit = {
         },
         {
           title: 'Reading the results',
-          points: ['Each box is *one chance in four* (25 %).', 'Tt × Tt → TT, Tt, Tt, tt: *3 tall : 1 short*, so 75 % tall and 25 % short.', 'Tt × tt → Tt, Tt, tt, tt: *50 % tall*, 50 % short.', 'TT × tt → all Tt: *100 % tall*.'],
+          points: ['Each box is *one chance in four* (25 %).', 'Tt × Tt → TT, Tt, Tt, tt: *3 tall : 1 short*, so 75 % tall and 25 % short.', 'Tt × tt → Tt, Tt, tt, tt: *50 % tall*, 50 % short.', 'TT × tt → all Tt: *100 % tall*.'],
           tip: 'A Punnett square gives *probabilities*, not exact numbers. A family with 4 children will not always have exactly 3 tall and 1 short.',
         },
       ],
@@ -75,7 +75,7 @@ export const g9BiologyHeredity: Unit = {
         { type: 'num', prompt: 'Using the Punnett square, what percentage of the offspring are expected to be tall?', figure: 'g9-bio-punnett', answer: 75, unit: '%' },
         { type: 'mcq', prompt: 'Which gametes does a plant with genotype Tt make?', options: ['Only T', 'Only t', 'T and t', 'Tt and Tt'], answer: 2 },
         { type: 'num', prompt: 'A tall plant Tt is crossed with a short plant tt. What percentage of the offspring are expected to be short?', answer: 50, unit: '%' },
-        { type: 'num', prompt: 'A farmer crosses Tt × Tt and gets 400 seedlings. About how many are expected to be short?', answer: 100, explain: '25 % of 400 = 100.' },
+        { type: 'num', prompt: 'A farmer crosses Tt × Tt and gets 400 seedlings. About how many are expected to be short?', answer: 100, explain: '25 % of 400 = 100.' },
         { type: 'tf', prompt: 'Crossing TT with tt gives only tall plants.', answer: true, explain: 'Every offspring is Tt, and T is dominant.' },
       ],
     },
@@ -89,16 +89,16 @@ export const g9BiologyHeredity: Unit = {
         },
         {
           title: 'Who decides the sex?',
-          points: ['Every *egg* carries an *X* chromosome.', 'Half the *sperm* carry an *X*, half carry a *Y*.', 'Egg X + sperm X → *girl (XX)*. Egg X + sperm Y → *boy (XY)*.', 'So the *sperm* (the father) determines the sex of the baby; the chance is *50 %* each time.'],
-          examples: ['XX × XY → XX, XX, XY, XY → 2 girls : 2 boys = 50 % each.'],
-          tip: 'A family with three boys still has a *50 %* chance of a girl next time: each birth is independent.',
+          points: ['Every *egg* carries an *X* chromosome.', 'Half the *sperm* carry an *X*, half carry a *Y*.', 'Egg X + sperm X → *girl (XX)*. Egg X + sperm Y → *boy (XY)*.', 'So the *sperm* (the father) determines the sex of the baby; the chance is *50 %* each time.'],
+          examples: ['XX × XY → XX, XX, XY, XY → 2 girls : 2 boys = 50 % each.'],
+          tip: 'A family with three boys still has a *50 %* chance of a girl next time: each birth is independent.',
         },
       ],
       questions: [
         { type: 'match', prompt: 'Match each cell with its sex chromosomes.', pairs: [['Body cell of a woman', 'XX'], ['Body cell of a man', 'XY'], ['Egg cell', 'X only'], ['Sperm cell', 'X or Y']] },
         { type: 'mcq', prompt: 'Which gamete determines the sex of the baby?', options: ['The egg', 'The sperm', 'Both equally', 'Neither'], answer: 1 },
         { type: 'num', prompt: 'What is the percentage chance that a baby will be a girl?', answer: 50, unit: '%' },
-        { type: 'tf', prompt: 'Nour and Hadi have three sons. Their next baby is certain to be a girl.', answer: false, explain: 'Each birth is independent: the chance is still 50 % girl, 50 % boy.' },
+        { type: 'tf', prompt: 'Nour and Hadi have three sons. Their next baby is certain to be a girl.', answer: false, explain: 'Each birth is independent: the chance is still 50 % girl, 50 % boy.' },
         { type: 'fill', prompt: 'A boy has the sex chromosomes X and ___.', answers: ['Y'] },
         { type: 'mcq', prompt: 'How many chromosomes in a human egg cell are sex chromosomes?', options: ['0', '1', '2', '23'], answer: 1, explain: 'The egg has 23 chromosomes: 22 others and 1 sex chromosome (X).' },
       ],
@@ -109,7 +109,7 @@ export const g9BiologyHeredity: Unit = {
       rules: [
         {
           title: 'Diseases caused by alleles',
-          points: ['Some diseases are caused by a faulty *recessive allele*: only people with *two* copies are ill.', 'A person with *one* copy (e.g. Aa) is healthy but is a *carrier*.', 'Examples: *thalassaemia* and *sickle-cell anaemia* (blood diseases, frequent around the Mediterranean, including Lebanon), *albinism*, *cystic fibrosis*.', 'Two carrier parents (Aa × Aa) have a *25 %* chance of an ill child each time.'],
+          points: ['Some diseases are caused by a faulty *recessive allele*: only people with *two* copies are ill.', 'A person with *one* copy (e.g. Aa) is healthy but is a *carrier*.', 'Examples: *thalassaemia* and *sickle-cell anaemia* (blood diseases, frequent around the Mediterranean, including Lebanon), *albinism*, *cystic fibrosis*.', 'Two carrier parents (Aa × Aa) have a *25 %* chance of an ill child each time.'],
         },
         {
           title: 'Sex-linked and chromosome diseases',

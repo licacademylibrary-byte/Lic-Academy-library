@@ -40,20 +40,20 @@ export const g9BiologyHormones: Unit = {
       rules: [
         {
           title: 'A stable blood sugar level',
-          points: ['Cells need *glucose* for energy, so the blood glucose level must stay about *1 g/L*.', 'After a meal the level *rises*; after exercise or a long time without food it *falls*.', 'The *pancreas* detects the level and corrects it with two hormones.'],
+          points: ['Cells need *glucose* for energy, so the blood glucose level must stay about *1 g/L*.', 'After a meal the level *rises*; after exercise or a long time without food it *falls*.', 'The *pancreas* detects the level and corrects it with two hormones.'],
         },
         {
           title: 'Insulin and glucagon',
           points: ['Too much glucose → the pancreas releases *insulin* → cells take in glucose and the *liver* stores it as *glycogen* → the level *falls*.', 'Too little glucose → the pancreas releases *glucagon* → the liver changes glycogen back into glucose → the level *rises*.'],
-          examples: ['Lina eats a plate of knafeh: her blood glucose rises to 1.5 g/L, insulin is released, and an hour later it is back near 1 g/L.'],
+          examples: ['Lina eats a plate of knafeh: her blood glucose rises to 1.5 g/L, insulin is released, and an hour later it is back near 1 g/L.'],
           tip: '*Insulin* lowers blood sugar. *Glucagon* raises it. Glycogen is the stored form, not a hormone.',
         },
       ],
       questions: [
         { type: 'mcq', prompt: 'Which organ makes insulin?', options: ['The liver', 'The pancreas', 'The kidney', 'The stomach'], answer: 1 },
         { type: 'mcq', prompt: 'What is the effect of insulin?', options: ['It raises blood glucose', 'It lowers blood glucose', 'It makes the heart beat faster', 'It digests proteins'], answer: 1 },
-        { type: 'order', prompt: 'Put the events after a sweet meal in order.', items: ['Blood glucose rises', 'The pancreas releases insulin', 'The liver stores glucose as glycogen', 'Blood glucose returns to about 1 g/L'] },
-        { type: 'num', prompt: 'After lunch, Karim’s blood glucose is 1.6 g/L. How many g/L above the normal level of 1 g/L is it?', answer: 0.6, unit: 'g/L' },
+        { type: 'order', prompt: 'Put the events after a sweet meal in order.', items: ['Blood glucose rises', 'The pancreas releases insulin', 'The liver stores glucose as glycogen', 'Blood glucose returns to about 1 g/L'] },
+        { type: 'num', prompt: 'After lunch, Karim’s blood glucose is 1.6 g/L. How many g/L above the normal level of 1 g/L is it?', answer: 0.6, unit: 'g/L' },
         { type: 'tf', prompt: 'Glucagon is released when blood glucose is too low.', answer: true },
         { type: 'fill', prompt: 'The liver stores extra glucose in the form of ___.', answers: ['glycogen'] },
       ],
@@ -64,7 +64,7 @@ export const g9BiologyHormones: Unit = {
       rules: [
         {
           title: 'What is diabetes?',
-          points: ['*Diabetes* is a disease in which the blood glucose level stays *too high*.', 'A fasting level of *1.26 g/L or more* (on two tests) means diabetes.', 'Signs: great *thirst*, passing *a lot of urine*, *tiredness*, weight loss, and *glucose in the urine*.'],
+          points: ['*Diabetes* is a disease in which the blood glucose level stays *too high*.', 'A fasting level of *1.26 g/L or more* (on two tests) means diabetes.', 'Signs: great *thirst*, passing *a lot of urine*, *tiredness*, weight loss, and *glucose in the urine*.'],
         },
         {
           title: 'Two types',
@@ -80,7 +80,7 @@ export const g9BiologyHormones: Unit = {
       questions: [
         { type: 'sort', prompt: 'Type 1 or type 2 diabetes?', groups: ['Type 1', 'Type 2'], items: [['The pancreas makes no insulin', 0], ['Cells do not respond well to insulin', 1], ['Often starts in childhood', 0], ['Strongly linked to overweight', 1], ['Always needs insulin injections', 0]] },
         { type: 'mcq', prompt: 'Which is a sign of diabetes?', options: ['Glucose in the urine', 'Very low thirst', 'A slow heartbeat only', 'Short sight'], answer: 0 },
-        { type: 'num', prompt: 'The diabetes limit is 1.26 g/L. Salma’s fasting glucose is 0.95 g/L. By how many g/L is she below the limit?', answer: 0.31, unit: 'g/L' },
+        { type: 'num', prompt: 'The diabetes limit is 1.26 g/L. Salma’s fasting glucose is 0.95 g/L. By how many g/L is she below the limit?', answer: 0.31, unit: 'g/L' },
         { type: 'mcq', prompt: 'A diabetic classmate is shaking and sweating after injecting insulin and skipping lunch. What should you give first?', options: ['More insulin', 'A glass of fruit juice', 'A glass of water only', 'Nothing; let him sleep'], answer: 1, explain: 'This is hypoglycaemia (blood glucose too low): sugar raises the level quickly. Then call an adult.' },
         { type: 'tf', prompt: 'Type 2 diabetes can often be prevented by a healthy diet and exercise.', answer: true },
         { type: 'tf', prompt: 'Insulin can be swallowed as a tablet.', answer: false, explain: 'Insulin is a protein; it would be digested in the stomach, so it is injected.' },

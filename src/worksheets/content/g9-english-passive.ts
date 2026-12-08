@@ -94,7 +94,7 @@ export const g9EnglishPassive: Unit = {
         {
           title: 'When to use the passive',
           points: ['When the doer is *unknown*, *not important* or *obvious*.', 'When the action or result matters more than who did it: in *news*, *science* and *formal* writing.'],
-          examples: ['My wallet *was stolen*. (We don’t know who did it.)', 'The water *is heated* to 100 °C.'],
+          examples: ['My wallet *was stolen*. (We don’t know who did it.)', 'The water *is heated* to 100 °C.'],
         },
         {
           title: 'by + agent',

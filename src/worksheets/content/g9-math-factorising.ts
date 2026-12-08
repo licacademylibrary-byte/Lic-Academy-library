@@ -143,7 +143,7 @@ export const g9MathFactorising: Unit = {
         { type: 'sort', prompt: 'How many solutions does each equation have?', groups: ['Two solutions', 'One solution', 'No solution'], items: [['x² = 16', 0], ['x² = 0', 1], ['x² = −1', 2], ['x² = 3', 0], ['x² + 4 = 0', 2], ['(x − 2)² = 0', 1]] },
         { type: 'num', prompt: 'Solve 2x² − 50 = 0. Give the negative solution.', answer: -5 },
         { type: 'num', prompt: 'Solve (x − 1)² = 9. Give the negative solution.', answer: -2, explain: 'x − 1 = 3 or x − 1 = −3, so x = 4 or x = −2.' },
-        { type: 'num', prompt: 'A square tile has an area of 64 cm². What is the length of its side?', answer: 8, unit: 'cm', explain: 'x² = 64 gives x = 8 or x = −8, but a length is positive, so 8 cm.' },
+        { type: 'num', prompt: 'A square tile has an area of 64 cm². What is the length of its side?', answer: 8, unit: 'cm', explain: 'x² = 64 gives x = 8 or x = −8, but a length is positive, so 8 cm.' },
       ],
     },
   ],

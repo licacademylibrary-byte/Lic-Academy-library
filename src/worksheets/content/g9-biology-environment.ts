@@ -85,7 +85,7 @@ export const g9BiologyEnvironment: Unit = {
       questions: [
         { type: 'order', prompt: 'Put the effects of fertiliser in a lake in order.', items: ['Fertiliser runs into the lake', 'Algae grow very fast', 'The algae die and bacteria decompose them', 'Oxygen in the water falls', 'Fish die'] },
         { type: 'mcq', prompt: 'In the food chain plankton → small fish → big fish → eagle, which animal has the most pesticide in its body?', options: ['Plankton', 'Small fish', 'Big fish', 'Eagle'], answer: 3 },
-        { type: 'sort', prompt: 'Which type of pollution is it?', groups: ['Water', 'Air', 'Soil'], items: [['Sewage flowing into a river', 0], ['Smoke from a diesel generator', 1], ['Pesticides soaking into a field', 2], ['Plastic bags in the sea', 0], ['Burning rubbish in the open', 1], ['Leaking rubbish dump', 2]] },
+        { type: 'sort', prompt: 'Which type of pollution is it?', groups: ['Water', 'Air', 'Soil'], items: [['Sewage flowing into a river', 0], ['Smoke from a diesel generator', 1], ['Pesticides soaking into a field', 2], ['Plastic bags in the sea', 0], ['Burning rubbish in the open', 1], ['Old batteries buried in a garden', 2]] },
         { type: 'tf', prompt: 'Sea turtles can die after eating plastic bags that look like jellyfish.', answer: true },
         { type: 'mcq', prompt: 'Which health problem is most linked to air pollution?', options: ['Asthma', 'Short sight', 'Broken bones', 'Tooth decay'], answer: 0 },
         { type: 'fill', prompt: 'Tiny pieces of plastic that enter food chains are called ___.', answers: ['microplastics', 'micro-plastics'] },
@@ -102,7 +102,7 @@ export const g9BiologyEnvironment: Unit = {
         },
         {
           title: 'Threatened species in Lebanon',
-          points: ['*Loggerhead* and *green sea turtles*: they lay their eggs on sandy beaches such as Tyre; threatened by beach building, lights and plastic.', '*Mediterranean monk seal*: one of the rarest seals in the world.', '*Striped hyena*: often killed by people out of fear.', '*Migrating birds* (storks, eagles, pelicans): Lebanon is on a major migration route, and *illegal hunting* kills huge numbers.'],
+          points: ['*Loggerhead* and *green sea turtles*: they lay their eggs on sandy beaches such as Tyre; threatened by beach building, lights and plastic.', '*Mediterranean monk seal*: one of the rarest seals in the world.', '*Striped hyena*: often killed by people out of fear.', '*Cedar forests*: threatened by *climate change* (warmer, drier winters) and *insect pests*.', '*Migrating birds* (storks, eagles, pelicans): Lebanon is on a major migration route, and *illegal hunting* kills huge numbers.'],
         },
         {
           title: 'Main threats',
@@ -140,7 +140,7 @@ export const g9BiologyEnvironment: Unit = {
         { type: 'sort', prompt: 'Reduce, reuse or recycle?', groups: ['Reduce', 'Reuse', 'Recycle'], items: [['Refusing a plastic straw', 0], ['Refilling a water bottle', 1], ['Putting cans in the metal bin', 2], ['Buying fewer packaged snacks', 0], ['Using an old jar to store spices', 1], ['Sorting paper for the recycling centre', 2]] },
         { type: 'mcq', prompt: 'Which is NOT allowed in a nature reserve?', options: ['Walking on the paths', 'Watching birds', 'Making a barbecue fire', 'Taking photos'], answer: 2 },
         { type: 'tf', prompt: 'Sustainable development means using all resources as fast as possible.', answer: false, explain: 'It means meeting our needs without harming the needs of future generations.' },
-        { type: 'mcq', prompt: 'Which choice saves the most energy for a short trip to school 800 m away?', options: ['Going by car', 'Walking', 'Going by taxi', 'Going by motorbike'], answer: 1 },
+        { type: 'mcq', prompt: 'Which choice saves the most energy for a short trip to school 800 m away?', options: ['Going by car', 'Walking', 'Going by taxi', 'Going by motorbike'], answer: 1 },
         { type: 'fill', prompt: 'The first and most important of the 3 Rs is ___.', answers: ['reduce'] },
       ],
     },
