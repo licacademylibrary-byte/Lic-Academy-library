@@ -133,8 +133,8 @@ export const g6SciencesElectricity: Unit = {
         {
           title: 'Batteries and mains',
           points: [
-            'A small battery (1.5 V) is *safe* to use in experiments.',
-            '*Mains electricity* (sockets at home, about *220 V* in Lebanon) and generator cables are *very dangerous*: they can give a deadly *electric shock* or start a *fire*.',
+            'A small battery (1.5 V) is *safe* to use in experiments.',
+            '*Mains electricity* (sockets at home, about *220 V* in Lebanon) and generator cables are *very dangerous*: they can give a deadly *electric shock* or start a *fire*.',
             'Never do experiments with sockets.',
           ],
         },
@@ -151,8 +151,8 @@ export const g6SciencesElectricity: Unit = {
         },
       ],
       questions: [
-        { type: 'sort', prompt: 'Safe or dangerous?', groups: ['Safe', 'Dangerous'], items: [['Building a circuit with a 1.5 V battery', 0], ['Using a hair dryer in the bath', 1], ['Putting a key into a socket', 1], ['Drying your hands before using a switch', 0], ['Flying a kite near power lines', 1], ['Telling an adult about a damaged plug', 0]] },
-        { type: 'mcq', prompt: 'Which can give a deadly electric shock?', options: ['A 1.5 V battery', 'A home socket (mains)', 'A torch battery', 'A battery in a toy'], answer: 1 },
+        { type: 'sort', prompt: 'Safe or dangerous?', groups: ['Safe', 'Dangerous'], items: [['Building a circuit with a 1.5 V battery', 0], ['Using a hair dryer in the bath', 1], ['Putting a key into a socket', 1], ['Drying your hands before using a switch', 0], ['Flying a kite near power lines', 1], ['Telling an adult about a damaged plug', 0]] },
+        { type: 'mcq', prompt: 'Which can give a deadly electric shock?', options: ['A 1.5 V battery', 'A home socket (mains)', 'A torch battery', 'A battery in a toy'], answer: 1 },
         { type: 'tf', prompt: 'You should pull a person who is getting an electric shock with your hands.', answer: false, explain: 'You would get a shock too. Switch off the electricity first and call for help.' },
         { type: 'num', prompt: 'About what voltage is the mains electricity in Lebanese homes?', answer: 220, unit: 'V' },
         { type: 'mcq', prompt: 'Plugging too many appliances into one multi-plug is called…', options: ['insulating', 'overloading', 'recharging', 'conducting'], answer: 1 },

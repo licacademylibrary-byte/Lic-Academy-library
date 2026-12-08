@@ -70,7 +70,7 @@ export const g6MathDecimals: Unit = {
         },
         {
           title: 'Money and measures',
-          points: ['Prices and lengths often use decimals: $7.45, 1.80 m.', 'Estimate first to check your answer: 7.45 + 1.80 ≈ 7 + 2 = 9.'],
+          points: ['Prices and lengths often use decimals: $7.45, 1.80 m.', 'Estimate first to check your answer: 7.45 + 1.80 ≈ 7 + 2 = 9.'],
         },
       ],
       questions: [
@@ -135,7 +135,7 @@ export const g6MathDecimals: Unit = {
         { type: 'num', prompt: '0.4 × 0.3 = ?', answer: 0.12 },
         { type: 'mcq', prompt: '2.35 × 1.7 = ?', options: ['3.995', '39.95', '0.3995', '399.5'], answer: 0, explain: '235 × 17 = 3 995, and 2 + 1 = 3 decimal places → 3.995.' },
         { type: 'fill', prompt: '6 × 0.25 = ___', answers: ['1.5', '1.50'] },
-        { type: 'num', prompt: '1 kg of apples costs $2.40. How much do 3.5 kg cost?', answer: 8.4, unit: '$' },
+        { type: 'num', prompt: '1 kg of apples costs $2.40. How much do 3.5 kg cost?', answer: 8.4, unit: '$' },
         { type: 'tf', prompt: '0.5 × 0.5 = 2.5', answer: false, explain: '5 × 5 = 25 with 2 decimal places → 0.25.' },
       ],
     },

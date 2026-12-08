@@ -2,6 +2,21 @@
 import { g6English } from './content/g6-english';
 import { g6Math } from './content/g6-math';
 import { g6Sciences } from './content/g6-sciences';
+import { g6EnglishPresent } from './content/g6-english-present';
+import { g6EnglishPast } from './content/g6-english-past';
+import { g6EnglishFuture } from './content/g6-english-future';
+import { g6EnglishArticles } from './content/g6-english-articles';
+import { g6EnglishSentences } from './content/g6-english-sentences';
+import { g6MathNumbers } from './content/g6-math-numbers';
+import { g6MathDivisibility } from './content/g6-math-divisibility';
+import { g6MathDecimals } from './content/g6-math-decimals';
+import { g6MathGeometry } from './content/g6-math-geometry';
+import { g6MathPerimeterArea } from './content/g6-math-perimeter-area';
+import { g6SciencesLiving } from './content/g6-sciences-living';
+import { g6SciencesBody } from './content/g6-sciences-body';
+import { g6SciencesPlants } from './content/g6-sciences-plants';
+import { g6SciencesElectricity } from './content/g6-sciences-electricity';
+import { g6SciencesEarth } from './content/g6-sciences-earth';
 import { g7Biology } from './content/g7-biology';
 import { g7Chemistry } from './content/g7-chemistry';
 import { g7English } from './content/g7-english';
@@ -121,8 +136,23 @@ export function subjectsFor(grade: number): SubjectId[] {
 
 export const UNITS: Unit[] = [
   g6English,
+  g6EnglishPresent,
+  g6EnglishPast,
+  g6EnglishFuture,
+  g6EnglishArticles,
+  g6EnglishSentences,
+  g6MathNumbers,
+  g6MathDivisibility,
   g6Math,
+  g6MathDecimals,
+  g6MathGeometry,
+  g6MathPerimeterArea,
+  g6SciencesLiving,
+  g6SciencesBody,
+  g6SciencesPlants,
   g6Sciences,
+  g6SciencesElectricity,
+  g6SciencesEarth,
   g7English,
   g7EnglishNouns,
   g7EnglishPronouns,

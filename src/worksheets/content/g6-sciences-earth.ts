@@ -164,7 +164,7 @@ export const g6SciencesEarth: Unit = {
         { type: 'match', prompt: 'Match each instrument with what it measures.', pairs: [['Thermometer', 'Temperature'], ['Rain gauge', 'Rainfall'], ['Wind vane', 'Wind direction'], ['Anemometer', 'Wind speed']] },
         { type: 'mcq', prompt: 'Which sentence describes climate, not weather?', options: ['It is raining in Saida today', 'Lebanon has hot, dry summers every year', 'It is windy this morning', 'Tomorrow will be cloudy'], answer: 1 },
         { type: 'tf', prompt: 'In Lebanon, most rain falls in winter.', answer: true },
-        { type: 'num', prompt: 'A thermometer shows 31 °C at noon and 19 °C at night. By how many degrees did the temperature drop?', answer: 12, unit: '°C' },
+        { type: 'num', prompt: 'A thermometer shows 31 °C at noon and 19 °C at night. By how many degrees did the temperature drop?', answer: 12, unit: '°C' },
         { type: 'fill', prompt: 'Rainfall is measured with a rain ___.', answers: ['gauge'] },
         { type: 'mcq', prompt: 'Which instrument measures how fast the wind blows?', options: ['A wind vane', 'An anemometer', 'A rain gauge', 'A thermometer'], answer: 1 },
       ],
