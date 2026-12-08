@@ -2,7 +2,7 @@ import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../theme';
 import { LogIn, LogOut, Menu, X, Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { UserAccount } from '../types';
-import { gradeLabel, isKg, managedGrades } from '../grades';
+import { gradeLabel, isKg, managedGrades, studentGrades } from '../grades';
 
 export type AppView = 'library' | 'kgs' | 'worksheets' | 'profile' | 'teacher' | 'admin';
 
@@ -21,7 +21,7 @@ export function visibleSections(user: UserAccount | null): SectionItem[] {
       label: 'KGS World 🌈',
       // KG children, and admins who look after KG (or every grade).
       // KG teachers still reach KGS World from the KG shelves' banner.
-      visible: Boolean(user) && ((user!.role === 'student' && isKg(user!.grade)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
+      visible: Boolean(user) && ((user!.role === 'student' && (studentGrades(user) ?? []).some(isKg)) || (user!.role === 'admin' && (managedGrades(user) ?? [-1]).some((g) => g < 0))),
     },
     {
       id: 'worksheets',

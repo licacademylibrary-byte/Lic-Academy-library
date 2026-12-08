@@ -24,6 +24,15 @@ export function managedGrades(user: { role: string; scope?: string | null } | nu
   return list.length ? list : null;
 }
 
+/** The levels a student can open: their own grade plus extra grades the school gave them (stored in scope).
+ * Only content access: the server ignores a student's scope, so it never gives staff rights. */
+export function studentGrades(user: { role: string; grade?: number | null; scope?: string | null } | null | undefined): number[] | null {
+  if (!user || user.role !== 'student') return null;
+  const extra = (user.scope ?? '').split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n !== 0 && n >= MIN_GRADE && n <= MAX_GRADE);
+  const all = [...new Set([...(user.grade !== null && user.grade !== undefined ? [user.grade] : []), ...extra])].sort((a, b) => a - b);
+  return all.length ? all : null;
+}
+
 /** "KG", "Grades 1–3", "Grades 4–9", "KG1 & Grade 2" … for a list of grades. */
 export function gradesLabel(grades: number[]): string {
   const g = [...grades].sort((a, b) => a - b);

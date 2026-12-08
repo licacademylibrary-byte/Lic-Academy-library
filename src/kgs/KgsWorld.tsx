@@ -2,7 +2,7 @@
 import { Mic, MicOff, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackStep } from '../back';
-import { isKg } from '../grades';
+import { isKg, studentGrades } from '../grades';
 import type { UserAccount } from '../types';
 import { getPrefs, onPrefs, say, setPrefs, sfx, stopSpeaking } from './audio';
 import { GAMES } from './games';
@@ -34,7 +34,8 @@ const LANG_KEY = 'lic-kgs-lang';
 
 export function KgsWorld({ user }: { user: UserAccount | null }) {
   const u = user?.username ?? null;
-  const ownLevel: Level | null = user?.role === 'student' && isKg(user.grade) ? ((user.grade! + 4) as Level) : null;
+  // A KG student stays on their own level; a student given several levels may switch between them.
+  const ownLevel: Level | null = user?.role === 'student' && isKg(user.grade) && (studentGrades(user)?.length ?? 1) === 1 ? ((user.grade! + 4) as Level) : null;
   const [level, setLevel] = useState<Level>(() => {
     if (ownLevel) return ownLevel;
     try {

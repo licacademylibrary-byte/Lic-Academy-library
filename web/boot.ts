@@ -169,6 +169,9 @@ async function boot() {
     try {
       const key = await scryptAsync(new TextEncoder().encode(password), fromB64(entry.s), { N, r, p, dkLen: 32 });
       const payload = await openSealed(key, entry);
+      // Extra levels the school gave a student (accounts.json "grants", found by the same username hash).
+      const grant = lockedAccounts.grants?.[h];
+      if (grant && typeof grant.scope === 'string' && payload.row?.role === 'student') payload.row.scope = grant.scope;
       putUsers([payload.row]);
       if (payload.rosterKey) putUsers(await openSealed(fromB64(payload.rosterKey), lockedAccounts.roster));
       if (payload.marksKey) g.__licMarksKey = payload.marksKey; // staff only: read quiz marks (memory only)

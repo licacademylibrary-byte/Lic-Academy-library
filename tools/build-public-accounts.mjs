@@ -74,6 +74,9 @@ const del = db.transaction(() => {
 del();
 db.exec('VACUUM');
 db.close();
-fs.writeFileSync(outJson, JSON.stringify({ version: 1, kdf: KDF, entries, roster }));
+// Keep the extra-level grants already published ({ usernameHash: { scope: "-3,-2,-1,1,2" } }); they hold no names or passwords.
+let grants = {};
+try { grants = JSON.parse(fs.readFileSync(outJson, 'utf8')).grants ?? {}; } catch { /* first build */ }
+fs.writeFileSync(outJson, JSON.stringify({ version: 1, kdf: KDF, entries, roster, ...(Object.keys(grants).length ? { grants } : {}) }));
 console.log(`locked ${entries.length} accounts (${entries.length - real.filter((x) => x.row.role === 'student').length} staff)`);
 if (problems.length) console.log(problems.join('\n'));

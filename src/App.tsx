@@ -15,7 +15,7 @@ import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
 import { TopBar, type AppView } from './components/TopBar';
 import type { Story, StudentProfileData, UserAccount } from './types';
-import { gradeLabel, gradesLabel, managedGrades } from './grades';
+import { gradeLabel, gradesLabel, managedGrades, studentGrades } from './grades';
 import { LabView } from './science/LabView';
 import { KgsWorld } from './kgs/KgsWorld';
 // Worksheets (all grades' content) download only when someone opens them.
@@ -250,7 +250,7 @@ export default function App() {
         username={user?.username ?? null}
         onOpenLab={handleOpenLab}
         onOpenKgs={() => handleNavigate('kgs')}
-        allowedGrades={user?.role === 'teacher' ? managedGrades(user) : null}
+        allowedGrades={user?.role === 'teacher' ? managedGrades(user) : (studentGrades(user)?.length ?? 0) > 1 ? studentGrades(user) : null}
         onOpenRetell={user ? (g) => { setOpenRetell(g); window.scrollTo({ top: 0 }); } : undefined}
       />
     );

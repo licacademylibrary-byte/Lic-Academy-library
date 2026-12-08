@@ -62,7 +62,8 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null, onOpenRetell }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const isStudent = userRole === 'student' && studentGrade !== null;
+  // A student given several levels browses them like a teacher does (grade tabs); otherwise they see only their own grade.
+  const isStudent = userRole === 'student' && studentGrade !== null && !(allowedGrades && allowedGrades.length > 1);
   const isStaff = userRole === 'teacher' || userRole === 'admin';
   const [grade, setGrade] = useState<number | 'all'>(isStudent ? (studentGrade as number) : 'all');
   const [search, setSearch] = useState('');
