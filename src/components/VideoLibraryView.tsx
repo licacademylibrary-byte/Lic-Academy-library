@@ -313,7 +313,8 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 labBook={labBook}
                 onOpenLab={onOpenLab}
                 onOpenKgs={onOpenKgs}
-                onOpenRetell={onOpenRetell && (isStaff || (isStudent && studentGrade === g)) ? () => onOpenRetell(g) : undefined}
+                // A student retells stories in their own grade (also when they were given extra levels to browse).
+                onOpenRetell={onOpenRetell && (isStaff || (userRole === 'student' && studentGrade === g)) ? () => onOpenRetell(g) : undefined}
                 renderCard={(v, i) => (
                   <VideoCard
                     key={v.id}
