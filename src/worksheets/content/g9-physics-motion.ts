@@ -17,7 +17,7 @@ export const g9PhysicsMotion: Unit = {
             'A *frame of reference* is a reference object (the ground, a train, a car…) together with a *clock* to measure time.',
             'Position, trajectory and speed all *depend on the frame* chosen. The usual frame is the *ground* (the Earth).',
           ],
-          examples: ['A passenger walks towards the front of a train at 1 m/s. Relative to the train her speed is *1 m/s*; relative to the ground it is much bigger.'],
+          examples: ['A passenger walks towards the front of a train at 1 m/s. Relative to the train her speed is *1 m/s*; if the train moves at 20 m/s, her speed relative to the ground is 20 + 1 = *21 m/s*.'],
         },
         {
           title: 'Relative speed on a straight road',

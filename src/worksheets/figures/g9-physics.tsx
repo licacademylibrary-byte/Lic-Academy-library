@@ -97,7 +97,7 @@ function Lever() {
       <line className="ws-fig-wire" x1={110} y1={218} x2={290} y2={218} />
       <line className="ws-fig-wire" x1={290} y1={210} x2={290} y2={226} />
       <text className="ws-fig-small" x={200} y={246} textAnchor="middle">1.5 m</text>
-      <Leader x1={124} y1={176} x2={152} y2={176} /><Marker n={1} x={166} y={176} />
+      <Leader x1={121} y1={172} x2={158} y2={172} /><Marker n={1} x={172} y={172} />
       <Leader x1={50} y1={106} x2={50} y2={62} /><Marker n={2} x={50} y={48} />
       <Leader x1={294} y1={100} x2={318} y2={66} /><Marker n={3} x={326} y={54} />
     </svg>
