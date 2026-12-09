@@ -81,7 +81,7 @@ export function StoryCoverArt({
           />
 
           <div className="relative z-10 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-white/80">
-            <span>LIC Adam Academy</span>
+            <span>Phoenix Academy</span>
             <span className="font-mono tabular-nums">G{grade}</span>
           </div>
 

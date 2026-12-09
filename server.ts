@@ -900,7 +900,7 @@ async function processRosterEntries(
     createdCount,
     updatedCount,
     totalCount: credentials.length,
-    fileName: `LIC_Student_Credentials_${stamp}.xlsx`,
+    fileName: `Phoenix_Student_Credentials_${stamp}.xlsx`,
     credentials,
     xlsxBase64,
   };
@@ -1365,7 +1365,7 @@ async function startServer() {
   }
 
   httpServer.listen(port, '0.0.0.0', () => {
-    console.log(`LIC Adam Academy server running on http://0.0.0.0:${port}`);
+    console.log(`Phoenix Academy server running on http://0.0.0.0:${port}`);
   });
 }
 

@@ -338,7 +338,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl 2xl:max-w-[1600px] flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-          <p>LIC Adam Academy · Lebanese International College · KG–Grade 9 Bilingual Library</p>
+          <p>Phoenix Academy · Rise. Learn. Achieve. · KG–Grade 9 Bilingual Library</p>
           <p>English &amp; Arabic Reading Comprehension Portal</p>
         </div>
       </footer>

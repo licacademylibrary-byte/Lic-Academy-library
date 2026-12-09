@@ -1,4 +1,4 @@
-// LIC Library service worker: lets the library open without internet and keeps what students already opened.
+// Phoenix Academy service worker: lets the library open without internet and keeps what students already opened.
 // The build replaces __VERSION__ so each new publish takes over cleanly.
 const VERSION = '__VERSION__';
 const SHELL = `lic-shell-${VERSION}`;

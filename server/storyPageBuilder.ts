@@ -565,7 +565,7 @@ export function enrichSeedStory(story: SeedStory, indexHint = 0): RichBookStory 
     moralEn,
     moralAr,
     coverImageUrl: pickCoverImageForStory(story.coverMotif, story.grade, story.title, indexHint),
-    characterGuide: `Friendly LIC Adam Academy student protagonist in ${story.theme} setting with consistent outfit and ${story.coverMotif} motif.`,
+    characterGuide: `Friendly Phoenix Academy student protagonist in ${story.theme} setting with consistent outfit and ${story.coverMotif} motif.`,
     pages,
   };
 }

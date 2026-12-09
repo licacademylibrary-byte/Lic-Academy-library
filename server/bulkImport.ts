@@ -322,7 +322,7 @@ export interface CredentialRow {
 
 export async function buildCredentialsExcelBase64(rows: CredentialRow[]): Promise<string> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'LIC Adam Academy';
+  workbook.creator = 'Phoenix Academy';
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet('Student Credentials');

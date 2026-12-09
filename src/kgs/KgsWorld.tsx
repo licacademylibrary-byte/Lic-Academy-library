@@ -99,7 +99,7 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
             <span key={e} style={{ '--i': i } as React.CSSProperties}>{e}</span>
           ))}
         </div>
-        <p className="kgs-hero-kicker">LIC Library</p>
+        <p className="kgs-hero-kicker">Phoenix Academy</p>
         <h1 className="kgs-hero-title">🌈 KGS INTERACTIVE WORLD</h1>
         <p lang="ar" dir="rtl" className="kgs-hero-ar font-arabic">عالم الروضة التفاعلي</p>
         <div className="kgs-hero-bar">

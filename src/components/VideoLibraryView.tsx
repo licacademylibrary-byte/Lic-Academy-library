@@ -169,7 +169,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
   return (
     <div ref={rootRef} className="mx-auto max-w-7xl 2xl:max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
       <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
-        <p className={`text-xs font-semibold tracking-wide text-[#8B1E24] ${returnTo ? '' : 'rise'}`}>Lebanese International College · Adam Academy</p>
+        <p className={`text-xs font-semibold tracking-wide text-[#8B1E24] ${returnTo ? '' : 'rise'}`}>Phoenix Academy · Rise. Learn. Achieve.</p>
         <h1 style={{ animationDelay: '90ms' }} className={`fluid-hero-title mt-2 ${returnTo ? '' : 'rise'} font-display font-bold tracking-tight text-slate-900`}>
           {isStudent ? `${gradeLabel(studentGrade)} · Story Videos` : 'Animated Story Library'}
         </h1>

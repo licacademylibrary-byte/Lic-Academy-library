@@ -46,7 +46,7 @@ export function StudentProfileView({
               {user.fullName}
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              {user.grade ? `Grade ${user.grade}` : `Role: ${user.role}`} · LIC Adam Academy
+              {user.grade ? `Grade ${user.grade}` : `Role: ${user.role}`} · Phoenix Academy
             </p>
           </div>
 

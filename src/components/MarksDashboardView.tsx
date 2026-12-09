@@ -188,7 +188,7 @@ export function MarksDashboardView({ token, managed = null }: Props) {
         { name: 'Marks', rows: marks, widths: [17, 28, 24, 10, 13, 34, 8, 8, 9] },
         { name: 'Students', rows: people, widths: [28, 24, 10, 13, 11, 17] },
       ]),
-      `LIC-marks-${scope.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${new Date().toISOString().slice(0, 10)}.xlsx`,
+      `Phoenix-marks-${scope.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${new Date().toISOString().slice(0, 10)}.xlsx`,
     );
   }
 

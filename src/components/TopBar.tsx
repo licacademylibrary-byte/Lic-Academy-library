@@ -75,24 +75,24 @@ export function TopBar({ currentView, onNavigate, user, onOpenAuth, onLogout }: 
         <button
           type="button"
           onClick={() => go(user ? 'profile' : 'library')}
-          aria-label="LIC Adam Academy: go to my dashboard"
+          aria-label="Phoenix Academy: go to my dashboard"
           className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E24] rounded-lg"
         >
           {!logoError ? (
             <img
-              src={`${import.meta.env.BASE_URL}assets/aistudio/IMG_1663_18659aff.jpeg`}
-              alt="LIC Adam Academy Crest"
+              src={`${import.meta.env.BASE_URL}assets/brand/phoenix-emblem.jpg`}
+              alt="Phoenix Academy logo"
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}
-              className="h-9 w-9 rounded-full object-cover border border-slate-200 shrink-0"
+              className="h-10 w-10 object-contain shrink-0"
             />
           ) : (
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#8B1E24] text-xs font-bold text-white shrink-0">
-              LIC
+              PA
             </div>
           )}
           <span className="font-display text-[clamp(1rem,0.85rem+0.8vw,1.125rem)] font-bold tracking-tight text-slate-900 truncate">
-            LIC Adam Academy
+            Phoenix Academy
           </span>
         </button>
 

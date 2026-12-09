@@ -102,19 +102,19 @@ export function AuthModal({
           {!logoError ? (
             <img
               {...step(0)}
-              src={`${import.meta.env.BASE_URL}assets/aistudio/IMG_1663_18659aff.jpeg`}
-              alt="LIC Adam Academy Crest"
+              src={`${import.meta.env.BASE_URL}assets/brand/phoenix-logo.jpg`}
+              alt="Phoenix Academy logo"
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}
-              className="mb-3 h-16 w-16 rounded-full border border-slate-200 object-cover"
+              className="mb-2 h-24 w-24 object-contain"
             />
           ) : (
             <div {...step(0)} className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#8B1E24] text-lg font-bold text-white">
-              LIC
+              PA
             </div>
           )}
           <h2 {...step(1)} id="auth-modal-title" className="font-display text-xl font-bold text-slate-900">
-            {mode === 'setup' ? 'First-Run Admin Setup' : 'LIC Library Sign In'}
+            {mode === 'setup' ? 'First-Run Admin Setup' : 'Phoenix Academy Sign In'}
           </h2>
           <p {...step(2)} className="mt-1 text-sm text-slate-600">
             {mode === 'setup'

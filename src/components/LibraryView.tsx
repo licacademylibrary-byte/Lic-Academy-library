@@ -121,7 +121,7 @@ export function LibraryView({
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-8">
             <p className="text-xs font-semibold tracking-wide text-[#8B1E24]">
-              Lebanese International College · Adam Academy
+              Phoenix Academy · Rise. Learn. Achieve.
             </p>
             <h1 className="fluid-hero-title mt-2 font-display font-bold tracking-tight text-slate-900">
               {isStudentLocked
@@ -138,15 +138,15 @@ export function LibraryView({
           <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-[#F8F9FB] p-5 sm:p-6 lg:col-span-4">
             {!logoError ? (
               <img
-                src={`${import.meta.env.BASE_URL}assets/aistudio/IMG_1663_18659aff.jpeg`}
-                alt="LIC Adam Academy Official Logo"
+                src={`${import.meta.env.BASE_URL}assets/brand/phoenix-logo.jpg`}
+                alt="Phoenix Academy logo"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
-                className="h-24 w-24 sm:h-28 sm:w-28 rounded-full border border-slate-200 object-cover"
+                className="h-32 w-32 sm:h-36 sm:w-36 object-contain mix-blend-multiply"
               />
             ) : (
               <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full bg-[#8B1E24] font-display text-2xl font-bold text-white">
-                LIC
+                PA
               </div>
             )}
             <p className="mt-3 text-center text-xs font-medium text-slate-600">

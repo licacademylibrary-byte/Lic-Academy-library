@@ -288,7 +288,7 @@ export const SEED_STORIES: SeedStory[] = [
     moral: 'Consistent data and teamwork turn simple curiosity into real science.',
     coverMotif: 'compass',
     paragraphs: [
-      'Every morning at LIC Adam Academy, fourth-graders checked the sky above Cedar Ridge before homeroom. Mr. Tareq challenged the class to stop guessing the weather and start measuring it.',
+      'Every morning at Phoenix Academy, fourth-graders checked the sky above Cedar Ridge before homeroom. Mr. Tareq challenged the class to stop guessing the weather and start measuring it.',
       'Divided into three teams, the students built a spinning paper-cup anemometer for wind speed, a clear millimeter rain gauge, and a shaded thermometer box.',
       'For the first three days, the wind spinner barely turned. Then on Thursday afternoon, a cool mountain breeze swept through the valley, spinning the cups twenty-four times in thirty seconds.',
       'By recording every reading in a shared ledger, the class predicted Friday’s afternoon shower hours before the clouds arrived. The principal invited them to post their daily forecast near the main courtyard.'
