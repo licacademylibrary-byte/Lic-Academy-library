@@ -2,6 +2,7 @@
 // videos in a private Google Drive folder and the likes/comments in the sheet. Who you are is proven by a key kept in
 // memory after sign-in: students have their own retelling key, staff the teachers' key.
 import { loadConfig } from './quizzes';
+import { afterReset } from './activityReset';
 import type { UserAccount } from './types';
 
 export interface RetellComment { id: string; at: string; username: string; name: string; text: string; status: string }
@@ -75,7 +76,8 @@ export async function listRetells(a: RetellAuth): Promise<RetellItem[]> {
   const d = await get<{ items?: unknown }>({ action: 'retell-list', ...a });
   // An older copy of the script answers something else: treat it as "not connected yet".
   if (!Array.isArray(d.items)) throw new Error('not set up');
-  return (d.items as Partial<RetellItem>[]).filter((i) => i && typeof i === 'object' && i.id).map((i) => ({
+  // Videos sent before the school-wide reset stay in Drive as a record but no longer show.
+  return (d.items as Partial<RetellItem>[]).filter((i) => i && typeof i === 'object' && i.id && afterReset(String(i.at ?? ''))).map((i) => ({
     id: String(i.id), at: String(i.at ?? ''), username: String(i.username ?? ''), name: String(i.name ?? ''),
     grade: Number(i.grade), story: String(i.story ?? ''), title: String(i.title ?? i.story ?? ''), type: String(i.type ?? ''),
     size: Number(i.size) || 0, status: i.status === 'pending' || i.status === 'hidden' ? i.status : 'approved',
