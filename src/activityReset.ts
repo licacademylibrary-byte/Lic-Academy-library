@@ -5,7 +5,7 @@
 export const ACTIVITY_RESET_AT = '2026-12-09T16:12:51Z';
 
 // Each is a whole key or the start of a per-user key ("lic-lab:<username>"); settings such as lic-kgs-sound never match.
-const ACTIVITY_KEYS = ['lic-library-local-ops', 'lic-activity', 'lic-watched', 'lic-quiz-results', 'lic-lab', 'lic-kgs'];
+const ACTIVITY_KEYS = ['lic-library-local-ops', 'lic-activity', 'lic-watched', 'lic-quiz-results', 'lic-lab', 'lic-kgs', 'lic-ws'];
 const DONE_KEY = 'lic-activity-reset';
 
 /** Clears this device's activity once per reset. Safe to call on every start. */

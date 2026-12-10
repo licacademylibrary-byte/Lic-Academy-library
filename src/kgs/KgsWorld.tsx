@@ -9,25 +9,9 @@ import { GAMES } from './games';
 import { GameShell, LEVEL_NAME } from './GameShell';
 import { badgesFor, bestStars, dailyChallenge, loadBook, onBookChange, setCategories, totalStars, type Level } from './progress';
 import { CATEGORIES, progressId, type GameDef, type Lang } from './types';
+import { LEVEL_SECTIONS, levelGameIds, type Slot } from './levels';
 
 setCategories(Object.fromEntries(CATEGORIES.map((c) => [c.id, GAMES.filter((g) => g.cat === c.id).map((g) => g.id)])));
-
-// What each level plays, following the school's progression: KG1 = letters only (English A–Z and Arabic أ–ي,
-// no words); KG2 = words and numbers; KG3 = every activity. KG1/KG2 cards each fix their language.
-interface Slot { id: string; lang?: Lang }
-interface LevelSection { id: string; title: string; titleAr: string; emoji: string; games: Slot[] }
-const LEVEL_SECTIONS: Partial<Record<Level, LevelSection[]>> = {
-  1: [
-    { id: 'en-letters', title: 'English Letters (A–Z)', titleAr: 'الحروف الإنجليزية (A–Z)', emoji: '🔤', games: [{ id: 'alphabet', lang: 'en' }] },
-    { id: 'ar-letters', title: 'Arabic Letters (أ–ي)', titleAr: 'الحروف العربية (أ–ي)', emoji: '🔤', games: [{ id: 'alphabet', lang: 'ar' }] },
-  ],
-  2: [
-    { id: 'en-words', title: 'English Word Activities', titleAr: 'أنشطة الكلمات الإنجليزية', emoji: '🍎', games: [{ id: 'words', lang: 'en' }, { id: 'listen', lang: 'en' }] },
-    { id: 'ar-words', title: 'Arabic Word Activities', titleAr: 'أنشطة الكلمات العربية', emoji: '🐫', games: [{ id: 'words', lang: 'ar' }, { id: 'listen', lang: 'ar' }] },
-    { id: 'numbers', title: 'Number Activities', titleAr: 'أنشطة الأرقام', emoji: '🔢', games: [{ id: 'counting' }, { id: 'numbers' }] },
-  ],
-};
-const levelGameIds = (level: Level) => (LEVEL_SECTIONS[level] ? [...new Set(LEVEL_SECTIONS[level]!.flatMap((s) => s.games.map((g) => g.id)))] : GAMES.map((g) => g.id));
 
 const LEVEL_KEY = 'lic-kgs-level';
 const LANG_KEY = 'lic-kgs-lang';

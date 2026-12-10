@@ -1,0 +1,183 @@
+// Grade leaderboard: each student's progress as one percentage, made of every part of the library their grade has.
+// Each part is "how much of it you have done" from 0–100%, and the overall percentage is the average of the parts,
+// so every part counts the same:
+//   stories    stories of the grade's shelf watched to the end
+//   quizzes    best score in each story quiz of the shelf (a quiz never taken counts 0%)
+//   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
+//   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
+//   worksheets best score in each worksheet lesson of the grade (Grades 6–9)
+//   kg         best stars in each KGS World activity of the child's KG level (3 stars = 100%)
+// Progress is kept on each device, so after any change the device sends its summary to the marks sheet
+// (tools/marks-sheet/Code.gs), which keeps one row per student and answers the grade's list.
+import { loadActivity, onActivityChange } from './activity';
+import { ACTIVITY_RESET_AT } from './activityReset';
+import { localResults } from './quizzes';
+import { watchedVideos } from './progress';
+import { retellAuth, type RetellAuth } from './retell';
+import { loadConfig } from './quizzes';
+import { experimentsFor } from './science/experiments';
+import { loadLabBook, onLabChange } from './science/labProgress';
+import { loadWsBook, onWsChange } from './worksheets/wsProgress';
+import { loadBook, onBookChange, type Level } from './kgs/progress';
+import { loadCatalog, type LibraryVideo } from './videoLibrary';
+import type { UserAccount } from './types';
+
+export type PartId = 'stories' | 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'kg';
+export interface Part {
+  id: PartId;
+  /** Amount done, in items (may be fractional: a 50% quiz is half a quiz). */
+  done: number;
+  /** Items the grade has. */
+  total: number;
+}
+
+export const PART_LABEL: Record<PartId, string> = {
+  stories: 'Stories watched',
+  quizzes: 'Story quizzes',
+  retell: 'Story retelling',
+  lab: 'Science Lab',
+  worksheets: 'Worksheets',
+  kg: 'KGS World',
+};
+
+export const partPct = (p: Part) => (p.total > 0 ? Math.min(100, (p.done / p.total) * 100) : 0);
+/** Overall progress: the average of the parts, so each counts equally. */
+export function overall(parts: Part[]): number {
+  const list = parts.filter((p) => p.total > 0);
+  return list.length ? Math.round(list.reduce((s, p) => s + partPct(p), 0) / list.length) : 0;
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const shelfOf = (catalog: LibraryVideo[], grade: number) => catalog.filter((v) => v.grade === grade && v.youtubeId);
+
+/** This student's parts, worked out from what this device remembers (retelling is added by the marks sheet). */
+export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promise<Part[]> {
+  const grade = user.grade as number;
+  const u = user.username;
+  const parts: Part[] = [];
+  const shelf = shelfOf(catalog, grade);
+  if (shelf.length) {
+    const watched = watchedVideos(u);
+    parts.push({ id: 'stories', done: shelf.filter((v) => watched.has(v.id)).length, total: shelf.length });
+    const results = localResults(u);
+    const quizzed = shelf.filter((v) => v.hasQuiz);
+    if (quizzed.length) {
+      const got = quizzed.reduce((s, v) => {
+        const r = results[v.id];
+        return s + (r && r.total > 0 ? Math.min(1, r.score / r.total) : 0);
+      }, 0);
+      parts.push({ id: 'quizzes', done: round2(got), total: quizzed.length });
+    }
+    parts.push({ id: 'retell', done: 0, total: shelf.length });
+  }
+  const labs = grade > 0 ? experimentsFor(grade) : [];
+  if (labs.length) {
+    const book = loadLabBook(u);
+    const got = labs.reduce((s, e) => {
+      const r = book[e.id];
+      if (!r) return s;
+      const quiz = r.total > 0 ? r.bestScore / r.total : 0;
+      const ch = e.challenges.length ? Math.min(1, r.challenges.length / e.challenges.length) : r.completed ? 1 : 0;
+      return s + ((r.completed ? 1 : 0) + quiz + ch) / 3;
+    }, 0);
+    parts.push({ id: 'lab', done: round2(got), total: labs.length });
+  }
+  if (grade >= 6) {
+    const { subjectsFor, unitsFor } = await import('./worksheets/catalog');
+    const keys = subjectsFor(grade).flatMap((s) => unitsFor(grade, s).flatMap((un) => un.lessons.map((l) => `${un.id}/${l.id}`)));
+    if (keys.length) {
+      const book = loadWsBook(u);
+      parts.push({ id: 'worksheets', done: round2(keys.reduce((s, k) => s + (book[k] ?? 0) / 100, 0)), total: keys.length });
+    }
+  }
+  if (grade < 0) {
+    const level = (grade + 4) as Level;
+    const [{ levelSlots }, { GAMES }, { progressId }] = await Promise.all([import('./kgs/levels'), import('./kgs/games'), import('./kgs/types')]);
+    const slots = levelSlots(level);
+    const book = loadBook(u);
+    const stars = (id: string) => book.games[`${id}:${level}`]?.best ?? 0;
+    const got = slots.reduce((s, slot) => {
+      const g = GAMES.find((x) => x.id === slot.id);
+      if (!g) return s;
+      const best = slot.lang ? stars(progressId(g, slot.lang)) : Math.max(stars(progressId(g, 'en')), stars(progressId(g, 'ar')));
+      return s + Math.min(3, best) / 3;
+    }, 0);
+    if (slots.length) parts.push({ id: 'kg', done: round2(got), total: slots.length });
+  }
+  return parts;
+}
+
+// ---- talking to the marks sheet -------------------------------------------------------------------------------
+
+export interface BoardRow {
+  username: string;
+  name: string;
+  parts: Part[];
+  percent: number;
+  updated: string;
+}
+
+/** Sends this student's summary. Quietly does nothing when the marks sheet isn't set up or the key is missing. */
+export async function pushMyProgress(user: UserAccount): Promise<void> {
+  if (user.role !== 'student' || user.grade === null || user.grade === undefined) return;
+  const auth = retellAuth(user, user.grade);
+  const { marksUrl } = await loadConfig();
+  if (!auth || !marksUrl) return;
+  const catalog = await loadCatalog();
+  const parts = (await myParts(user, catalog)).filter((p) => p.id !== 'retell' || p.total > 0);
+  const body = JSON.stringify({ action: 'progress-save', ...auth, name: user.fullName, parts });
+  if (body === lastSent) return;
+  try {
+    await fetch(marksUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    lastSent = body;
+  } catch {
+    // offline: the next change sends it again
+  }
+}
+let lastSent = '';
+
+/** Keeps the marks sheet up to date while a student is signed in: sends a few seconds after any progress changes. */
+export function startProgressSync(user: UserAccount | null): () => void {
+  if (!user || user.role !== 'student') return () => {};
+  let timer: number | undefined;
+  const soon = (ms = 4000) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => void pushMyProgress(user), ms);
+  };
+  soon(1500);
+  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon())];
+  return () => {
+    window.clearTimeout(timer);
+    offs.forEach((off) => off());
+  };
+}
+
+const PART_IDS = Object.keys(PART_LABEL) as PartId[];
+function cleanParts(raw: unknown): Part[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((p): p is Part => Boolean(p) && PART_IDS.includes((p as Part).id) && Number((p as Part).total) > 0)
+    .map((p) => ({ id: p.id, done: Math.max(0, Number(p.done) || 0), total: Number(p.total) }))
+    .sort((a, b) => PART_IDS.indexOf(a.id) - PART_IDS.indexOf(b.id));
+}
+
+/** The grade's leaderboard, best first. Students see their own grade; teachers and admins any grade. */
+export async function loadBoard(auth: RetellAuth): Promise<BoardRow[]> {
+  const { marksUrl } = await loadConfig();
+  if (!marksUrl) throw new Error('not set up');
+  const q = new URLSearchParams({ action: 'progress-board', username: auth.username, grade: String(auth.grade), key: auth.key, since: ACTIVITY_RESET_AT });
+  const r = await fetch(`${marksUrl}?${q.toString()}`);
+  const d = (await r.json()) as { ok?: boolean; error?: string; rows?: unknown };
+  if (!d.ok) throw new Error(d.error || 'failed');
+  // An older copy of the script answers without rows: treat it as "not connected yet".
+  if (!Array.isArray(d.rows)) throw new Error('not set up');
+  return (d.rows as Array<Record<string, unknown>>)
+    .map((x) => {
+      const parts = cleanParts(x.parts);
+      return { username: String(x.username ?? ''), name: String(x.name ?? ''), parts, percent: overall(parts), updated: String(x.updated ?? '') };
+    })
+    .filter((x) => x.username)
+    .sort((a, b) => b.percent - a.percent || a.name.localeCompare(b.name));
+}
+
+export { retellAuth };

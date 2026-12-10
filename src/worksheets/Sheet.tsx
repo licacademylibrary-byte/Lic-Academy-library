@@ -1,4 +1,4 @@
-// The interactive worksheet: every question type, instant marking, explanations and a score (practice only, nothing saved).
+// The interactive worksheet: every question type, instant marking, explanations and a score (the best score is kept for progress).
 import { ArrowDown, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
 import { Fragment, useState, type ReactNode } from 'react';
 import { Figure } from './figures';
@@ -155,7 +155,7 @@ const TYPE_HINT: Record<Question['type'], string> = {
   label: 'Label the figure',
 };
 
-export function Sheet({ questions, lessonTitle }: { questions: Question[]; lessonTitle: string }) {
+export function Sheet({ questions, lessonTitle, onScored }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void }) {
   const [attempt, setAttempt] = useState(0);
   const [prepared, setPrepared] = useState<Prepared[]>(() => questions.map(prepare));
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map((q, i) => initial(q, prepared[i])));
@@ -189,7 +189,7 @@ export function Sheet({ questions, lessonTitle }: { questions: Question[]; lesso
               {pct === 100 ? 'Perfect! Every answer is right.' : pct >= 80 ? 'Great work!' : pct >= 50 ? 'Good effort — check the corrections below.' : 'Keep practising — read the rules again, then try once more.'}
             </p>
             <p className="ws-score-sub">
-              {Math.round(total * 10) / 10} of {questions.length} points · {lessonTitle} · practice only, nothing is saved
+              {Math.round(total * 10) / 10} of {questions.length} points · {lessonTitle} · your best score counts towards your progress
             </p>
           </div>
           <button type="button" className="ws-btn ws-btn-ghost" onClick={retry}>
@@ -250,6 +250,8 @@ export function Sheet({ questions, lessonTitle }: { questions: Question[]; lesso
             className="ws-btn"
             onClick={() => {
               setChecked(true);
+              const got = questions.reduce((n, q, i) => n + grade(q, answers[i]), 0);
+              onScored?.(questions.length ? (got / questions.length) * 100 : 0);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >

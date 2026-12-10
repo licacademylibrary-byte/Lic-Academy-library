@@ -13,6 +13,7 @@ import { RetellPage, RetellSafe } from './components/RetellPage';
 import { inShelfOrder, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
+import { startProgressSync } from './leaderboard';
 import { TopBar, type AppView } from './components/TopBar';
 import type { Story, StudentProfileData, UserAccount } from './types';
 import { gradeLabel, gradesLabel, managedGrades, studentGrades } from './grades';
@@ -127,6 +128,8 @@ export default function App() {
   useEffect(() => {
     if (user) loadCatalog().then(setCatalog);
   }, [user]);
+  // Students' progress goes to the marks sheet in the background, for the grade leaderboard.
+  useEffect(() => startProgressSync(user), [user]);
 
   // The stories you can turn through from an open story: the same grade, language and subject shelf, in shelf order.
   const playlist = useMemo(
@@ -235,7 +238,7 @@ export default function App() {
       <StudentDashboardView user={user} onOpenVideo={handleOpenVideo} onBrowse={() => handleNavigate('library')} onOpenLab={handleOpenLab} onNavigate={handleNavigate} />
     ) : null;
   } else if (view === 'teacher' && token && (user?.role === 'teacher' || user?.role === 'admin')) {
-    scene = <MarksDashboardView token={token} managed={managedGrades(user)} />;
+    scene = <MarksDashboardView token={token} user={user} managed={managedGrades(user)} />;
   } else if (view === 'admin' && token && user?.role === 'admin') {
     scene = (
       <AdminPanelView token={token} currentUserId={user.id} managed={managedGrades(user)} stories={stories} onStoriesChanged={() => loadStories(token)} />

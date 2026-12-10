@@ -4,12 +4,15 @@ import { afterReset } from '../activityReset';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { loadAllMarks, loadQuiz, type MarkRow, type MarksLoad, type Quiz } from '../quizzes';
-import type { TeacherStudentRow } from '../types';
+import type { TeacherStudentRow, UserAccount } from '../types';
+import { GradeLeaderboard } from './GradeLeaderboard';
 import { loadCatalog, type LibraryVideo } from '../videoLibrary';
 import { SCHOOL_GRADES, gradeLabel, gradesLabel } from '../grades';
 
 interface Props {
   token: string;
+  /** The signed-in teacher or admin (for the grade leaderboard). */
+  user?: UserAccount | null;
   /** Grade-scoped admin: only these grades (null = every grade). */
   managed?: number[] | null;
 }
@@ -38,7 +41,7 @@ const fmtDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
 /** Teacher Hub: each class's quiz marks from the marks sheet — who has done what, averages, and the hardest questions. */
-export function MarksDashboardView({ token, managed = null }: Props) {
+export function MarksDashboardView({ token, user = null, managed = null }: Props) {
   const GRADES = managed ? SCHOOL_GRADES.filter((g) => managed.includes(g)) : SCHOOL_GRADES;
   const [marks, setMarks] = useState<MarksLoad | null>(null);
   const [roster, setRoster] = useState<TeacherStudentRow[]>([]);
@@ -48,6 +51,10 @@ export function MarksDashboardView({ token, managed = null }: Props) {
   const [loading, setLoading] = useState(false);
   const [openStudent, setOpenStudent] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const gradeRoster = useMemo(
+    () => (grade === 'all' ? [] : roster.filter((r) => r.grade === grade && r.isActive).map((r) => ({ username: r.username, fullName: r.fullName }))),
+    [roster, grade],
+  );
 
   async function refresh() {
     setLoading(true);
@@ -245,6 +252,12 @@ export function MarksDashboardView({ token, managed = null }: Props) {
         <Tile label="Average mark" value={average === null ? '—' : `${average}%`} />
         <Tile label="Not started yet" value={notStarted.length} warn={notStarted.length > 0} />
       </div>
+
+      {user && grade !== 'all' && (
+        <div className="mb-6">
+          <GradeLeaderboard user={user} grade={grade} roster={gradeRoster} top={50} />
+        </div>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <section className="min-w-0 rounded-2xl border border-slate-200 bg-white">

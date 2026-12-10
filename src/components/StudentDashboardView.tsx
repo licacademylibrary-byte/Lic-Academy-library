@@ -29,6 +29,7 @@ import { EXPERIMENTS, experimentsFor } from '../science/experiments';
 import { labStats, loadLabBook, onLabChange } from '../science/labProgress';
 import type { Experiment } from '../science/types';
 import { SectionButtons } from './SectionButtons';
+import { GradeLeaderboard } from './GradeLeaderboard';
 import type { AppView } from './TopBar';
 
 interface Props {
@@ -208,6 +209,8 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab, o
         <Stat icon={Trophy} label="Average quiz mark" value={stats.averageQuiz === null ? '—' : `${stats.averageQuiz}%`} tone="violet" />
         <Stat icon={Flame} label="Day streak" value={stats.streak} tone="orange" />
       </section>
+
+      {isStudent && <GradeLeaderboard user={user} grade={user.grade as number} />}
 
       {/* Grade progress */}
       {isStudent && shelf.length > 0 && (

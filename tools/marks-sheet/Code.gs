@@ -21,6 +21,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.action && String(d.action).indexOf('retell-') === 0) return reply(retellPost_(d));
+    if (d.action === 'progress-save') return reply(progressSave_(d));
     const row = cleanRow(d);
     if (!row) return reply({ ok: false, error: 'invalid' });
     addToSheet(row);
@@ -37,6 +38,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action && String(p.action).indexOf('retell-') === 0) return reply(retellGet_(p));
+  if (p.action === 'progress-board') return reply(progressBoard_(p));
   if (p.action !== 'marks') return reply({ ok: true, service: 'LIC library marks' });
   const key = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
   if (!key || p.key !== key) return reply({ ok: false, error: 'not allowed' });
@@ -269,4 +271,75 @@ function retellPost_(d) {
     return { ok: true };
   }
   return { ok: false, error: 'unknown action' };
+}
+
+
+// =====================================================================================================
+// Grade leaderboard: each student's device sends a summary of their progress (no answers, just how much of each
+// part they have done); this keeps one row per student in the "Progress" tab. Classmates and staff read their
+// grade's list back. Retelling is counted here from the Retells tab (approved videos, one per story).
+// =====================================================================================================
+const PROGRESS_HEADER = ['username', 'name', 'grade', 'updated', 'parts'];
+const PART_IDS = ['stories', 'quizzes', 'retell', 'lab', 'worksheets', 'kg'];
+
+function cleanParts_(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  raw.slice(0, 8).forEach(function (p) {
+    if (!p || PART_IDS.indexOf(p.id) < 0) return;
+    const total = Math.round(Number(p.total));
+    const done = Number(p.done);
+    if (!(total > 0 && total <= 5000) || !(done >= 0)) return;
+    if (out.some(function (o) { return o.id === p.id; })) return;
+    out.push({ id: p.id, done: Math.min(done, total), total: total });
+  });
+  return out;
+}
+
+function progressSave_(d) {
+  const me = who_(d);
+  if (!me || me.staff) return { ok: false, error: 'not allowed' };
+  const parts = cleanParts_(d.parts);
+  const sh = tab_('Progress', PROGRESS_HEADER);
+  const users = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues() : [];
+  let row = 0;
+  for (let i = 0; i < users.length; i++) if (String(users[i][0]) === me.username) { row = i + 2; break; }
+  if (row) {
+    // A student may use two devices: never let a device that remembers less lower what was already reached.
+    let old = [];
+    try { old = JSON.parse(String(sh.getRange(row, 5).getValue() || '[]')); } catch (err) { old = []; }
+    parts.forEach(function (p) {
+      const o = old.filter(function (x) { return x.id === p.id && Number(x.total) === p.total; })[0];
+      if (o && Number(o.done) > p.done) p.done = Number(o.done);
+    });
+    sh.getRange(row, 1, 1, 5).setValues([[me.username, clean_(d.name, 120), me.grade, new Date().toISOString(), JSON.stringify(parts)]]);
+  } else {
+    sh.appendRow([me.username, clean_(d.name, 120), me.grade, new Date().toISOString(), JSON.stringify(parts)]);
+  }
+  return { ok: true };
+}
+
+function progressBoard_(p) {
+  const me = who_(p);
+  if (!me) return { ok: false, error: 'not allowed' };
+  const since = String(p.since || '');
+  const retold = {};
+  rows_(tab_('Retells', RETELL_HEADER)).forEach(function (r) {
+    const at = r[1] instanceof Date ? r[1].toISOString() : String(r[1]);
+    if (Number(r[4]) !== me.grade || r[10] !== 'approved' || (since && at < since)) return;
+    const u = String(r[2]);
+    (retold[u] = retold[u] || {})[String(r[5])] = true;
+  });
+  const rows = rows_(tab_('Progress', PROGRESS_HEADER)).filter(function (r) {
+    const at = r[3] instanceof Date ? r[3].toISOString() : String(r[3]);
+    return Number(r[2]) === me.grade && (!since || at >= since);
+  }).map(function (r) {
+    let parts = [];
+    try { parts = cleanParts_(JSON.parse(String(r[4] || '[]'))); } catch (err) { parts = []; }
+    parts.forEach(function (x) {
+      if (x.id === 'retell') x.done = Math.min(x.total, Object.keys(retold[String(r[0])] || {}).length);
+    });
+    return { username: String(r[0]), name: String(r[1]), updated: r[3] instanceof Date ? r[3].toISOString() : String(r[3]), parts: parts };
+  });
+  return { ok: true, rows: rows };
 }

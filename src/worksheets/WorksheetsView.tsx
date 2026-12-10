@@ -1,4 +1,5 @@
 // Worksheets: Grades 6–9 → subject → unit → lesson (rules, then an interactive sheet).
+import { recordWorksheet } from './wsProgress';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ClipboardList, Lightbulb, PencilLine } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackStep } from '../back';
@@ -119,7 +120,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
             </div>
           </section>
         ) : (
-          <Sheet key={`${unit.id}-${lesson.id}`} questions={lesson.questions} lessonTitle={lesson.title} />
+          <Sheet key={`${unit.id}-${lesson.id}`} questions={lesson.questions} lessonTitle={lesson.title} onScored={(pct) => recordWorksheet(user.username, `${unit.id}/${lesson.id}`, pct)} />
         )}
 
         <nav className="ws-pager" aria-label="Lessons">
