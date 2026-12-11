@@ -79,7 +79,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
         </button>
       </div>
       <p className="mt-1 text-sm text-slate-600">
-        Progress out of 100% in everything {gradeLabel(grade)} has. Every part counts the same. Tap a name to see the parts.
+        Progress out of 100% in everything {gradeLabel(grade)} has. Every part counts the same: stories watched, video and reading story quizzes, retelling, Science Lab and worksheets. Tap a name to see each part.
       </p>
 
       {state.status === 'loading' && <p className="mt-4 text-sm font-semibold text-slate-500">Loading the leaderboard…</p>}

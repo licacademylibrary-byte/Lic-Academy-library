@@ -30,6 +30,7 @@ import { labStats, loadLabBook, onLabChange } from '../science/labProgress';
 import type { Experiment } from '../science/types';
 import { SectionButtons } from './SectionButtons';
 import { GradeLeaderboard } from './GradeLeaderboard';
+import { DailyChallenge } from './DailyChallenge';
 import type { AppView } from './TopBar';
 
 interface Props {
@@ -200,6 +201,8 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab, o
           </div>
         </section>
       </div>
+
+      <DailyChallenge user={user} />
 
       {/* Statistics */}
       <section aria-label="Your statistics" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

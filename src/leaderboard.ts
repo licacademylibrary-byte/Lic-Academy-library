@@ -2,7 +2,7 @@
 // Each part is "how much of it you have done" from 0–100%, and the overall percentage is the average of the parts,
 // so every part counts the same:
 //   stories    stories of the grade's shelf watched to the end
-//   quizzes    best score in each story quiz of the shelf (a quiz never taken counts 0%)
+//   quizzes    best score in each story quiz of the shelf and each Reading Stories quiz (a quiz never taken counts 0%)
 //   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
 //   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
 //   worksheets best score in each worksheet lesson of the grade (Grades 1–9)
@@ -20,6 +20,7 @@ import { loadLabBook, onLabChange } from './science/labProgress';
 import { loadWsBook, onWsChange } from './worksheets/wsProgress';
 import { loadBook, onBookChange, type Level } from './kgs/progress';
 import { loadCatalog, type LibraryVideo } from './videoLibrary';
+import { loadReading } from './reading';
 import type { UserAccount } from './types';
 
 export type PartId = 'stories' | 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'kg';
@@ -33,7 +34,7 @@ export interface Part {
 
 export const PART_LABEL: Record<PartId, string> = {
   stories: 'Stories watched',
-  quizzes: 'Story quizzes',
+  quizzes: 'Video & reading story quizzes',
   retell: 'Story retelling',
   lab: 'Science Lab',
   worksheets: 'Worksheets',
@@ -56,20 +57,20 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
   const u = user.username;
   const parts: Part[] = [];
   const shelf = shelfOf(catalog, grade);
+  // Reading Stories quizzes count in the same "quizzes" part as the video quizzes, so the marks sheet needs no change.
+  const reading = grade >= 1 ? await loadReading(grade) : [];
+  const results = localResults(u);
+  const best = (id: string) => {
+    const r = results[id];
+    return r && r.total > 0 ? Math.min(1, r.score / r.total) : 0;
+  };
   if (shelf.length) {
     const watched = watchedVideos(u);
     parts.push({ id: 'stories', done: shelf.filter((v) => watched.has(v.id)).length, total: shelf.length });
-    const results = localResults(u);
-    const quizzed = shelf.filter((v) => v.hasQuiz);
-    if (quizzed.length) {
-      const got = quizzed.reduce((s, v) => {
-        const r = results[v.id];
-        return s + (r && r.total > 0 ? Math.min(1, r.score / r.total) : 0);
-      }, 0);
-      parts.push({ id: 'quizzes', done: round2(got), total: quizzed.length });
-    }
-    parts.push({ id: 'retell', done: 0, total: shelf.length });
   }
+  const quizIds = [...shelf.filter((v) => v.hasQuiz).map((v) => v.id), ...reading.map((s) => s.id)];
+  if (quizIds.length) parts.push({ id: 'quizzes', done: round2(quizIds.reduce((s, id) => s + best(id), 0)), total: quizIds.length });
+  if (shelf.length) parts.push({ id: 'retell', done: 0, total: shelf.length });
   const labs = grade > 0 ? experimentsFor(grade) : [];
   if (labs.length) {
     const book = loadLabBook(u);
