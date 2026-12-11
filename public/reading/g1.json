@@ -1,0 +1,1940 @@
+{
+ "grade": 1,
+ "stories": [
+  {
+   "id": "rs-g1-en-01",
+   "lang": "en",
+   "emoji": "🐶",
+   "title": "Max the Little Dog",
+   "paragraphs": [
+    "Max is a little brown dog. He lives with Sami in a small house. Max has big ears and a short tail.",
+    "Every morning, Max wakes Sami up. He jumps on the bed and licks his face. Sami laughs and says, \"Good morning, Max!\"",
+    "After school, Sami and Max go to the park. Sami throws a red ball. Max runs fast and brings it back. They play again and again.",
+    "In the evening, Max is tired. He sleeps in his soft bed next to Sami. Sami loves Max, and Max loves Sami. Max is the best dog in the world."
+   ],
+   "quiz": [
+    {
+     "q": "What colour is Max?",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "grey"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who does Max live with?",
+     "options": [
+      "Rami",
+      "Sami",
+      "Lina",
+      "Maya"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Max do every morning?",
+     "options": [
+      "He eats a cake.",
+      "He wakes Sami up.",
+      "He goes to school.",
+      "He sings a song."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What colour is the ball?",
+     "options": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where does Max sleep?",
+     "options": [
+      "in the park",
+      "in the kitchen",
+      "in his soft bed",
+      "in the garden"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-02",
+   "lang": "en",
+   "emoji": "🍎",
+   "title": "The Red Apple",
+   "paragraphs": [
+    "Lina has a big red apple. She wants to eat it at school. She puts it in her bag.",
+    "At school, Lina sees her friend Maya. Maya is sad. \"What is wrong?\" asks Lina. \"I have no snack today,\" says Maya.",
+    "Lina takes out her apple. She asks the teacher for a knife. The teacher cuts the apple into two parts.",
+    "Lina gives one part to Maya. Maya smiles. \"Thank you, Lina!\" The two girls eat the apple together. It is sweet and juicy. Sharing makes them both happy. \"Next time, you can share with me,\" says Lina."
+   ],
+   "quiz": [
+    {
+     "q": "What does Lina have?",
+     "options": [
+      "a banana",
+      "a red apple",
+      "an orange",
+      "a sandwich"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is Maya sad?",
+     "options": [
+      "She is sick.",
+      "She lost her bag.",
+      "She has no snack.",
+      "She is late."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who cuts the apple?",
+     "options": [
+      "Maya",
+      "Lina",
+      "the teacher",
+      "Mum"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many parts is the apple cut into?",
+     "options": [
+      "two",
+      "three",
+      "four",
+      "five"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the story teach us?",
+     "options": [
+      "Apples are red.",
+      "Sharing makes us happy.",
+      "School is big.",
+      "Bags are heavy."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-03",
+   "lang": "en",
+   "emoji": "🐱",
+   "title": "Where Is the Cat?",
+   "paragraphs": [
+    "Tom has a grey cat. Her name is Fluffy. One day, Tom cannot find Fluffy.",
+    "He looks under the bed. Fluffy is not there. He looks in the kitchen. Fluffy is not there. He looks in the garden. Fluffy is not there!",
+    "Tom is sad. He sits on the sofa. Then he hears a small sound. \"Meow!\" The sound comes from the box of toys.",
+    "Tom opens the box. Fluffy is inside! She is sleeping on his teddy bear. Tom laughs. \"Silly cat! You love my teddy too!\" He gives Fluffy a big hug."
+   ],
+   "quiz": [
+    {
+     "q": "What is the cat's name?",
+     "options": [
+      "Max",
+      "Fluffy",
+      "Tom",
+      "Teddy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What colour is the cat?",
+     "options": [
+      "black",
+      "orange",
+      "grey",
+      "white"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where does Tom look first?",
+     "options": [
+      "under the bed",
+      "in the garden",
+      "in the car",
+      "on the roof"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What sound does Tom hear?",
+     "options": [
+      "Woof!",
+      "Moo!",
+      "Meow!",
+      "Quack!"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where is Fluffy?",
+     "options": [
+      "in the kitchen",
+      "in the box of toys",
+      "in the garden",
+      "on the sofa"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-04",
+   "lang": "en",
+   "emoji": "🌧️",
+   "title": "A Rainy Day",
+   "paragraphs": [
+    "Today it is raining. Rami looks out of the window. He cannot play outside. He is a little sad.",
+    "His mother has an idea. \"Let us make a house with the chairs and a big blanket!\" Rami and his mother build a little house in the living room.",
+    "Rami brings his books and his toy car. He sits in the house and reads. His mother makes hot milk.",
+    "Soon the rain stops. A rainbow comes out in the sky. Rami counts the colours. \"Red, orange, yellow, green, blue…\" A rainy day can be fun too!"
+   ],
+   "quiz": [
+    {
+     "q": "What is the weather today?",
+     "options": [
+      "sunny",
+      "rainy",
+      "snowy",
+      "windy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do Rami and his mother build?",
+     "options": [
+      "a car",
+      "a little house",
+      "a snowman",
+      "a boat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does his mother make?",
+     "options": [
+      "hot milk",
+      "juice",
+      "a cake",
+      "soup"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What comes out when the rain stops?",
+     "options": [
+      "the Moon",
+      "a rainbow",
+      "the stars",
+      "a cloud"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does Rami feel at the end?",
+     "options": [
+      "sad",
+      "angry",
+      "happy",
+      "scared"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-05",
+   "lang": "en",
+   "emoji": "🐢",
+   "title": "Slow Turtle",
+   "paragraphs": [
+    "Toto is a small green turtle. He walks very slowly. The other animals laugh at him. \"You are too slow, Toto!\"",
+    "One day, a little bird falls from its nest. It cannot fly. It is on the ground near the river.",
+    "The rabbit runs past. The fox runs past. They are too fast to see the bird. But Toto walks slowly, so he sees it.",
+    "Toto puts the bird on his back. He carries it home to its mother. The mother bird is very happy. Now nobody laughs at Toto. Slow can be good!"
+   ],
+   "quiz": [
+    {
+     "q": "What colour is Toto?",
+     "options": [
+      "brown",
+      "green",
+      "blue",
+      "yellow"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why do the animals laugh at Toto?",
+     "options": [
+      "He is big.",
+      "He is slow.",
+      "He is loud.",
+      "He is small."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What falls from the nest?",
+     "options": [
+      "an egg",
+      "a leaf",
+      "a little bird",
+      "a stone"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does Toto see the bird?",
+     "options": [
+      "He walks slowly.",
+      "He can fly.",
+      "He is tall.",
+      "He is looking for food."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where does Toto carry the bird?",
+     "options": [
+      "to the river",
+      "to school",
+      "to its mother",
+      "to the park"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-06",
+   "lang": "en",
+   "emoji": "🎂",
+   "title": "Happy Birthday, Nour",
+   "paragraphs": [
+    "Today is Nour's birthday. She is seven years old. She wears a pink dress and a big smile.",
+    "Her family is at home. Grandma, Grandpa, her brother and her cousins are all there. Dad brings a chocolate cake with seven candles.",
+    "Everyone sings, \"Happy birthday to you!\" Nour closes her eyes and makes a wish. Then she blows out the candles. Whoosh!",
+    "Nour opens her presents. She gets a book, a doll and a box of colours. But the best present is her family. Nour hugs everyone. \"Thank you! This is the best day!\""
+   ],
+   "quiz": [
+    {
+     "q": "How old is Nour today?",
+     "options": [
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What colour is her dress?",
+     "options": [
+      "pink",
+      "red",
+      "white",
+      "blue"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What kind of cake does Dad bring?",
+     "options": [
+      "lemon",
+      "strawberry",
+      "chocolate",
+      "carrot"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Nour do before blowing the candles?",
+     "options": [
+      "She dances.",
+      "She makes a wish.",
+      "She eats.",
+      "She sleeps."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the best present for Nour?",
+     "options": [
+      "the doll",
+      "the book",
+      "her family",
+      "the colours"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-07",
+   "lang": "en",
+   "emoji": "🌱",
+   "title": "My Little Plant",
+   "paragraphs": [
+    "Our teacher gives each child a small pot, some soil and a bean seed. \"Plant your seed and take care of it,\" she says.",
+    "I put the seed in the soil. I give it a little water. I put the pot near the window, in the sun.",
+    "Every day I look at my pot. One day, I see a tiny green shoot! Then two small leaves come out. The plant grows taller and taller.",
+    "After many days, my plant has long green leaves. I am so proud. Plants need water, sun and love, just like us!"
+   ],
+   "quiz": [
+    {
+     "q": "What seed does the child plant?",
+     "options": [
+      "an apple seed",
+      "a bean seed",
+      "a flower seed",
+      "a lemon seed"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does the child put the pot?",
+     "options": [
+      "under the bed",
+      "near the window",
+      "in the fridge",
+      "in a bag"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What comes out first?",
+     "options": [
+      "a flower",
+      "a tiny green shoot",
+      "a fruit",
+      "a root"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does the child feel?",
+     "options": [
+      "proud",
+      "angry",
+      "bored",
+      "scared"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do plants need?",
+     "options": [
+      "toys",
+      "water, sun and love",
+      "milk",
+      "music only"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-08",
+   "lang": "en",
+   "emoji": "🚌",
+   "title": "The School Bus",
+   "paragraphs": [
+    "Every day, a big yellow bus takes Ali to school. The driver's name is Mr Fadi. He is kind and always says hello.",
+    "Ali sits next to his friend Karim. They look out of the window. They see trees, shops and a big blue sea.",
+    "One morning, a little boy gets on the bus. He is new and he is shy. He sits alone. Ali sees him.",
+    "\"Come and sit with us,\" says Ali. The boy smiles. His name is Hadi. Now Ali, Karim and Hadi sit together every day. The bus ride is more fun with friends."
+   ],
+   "quiz": [
+    {
+     "q": "What colour is the bus?",
+     "options": [
+      "red",
+      "yellow",
+      "green",
+      "white"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the driver's name?",
+     "options": [
+      "Mr Fadi",
+      "Mr Karim",
+      "Mr Hadi",
+      "Mr Ali"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do the boys see from the window?",
+     "options": [
+      "snow",
+      "the sea",
+      "a zoo",
+      "a plane"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does the new boy sit alone?",
+     "options": [
+      "He is angry.",
+      "He is shy.",
+      "He is sleepy.",
+      "He is sick."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the new boy's name?",
+     "options": [
+      "Sami",
+      "Karim",
+      "Hadi",
+      "Rami"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-09",
+   "lang": "en",
+   "emoji": "🦁",
+   "title": "The Lion Who Lost His Roar",
+   "paragraphs": [
+    "Leo is a big lion. He has a loud roar. All the animals hear it. But one morning, Leo opens his mouth and… nothing! Only a little squeak comes out.",
+    "Leo is worried. \"Where is my roar?\" The monkey says, \"Drink some warm water.\" The bear says, \"Eat some honey.\"",
+    "Leo drinks warm water. He eats sweet honey. Then he rests all day under a big tree.",
+    "The next morning, Leo opens his mouth. \"ROAR!\" His roar is back! Leo thanks his friends. Good friends help us when we need them. Leo gives them a big smile."
+   ],
+   "quiz": [
+    {
+     "q": "What does Leo lose?",
+     "options": [
+      "his tail",
+      "his roar",
+      "his friends",
+      "his home"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What comes out of his mouth?",
+     "options": [
+      "a big roar",
+      "a little squeak",
+      "a song",
+      "water"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the bear tell Leo to eat?",
+     "options": [
+      "meat",
+      "fish",
+      "honey",
+      "bananas"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where does Leo rest?",
+     "options": [
+      "under a big tree",
+      "in a cave",
+      "in the river",
+      "on a rock"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the story teach?",
+     "options": [
+      "Lions are big.",
+      "Good friends help us.",
+      "Honey is sweet.",
+      "Trees are tall."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-10",
+   "lang": "en",
+   "emoji": "🏖️",
+   "title": "A Day at the Beach",
+   "paragraphs": [
+    "It is summer. The sun is hot. Maya and her family go to the beach in Tyre.",
+    "Maya wears her sun hat. Mum puts sun cream on her arms and face. Dad opens a big umbrella.",
+    "Maya and her brother build a sandcastle. They put shells on top. Then a big wave comes. Splash! The sandcastle falls down. Maya laughs. \"We can build another one!\"",
+    "They swim in the blue sea and eat watermelon. At the end of the day, Maya puts all the rubbish in a bag. \"We must keep the beach clean,\" she says."
+   ],
+   "quiz": [
+    {
+     "q": "What season is it?",
+     "options": [
+      "winter",
+      "spring",
+      "summer",
+      "autumn"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which city is the beach in?",
+     "options": [
+      "Tyre",
+      "Zahle",
+      "Baalbek",
+      "Bcharre"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do Maya and her brother build?",
+     "options": [
+      "a snowman",
+      "a sandcastle",
+      "a boat",
+      "a house of chairs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What breaks the sandcastle?",
+     "options": [
+      "a dog",
+      "the wind",
+      "a big wave",
+      "a ball"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Maya do at the end?",
+     "options": [
+      "She sleeps.",
+      "She puts the rubbish in a bag.",
+      "She cries.",
+      "She buys ice cream."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-11",
+   "lang": "en",
+   "emoji": "🐝",
+   "title": "Busy Bee",
+   "paragraphs": [
+    "Bella is a busy little bee. She lives in a hive with many other bees. Every morning, she flies out to find flowers.",
+    "She visits a red rose, a yellow sunflower and a purple flower. From each flower, she drinks sweet nectar.",
+    "Bella flies back to the hive. The bees use the nectar to make honey. Bella works all day, but she is happy.",
+    "A boy sees Bella in his garden. He is scared. His grandpa says, \"Do not be afraid. Bees help flowers grow, and they give us honey. Just stay calm.\" The boy smiles and waves at Bella."
+   ],
+   "quiz": [
+    {
+     "q": "Where does Bella live?",
+     "options": [
+      "in a nest",
+      "in a hive",
+      "in a tree hole",
+      "in a house"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Bella drink from flowers?",
+     "options": [
+      "water",
+      "milk",
+      "nectar",
+      "juice"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do bees make?",
+     "options": [
+      "bread",
+      "honey",
+      "cheese",
+      "jam"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does the boy feel at first?",
+     "options": [
+      "happy",
+      "scared",
+      "hungry",
+      "sleepy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Grandpa say to do?",
+     "options": [
+      "Run away.",
+      "Hit the bee.",
+      "Stay calm.",
+      "Shout."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-12",
+   "lang": "en",
+   "emoji": "🧸",
+   "title": "Teddy Goes to the Doctor",
+   "paragraphs": [
+    "Sara has a teddy bear called Bobo. One day, Bobo's arm is torn. Some white cotton comes out. Sara is very sad.",
+    "\"Bobo is sick,\" she tells her grandma. Grandma smiles. \"Let me be the doctor!\" She takes a needle and some brown thread.",
+    "Sara holds Bobo's paw. \"Do not be scared, Bobo. Grandma is a good doctor.\" Grandma sews the arm very carefully.",
+    "Soon Bobo is all better. Sara puts a small bandage on him and gives him a kiss. \"Thank you, Doctor Grandma!\" That night, Sara and Bobo sleep happily together."
+   ],
+   "quiz": [
+    {
+     "q": "What is the teddy bear's name?",
+     "options": [
+      "Bobo",
+      "Fluffy",
+      "Max",
+      "Leo"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is wrong with Bobo?",
+     "options": [
+      "His leg is broken.",
+      "His arm is torn.",
+      "He is wet.",
+      "He is lost."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who is the doctor?",
+     "options": [
+      "Mum",
+      "Dad",
+      "Grandma",
+      "Sara"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Grandma use?",
+     "options": [
+      "a needle and thread",
+      "glue",
+      "a pencil",
+      "tape"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Sara put on Bobo?",
+     "options": [
+      "a hat",
+      "a small bandage",
+      "a coat",
+      "a ribbon"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-13",
+   "lang": "en",
+   "emoji": "⛄",
+   "title": "Snow on the Mountain",
+   "paragraphs": [
+    "It is winter. Karim and his family drive to the mountain. The road is white with snow.",
+    "Karim wears a warm coat, a hat, gloves and boots. He jumps in the snow. It is cold and soft.",
+    "Karim and his sister make a snowman. They use two stones for the eyes and a carrot for the nose. Karim gives the snowman his old red scarf.",
+    "Then they throw snowballs and laugh. Their hands are cold, so they go inside. Mum gives them hot chocolate. Karim looks at the snowman from the window. \"Goodbye, Mr Snowman!\""
+   ],
+   "quiz": [
+    {
+     "q": "What season is it?",
+     "options": [
+      "summer",
+      "winter",
+      "spring",
+      "autumn"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does the family go?",
+     "options": [
+      "to the beach",
+      "to the mountain",
+      "to the zoo",
+      "to the market"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the snowman's nose?",
+     "options": [
+      "a stone",
+      "a carrot",
+      "a stick",
+      "a button"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Karim give the snowman?",
+     "options": [
+      "his hat",
+      "his gloves",
+      "his red scarf",
+      "his boots"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Mum give them?",
+     "options": [
+      "cold juice",
+      "hot chocolate",
+      "ice cream",
+      "soup"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-14",
+   "lang": "en",
+   "emoji": "🐔",
+   "title": "The Little Hen",
+   "paragraphs": [
+    "A little hen finds some wheat seeds. \"Who will help me plant them?\" she asks. \"Not I,\" says the cat. \"Not I,\" says the dog. \"Not I,\" says the duck.",
+    "So the little hen plants the seeds herself. The wheat grows tall. \"Who will help me cut it?\" Nobody helps.",
+    "The hen cuts the wheat. She takes it to the mill. She makes flour and bakes bread. The bread smells so good!",
+    "\"Who will help me eat the bread?\" \"I will!\" say the cat, the dog and the duck. \"No,\" says the hen. \"You did not help. My chicks and I will eat it.\""
+   ],
+   "quiz": [
+    {
+     "q": "What does the hen find?",
+     "options": [
+      "wheat seeds",
+      "an egg",
+      "a worm",
+      "a coin"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who helps the hen plant the seeds?",
+     "options": [
+      "the cat",
+      "the dog",
+      "the duck",
+      "nobody"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the hen make from the flour?",
+     "options": [
+      "cake",
+      "bread",
+      "soup",
+      "rice"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who wants to eat the bread?",
+     "options": [
+      "only the cat",
+      "the cat, the dog and the duck",
+      "nobody",
+      "the farmer"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the story teach?",
+     "options": [
+      "Bread is tasty.",
+      "If you help, you can share.",
+      "Hens are small.",
+      "Dogs are lazy."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-en-15",
+   "lang": "en",
+   "emoji": "🌙",
+   "title": "Good Night, Moon",
+   "paragraphs": [
+    "It is night. The sky is dark. Hadi is in bed, but he cannot sleep. He looks out of the window.",
+    "He sees the big round Moon. It is bright and white. Many little stars shine around it.",
+    "\"Hello, Moon,\" says Hadi. \"Are you awake all night?\" The Moon seems to smile. An owl sits on a tree and says, \"Hoo, hoo!\"",
+    "Hadi's dad comes in. He reads Hadi a short story and turns off the light. Hadi closes his eyes. \"Good night, Moon. Good night, stars. Good night, Dad.\" Soon Hadi is fast asleep."
+   ],
+   "quiz": [
+    {
+     "q": "Why does Hadi look out of the window?",
+     "options": [
+      "He cannot sleep.",
+      "He is hungry.",
+      "He hears a car.",
+      "It is morning."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What shape is the Moon?",
+     "options": [
+      "square",
+      "round",
+      "long",
+      "small"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What shines around the Moon?",
+     "options": [
+      "lamps",
+      "stars",
+      "clouds",
+      "birds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which animal says \"Hoo, hoo\"?",
+     "options": [
+      "a cat",
+      "a dog",
+      "an owl",
+      "a cow"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Dad do?",
+     "options": [
+      "He sings.",
+      "He reads a story.",
+      "He cooks.",
+      "He plays football."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-01",
+   "lang": "ar",
+   "emoji": "🐰",
+   "title": "الأرنبُ الصغير",
+   "paragraphs": [
+    "في الغابةِ أرنبٌ صغيرٌ اسمُه بوبو. لِبوبو أذنانِ طويلتانِ وفَروٌ أبيضُ ناعمٌ. يُحبُّ بوبو الجزرَ كثيرًا.",
+    "في يومٍ مِنَ الأيّامِ، خرجَ بوبو يبحثُ عنِ الجزرِ. مشى بعيدًا عن بيتِه، فضاعَ في الغابةِ. جلسَ تحتَ شجرةٍ وبكى.",
+    "مرَّ ثعلبٌ ماكرٌ، وقالَ: تعالَ معي يا بوبو، أعرفُ مكانًا فيه جزرٌ كثيرٌ. لكنَّ بوبو تذكّرَ كلامَ أمِّه: لا تذهبْ مع الغرباءِ. فقالَ: لا، شكرًا. وبقيَ في مكانِه ينتظرُ.",
+    "رأتْهُ سُلحفاةٌ طيّبةٌ، فقالتْ: لا تبكِ يا بوبو، سأُساعدُك. مشتِ السُّلحفاةُ معه ببطءٍ حتّى وصلا إلى البيتِ.",
+    "فرِحَتْ أمُّ بوبو كثيرًا. شكرَ بوبو السُّلحفاةَ، وأعطاها جزرةً كبيرةً. ومنذُ ذلكَ اليومِ صارا صديقَيْن."
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الأرنبِ؟",
+     "options": [
+      "توتو",
+      "بوبو",
+      "ليو",
+      "فلّة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما لونُ فَروِ الأرنبِ؟",
+     "options": [
+      "أسود",
+      "بنّي",
+      "أبيض",
+      "رمادي"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا يحبُّ بوبو؟",
+     "options": [
+      "التّفّاح",
+      "الجزر",
+      "العسل",
+      "السّمك"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن ساعدَ بوبو؟",
+     "options": [
+      "الثّعلب",
+      "الأسد",
+      "السُّلحفاة",
+      "العصفور"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا أعطى بوبو السُّلحفاةَ؟",
+     "options": [
+      "تفّاحة",
+      "جزرة كبيرة",
+      "وردة",
+      "كرة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-02",
+   "lang": "ar",
+   "emoji": "🎒",
+   "title": "حقيبةُ سارة",
+   "paragraphs": [
+    "عندَ سارة حقيبةٌ جديدةٌ لونُها أحمرُ. في الحقيبةِ كتبٌ ودفاترُ وقلمٌ ومِمحاةٌ وعُلبةُ ألوانٍ.",
+    "كلَّ مساءٍ، ترتّبُ سارة حقيبتَها وحدَها. تضعُ الكتبَ في مكانِها، وتبري القلمَ، وتُغلقُ عُلبةَ الألوانِ جيّدًا.",
+    "وعندَ الفطورِ، تأكلُ سارة سندويشةَ لبنةٍ وخيارةً، وتشربُ كوبًا مِنَ الحليبِ. ثمَّ تلبسُ مريولَها الأزرقَ، وتمشطُ شعرَها، وتحملُ حقيبتَها على ظهرِها. وتمشي مع أخيها الصّغيرِ إلى المدرسةِ القريبةِ مِنَ البيتِ، وهي تُمسكُ يدَه جيّدًا.",
+    "في الصّباحِ، نسيَ أخوها الصّغيرُ قلمَه. كانَ حزينًا. فتحتْ سارة حقيبتَها، وأعطتْهُ قلمًا مِن عندِها.",
+    "قالتِ المعلّمةُ: أحسنتِ يا سارة، أنتِ مرتّبةٌ ومُساعِدةٌ. ابتسمتْ سارة وشعرتْ بالفخرِ."
+   ],
+   "quiz": [
+    {
+     "q": "ما لونُ حقيبةِ سارة؟",
+     "options": [
+      "أزرق",
+      "أحمر",
+      "أخضر",
+      "أصفر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "متى ترتّبُ سارة حقيبتَها؟",
+     "options": [
+      "كلَّ صباح",
+      "كلَّ مساء",
+      "يومَ الأحد",
+      "لا ترتّبها"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا نسيَ أخوها؟",
+     "options": [
+      "كتابه",
+      "قلمه",
+      "حقيبته",
+      "طعامه"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلتْ سارة؟",
+     "options": [
+      "ضحكتْ عليه",
+      "أعطتْهُ قلمًا",
+      "ذهبتْ إلى البيت",
+      "بكتْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بِماذا وصفتِ المعلّمةُ سارة؟",
+     "options": [
+      "كسولة",
+      "مرتّبة ومُساعِدة",
+      "حزينة",
+      "متأخّرة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-03",
+   "lang": "ar",
+   "emoji": "🐦",
+   "title": "العصفورُ والشّتاء",
+   "paragraphs": [
+    "جاءَ الشّتاءُ، وصارَ الجوُّ باردًا. نزلَ المطرُ، وهبّتِ الرّياحُ القويّةُ. كانَ عصفورٌ صغيرٌ يرتجفُ على غصنِ شجرةٍ.",
+    "رآهُ ولدٌ اسمُه علي مِنَ النّافذةِ. قالَ لأمِّه: انظري يا أمّي، العصفورُ بردانُ وجائعٌ!",
+    "قالتِ الأمُّ: هيّا نساعدُه يا علي. العصافيرُ لا تجدُ طعامًا كثيرًا في الشّتاءِ، لأنَّ الأرضَ مُغطّاةٌ بالماءِ والثّلجِ. وهي تحتاجُ إلى مكانٍ دافئٍ تحتمي فيه مِنَ المطرِ والرّيحِ. فرِحَ علي وركضَ ليُحضرَ صندوقًا صغيرًا.",
+    "صنعَ علي مع أمِّه بيتًا صغيرًا مِنَ الخشبِ، ووضعا فيه قُطنًا دافئًا. ووضعَ علي قُربَه حبوبًا وماءً.",
+    "دخلَ العصفورُ البيتَ الصّغيرَ، وأكلَ الحبوبَ. وفي الصّباحِ غرّدَ بصوتٍ جميلٍ، كأنّه يقولُ: شكرًا يا علي!"
+   ],
+   "quiz": [
+    {
+     "q": "في أيِّ فصلٍ تجري القصّة؟",
+     "options": [
+      "الصّيف",
+      "الشّتاء",
+      "الرّبيع",
+      "الخريف"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أين كانَ العصفورُ؟",
+     "options": [
+      "في القفص",
+      "على غصن شجرة",
+      "في البحر",
+      "على السّطح"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما اسمُ الولدِ؟",
+     "options": [
+      "سامي",
+      "علي",
+      "كريم",
+      "هادي"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مِمَّ صنعَ علي البيتَ؟",
+     "options": [
+      "مِنَ الورق",
+      "مِنَ الخشب",
+      "مِنَ الحديد",
+      "مِنَ البلاستيك"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ العصفورُ في الصّباح؟",
+     "options": [
+      "طارَ بعيدًا",
+      "غرّدَ بصوتٍ جميل",
+      "نامَ",
+      "بكى"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-04",
+   "lang": "ar",
+   "emoji": "🍞",
+   "title": "الخبّازُ الطّيّب",
+   "paragraphs": [
+    "في القريةِ فُرنٌ صغيرٌ. صاحبُ الفُرنِ اسمُه العمّ سليم. يستيقظُ باكرًا كلَّ يومٍ ليخبزَ الخبزَ والمناقيشَ.",
+    "رائحةُ الخبزِ الطّازجِ تملأُ الشّارعَ. يأتي الأطفالُ إلى الفُرنِ قبلَ المدرسةِ، فيشترونَ منقوشةً بالزّعترِ.",
+    "يعجنُ العمّ سليم العجينَ بيدَيْه القويّتَيْن، ثمَّ يفردُه دوائرَ صغيرةً، ويضعُ عليها الزّعترَ والزّيتَ أو الجبنةَ. ثمَّ يُدخلُها الفُرنَ الحارَّ. وبعدَ دقائقَ قليلةٍ تخرجُ المناقيشُ ذهبيّةً ساخنةً. وهو يبتسمُ دائمًا ويُسلّمُ على كلِّ النّاسِ.",
+    "في يومٍ مِنَ الأيّامِ، جاءَ ولدٌ فقيرٌ ليسَ معه مالٌ. نظرَ إلى المناقيشِ بعينَيْن حزينتَيْن.",
+    "ابتسمَ العمّ سليم وأعطاهُ منقوشةً ساخنةً. قالَ: كُلْ يا بُنيّ، وادرسْ جيّدًا. فرِحَ الولدُ وقالَ: شكرًا يا عمّ!"
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الخبّاز؟",
+     "options": [
+      "العمّ سليم",
+      "العمّ فادي",
+      "العمّ كريم",
+      "العمّ سامي"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "متى يستيقظُ الخبّاز؟",
+     "options": [
+      "ظهرًا",
+      "باكرًا",
+      "ليلًا",
+      "متأخّرًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يشتري الأطفالُ؟",
+     "options": [
+      "حلوى",
+      "منقوشة بالزّعتر",
+      "عصير",
+      "كعكة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا كانَ الولدُ حزينًا؟",
+     "options": [
+      "كانَ مريضًا",
+      "ليسَ معه مال",
+      "تأخّرَ عن المدرسة",
+      "أضاعَ حقيبته"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ الخبّاز؟",
+     "options": [
+      "طردَ الولد",
+      "أعطاهُ منقوشة",
+      "أغلقَ الفُرن",
+      "نادى أمَّه"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-05",
+   "lang": "ar",
+   "emoji": "🐟",
+   "title": "السّمكةُ الملوّنة",
+   "paragraphs": [
+    "في البحرِ الأزرقِ سمكةٌ صغيرةٌ ملوّنةٌ اسمُها لُولو. لها زعانفُ حمراءُ وصفراءُ وزرقاءُ.",
+    "كانتِ الأسماكُ الأخرى تدعوها كلَّ يومٍ: تعالي يا لُولو، العبي معنا بينَ الصّخورِ والأعشابِ! لكنَّ لُولو كانتْ ترفعُ رأسَها وتقولُ: ألواني أجملُ مِن ألوانِكم، لا أريدُ أن ألعبَ معكم. فتحزنُ الأسماكُ وتسبحُ بعيدًا.",
+    "كانتْ لُولو تسبحُ وحدَها، لأنّها تظنُّ أنّها أجملُ مِن كلِّ الأسماكِ. لا تلعبُ مع أحدٍ.",
+    "في يومٍ، جاءتْ سمكةٌ كبيرةٌ جائعةٌ. خافتْ لُولو كثيرًا. فأسرعتِ الأسماكُ الصّغيرةُ وأحاطتْ بها، فصِرْنَ كأنّهنَّ سمكةٌ واحدةٌ ضخمةٌ.",
+    "خافتِ السّمكةُ الكبيرةُ وهربتْ. قالتْ لُولو: شكرًا يا أصدقائي. الجمالُ في القلبِ، لا في الألوانِ. ومنذُ ذلكَ اليومِ صارتْ تلعبُ مع الجميعِ."
+   ],
+   "quiz": [
+    {
+     "q": "أين تعيشُ لُولو؟",
+     "options": [
+      "في النّهر",
+      "في البحر",
+      "في الحوض",
+      "في البئر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا كانتْ لُولو تسبحُ وحدَها؟",
+     "options": [
+      "كانتْ مريضة",
+      "ظنّتْ أنّها الأجمل",
+      "كانتْ نائمة",
+      "ضاعتْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن جاءَ إلى المكان؟",
+     "options": [
+      "سمكة كبيرة جائعة",
+      "صيّاد",
+      "دلفين",
+      "سلحفاة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا فعلتِ الأسماكُ الصّغيرة؟",
+     "options": [
+      "هربتْ",
+      "أحاطتْ بلُولو",
+      "نامتْ",
+      "ضحكتْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تعلّمتْ لُولو؟",
+     "options": [
+      "الجمالُ في القلب",
+      "البحرُ كبير",
+      "الألوانُ جميلة",
+      "السّباحةُ سهلة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-06",
+   "lang": "ar",
+   "emoji": "🌳",
+   "title": "شجرةُ جدّي",
+   "paragraphs": [
+    "في حديقةِ جدّي شجرةُ تينٍ كبيرةٌ. زرعَها جدّي عندما كانَ شابًّا. أوراقُها خضراءُ عريضةٌ، وظِلُّها واسعٌ.",
+    "في الرّبيعِ، تتفتّحُ على أغصانِ الشّجرةِ أوراقٌ صغيرةٌ جديدةٌ، وتأتي العصافيرُ فتبني أعشاشَها بينَ الأغصانِ. وفي الصّباحِ نسمعُ تغريدَها الجميلَ. ويقولُ جدّي: الشّجرةُ بيتٌ للطّيورِ، وظِلٌّ للنّاسِ، وطعامٌ للجميعِ.",
+    "في الصّيفِ، نجلسُ تحتَ الشّجرةِ. يحكي لنا جدّي القصصَ، وتُحضرُ جدّتي الشّايَ والكعكَ.",
+    "عندما ينضجُ التّينُ، أصعدُ مع أخي على السُّلّمِ ونقطفُ الثّمارَ. التّينُ حُلوٌ ولذيذٌ.",
+    "قالَ لي جدّي: هذه الشّجرةُ أعطتْنا الكثيرَ. علينا أن نسقيَها ونعتنيَ بها. وفي الرّبيعِ زرعتُ أنا شجرةً صغيرةً قُربَها. وسمّيتُها: شجرةَ الحُبِّ."
+   ],
+   "quiz": [
+    {
+     "q": "ما نوعُ الشّجرة؟",
+     "options": [
+      "تفّاح",
+      "تين",
+      "زيتون",
+      "ليمون"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن زرعَ الشّجرة؟",
+     "options": [
+      "الجدّة",
+      "الأب",
+      "الجدّ",
+      "الأخ"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا يفعلُ الجدُّ تحتَ الشّجرة؟",
+     "options": [
+      "ينام",
+      "يحكي القصص",
+      "يطبخ",
+      "يقرأ الجريدة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيف يقطفُ الولدانِ التّين؟",
+     "options": [
+      "بالسُّلّم",
+      "بالعصا",
+      "بالحبل",
+      "يهزّانِ الشّجرة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا فعلَ الولدُ في الرّبيع؟",
+     "options": [
+      "قطعَ الشّجرة",
+      "زرعَ شجرةً صغيرة",
+      "سافرَ",
+      "باعَ التّين"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-07",
+   "lang": "ar",
+   "emoji": "🐘",
+   "title": "الفيلُ والفأر",
+   "paragraphs": [
+    "كانَ فيلٌ كبيرٌ نائمًا تحتَ شجرةٍ. مرَّ فأرٌ صغيرٌ فوقَ خرطومِه، فاستيقظَ الفيلُ غاضبًا.",
+    "قالَ الفأرُ: سامحْني أيُّها الفيلُ، لم أقصدْ. سأُساعدُك يومًا ما. ضحكَ الفيلُ وقالَ: أنتَ صغيرٌ جدًّا، كيفَ تُساعدُني؟ لكنّه تركَه يذهبُ.",
+    "مرّتِ الأيّامُ، ونسيَ الفيلُ الفأرَ الصّغيرَ. كانَ يمشي كلَّ يومٍ في الغابةِ، ويشربُ مِنَ النّهرِ، ويأكلُ أوراقَ الأشجارِ العاليةِ بخرطومِه الطّويلِ. وكانَ يظنُّ أنّه لا يحتاجُ إلى مساعدةِ أحدٍ أبدًا.",
+    "بعدَ أيّامٍ، وقعَ الفيلُ في شبكةِ صيّادٍ. حاولَ أن يخرجَ فلم يستطعْ.",
+    "سمعَ الفأرُ صوتَه، فجاءَ مسرعًا. قرضَ الحبالَ بأسنانِه الحادّةِ حتّى خرجَ الفيلُ. قالَ الفيلُ: شكرًا يا صديقي، الصّغيرُ يستطيعُ أن يفعلَ أشياءَ كبيرةً."
+   ],
+   "quiz": [
+    {
+     "q": "أين كانَ الفيلُ نائمًا؟",
+     "options": [
+      "في الكهف",
+      "تحتَ شجرة",
+      "قربَ النّهر",
+      "في البيت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا استيقظَ الفيل؟",
+     "options": [
+      "مرَّ الفأرُ على خرطومه",
+      "سمعَ صوتًا",
+      "كانَ جائعًا",
+      "نزلَ المطر"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أين وقعَ الفيل؟",
+     "options": [
+      "في حفرة",
+      "في شبكة صيّاد",
+      "في النّهر",
+      "في الطّين"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيف ساعدَ الفأرُ الفيلَ؟",
+     "options": [
+      "نادى الحيوانات",
+      "قرضَ الحبال",
+      "أحضرَ الماء",
+      "دفعَ الشّبكة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الدّرسُ مِنَ القصّة؟",
+     "options": [
+      "الفيلُ قويّ",
+      "الصّغيرُ يستطيعُ أن يساعد",
+      "الفأرُ سريع",
+      "النّومُ مفيد"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-08",
+   "lang": "ar",
+   "emoji": "🧹",
+   "title": "يومُ التّنظيف",
+   "paragraphs": [
+    "يومُ السّبتِ هو يومُ التّنظيفِ في بيتِ مريم. كلُّ أفرادِ العائلةِ يُساعدون.",
+    "أبي يغسلُ السّيّارةَ، وأمّي تُرتّبُ المطبخَ. أخي الكبيرُ يكنسُ الأرضَ، وأنا أرتّبُ غرفتي وأضعُ ألعابي في الصّندوقِ.",
+    "أختي الصّغيرةُ تُساعدُ أيضًا! تمسحُ الطّاولةَ بقطعةِ قماشٍ صغيرةٍ، وتضحكُ.",
+    "وكانَ جدّي يجلسُ على الكرسيِّ ويضحكُ، ثمَّ قامَ وسقى النّباتاتِ في الشُّرفةِ. وفتحتْ أمّي النّوافذَ ليدخلَ الهواءُ النّظيفُ والشّمسُ. ورتّبَ أخي الكتبَ في المكتبةِ. وجمعْنا الأوراقَ والأكياسَ القديمةَ، ووضعْناها في سلّةِ إعادةِ التّدويرِ.",
+    "بعدَ ساعتَيْن، صارَ البيتُ نظيفًا ولامعًا. جلسْنا معًا وأكلْنا البوظةَ. قالتْ أمّي: عندما نعملُ معًا، يصيرُ العملُ سهلًا وممتعًا."
+   ],
+   "quiz": [
+    {
+     "q": "متى يومُ التّنظيف؟",
+     "options": [
+      "الأحد",
+      "السّبت",
+      "الجمعة",
+      "الاثنين"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يفعلُ الأب؟",
+     "options": [
+      "يكنس",
+      "يغسلُ السّيّارة",
+      "يطبخ",
+      "ينام"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تفعلُ مريم؟",
+     "options": [
+      "ترتّبُ غرفتَها",
+      "تغسلُ الصّحون",
+      "تلعب",
+      "تشاهدُ التّلفاز"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا أكلتِ العائلةُ في النّهاية؟",
+     "options": [
+      "الكعك",
+      "البوظة",
+      "الفاكهة",
+      "الخبز"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالتِ الأمّ؟",
+     "options": [
+      "التّنظيفُ متعب",
+      "العملُ معًا يصيرُ سهلًا",
+      "البيتُ كبير",
+      "اذهبوا للّعب"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-09",
+   "lang": "ar",
+   "emoji": "🐑",
+   "title": "الخروفُ الضّائع",
+   "paragraphs": [
+    "عندَ الرّاعي سامر عشرةُ خِرافٍ بيضاءَ. كلَّ صباحٍ يأخذُها إلى المرعى الأخضرِ لتأكلَ العشبَ.",
+    "كانتِ الخِرافُ تأكلُ وتلعبُ، والرّاعي يجلسُ تحتَ شجرةِ سنديانٍ كبيرةٍ ويعزفُ على النّايِ ألحانًا جميلةً. وكانَ كلبُه الوفيُّ يدورُ حولَ القطيعِ ليحميَه مِنَ الذّئابِ. وعندما غابتِ الشّمسُ، جمعَ سامر خِرافَه ليعودَ إلى القريةِ.",
+    "في المساءِ، عدَّ سامر الخِرافَ: واحد، اثنان، ثلاثة... تسعة! أينَ الخروفُ العاشرُ؟",
+    "ترك سامر الخِرافَ التّسعةَ مع كلبِه الوفيِّ، وذهبَ يبحثُ. نادى ونادى، حتّى سمعَ صوتًا ضعيفًا: ماااع!",
+    "وجدَ الخروفَ الصّغيرَ عالقًا بينَ الأشواكِ. أخرجَه بلُطفٍ وحملَه على كتفَيْه. عادَ سامر فرحانَ، فقد صارتِ الخِرافُ عشرةً مِن جديدٍ."
+   ],
+   "quiz": [
+    {
+     "q": "كم خروفًا عندَ سامر؟",
+     "options": [
+      "خمسة",
+      "ثمانية",
+      "عشرة",
+      "عشرون"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا تأكلُ الخِراف؟",
+     "options": [
+      "الخبز",
+      "العشب",
+      "الجزر",
+      "التّفّاح"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مع مَن ترك سامر الخِرافَ؟",
+     "options": [
+      "مع كلبه",
+      "مع ابنه",
+      "وحدَها",
+      "مع جاره"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أين وجدَ الخروفَ؟",
+     "options": [
+      "في النّهر",
+      "بينَ الأشواك",
+      "في البيت",
+      "فوقَ الجبل"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيف حملَ سامر الخروف؟",
+     "options": [
+      "على كتفيه",
+      "في سلّة",
+      "في السّيّارة",
+      "لم يحمله"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-10",
+   "lang": "ar",
+   "emoji": "🎈",
+   "title": "البالونُ الأزرق",
+   "paragraphs": [
+    "اشترى أبي لِكريم بالونًا أزرقَ كبيرًا. ربطَه بخيطٍ طويلٍ. فرِحَ كريم ومشى في الحديقةِ والبالونُ يطيرُ فوقَ رأسِه.",
+    "فجأةً، هبّتْ ريحٌ قويّةٌ. أفلتَ الخيطُ مِن يدِ كريم، وطارَ البالونُ عاليًا عاليًا في السّماءِ.",
+    "كانَ البالونُ يرتفعُ فوقَ الأشجارِ والبيوتِ، ويصغرُ شيئًا فشيئًا. ركضَ كريم وراءَه، وقفزَ عاليًا، ورفعَ يدَيْه، لكنّه لم يستطعْ أن يمسكَ الخيطَ. وقفَ الأطفالُ في الحديقةِ ينظرونَ إلى السّماءِ معه.",
+    "حزنَ كريم وبدأ يبكي. نظرَ إلى البالونِ وهو يصغرُ حتّى اختفى بينَ الغيومِ.",
+    "قالَ أبي: لا تحزنْ يا كريم. ربّما سيرى البالونُ الجبالَ والبحرَ. ابتسمَ كريم ولوّحَ بيدِه: مع السّلامةِ أيُّها البالونُ! في المرّةِ القادمةِ سأمسكُ الخيطَ جيّدًا."
+   ],
+   "quiz": [
+    {
+     "q": "ما لونُ البالون؟",
+     "options": [
+      "أحمر",
+      "أزرق",
+      "أصفر",
+      "أخضر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن اشترى البالون؟",
+     "options": [
+      "الأمّ",
+      "الجدّ",
+      "الأب",
+      "الأخ"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا طارَ البالون؟",
+     "options": [
+      "هبّتْ ريحٌ قويّة",
+      "انفجر",
+      "رماهُ كريم",
+      "أخذه ولد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أين اختفى البالون؟",
+     "options": [
+      "في البحر",
+      "بينَ الغيوم",
+      "في الشّجرة",
+      "في البيت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قرّرَ كريم؟",
+     "options": [
+      "ألّا يشتريَ بالونًا",
+      "أن يمسكَ الخيطَ جيّدًا",
+      "أن يبكي",
+      "أن يركض"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-11",
+   "lang": "ar",
+   "emoji": "🦷",
+   "title": "سِنُّ هالة",
+   "paragraphs": [
+    "استيقظتْ هالة صباحًا، فشعرتْ أنّ سِنَّها الأماميّةَ تتحرّكُ. خافتْ قليلًا وركضتْ إلى أمِّها.",
+    "قالتِ الأمُّ: لا تخافي يا هالة. هذه سِنُّ الحليبِ. ستسقطُ، وتنبتُ مكانَها سِنٌّ جديدةٌ قويّةٌ.",
+    "وفي المدرسةِ، أخبرتْ هالة صديقاتِها أنَّ سِنَّها تتحرّكُ. قالتْ صديقتُها لينا: وأنا أيضًا سقطتْ سِنّي الأسبوعَ الماضي، وها هي السِّنُّ الجديدةُ تنبتُ! نظرتْ هالة إلى فمِ لينا، وشعرتْ بالرّاحةِ، ولم تعدْ خائفةً.",
+    "بعدَ يومَيْن، كانتْ هالة تأكلُ تفّاحةً، فسقطتِ السِّنُّ! نظرتْ في المرآةِ وضحكتْ، فقد صارَ في فمِها فراغٌ صغيرٌ.",
+    "قالتِ الأمُّ: اغسلي أسنانَكِ بالفرشاةِ صباحًا ومساءً، وكُلي قليلًا مِنَ الحلوى، لتبقى أسنانُكِ الجديدةُ بيضاءَ وقويّةً."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا شعرتْ هالة في الصّباح؟",
+     "options": [
+      "أنّ سِنَّها تتحرّك",
+      "أنّها جائعة",
+      "أنّها مريضة",
+      "أنّها متعبة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما اسمُ السِّنِّ التي ستسقط؟",
+     "options": [
+      "سِنّ العقل",
+      "سِنّ الحليب",
+      "الضّرس",
+      "النّاب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "متى سقطتِ السِّنّ؟",
+     "options": [
+      "وهي نائمة",
+      "وهي تأكلُ تفّاحة",
+      "في المدرسة",
+      "وهي تلعب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلتْ هالة عندما رأتِ الفراغ؟",
+     "options": [
+      "بكتْ",
+      "ضحكتْ",
+      "صرختْ",
+      "نامتْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "متى نغسلُ أسنانَنا؟",
+     "options": [
+      "مرّةً في الأسبوع",
+      "صباحًا ومساءً",
+      "يومَ العيد",
+      "لا نغسلُها"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-12",
+   "lang": "ar",
+   "emoji": "🐜",
+   "title": "النّملةُ والحمامة",
+   "paragraphs": [
+    "ذهبتْ نملةٌ صغيرةٌ إلى النّهرِ لتشربَ. فجأةً، زلقتْ ووقعتْ في الماءِ. حاولتْ أن تسبحَ، لكنّ الماءَ كانَ سريعًا.",
+    "رأتْها حمامةٌ على غصنِ شجرةٍ. قطفتِ الحمامةُ ورقةً ورمتْها في الماءِ. صعدتِ النّملةُ على الورقةِ ووصلتْ إلى الشّاطئِ.",
+    "شكرتِ النّملةُ الحمامةَ وقالتْ: لقد أنقذتِ حياتي، لن أنسى معروفَكِ أبدًا. ضحكتِ الحمامةُ وقالتْ: لا شكرَ على واجبٍ يا صديقتي. ثمَّ عادتِ النّملةُ إلى بيتِها، وحكتْ القصّةَ لأخواتِها النّملاتِ.",
+    "بعدَ أيّامٍ، جاءَ صيّادٌ يريدُ أن يصطادَ الحمامةَ. رأتْهُ النّملةُ، فأسرعتْ وقرصتْ رِجلَه.",
+    "صرخَ الصّيّادُ: آه! فسمعتِ الحمامةُ صوتَه وطارتْ بعيدًا. هكذا ردّتِ النّملةُ المعروفَ لصديقتِها."
+   ],
+   "quiz": [
+    {
+     "q": "لماذا ذهبتِ النّملةُ إلى النّهر؟",
+     "options": [
+      "لتسبح",
+      "لتشرب",
+      "لتلعب",
+      "لتأكل"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا رمتِ الحمامةُ في الماء؟",
+     "options": [
+      "حجرًا",
+      "ورقة",
+      "حبلًا",
+      "غصنًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن أرادَ أن يصطادَ الحمامة؟",
+     "options": [
+      "ثعلب",
+      "صيّاد",
+      "قطّ",
+      "نسر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلتِ النّملة؟",
+     "options": [
+      "هربتْ",
+      "قرصتْ رِجلَ الصّيّاد",
+      "نامتْ",
+      "نادتِ النّمل"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الدّرسُ مِنَ القصّة؟",
+     "options": [
+      "ردُّ المعروف",
+      "النّهرُ خطير",
+      "الحمامُ يطير",
+      "النّملُ صغير"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-13",
+   "lang": "ar",
+   "emoji": "🚦",
+   "title": "إشارةُ المرور",
+   "paragraphs": [
+    "كانَ رامي يمشي مع جدّتِه إلى السّوقِ. وصلا إلى الشّارعِ الكبيرِ. السّيّاراتُ كثيرةٌ وسريعةٌ.",
+    "أرادَ رامي أن يركضَ ويعبرَ. أمسكتْ جدّتُه يدَه وقالتْ: انتظرْ يا رامي! انظرْ إلى إشارةِ المرورِ.",
+    "قالتِ الجدّةُ: الضّوءُ الأحمرُ يعني: قِفْ. الضّوءُ الأصفرُ يعني: استعدَّ. الضّوءُ الأخضرُ للمشاةِ يعني: اعبرْ.",
+    "وأشارتِ الجدّةُ إلى خطوطٍ بيضاءَ على الأرضِ، وقالتْ: هذا ممرُّ المشاةِ. نعبرُ الشّارعَ مِن هنا فقط، ولا نركضُ بينَ السّيّاراتِ أبدًا. والسّائقونَ يتوقّفونَ لنا عندما يكونُ الضّوءُ أحمرَ لهم.",
+    "انتظرَ رامي حتّى صارَ الضّوءُ أخضرَ للمشاةِ. نظرَ يمينًا ويسارًا، ثمّ عبرَ مع جدّتِه بأمانٍ. قالَ: سأتذكّرُ ذلكَ دائمًا يا جدّتي!"
+   ],
+   "quiz": [
+    {
+     "q": "مع مَن كانَ رامي؟",
+     "options": [
+      "مع أبيه",
+      "مع جدّته",
+      "مع أخيه",
+      "وحده"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يعني الضّوءُ الأحمر؟",
+     "options": [
+      "اعبرْ",
+      "قِفْ",
+      "اركضْ",
+      "استعدَّ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يعني الضّوءُ الأصفر؟",
+     "options": [
+      "قِفْ",
+      "اعبرْ",
+      "استعدَّ",
+      "نَمْ"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "متى عبرَ رامي؟",
+     "options": [
+      "عندما كانَ الضّوءُ أحمر",
+      "عندما صارَ الضّوءُ أخضرَ للمشاة",
+      "فورًا",
+      "لم يعبرْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ رامي قبلَ أن يعبر؟",
+     "options": [
+      "نظرَ يمينًا ويسارًا",
+      "ركضَ",
+      "أغمضَ عينيه",
+      "غنّى"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-14",
+   "lang": "ar",
+   "emoji": "🌸",
+   "title": "الرّبيعُ الجميل",
+   "paragraphs": [
+    "ذهبَ الشّتاءُ وجاءَ الرّبيعُ. صارتِ الشّمسُ دافئةً، والسّماءُ صافيةً زرقاءَ.",
+    "في الحقلِ، تفتّحتِ الأزهارُ الحمراءُ والصّفراءُ والبيضاءُ. نبتتْ أوراقٌ خضراءُ جديدةٌ على الأشجارِ. وامتلأتِ التّلالُ بشقائقِ النّعمانِ الحمراءِ الجميلةِ.",
+    "عادتِ العصافيرُ وبنتْ أعشاشَها، وطارتِ الفراشاتُ الملوّنةُ مِن زهرةٍ إلى زهرةٍ. والنّحلُ يجمعُ الرّحيقَ.",
+    "وفي الحقلِ رأتْ لينا خروفًا صغيرًا يقفزُ قُربَ أمِّه، ورأتْ فلّاحًا يزرعُ البذورَ في الأرضِ. وكانَ الهواءُ عليلًا، والعشبُ أخضرَ طريًّا، وصوتُ السّاقيةِ يملأُ المكانَ بالموسيقى.",
+    "خرجتْ لينا مع صديقاتِها إلى الحقلِ. ركضْنَ ولعبْنَ، وشمَمْنَ رائحةَ الأزهارِ الطّيّبةَ. قالتْ لينا: الرّبيعُ أجملُ الفصولِ! لكنّنا لا نقطفُ الأزهارَ، لِنتركَها جميلةً للجميعِ."
+   ],
+   "quiz": [
+    {
+     "q": "أيُّ فصلٍ جاء؟",
+     "options": [
+      "الصّيف",
+      "الرّبيع",
+      "الخريف",
+      "الشّتاء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ صارتِ الشّمس؟",
+     "options": [
+      "باردة",
+      "دافئة",
+      "غائبة",
+      "حارقة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا بنتِ العصافير؟",
+     "options": [
+      "بيوتًا",
+      "أعشاشًا",
+      "قصورًا",
+      "جسورًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يجمعُ النّحل؟",
+     "options": [
+      "الماء",
+      "الرّحيق",
+      "الأوراق",
+      "الحبوب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا لا تقطفُ لينا الأزهار؟",
+     "options": [
+      "لأنّها بعيدة",
+      "لتبقى جميلةً للجميع",
+      "لأنّها تخافُ النّحل",
+      "لأنّها صغيرة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g1-ar-15",
+   "lang": "ar",
+   "emoji": "⭐",
+   "title": "النّجمةُ الذّهبيّة",
+   "paragraphs": [
+    "في صفِّ المعلّمةِ نادين لوحةٌ عليها أسماءُ التّلاميذِ. كلُّ تلميذٍ يعملُ عملًا جيّدًا يأخذُ نجمةً ذهبيّةً.",
+    "أرادَ هادي نجمةً كثيرًا. لكنّه كانَ يتكلّمُ في الصّفِّ ولا ينتبهُ، فلم يأخذْ أيَّ نجمةٍ.",
+    "قرّرَ هادي أن يتغيّرَ. صارَ يستمعُ إلى المعلّمةِ، ويرفعُ يدَه قبلَ أن يتكلّمَ، ويكتبُ واجباتِه بخطٍّ جميلٍ.",
+    "وفي البيتِ، صارَ هادي يُرتّبُ دفاترَه، ويقرأُ قصّةً قصيرةً كلَّ مساءٍ قبلَ النّومِ. وكانَ أبوه يُساعدُه في الحسابِ. لاحظتِ المعلّمةُ أنَّ هادي تغيّرَ كثيرًا، وأنَّ علاماتِه صارتْ أفضلَ.",
+    "في نهايةِ الأسبوعِ، قالتِ المعلّمةُ: هادي، أنتَ تستحقُّ نجمةً ذهبيّةً! صفّقَ التّلاميذُ، وفرِحَ هادي كثيرًا. عرفَ أنّ الجهدَ يصنعُ النّجاحَ."
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ المعلّمة؟",
+     "options": [
+      "رنا",
+      "نادين",
+      "مريم",
+      "هالة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "متى يأخذُ التّلميذُ نجمةً ذهبيّة؟",
+     "options": [
+      "عندما يتكلّم",
+      "عندما يعملُ عملًا جيّدًا",
+      "عندما يتأخّر",
+      "كلَّ يوم"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا لم يأخذْ هادي نجمةً في البداية؟",
+     "options": [
+      "كانَ يتكلّمُ ولا ينتبه",
+      "كانَ غائبًا",
+      "كانَ مريضًا",
+      "لم يُردْ نجمة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا صارَ هادي يفعلُ؟",
+     "options": [
+      "ينام في الصّفّ",
+      "يرفعُ يدَه قبلَ أن يتكلّم",
+      "يلعب",
+      "يركض"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا عرفَ هادي؟",
+     "options": [
+      "الجهدُ يصنعُ النّجاح",
+      "النّجومُ ذهبيّة",
+      "المدرسةُ صعبة",
+      "اللّعبُ أفضل"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

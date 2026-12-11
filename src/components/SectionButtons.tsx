@@ -6,7 +6,7 @@ import { visibleSections, type AppView } from './TopBar';
 const LOOK: Partial<Record<AppView, { icon: LucideIcon; blurb: string; ar: string; from: string; to: string }>> = {
   library: { icon: Library, blurb: 'Stories, quizzes, retelling and the science lab', ar: 'المكتبة', from: '#8B1E24', to: '#d0505a' },
   kgs: { icon: Rainbow, blurb: 'The KG play-and-learn world', ar: 'عالم الروضة', from: '#db2777', to: '#f59e0b' },
-  worksheets: { icon: ClipboardList, blurb: 'Lesson rules and interactive sheets, Grades 6–9', ar: 'أوراق العمل', from: '#1d4ed8', to: '#5b8cff' },
+  worksheets: { icon: ClipboardList, blurb: 'Lesson rules and interactive sheets, Grades 1–9', ar: 'أوراق العمل', from: '#1d4ed8', to: '#5b8cff' },
   teacher: { icon: GraduationCap, blurb: 'Marks and class results', ar: 'مساحة المعلّم', from: '#0f766e', to: '#2dd4bf' },
   admin: { icon: ShieldCheck, blurb: 'Accounts, grades and content', ar: 'الإدارة', from: '#475569', to: '#94a3b8' },
 };

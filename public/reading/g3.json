@@ -1,0 +1,1925 @@
+{
+ "grade": 3,
+ "stories": [
+  {
+   "id": "rs-g3-en-01",
+   "lang": "en",
+   "emoji": "🏰",
+   "title": "The Secret of Baalbek",
+   "paragraphs": [
+    "During the summer holiday, Tarek visited Baalbek with his uncle. When he saw the giant stone columns, his mouth fell open. \"How did people build this without machines?\" he asked.",
+    "His uncle explained that the temples were built by the Romans about two thousand years ago. Thousands of workers used ropes, wooden wheels and clever tools to move the heavy stones.",
+    "They walked to the quarry and saw an enormous stone lying in the ground. It was longer than a bus! \"Nobody could move this one,\" said his uncle with a smile.",
+    "Tarek took many photos. At school, he showed them to his class and proudly told them about the history of his country."
+   ],
+   "quiz": [
+    {
+     "q": "Who did Tarek visit Baalbek with?",
+     "options": [
+      "his teacher",
+      "his uncle",
+      "his class",
+      "his sister"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who built the temples?",
+     "options": [
+      "the Romans",
+      "the Egyptians",
+      "the Greeks",
+      "the Phoenicians only"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "About how old are the temples?",
+     "options": [
+      "200 years",
+      "2 000 years",
+      "20 years",
+      "20 000 years"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did workers use to move stones?",
+     "options": [
+      "trucks",
+      "ropes, wooden wheels and tools",
+      "helicopters",
+      "electric cranes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The giant stone in the quarry was longer than…",
+     "options": [
+      "a car",
+      "a bus",
+      "a pencil",
+      "a house"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-02",
+   "lang": "en",
+   "emoji": "🌋",
+   "title": "The Volcano Project",
+   "paragraphs": [
+    "For the science fair, Rasha and her partner Ziad decided to build a volcano. They made a mountain from clay and painted it brown and green. In the top, they hid a small plastic cup.",
+    "On the day of the fair, many parents gathered around their table. Rasha explained, \"A real volcano erupts when hot melted rock, called lava, comes up from deep inside the Earth.\"",
+    "Ziad put baking soda and red food colouring into the cup. Then Rasha poured in some vinegar. Suddenly, red foam bubbled up and ran down the sides like lava!",
+    "Everyone clapped. The judges gave them a blue ribbon for teamwork and clear explanations."
+   ],
+   "quiz": [
+    {
+     "q": "What did Rasha and Ziad build?",
+     "options": [
+      "a robot",
+      "a volcano",
+      "a bridge",
+      "a rocket"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is hot melted rock called?",
+     "options": [
+      "lava",
+      "sand",
+      "steam",
+      "clay"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Rasha pour into the cup?",
+     "options": [
+      "water",
+      "milk",
+      "vinegar",
+      "juice"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What colour was the foam?",
+     "options": [
+      "blue",
+      "red",
+      "white",
+      "green"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did they get a blue ribbon?",
+     "options": [
+      "for the biggest volcano",
+      "for teamwork and clear explanations",
+      "for speed",
+      "for painting"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-03",
+   "lang": "en",
+   "emoji": "🐺",
+   "title": "The Boy Who Cried Wolf",
+   "paragraphs": [
+    "A young shepherd looked after the village sheep on a hill. The days were boring. One afternoon, he had an idea for some fun. \"Wolf! Wolf!\" he shouted.",
+    "The villagers dropped their work and ran up the hill to help. But there was no wolf. The boy laughed at them. Later, he did it again.",
+    "Then one evening, a real wolf came out of the forest. \"Wolf! Wolf! Please help!\" the boy screamed. But this time, nobody came. They thought it was another trick.",
+    "The wolf scattered the sheep. The boy learned a painful lesson: if you tell lies, people will not believe you, even when you tell the truth."
+   ],
+   "quiz": [
+    {
+     "q": "What was the boy's job?",
+     "options": [
+      "farmer",
+      "shepherd",
+      "baker",
+      "fisherman"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did he shout \"Wolf!\" the first time?",
+     "options": [
+      "He saw a wolf.",
+      "He wanted some fun.",
+      "He was lost.",
+      "He was hungry."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the villagers do the first time?",
+     "options": [
+      "They ignored him.",
+      "They ran to help.",
+      "They called the police.",
+      "They laughed."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did nobody come the last time?",
+     "options": [
+      "They were asleep.",
+      "They thought it was another trick.",
+      "They did not hear.",
+      "They were far away."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the lesson?",
+     "options": [
+      "Liars are not believed even when they tell the truth.",
+      "Wolves are dangerous.",
+      "Sheep are slow.",
+      "Hills are boring."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-04",
+   "lang": "en",
+   "emoji": "🚀",
+   "title": "My Dream Trip to Space",
+   "paragraphs": [
+    "Last night, I dreamed that I was an astronaut. I wore a white spacesuit and a big helmet. The rocket shook as it blasted off into the dark sky.",
+    "Soon, I was floating inside the spaceship because there is no gravity in space. Even my sandwich floated! I looked out of the window and saw Earth. It looked like a blue and white marble.",
+    "We flew past the Moon. It was grey and full of round holes called craters. Far away, I could see red Mars and huge Jupiter with its stripes.",
+    "Then my alarm clock rang. I was back in my bed. One day, I want to travel to space for real."
+   ],
+   "quiz": [
+    {
+     "q": "What was the child in the dream?",
+     "options": [
+      "a pilot",
+      "an astronaut",
+      "a doctor",
+      "a sailor"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did things float in the spaceship?",
+     "options": [
+      "There is no gravity in space.",
+      "It was windy.",
+      "The ship was upside down.",
+      "Magic."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Earth look like?",
+     "options": [
+      "a red ball",
+      "a blue and white marble",
+      "a yellow star",
+      "a grey rock"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What are the round holes on the Moon called?",
+     "options": [
+      "volcanoes",
+      "craters",
+      "lakes",
+      "caves"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What woke the child up?",
+     "options": [
+      "Mum",
+      "the alarm clock",
+      "a dog",
+      "the sun"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-05",
+   "lang": "en",
+   "emoji": "🧪",
+   "title": "The Mystery of the Missing Water",
+   "paragraphs": [
+    "On Monday, Mrs Haddad put a glass of water on the classroom windowsill. She drew a line to show the water level. \"Watch it carefully this week,\" she said.",
+    "On Wednesday, the water was a little lower. On Friday, it was even lower. \"Someone is drinking our water!\" said Fadi. Everyone laughed.",
+    "\"Nobody drank it,\" said Mrs Haddad. \"The sun warmed the water, and tiny bits of it turned into an invisible gas called water vapour. It went into the air. This is called evaporation.\"",
+    "Then she explained that the vapour rises, cools and makes clouds. \"So maybe our water will come back as rain!\" said Fadi. The class cheered."
+   ],
+   "quiz": [
+    {
+     "q": "Where did Mrs Haddad put the glass?",
+     "options": [
+      "in the fridge",
+      "on the windowsill",
+      "on her desk",
+      "outside"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened to the water?",
+     "options": [
+      "It went higher.",
+      "It went lower.",
+      "It froze.",
+      "It changed colour."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What warmed the water?",
+     "options": [
+      "a heater",
+      "the sun",
+      "a lamp",
+      "the children"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the invisible gas called?",
+     "options": [
+      "oxygen",
+      "water vapour",
+      "smoke",
+      "air"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does water vapour make when it cools?",
+     "options": [
+      "clouds",
+      "ice cream",
+      "rocks",
+      "fire"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-06",
+   "lang": "en",
+   "emoji": "🎻",
+   "title": "The Violin Lesson",
+   "paragraphs": [
+    "Celine started violin lessons in September. At first, her violin made terrible sounds, like a cat with a sore throat. Her little brother covered his ears.",
+    "\"Maybe I am not good at music,\" Celine told her teacher, Mr Antoine. He shook his head. \"Every musician starts like this. Practise for fifteen minutes every day, and you will see.\"",
+    "So Celine practised every afternoon after her homework. Some days she was tired and wanted to stop, but she remembered his words.",
+    "In June, the school had a concert. Celine stood on the stage and played a beautiful song. The music was smooth and sweet. In the front row, her little brother clapped the loudest of all."
+   ],
+   "quiz": [
+    {
+     "q": "When did Celine start lessons?",
+     "options": [
+      "in June",
+      "in September",
+      "in January",
+      "in May"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did her violin sound like at first?",
+     "options": [
+      "a bird",
+      "a cat with a sore throat",
+      "rain",
+      "a piano"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did the teacher ask her to practise each day?",
+     "options": [
+      "five minutes",
+      "fifteen minutes",
+      "one hour",
+      "two hours"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened in June?",
+     "options": [
+      "a school concert",
+      "a trip",
+      "an exam",
+      "a party at home"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who clapped the loudest?",
+     "options": [
+      "her teacher",
+      "her brother",
+      "her mother",
+      "her friend"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-07",
+   "lang": "en",
+   "emoji": "🐋",
+   "title": "Whales Are Not Fish",
+   "paragraphs": [
+    "Many people think whales are fish because they live in the ocean and swim. But whales are actually mammals, just like dogs, cows and people.",
+    "Fish breathe underwater using gills. Whales cannot do that. They have lungs, so they must swim up to the surface to breathe air through a blowhole on top of their head.",
+    "Most fish lay eggs, but a mother whale gives birth to a live baby, called a calf. She feeds it with her milk and protects it for a long time.",
+    "The blue whale is the largest animal that has ever lived on Earth. Sadly, whales are in danger, so we must keep the oceans clean."
+   ],
+   "quiz": [
+    {
+     "q": "What kind of animal is a whale?",
+     "options": [
+      "a fish",
+      "a mammal",
+      "a reptile",
+      "a bird"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How do whales breathe?",
+     "options": [
+      "with gills",
+      "with lungs, through a blowhole",
+      "through their skin",
+      "they do not breathe"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is a baby whale called?",
+     "options": [
+      "a puppy",
+      "a calf",
+      "a kitten",
+      "a cub"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which is the largest animal ever?",
+     "options": [
+      "the elephant",
+      "the blue whale",
+      "the shark",
+      "the dinosaur"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What can we do to help whales?",
+     "options": [
+      "keep the oceans clean",
+      "catch them",
+      "feed them bread",
+      "nothing"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-08",
+   "lang": "en",
+   "emoji": "🏆",
+   "title": "The Spelling Bee",
+   "paragraphs": [
+    "Hiba was nervous. Today was the school spelling bee, and she was one of the last three students on the stage.",
+    "The teacher read the next word: \"Beautiful.\" Hiba closed her eyes and imagined the word written in her notebook. \"B-E-A-U-T-I-F-U-L,\" she spelled slowly. \"Correct!\"",
+    "Next, her friend Bassel got the word \"Wednesday.\" He forgot the silent \"d\" and had to sit down. Hiba felt sorry for him.",
+    "In the final round, Hiba spelled \"necessary\" correctly and won the trophy. But the first thing she did was run to Bassel. \"You were great,\" she said. \"Let's practise together for next year.\" A true winner is also a good friend."
+   ],
+   "quiz": [
+    {
+     "q": "What was happening at school?",
+     "options": [
+      "a football match",
+      "a spelling bee",
+      "a concert",
+      "a science fair"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Hiba remember spellings?",
+     "options": [
+      "She imagined the word in her notebook.",
+      "She asked a friend.",
+      "She guessed.",
+      "She sang."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which letter did Bassel forget?",
+     "options": [
+      "the silent d",
+      "the e",
+      "the s",
+      "the y"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which word did Hiba spell in the final round?",
+     "options": [
+      "beautiful",
+      "Wednesday",
+      "necessary",
+      "school"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Hiba do after winning?",
+     "options": [
+      "She went home.",
+      "She comforted Bassel.",
+      "She laughed at Bassel.",
+      "She hid the trophy."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-09",
+   "lang": "en",
+   "emoji": "🦅",
+   "title": "The Eagle and the Chickens",
+   "paragraphs": [
+    "A farmer found an eagle's egg and put it with his hen's eggs. When it hatched, the baby eagle grew up with the chicks. He thought he was a chicken too.",
+    "He scratched the ground for worms and made clucking sounds. He never tried to fly.",
+    "One day, he saw a magnificent bird flying high above the mountains. \"What is that?\" he asked. \"That is the eagle, king of the birds,\" said an old hen. \"But we are only chickens.\"",
+    "The young eagle looked at his own strong wings. He spread them wide, ran and jumped. The wind lifted him up into the sky. He finally understood who he really was."
+   ],
+   "quiz": [
+    {
+     "q": "Where did the farmer put the eagle's egg?",
+     "options": [
+      "in a tree",
+      "with the hen's eggs",
+      "in his house",
+      "on a mountain"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the young eagle think he was?",
+     "options": [
+      "a duck",
+      "a chicken",
+      "a hawk",
+      "a pigeon"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he eat?",
+     "options": [
+      "fish",
+      "worms",
+      "fruit",
+      "bread"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he see one day?",
+     "options": [
+      "an eagle flying high",
+      "a fox",
+      "a plane",
+      "a storm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the message of the story?",
+     "options": [
+      "Believe in what you really are.",
+      "Chickens are clever.",
+      "Farms are safe.",
+      "Never fly."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-10",
+   "lang": "en",
+   "emoji": "🍕",
+   "title": "Dad's Kitchen Disaster",
+   "paragraphs": [
+    "Mum was visiting Grandma, so Dad decided to cook dinner. \"Pizza!\" he announced. \"How hard can it be?\" The children looked at each other nervously.",
+    "Dad mixed flour, water and yeast. But he put in too much water, and the dough stuck to everything: the table, his hands and even his glasses!",
+    "Then he forgot the pizza in the oven while he was talking on the phone. Soon, black smoke filled the kitchen. The smoke alarm beeped loudly.",
+    "Everyone opened the windows, coughing and laughing. The pizza was as black as coal. In the end, they ate bread with labneh and olives. \"Next time,\" said Dad, \"I will read the recipe and set a timer!\""
+   ],
+   "quiz": [
+    {
+     "q": "Why did Dad cook dinner?",
+     "options": [
+      "Mum was visiting Grandma.",
+      "It was his birthday.",
+      "The children asked him.",
+      "Mum was sick."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What mistake did Dad make with the dough?",
+     "options": [
+      "too much salt",
+      "too much water",
+      "no flour",
+      "too much sugar"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the pizza burn?",
+     "options": [
+      "The oven was broken.",
+      "He forgot it while on the phone.",
+      "The children turned up the heat.",
+      "There was no cheese."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did they eat in the end?",
+     "options": [
+      "burnt pizza",
+      "bread with labneh and olives",
+      "rice",
+      "sandwiches from a shop"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What will Dad do next time?",
+     "options": [
+      "buy pizza",
+      "read the recipe and set a timer",
+      "never cook again",
+      "call Mum"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-11",
+   "lang": "en",
+   "emoji": "🌳",
+   "title": "The Old Olive Tree",
+   "paragraphs": [
+    "In a small village in South Lebanon, there was an olive tree that was more than five hundred years old. Its trunk was thick and twisted.",
+    "One day, a man came with a plan to cut it down and build a shop. The villagers were upset. \"This tree has fed our families for generations,\" said old Abu Kamal.",
+    "The children wrote letters, drew pictures and collected signatures from everyone in the village. They sent them to the mayor.",
+    "The mayor visited the tree. He touched its rough bark and listened to the children. Finally, he said, \"This tree will stay.\" The village celebrated with a picnic under its branches."
+   ],
+   "quiz": [
+    {
+     "q": "How old was the olive tree?",
+     "options": [
+      "fifty years",
+      "one hundred years",
+      "more than five hundred years",
+      "ten years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the man want to build?",
+     "options": [
+      "a school",
+      "a shop",
+      "a road",
+      "a house"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who said the tree fed families for generations?",
+     "options": [
+      "the mayor",
+      "Abu Kamal",
+      "a child",
+      "the man"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the children do?",
+     "options": [
+      "They cried.",
+      "They wrote letters and collected signatures.",
+      "They cut the tree.",
+      "They moved away."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the mayor decide?",
+     "options": [
+      "to cut the tree",
+      "to keep the tree",
+      "to sell the tree",
+      "to plant a new tree"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-12",
+   "lang": "en",
+   "emoji": "🕷️",
+   "title": "Silky the Spider",
+   "paragraphs": [
+    "Amal was afraid of spiders. Whenever she saw one, she screamed and ran away. One morning, she saw a big web in the corner of the garden shed.",
+    "Instead of running, she decided to watch from a safe distance. The spider was working very carefully, spinning silky threads in perfect circles. Dew made it sparkle like a necklace.",
+    "A fly got stuck in the web. Amal's grandfather explained, \"Spiders eat flies and mosquitoes. They help keep insects away from our house.\"",
+    "Amal looked at the spider differently now. It was still a little scary, but it was also clever and useful. She drew a picture of the web and named the spider Silky."
+   ],
+   "quiz": [
+    {
+     "q": "What was Amal afraid of?",
+     "options": [
+      "dogs",
+      "spiders",
+      "the dark",
+      "bees"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where was the web?",
+     "options": [
+      "in her bedroom",
+      "in the garden shed",
+      "on a tree",
+      "in the kitchen"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What made the web sparkle?",
+     "options": [
+      "the morning dew",
+      "paint",
+      "the moon",
+      "glitter"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why are spiders useful?",
+     "options": [
+      "They make honey.",
+      "They eat flies and mosquitoes.",
+      "They sing.",
+      "They make silk clothes."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What name did Amal give the spider?",
+     "options": [
+      "Webby",
+      "Silky",
+      "Spotty",
+      "Shadow"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-13",
+   "lang": "en",
+   "emoji": "🗺️",
+   "title": "The Treasure Map",
+   "paragraphs": [
+    "While cleaning the attic, Nabil and his cousin Rayan found an old wooden box. Inside was a folded map drawn in pencil. At the bottom was a big red X.",
+    "\"Treasure!\" whispered Rayan. They followed the instructions: \"Start at the fig tree. Walk ten steps north. Dig under the white stone.\"",
+    "They dug and dug until their shovel hit something hard. It was a tin box!",
+    "Inside were old photos, marbles and a letter. It was written by their grandfather when he was a boy: \"To whoever finds this: the real treasure is family and friends.\" The cousins smiled and added their own letter to the box."
+   ],
+   "quiz": [
+    {
+     "q": "Where did they find the box?",
+     "options": [
+      "in the garden",
+      "in the attic",
+      "at school",
+      "at the beach"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was at the bottom of the map?",
+     "options": [
+      "a big red X",
+      "a star",
+      "a picture of a ship",
+      "a name"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where did the instructions start?",
+     "options": [
+      "at the fig tree",
+      "at the door",
+      "at the river",
+      "at the big rock"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who wrote the letter?",
+     "options": [
+      "their father",
+      "their grandfather",
+      "a pirate",
+      "their teacher"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the real treasure according to the letter?",
+     "options": [
+      "gold",
+      "family and friends",
+      "marbles",
+      "the map"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-14",
+   "lang": "en",
+   "emoji": "🤖",
+   "title": "Robo the Helper",
+   "paragraphs": [
+    "Karim built a small robot for the school technology club. He called it Robo. Robo had wheels, two lights for eyes and a little arm that could pick up light objects.",
+    "Karim wrote simple instructions on the computer: \"Move forward. Turn left. Pick up the ball.\" At first, Robo turned right instead of left and crashed into the wall!",
+    "Karim checked his code carefully and found the mistake. He had typed \"right\" by accident. He fixed it and tried again.",
+    "This time, Robo moved forward, turned left and picked up the ball perfectly. The club members cheered. Karim learned that computers do exactly what we tell them, so we must give clear and correct instructions."
+   ],
+   "quiz": [
+    {
+     "q": "What did Karim build?",
+     "options": [
+      "a car",
+      "a robot",
+      "a plane",
+      "a computer"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Robo have for eyes?",
+     "options": [
+      "two buttons",
+      "two lights",
+      "two cameras",
+      "no eyes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What went wrong at first?",
+     "options": [
+      "Robo turned right and crashed.",
+      "Robo flew away.",
+      "Robo broke.",
+      "Robo did nothing."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the mistake in the code?",
+     "options": [
+      "He typed \"right\" instead of \"left\".",
+      "He forgot the battery.",
+      "He used the wrong computer.",
+      "He typed \"stop\"."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Karim learn?",
+     "options": [
+      "Computers do exactly what we tell them.",
+      "Robots are dangerous.",
+      "Coding is impossible.",
+      "Balls are heavy."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-en-15",
+   "lang": "en",
+   "emoji": "🧓",
+   "title": "Grandpa's Stories",
+   "paragraphs": [
+    "Every Friday evening, the family gathered at Grandpa's house in Zahle. After dinner, the children sat around him and begged, \"Tell us a story about when you were young!\"",
+    "Grandpa told them that when he was a boy, there was no television in his village. Children played with stones and sticks. They walked one hour to school, even in the snow.",
+    "\"We had no electricity at night,\" he said. \"We used oil lamps, and my mother told us stories by the light of the fire.\"",
+    "The children were amazed. \"Weren't you bored?\" asked Lea. Grandpa laughed. \"Never! We had each other.\" That night, the children turned off their tablets and played games together instead."
+   ],
+   "quiz": [
+    {
+     "q": "Where does Grandpa live?",
+     "options": [
+      "Beirut",
+      "Zahle",
+      "Tyre",
+      "Tripoli"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does the family visit Grandpa?",
+     "options": [
+      "every Sunday morning",
+      "every Friday evening",
+      "once a year",
+      "every day"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did Grandpa walk to school?",
+     "options": [
+      "five minutes",
+      "one hour",
+      "three hours",
+      "he took a bus"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did they use for light at night?",
+     "options": [
+      "torches",
+      "oil lamps",
+      "electric lights",
+      "candles only"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the children do that night?",
+     "options": [
+      "watched TV",
+      "played games together",
+      "went to sleep early",
+      "played on tablets"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-01",
+   "lang": "ar",
+   "emoji": "🏺",
+   "title": "الفينيقيّونَ والأبجديّة",
+   "paragraphs": [
+    "في حصّةِ التّاريخِ، سألتِ المعلّمةُ رنا التّلاميذَ: هل تعرفونَ مَن اخترعَ الأبجديّةَ؟ رفعَ سليم يدَه وقالَ: الفينيقيّونَ يا آنسة! هم أجدادُنا الّذينَ عاشوا على شاطئِ لبنانَ منذُ آلافِ السّنينَ.",
+    "قالتِ المعلّمةُ: أحسنتَ يا سليم. كانَ الفينيقيّونَ بحّارةً وتجّارًا ماهرينَ. صنعوا السّفنَ مِن خشبِ الأرزِ، وأبحروا إلى بلادٍ بعيدةٍ، يبيعونَ الزّجاجَ والقماشَ الأرجوانيَّ.",
+    "وكانوا يحتاجونَ إلى طريقةٍ سهلةٍ لكتابةِ الرّسائلِ والحساباتِ، فاخترعوا أبجديّةً مِن اثنينِ وعشرينَ حرفًا فقط. ثمَّ أخذَها اليونانُ وغيرُهم مِنَ الشّعوبِ، فانتشرتْ في العالمِ.",
+    "في نهايةِ الحصّةِ، كتبَ كلُّ تلميذٍ اسمَه بحروفٍ تشبهُ حروفَ الفينيقيّينَ. شعرَ الجميعُ بالفخرِ بتاريخِ وطنِهم العريقِ."
+   ],
+   "quiz": [
+    {
+     "q": "مَن اخترعَ الأبجديّة؟",
+     "options": [
+      "الرّومان",
+      "الفينيقيّون",
+      "المصريّون",
+      "اليونان"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مِن أيِّ خشبٍ صنعَ الفينيقيّونَ سفنَهم؟",
+     "options": [
+      "الزّيتون",
+      "الأرز",
+      "السّنديان",
+      "الصّنوبر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم حرفًا في الأبجديّةِ الفينيقيّة؟",
+     "options": [
+      "ثمانية وعشرون",
+      "اثنان وعشرون",
+      "ستّة وعشرون",
+      "عشرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا اخترعوا الأبجديّة؟",
+     "options": [
+      "للّعب",
+      "لكتابة الرّسائل والحسابات بسهولة",
+      "للرّسم",
+      "للغناء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ التّلاميذُ في نهايةِ الحصّة؟",
+     "options": [
+      "رسموا سفنًا",
+      "كتبوا أسماءَهم بحروفٍ فينيقيّة",
+      "خرجوا إلى الملعب",
+      "قرؤوا قصّة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-02",
+   "lang": "ar",
+   "emoji": "🦊",
+   "title": "الثّعلبُ والعنب",
+   "paragraphs": [
+    "في يومٍ صيفيٍّ حارٍّ، كانَ ثعلبٌ جائعٌ يتجوّلُ في البساتينِ باحثًا عن طعامٍ. وفجأةً، رأى عنقودَ عنبٍ كبيرًا متدلّيًا مِن كَرمةٍ عاليةٍ. كانتْ حبّاتُه أرجوانيّةً لامعةً، تكادُ تنفجرُ مِنَ العصيرِ.",
+    "قالَ الثّعلبُ في نفسِه: هذا ما أحتاجُه تمامًا! ثمَّ تراجعَ خطواتٍ، وركضَ، وقفزَ بكلِّ قوّتِه، لكنّه لم يصلْ إلى العنقودِ. حاولَ مرّةً ثانيةً وثالثةً ورابعةً، حتّى تعبَ وتصبّبَ عرقًا.",
+    "جلسَ الثّعلبُ تحتَ الكَرمةِ يلهثُ. ثمَّ نظرَ إلى العنبِ وقالَ بغضبٍ: لا أريدُه! إنّه عنبٌ حامضٌ على كلِّ حالٍ. ومشى بعيدًا وهو يرفعُ ذيلَه.",
+    "كانَ عصفورٌ يراقبُه مِن فوقِ الغصنِ، فضحكَ وقالَ: بعضُ النّاسِ إذا عجزوا عن شيءٍ، ادّعَوا أنّهم لا يريدونَه."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا رأى الثّعلب؟",
+     "options": [
+      "تفّاحة",
+      "عنقودَ عنب",
+      "دجاجة",
+      "جبنة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أينَ كانَ العنقود؟",
+     "options": [
+      "على الأرض",
+      "متدلّيًا مِن كرمةٍ عالية",
+      "في سلّة",
+      "في النّهر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم مرّةً حاولَ الثّعلبُ تقريبًا؟",
+     "options": [
+      "مرّة واحدة",
+      "أربع مرّات",
+      "عشر مرّات",
+      "لم يحاول"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالَ الثّعلبُ عن العنب؟",
+     "options": [
+      "إنّه حلو",
+      "إنّه حامض",
+      "إنّه كبير",
+      "إنّه لذيذ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما معنى القصّة؟",
+     "options": [
+      "مَن يعجزُ عن شيءٍ قد يدّعي أنّه لا يريدُه",
+      "العنبُ حامض",
+      "الثّعالبُ سريعة",
+      "العصافيرُ تضحك"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-03",
+   "lang": "ar",
+   "emoji": "🧑‍🌾",
+   "title": "الفلّاحُ وأولادُه",
+   "paragraphs": [
+    "كانَ عندَ فلّاحٍ عجوزٍ ثلاثةُ أولادٍ كسالى، لا يحبّونَ العملَ في الأرضِ. وعندما مرضَ الفلّاحُ، ناداهم وقالَ: يا أولادي، لقد دفنتُ كنزًا في حقلِنا. احفروا الأرضَ جيّدًا، وستجدونَه.",
+    "بعدَ أيّامٍ، ماتَ الأبُ. فحملَ الأولادُ المعاولَ، وحفروا الحقلَ كلَّه، شبرًا شبرًا، مِنَ الصّباحِ حتّى المساءِ. قلبوا التّرابَ، وأزالوا الحجارةَ والأعشابَ، لكنّهم لم يجدوا أيَّ صندوقٍ.",
+    "قالَ الأخُ الكبيرُ: ما دمْنا قد حفرْنا الأرضَ، فلنزرعْها قمحًا. فزرعوا القمحَ، وسقَوه، واعتنَوا به طوالَ الشّتاءِ.",
+    "وفي الصّيفِ، كانَ الحقلُ ذهبيًّا، والسّنابلُ كثيرةً وثقيلةً. باعوا القمحَ وربحوا مالًا كثيرًا. عندئذٍ فهموا كلامَ أبيهم: الكنزُ الحقيقيُّ هو العملُ والجِدُّ."
+   ],
+   "quiz": [
+    {
+     "q": "كيفَ كانَ الأولادُ في البداية؟",
+     "options": [
+      "مجتهدين",
+      "كسالى",
+      "مرضى",
+      "صغارًا جدًّا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالَ الأبُ لأولادِه؟",
+     "options": [
+      "بيعوا الأرض",
+      "دفنتُ كنزًا في الحقل",
+      "سافروا",
+      "اشتروا بقرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا وجدَ الأولادُ عندما حفروا؟",
+     "options": [
+      "صندوقَ ذهب",
+      "لم يجدوا صندوقًا",
+      "ماءً",
+      "عظامًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا زرعوا؟",
+     "options": [
+      "الذّرة",
+      "القمح",
+      "البطاطا",
+      "الزّيتون"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الكنزُ الحقيقيّ؟",
+     "options": [
+      "الذّهب",
+      "العملُ والجِدّ",
+      "الأرض",
+      "القمح"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-04",
+   "lang": "ar",
+   "emoji": "🌍",
+   "title": "يومُ الأرض في مدرستي",
+   "paragraphs": [
+    "في الثّاني والعشرينَ مِن نيسانَ، احتفلتْ مدرستُنا بيومِ الأرضِ. قالَ المديرُ في الصّباحِ: أرضُنا هي بيتُنا الكبيرُ، وعلينا أن نحميَها مِنَ التّلوّثِ.",
+    "انقسمْنا إلى مجموعاتٍ. مجموعتي زرعتْ عشرَ شتلاتٍ صغيرةٍ في ساحةِ المدرسةِ: صنوبرًا وليمونًا وزيتونًا. وحفرَ كلُّ تلميذٍ حفرةً، ووضعَ فيها شتلتَه، وسقاها بالماءِ.",
+    "ومجموعةٌ أخرى صنعتْ صناديقَ ملوّنةً لإعادةِ التّدويرِ: واحدٌ للورقِ، وواحدٌ للبلاستيكِ، وواحدٌ للزّجاجِ. ورسمتْ مجموعةٌ ثالثةٌ لوحاتٍ كبيرةً تقولُ: لا ترمِ النّفاياتِ في الطّبيعةِ!",
+    "في آخرِ النّهارِ، وقفْنا أمامَ الشّتلاتِ الصّغيرةِ وكتبْنا أسماءَنا على لوحاتٍ خشبيّةٍ بجانبِها. وعدْنا أن نسقيَها كلَّ أسبوعٍ، حتّى تكبرَ وتصيرَ أشجارًا عاليةً."
+   ],
+   "quiz": [
+    {
+     "q": "متى يومُ الأرض؟",
+     "options": [
+      "الأوّل مِن أيّار",
+      "الثّاني والعشرون مِن نيسان",
+      "عيد الاستقلال",
+      "أوّل يوم في السّنة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم شتلةً زرعتْ مجموعةُ الرّاوي؟",
+     "options": [
+      "خمس",
+      "عشر",
+      "عشرين",
+      "ثلاث"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لِماذا صنعوا الصّناديقَ الملوّنة؟",
+     "options": [
+      "للّعب",
+      "لإعادة التّدوير",
+      "للكتب",
+      "للطّعام"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كتبَ التّلاميذُ بجانبِ الشّتلات؟",
+     "options": [
+      "أسماءَهم",
+      "التّاريخ فقط",
+      "أسماءَ الأشجار",
+      "لا شيء"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "بماذا وعدَ التّلاميذ؟",
+     "options": [
+      "أن يسقوا الشّتلاتِ كلَّ أسبوع",
+      "أن يقطعوا الأشجار",
+      "أن ينسوا الشّتلات",
+      "أن يرسموا فقط"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-05",
+   "lang": "ar",
+   "emoji": "🧭",
+   "title": "ضائعونَ في الغابة",
+   "paragraphs": [
+    "خرجتْ فرقةُ الكشّافةِ في رحلةٍ إلى غابةِ إهدن. كانَ معهم القائدُ جورج، وكانَ كلُّ كشّافٍ يحملُ حقيبةً صغيرةً فيها ماءٌ وطعامٌ ومصباحٌ.",
+    "مشى عمر وصديقُه باسل خلفَ فراشةٍ جميلةٍ، فابتعدا عن الفرقةِ دونَ أن ينتبها. وعندما نظرا حولَهما، لم يجدا أحدًا. كانتِ الأشجارُ متشابهةً، والشّمسُ تميلُ إلى الغروبِ.",
+    "خافَ باسل، لكنَّ عمر تذكّرَ ما تعلّمَه: إذا ضعْتَ، فلا تركضْ، بلِ ابقَ في مكانِك، واطلبِ المساعدةَ. أخرجَ صفّارتَه، ونفخَ فيها ثلاثَ مرّاتٍ، ثمَّ انتظرَ، ثمَّ نفخَ مرّةً أخرى.",
+    "بعدَ قليلٍ، سمعا صوتَ القائدِ جورج يُناديهما. فرِحا كثيرًا. قالَ القائدُ: أحسنتما لأنّكما بقيتُما في مكانِكما. لكن تذكّرا دائمًا: لا تبتعدا عن الفرقةِ أبدًا."
+   ],
+   "quiz": [
+    {
+     "q": "إلى أينَ ذهبتِ الفرقة؟",
+     "options": [
+      "غابة إهدن",
+      "شاطئ جبيل",
+      "مغارة جعيتا",
+      "قلعة صيدا"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لماذا ابتعدَ الولدان؟",
+     "options": [
+      "لحقا فراشةً جميلة",
+      "أرادا الهرب",
+      "ذهبا لشراء طعام",
+      "طلبَ منهما القائد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا تذكّرَ عمر؟",
+     "options": [
+      "أن يركضَ بسرعة",
+      "أن يبقى في مكانه ويطلبَ المساعدة",
+      "أن يصعدَ شجرة",
+      "أن ينام"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بماذا طلبَ عمر المساعدة؟",
+     "options": [
+      "بالهاتف",
+      "بالصّفّارة",
+      "بالمصباح",
+      "بالصّراخ فقط"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما نصيحةُ القائد؟",
+     "options": [
+      "لا تبتعدا عن الفرقة أبدًا",
+      "لا تحملا الماء",
+      "اركضا عندما تضيعان",
+      "لا تخرجا في رحلات"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-06",
+   "lang": "ar",
+   "emoji": "👑",
+   "title": "الملكُ والبذور",
+   "paragraphs": [
+    "كانَ ملكٌ حكيمٌ يبحثُ عن طفلٍ يحكمُ المملكةَ بعدَه. فجمعَ أطفالَ البلادِ، وأعطى كلَّ واحدٍ بذرةً، وقالَ: ازرعوها، وبعدَ سنةٍ أرُوني ما نبتَ. مَن يُحضرُ أجملَ نبتةٍ سيكونُ الملكَ بعدي.",
+    "أخذَ ولدٌ فقيرٌ اسمُه سليم بذرتَه، وزرعَها في أصيصٍ، وسقاها كلَّ يومٍ بعنايةٍ. لكنَّ شيئًا لم ينبتْ أبدًا. حزنَ سليم كثيرًا، ولم يعرفْ ماذا يفعلُ.",
+    "بعدَ سنةٍ، جاءَ الأطفالُ إلى القصرِ يحملونَ نباتاتٍ وأزهارًا جميلةً. أمّا سليم فجاءَ بأصيصٍ فارغٍ، ورأسُه منخفضٌ مِنَ الخجلِ. وضحكَ عليه بعضُ الأطفالِ.",
+    "وقفَ الملكُ وقالَ: لقد أعطيتُكم بذورًا مسلوقةً، لا يمكنُ أن تنبتَ! كلُّكم غيّرتُم البذورَ إلّا سليم. سليم هو الصّادقُ، وسيكونُ ملكَكم القادمَ."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا أعطى الملكُ الأطفال؟",
+     "options": [
+      "ذهبًا",
+      "بذرة",
+      "كتابًا",
+      "أصيصًا فارغًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا حدثَ لبذرةِ سليم؟",
+     "options": [
+      "صارتْ شجرةً كبيرة",
+      "لم تنبتْ",
+      "أعطتْ وردة",
+      "أكلَها العصفور"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا أحضرَ سليم إلى القصر؟",
+     "options": [
+      "زهرةً جميلة",
+      "أصيصًا فارغًا",
+      "بذرةً جديدة",
+      "لا شيء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا لم تنبتْ أيُّ بذرة؟",
+     "options": [
+      "كانتْ مسلوقة",
+      "لم يسقِها أحد",
+      "كانَ الطّقسُ باردًا",
+      "كانتْ صغيرة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لماذا اختارَ الملكُ سليم؟",
+     "options": [
+      "لأنّه غنيّ",
+      "لأنّه صادق",
+      "لأنّه قويّ",
+      "لأنّه الأكبر"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-07",
+   "lang": "ar",
+   "emoji": "🩺",
+   "title": "طبيبةُ الحيّ",
+   "paragraphs": [
+    "في حيِّنا عيادةٌ صغيرةٌ للطّبيبةِ سلمى. كلُّ النّاسِ يحبّونَها، لأنّها لطيفةٌ وصبورةٌ، وتستقبلُ المرضى بابتسامةٍ دائمًا، حتّى في اللّيلِ.",
+    "في يومٍ مِنَ الأيّامِ، أصيبَ أخي الصّغيرُ بحرارةٍ عاليةٍ. كانَ يبكي ولا يستطيعُ أن ينامَ. حملَه أبي، وركضْنا إلى العيادةِ.",
+    "فحصتْهُ الطّبيبةُ سلمى بالسّمّاعةِ، ونظرتْ في حلقِه وأذنَيْه. قالتْ: لا تقلقوا، إنّه التهابٌ بسيطٌ في الحلقِ. أعطوهُ هذا الدّواءَ في وقتِه، واجعلوهُ يشربُ الكثيرَ مِنَ الماءِ والسّوائلِ، ويرتاحُ في السّريرِ.",
+    "بعدَ ثلاثةِ أيّامٍ، شُفيَ أخي وعادَ يلعبُ. رسمْنا للطّبيبةِ بطاقةَ شكرٍ فيها قلبٌ أحمرُ كبيرٌ. وقلتُ لأمّي: عندما أكبرُ، أريدُ أن أكونَ طبيبةً مثلَها."
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الطّبيبة؟",
+     "options": [
+      "رنا",
+      "سلمى",
+      "هالة",
+      "نادين"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا أصابَ الأخَ الصّغير؟",
+     "options": [
+      "كسرٌ في يده",
+      "حرارةٌ عالية",
+      "ألمٌ في أسنانه",
+      "جرحٌ في رجله"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بماذا فحصتْهُ الطّبيبة؟",
+     "options": [
+      "بالسّمّاعة",
+      "بالمقصّ",
+      "بالمسطرة",
+      "بالميزان فقط"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا قالتِ الطّبيبةُ أن يشرب؟",
+     "options": [
+      "القهوة",
+      "الكثير مِنَ الماء والسّوائل",
+      "العصير المحلّى فقط",
+      "لا شيء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تريدُ الرّاويةُ أن تكونَ عندما تكبر؟",
+     "options": [
+      "معلّمة",
+      "طبيبة",
+      "مهندسة",
+      "رسّامة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-08",
+   "lang": "ar",
+   "emoji": "🐪",
+   "title": "الجملُ الصّبور",
+   "paragraphs": [
+    "كانتْ قافلةٌ تعبرُ الصّحراءَ الواسعةَ. الجمالُ تحملُ الماءَ والطّعامَ والبضائعَ، والشّمسُ تُرسلُ أشعّتَها الحارقةَ على الرّمالِ الذّهبيّةِ.",
+    "بعدَ أيّامٍ، نفدَ الماءُ مِنَ القِرَبِ. تعبَ الرّجالُ، وتشقّقتْ شفاهُهم مِنَ العطشِ. لكنَّ الجمالَ كانتْ تمشي بهدوءٍ وصبرٍ، كأنّ شيئًا لم يحدثْ.",
+    "سألَ الولدُ أحمد أباه: كيفَ تصبرُ الجمالُ على العطشِ؟ قالَ الأبُ: الجملُ يشربُ كمّيّةً كبيرةً مِنَ الماءِ مرّةً واحدةً، ويستطيعُ أن يعيشَ أيّامًا دونَ شربٍ. وسنامُه يخزّنُ الدّهونَ، فيأخذُ منها الطّاقةَ.",
+    "وفجأةً، رفعَ الجملُ الكبيرُ رأسَه وأسرعَ في مشيِه. قالَ الدّليلُ: لقد شمَّ رائحةَ الماءِ! وبعدَ ساعةٍ، وصلتِ القافلةُ إلى واحةٍ خضراءَ فيها نخيلٌ وعينُ ماءٍ صافيةٌ. شربَ الجميعُ وشكروا الجملَ الصّبورَ."
+   ],
+   "quiz": [
+    {
+     "q": "أينَ كانتِ القافلة؟",
+     "options": [
+      "في الجبال",
+      "في الصّحراء",
+      "قربَ البحر",
+      "في الغابة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا نفدَ مِنَ القافلة؟",
+     "options": [
+      "الطّعام",
+      "الماء",
+      "المال",
+      "الملابس"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يخزّنُ سنامُ الجمل؟",
+     "options": [
+      "الماء",
+      "الدّهون",
+      "الرّمل",
+      "الحليب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا شمَّ الجملُ الكبير؟",
+     "options": [
+      "رائحة الطّعام",
+      "رائحة الماء",
+      "رائحة الدّخان",
+      "رائحة الأزهار"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "إلى أينَ وصلتِ القافلة؟",
+     "options": [
+      "إلى مدينة",
+      "إلى واحةٍ خضراء",
+      "إلى البحر",
+      "إلى جبل"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-09",
+   "lang": "ar",
+   "emoji": "✏️",
+   "title": "القلمُ الّذي لا يكذب",
+   "paragraphs": [
+    "في امتحانِ الإملاءِ، نسيَ رامي كيفَ يكتبُ كلمةَ مستشفى. نظرَ حولَه، فرأى ورقةَ زميلِه جاد قريبةً منه. كانتِ الكلمةُ مكتوبةً بوضوحٍ.",
+    "فكّرَ رامي: لن يراني أحدٌ، والمعلّمةُ مشغولةٌ. أمسكَ قلمَه، لكنّه شعرَ بشيءٍ ثقيلٍ في قلبِه. تذكّرَ كلامَ أمِّه: الغشُّ سرقةٌ، والعلامةُ الّتي نأخذُها بالغشِّ ليستْ لنا.",
+    "أبعدَ رامي عينَيْه عن ورقةِ جاد، وكتبَ الكلمةَ كما تذكّرَها، حتّى لو كانتْ خطأً. وأكملَ باقيَ الامتحانِ وحدَه، بهدوءٍ وانتباهٍ.",
+    "في اليومِ التّالي، أخذَ رامي تسعةً مِن عشرةٍ. كانَ قد أخطأَ في كلمةٍ واحدةٍ فقط. لكنّه كانَ فخورًا جدًّا، لأنَّ كلَّ علامةٍ أخذَها كانتْ مِن تعبِه. وفي البيتِ، كتبَ كلمةَ مستشفى عشرَ مرّاتٍ حتّى حفظَها."
+   ],
+   "quiz": [
+    {
+     "q": "ما الكلمةُ الّتي نسيَها رامي؟",
+     "options": [
+      "مدرسة",
+      "مستشفى",
+      "مكتبة",
+      "ملعب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فكّرَ رامي أن يفعل؟",
+     "options": [
+      "أن ينقلَ عن زميله",
+      "أن يخرجَ مِنَ الصّفّ",
+      "أن يسألَ المعلّمة",
+      "أن ينام"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا قالتْ أمُّه عن الغشّ؟",
+     "options": [
+      "الغشُّ ذكاء",
+      "الغشُّ سرقة",
+      "الغشُّ سهل",
+      "الغشُّ مسموح"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم أخذَ رامي في الامتحان؟",
+     "options": [
+      "عشرة مِن عشرة",
+      "تسعة مِن عشرة",
+      "خمسة مِن عشرة",
+      "صفرًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا كانَ رامي فخورًا؟",
+     "options": [
+      "لأنَّ علامتَه مِن تعبِه",
+      "لأنّه غشَّ",
+      "لأنَّ جاد أخطأ",
+      "لأنّه أوّلُ الصّفّ"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-10",
+   "lang": "ar",
+   "emoji": "🎭",
+   "title": "مسرحيّةُ آخرِ السّنة",
+   "paragraphs": [
+    "قرّرتِ المعلّمةُ أن يُقدّمَ الصّفُّ الثّالثُ مسرحيّةً في حفلِ آخرِ السّنةِ. وُزّعتِ الأدوارُ: سارة الملكةُ، وفادي الأسدُ، وهبة الرّاويةُ. أمّا مازن فأخذَ دورَ الشّجرةِ، ولم يكنْ لهُ أيُّ كلامٍ.",
+    "حزنَ مازن وقالَ: دوري ليسَ مهمًّا، لا أحدَ سيراني. قالتِ المعلّمةُ: كلُّ دورٍ مهمٌّ يا مازن. بدونِ الشّجرةِ، أينَ سيختبئُ الأرنبُ مِنَ الثّعلبِ؟",
+    "تدرّبَ مازن جيّدًا. تعلّمَ أن يقفَ ثابتًا دونَ أن يتحرّكَ، وأن يُحرّكَ ذراعَيْه مثلَ الأغصانِ عندما تهبُّ الرّيحُ في القصّةِ.",
+    "في يومِ الحفلِ، اختبأَ الأرنبُ خلفَ مازن، وحرّكَ مازن أغصانَه، فضحكَ الجمهورُ وصفّقَ بحرارةٍ. وفي النّهايةِ، قالَ المديرُ: أجملُ شجرةٍ رأيتُها في حياتي! فرِحَ مازن، وعرفَ أنَّ كلَّ دورٍ يصنعُ النّجاحَ."
+   ],
+   "quiz": [
+    {
+     "q": "ما دورُ مازن في المسرحيّة؟",
+     "options": [
+      "الأسد",
+      "الملك",
+      "الشّجرة",
+      "الرّاوي"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا حزنَ مازن؟",
+     "options": [
+      "لأنَّ دورَه بلا كلام",
+      "لأنّه مريض",
+      "لأنّه لا يحبُّ المسرح",
+      "لأنّه نسيَ ثيابه"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مَن كانَ يختبئُ خلفَ الشّجرة؟",
+     "options": [
+      "الأسد",
+      "الأرنب",
+      "الملكة",
+      "الثّعلب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تعلّمَ مازن في التّدريب؟",
+     "options": [
+      "أن يغنّي",
+      "أن يقفَ ثابتًا ويحرّكَ ذراعَيْه كالأغصان",
+      "أن يرقص",
+      "أن يقرأ الحوار"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالَ المدير؟",
+     "options": [
+      "أجملُ شجرةٍ رأيتُها",
+      "المسرحيّةُ طويلة",
+      "الأسدُ رائع",
+      "لا شيء"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-11",
+   "lang": "ar",
+   "emoji": "🐳",
+   "title": "الحوتُ الأزرقُ الحزين",
+   "paragraphs": [
+    "في أعماقِ المحيطِ، عاشَ حوتٌ أزرقُ ضخمٌ اسمُه بحّار. كانَ طولُه أكثرَ مِن ثلاثينَ مترًا، وكانَ يغنّي أغانيَ جميلةً تسمعُها الحيتانُ مِن مسافاتٍ بعيدةٍ.",
+    "لكنَّ بحّار صارَ حزينًا في الأيّامِ الأخيرةِ. فالبحرُ امتلأَ بالأكياسِ والقناني البلاستيكيّةِ، والسّمكُ الصّغيرُ صارَ قليلًا. وفي يومٍ، علقَتْ شبكةُ صيدٍ قديمةٌ بذيلِه، فلم يعدْ يستطيعُ أن يسبحَ جيّدًا.",
+    "رآه فريقٌ مِنَ الغطّاسينَ الّذينَ يحمونَ الحيواناتِ البحريّةَ. اقتربوا بهدوءٍ، وقصّوا الشّبكةَ قطعةً قطعةً، حتّى تحرّرَ الذّيلُ.",
+    "غنّى بحّار أجملَ أغنيةٍ، ورشَّ الماءَ عاليًا كأنّه يقولُ شكرًا. ثمَّ عادَ الغطّاسونَ إلى الشّاطئِ، وبدأوا حملةً لتنظيفِ البحرِ، وطلبوا مِنَ النّاسِ ألّا يرموا البلاستيكَ أبدًا."
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الحوت؟",
+     "options": [
+      "بحّار",
+      "موج",
+      "أزرق",
+      "نجم"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "كم كانَ طولُه تقريبًا؟",
+     "options": [
+      "ثلاثة أمتار",
+      "أكثر مِن ثلاثين مترًا",
+      "مئة متر",
+      "متر واحد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا صارَ الحوتُ حزينًا؟",
+     "options": [
+      "البحرُ امتلأَ بالبلاستيك",
+      "فقدَ صوتَه",
+      "كانَ جائعًا فقط",
+      "لا أصدقاءَ له"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا علقَ بذيلِه؟",
+     "options": [
+      "صخرة",
+      "شبكة صيد قديمة",
+      "سمكة",
+      "حبل سفينة جديدة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ الغطّاسونَ بعدَ ذلك؟",
+     "options": [
+      "اصطادوا السّمك",
+      "بدأوا حملةً لتنظيف البحر",
+      "ناموا",
+      "رموا البلاستيك"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-12",
+   "lang": "ar",
+   "emoji": "🧁",
+   "title": "سوقُ الخيرِ المدرسيّ",
+   "paragraphs": [
+    "سمعَ تلاميذُ الصّفِّ الثّالثِ أنَّ زميلَهم كريم أُصيبَ في حادثٍ، وأنَّ عائلتَه تحتاجُ إلى المساعدةِ لدفعِ مصاريفِ المستشفى. فكّروا: كيفَ نساعدُه؟",
+    "اقترحتْ ريما أن يُقيموا سوقًا للخيرِ في المدرسةِ. صنعَ كلُّ تلميذٍ شيئًا في البيتِ: بعضُهم خبزَ الكعكَ والمعمولَ، وبعضُهم رسمَ لوحاتٍ، وآخرونَ صنعوا أساورَ مِنَ الخرزِ الملوّنِ.",
+    "يومَ الجمعةِ، فرشوا الطّاولاتِ في الملعبِ. جاءَ الأهلُ والمعلّمونَ واشتروا كلَّ شيءٍ. حتّى المديرُ اشترى لوحةً كبيرةً، وعلّقَها في مكتبِه.",
+    "جمعَ التّلاميذُ مبلغًا جيّدًا، وأرسلوه معَ بطاقةٍ كبيرةٍ إلى عائلةِ كريم. وعندما عادَ كريم إلى المدرسةِ بعدَ شهرٍ، استقبلَه الجميعُ بالتّصفيقِ. قالَ والدموعُ في عينَيْه: أنتم أفضلُ أصدقاءٍ في العالمِ."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا حدثَ لكريم؟",
+     "options": [
+      "سافرَ",
+      "أُصيبَ في حادث",
+      "انتقلَ إلى مدرسةٍ أخرى",
+      "ربحَ جائزة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن اقترحتْ سوقَ الخير؟",
+     "options": [
+      "المعلّمة",
+      "ريما",
+      "أمُّ كريم",
+      "المديرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا صنعَ التّلاميذ؟",
+     "options": [
+      "كعكًا ولوحاتٍ وأساور",
+      "ألعابًا إلكترونيّة",
+      "ملابس",
+      "كتبًا"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا اشترى المدير؟",
+     "options": [
+      "كعكة",
+      "لوحة كبيرة",
+      "أسورة",
+      "لا شيء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالَ كريم عندما عاد؟",
+     "options": [
+      "أنتم أفضلُ أصدقاءٍ في العالم",
+      "أنا متعب",
+      "لا أريدُ المدرسة",
+      "شكرًا للمستشفى"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-13",
+   "lang": "ar",
+   "emoji": "🌙",
+   "title": "القمرُ الّذي يتغيّر",
+   "paragraphs": [
+    "كانتْ ياسمينة تنظرُ مِنْ نافذتِها كلَّ ليلةٍ إلى القمرِ. في بدايةِ الشّهرِ، رأتْهُ خيطًا رفيعًا مثلَ الهلالِ. ثمَّ صارَ يكبرُ ليلةً بعدَ ليلةٍ، حتّى صارَ دائرةً كاملةً مضيئةً.",
+    "سألتْ أباها: لماذا يتغيّرُ شكلُ القمرِ يا أبي؟ هل يأكلُه أحدٌ؟ ضحكَ الأبُ، وأحضرَ مصباحًا وكرةً صغيرةً.",
+    "أطفأَ الأنوارَ، وقالَ: المصباحُ هو الشّمسُ، والكرةُ هي القمرُ. القمرُ لا يُضيءُ بنفسِه، بل يعكسُ ضوءَ الشّمسِ. وهو يدورُ حولَ الأرضِ، فنرى أحيانًا جزءًا صغيرًا مِن وجهِه المضيءِ، وأحيانًا نراه كلَّه.",
+    "حرّكتْ ياسمينة الكرةَ حولَ رأسِها، فرأتِ الهلالَ ثمَّ البدرَ. صرختْ: فهمتُ! ومنذُ ذلكَ اليومِ، صارتْ ترسمُ شكلَ القمرِ في دفترٍ صغيرٍ كلَّ ليلةٍ، طوالَ الشّهرِ."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا رأتْ ياسمينة في بداية الشّهر؟",
+     "options": [
+      "البدر",
+      "الهلال",
+      "لا شيء",
+      "نجمة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا استعملَ الأبُ في الشّرح؟",
+     "options": [
+      "كتابًا",
+      "مصباحًا وكرة",
+      "صورة",
+      "هاتفًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مِن أينَ يأتي ضوءُ القمر؟",
+     "options": [
+      "مِنْ نفسِه",
+      "مِن ضوء الشّمس",
+      "مِنَ الأرض",
+      "مِنَ النّجوم"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "حولَ ماذا يدورُ القمر؟",
+     "options": [
+      "حولَ الأرض",
+      "حولَ المريخ",
+      "لا يدور",
+      "حولَ النّجوم"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا صارتْ ياسمينة تفعلُ كلَّ ليلة؟",
+     "options": [
+      "تنامُ باكرًا",
+      "ترسمُ شكلَ القمر",
+      "تشاهدُ التّلفاز",
+      "تقرأ قصّة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-14",
+   "lang": "ar",
+   "emoji": "🥖",
+   "title": "رغيفُ الخبزِ الأخير",
+   "paragraphs": [
+    "في زمنٍ قديمٍ، أصابَ قريةً جفافٌ شديدٌ. لم ينزلِ المطرُ، ويبسَ القمحُ في الحقولِ، وصارَ الخبزُ قليلًا جدًّا. وكانَ النّاسُ جائعينَ وحزينينَ.",
+    "كانَ عندَ رجلٍ غنيٍّ مخزنٌ مليءٌ بالطّحينِ. فقرّرَ أن يوزّعَ الخبزَ على أطفالِ القريةِ كلَّ يومٍ. وضعَ الأرغفةَ في سلّةٍ كبيرةٍ، وقالَ: كلُّ طفلٍ يأخذُ رغيفًا واحدًا.",
+    "كانَ الأطفالُ يتدافعونَ ليأخذوا أكبرَ رغيفٍ. إلّا بنتًا صغيرةً اسمُها نُهى، كانتْ تنتظرُ حتّى ينتهيَ الجميعُ، فتأخذُ آخرَ رغيفٍ، وهو أصغرُها دائمًا، وتشكرُ الرّجلَ وتمشي.",
+    "في يومٍ، أخذتْ نُهى رغيفَها الصّغيرَ إلى البيتِ، فلمّا كسرَتْه أمُّها وجدتْ فيه قطعةً ذهبيّةً! أعادَتْها نُهى إلى الرّجلِ، فابتسمَ وقالَ: وضعتُها لكِ قصدًا، فهي جائزةُ صبرِكِ وأدبِكِ."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا أصابَ القرية؟",
+     "options": [
+      "فيضان",
+      "جفافٌ شديد",
+      "زلزال",
+      "ثلجٌ كثير"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قرّرَ الرّجلُ الغنيّ؟",
+     "options": [
+      "أن يبيعَ الطّحين",
+      "أن يوزّعَ الخبزَ على الأطفال",
+      "أن يرحلَ عن القرية",
+      "أن يغلقَ المخزن"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كانتْ نُهى تفعل؟",
+     "options": [
+      "تأخذُ أكبرَ رغيف",
+      "تنتظرُ وتأخذُ آخرَ رغيف",
+      "لا تأخذُ شيئًا",
+      "تأخذُ رغيفَيْن"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا وُجدَ في رغيفِ نُهى؟",
+     "options": [
+      "حجر",
+      "قطعة ذهبيّة",
+      "ورقة",
+      "لا شيء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا وضعَ الرّجلُ الذّهب؟",
+     "options": [
+      "بالخطأ",
+      "جائزةً لصبرها وأدبها",
+      "ليخدعَها",
+      "لأنّه نسي"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g3-ar-15",
+   "lang": "ar",
+   "emoji": "🎒",
+   "title": "رسالةٌ إلى المستقبل",
+   "paragraphs": [
+    "في آخرِ يومٍ مِنَ السّنةِ الدّراسيّةِ، أعطتِ المعلّمةُ كلَّ تلميذٍ ورقةً وظرفًا. قالتْ: اكتبوا رسالةً إلى أنفسِكم بعدَ عشرِ سنواتٍ. سأحفظُها في صندوقٍ، وأُرسلُها إليكم عندما تكبرونَ.",
+    "فكّرتْ سلمى طويلًا، ثمَّ كتبتْ: عزيزتي سلمى الكبيرة، أنا الآنَ في الصّفِّ الثّالثِ، وعمري ثماني سنواتٍ. أحبُّ الرّسمَ والقطَطَ والفراولةَ. وصديقتي المفضّلةُ هي جنى.",
+    "وكتبتْ أيضًا: أحلمُ أن أصيرَ مهندسةً، وأن أبنيَ جسورًا جميلةً في لبنانَ. أرجو أن تكوني ما زلتِ تحبّينَ الرّسمَ، وأن تكوني لطيفةً معَ النّاسِ، وأن تساعدي أمَّنا كثيرًا.",
+    "أغلقتْ سلمى الظّرفَ، وكتبتْ عليه اسمَها، ووضعتْه في الصّندوقِ معَ رسائلِ أصدقائِها. ابتسمتْ وتساءلتْ: كيفَ سأكونُ بعدَ عشرِ سنواتٍ؟"
+   ],
+   "quiz": [
+    {
+     "q": "لِمَن كتبَ التّلاميذُ الرّسائل؟",
+     "options": [
+      "للمعلّمة",
+      "لأنفسِهم في المستقبل",
+      "لأهلهم",
+      "للمدير"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بعدَ كم سنةٍ ستصلُ الرّسائل؟",
+     "options": [
+      "سنة",
+      "خمس سنوات",
+      "عشر سنوات",
+      "عشرين سنة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم عمرُ سلمى؟",
+     "options": [
+      "سبع سنوات",
+      "ثماني سنوات",
+      "تسع سنوات",
+      "عشر سنوات"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تحلمُ سلمى أن تصير؟",
+     "options": [
+      "طبيبة",
+      "مهندسة",
+      "معلّمة",
+      "رسّامة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن صديقتُها المفضّلة؟",
+     "options": [
+      "ريما",
+      "جنى",
+      "هبة",
+      "سارة"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

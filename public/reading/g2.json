@@ -1,0 +1,1925 @@
+{
+ "grade": 2,
+ "stories": [
+  {
+   "id": "rs-g2-en-01",
+   "lang": "en",
+   "emoji": "🦊",
+   "title": "The Clever Fox and the Crow",
+   "paragraphs": [
+    "A black crow found a piece of cheese. She flew up to a tall tree and sat on a branch with the cheese in her beak.",
+    "A hungry fox walked by. He saw the cheese and wanted it. \"Good morning, lovely crow!\" he said. \"Your feathers are so shiny. I am sure your voice is beautiful too. Please sing for me!\"",
+    "The crow felt proud. She opened her beak to sing, \"Caw! Caw!\" The cheese fell down, and the fox caught it quickly.",
+    "\"Thank you!\" laughed the fox, and he ran away. The crow learned a lesson: do not trust people who say nice things only to get what they want."
+   ],
+   "quiz": [
+    {
+     "q": "What did the crow find?",
+     "options": [
+      "bread",
+      "cheese",
+      "a worm",
+      "a nut"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did the crow sit?",
+     "options": [
+      "on a roof",
+      "on a branch",
+      "on a rock",
+      "on the ground"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the fox ask the crow to do?",
+     "options": [
+      "fly",
+      "dance",
+      "sing",
+      "sleep"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did the cheese fall?",
+     "options": [
+      "The wind blew it.",
+      "The crow opened her beak.",
+      "The fox jumped.",
+      "The branch broke."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the lesson?",
+     "options": [
+      "Crows sing well.",
+      "Do not trust sweet words that want something.",
+      "Foxes are kind.",
+      "Cheese is tasty."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-02",
+   "lang": "en",
+   "emoji": "🚲",
+   "title": "Learning to Ride",
+   "paragraphs": [
+    "For her birthday, Yara got a new purple bike. But she did not know how to ride it without the small back wheels.",
+    "Her father took the small wheels off. \"I will hold the seat,\" he said. Yara pedalled slowly. The bike moved left and right. Then she fell on the grass.",
+    "\"I can't do it!\" Yara cried. Her father helped her up. \"Everyone falls when they learn. Try again.\"",
+    "Yara tried again and again. Every day she rode a little farther. One afternoon, she looked back. Her father was not holding the seat! He was clapping. Yara was riding all by herself. \"I did it!\" she shouted."
+   ],
+   "quiz": [
+    {
+     "q": "What colour was the bike?",
+     "options": [
+      "red",
+      "purple",
+      "blue",
+      "green"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did her father take off?",
+     "options": [
+      "the bell",
+      "the small back wheels",
+      "the seat",
+      "the basket"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Yara fall?",
+     "options": [
+      "on the road",
+      "on the grass",
+      "in the water",
+      "on the stairs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did her father say?",
+     "options": [
+      "Stop trying.",
+      "Everyone falls when they learn.",
+      "Bikes are dangerous.",
+      "Go home."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Yara learn?",
+     "options": [
+      "Never give up.",
+      "Bikes are purple.",
+      "Grass is soft.",
+      "Fathers are tall."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-03",
+   "lang": "en",
+   "emoji": "🐧",
+   "title": "Pip the Penguin",
+   "paragraphs": [
+    "Pip was a small penguin who lived on the cold ice. All the other birds could fly, and Pip wanted to fly too.",
+    "Every day he flapped his short wings and jumped. But he always landed on his tummy with a bump. The other penguins smiled.",
+    "One day, Pip slid down the ice and fell into the sea. Suddenly, everything changed. His wings worked like strong paddles. He moved through the water fast, faster than any bird in the sky!",
+    "He chased silver fish and turned in circles. Pip's mother swam beside him. \"You see?\" she said. \"Penguins don't fly in the air. We fly in the water!\""
+   ],
+   "quiz": [
+    {
+     "q": "Where did Pip live?",
+     "options": [
+      "in a forest",
+      "on the cold ice",
+      "in a desert",
+      "on a farm"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Pip want to do?",
+     "options": [
+      "swim",
+      "fly",
+      "sing",
+      "run"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Pip land when he jumped?",
+     "options": [
+      "on his feet",
+      "on his tummy",
+      "on his head",
+      "in a nest"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did his wings do in the water?",
+     "options": [
+      "They broke.",
+      "They worked like paddles.",
+      "They got cold.",
+      "Nothing."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Pip chase?",
+     "options": [
+      "birds",
+      "silver fish",
+      "seals",
+      "boats"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-04",
+   "lang": "en",
+   "emoji": "📚",
+   "title": "The Library Card",
+   "paragraphs": [
+    "Ahmad was eight years old when he got his first library card. He held it in his hand like a treasure.",
+    "The library was quiet and full of books. There were books about space, animals, dinosaurs and far-away countries. The librarian, Miss Rana, smiled. \"You can borrow three books for two weeks.\"",
+    "Ahmad chose a book about planets, a book about sharks and a funny story. At home, he read every night before bed.",
+    "After two weeks, he returned the books on time. They were clean, with no torn pages. Miss Rana said, \"Well done, Ahmad. You take good care of books.\" Ahmad smiled and chose three new ones."
+   ],
+   "quiz": [
+    {
+     "q": "How old was Ahmad?",
+     "options": [
+      "six",
+      "seven",
+      "eight",
+      "ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who is the librarian?",
+     "options": [
+      "Miss Rana",
+      "Miss Nadine",
+      "Mrs Haddad",
+      "Mr Fadi"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many books can he borrow?",
+     "options": [
+      "one",
+      "two",
+      "three",
+      "five"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When did Ahmad read?",
+     "options": [
+      "at school",
+      "every night before bed",
+      "on the bus",
+      "in the morning"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did Miss Rana say well done?",
+     "options": [
+      "He read fast.",
+      "He took good care of the books.",
+      "He was quiet.",
+      "He came early."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-05",
+   "lang": "en",
+   "emoji": "🐌",
+   "title": "The Snail's Long Trip",
+   "paragraphs": [
+    "Sami the snail wanted to see the big red flower at the end of the garden. \"It is very far,\" said the ant. \"You are too slow.\"",
+    "But Sami started his trip anyway. He crawled past a puddle and under a leaf. When it got hot, he rested in the shade of a stone.",
+    "A heavy rain came, but Sami was safe inside his shell. When the rain stopped, he kept going, one small step at a time.",
+    "After three days, Sami reached the red flower. It was even more beautiful than he imagined. The ant came by and was surprised. \"You made it!\" Sami smiled. \"Slow and steady wins the race.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did Sami want to see?",
+     "options": [
+      "a big tree",
+      "the big red flower",
+      "the river",
+      "a bird"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who said Sami was too slow?",
+     "options": [
+      "the bee",
+      "the ant",
+      "the frog",
+      "the bird"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Sami rest when it was hot?",
+     "options": [
+      "in the water",
+      "in the shade of a stone",
+      "in a house",
+      "on a flower"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long was the trip?",
+     "options": [
+      "one hour",
+      "one day",
+      "three days",
+      "one week"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does \"slow and steady\" mean?",
+     "options": [
+      "Keep going even if you are slow.",
+      "Always run fast.",
+      "Stop when it rains.",
+      "Never travel."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-06",
+   "lang": "en",
+   "emoji": "🍪",
+   "title": "Cookies for the Neighbour",
+   "paragraphs": [
+    "Mrs Samia lived next door to Rania. She was old and lived alone. Rania often saw her sitting on her balcony.",
+    "One Saturday, Rania and her mother baked cookies with dates. The kitchen smelled wonderful. \"Let's take some to Mrs Samia,\" said Rania.",
+    "They put the warm cookies on a plate and knocked on her door. Mrs Samia opened it slowly. When she saw the cookies, her eyes filled with happy tears.",
+    "\"Come in, my dears,\" she said. She made mint tea and told them stories about Beirut long ago. Rania listened carefully. From that day, she visited Mrs Samia every week. A small gift made a big friendship."
+   ],
+   "quiz": [
+    {
+     "q": "Where did Mrs Samia live?",
+     "options": [
+      "in the village",
+      "next door to Rania",
+      "at school",
+      "far away"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What kind of cookies did they bake?",
+     "options": [
+      "chocolate cookies",
+      "cookies with dates",
+      "lemon cookies",
+      "nut cookies"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Mrs Samia feel when she saw the cookies?",
+     "options": [
+      "angry",
+      "very happy",
+      "tired",
+      "scared"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Mrs Samia make?",
+     "options": [
+      "coffee",
+      "mint tea",
+      "juice",
+      "soup"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How often did Rania visit after that?",
+     "options": [
+      "every week",
+      "once a year",
+      "never",
+      "every month"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-07",
+   "lang": "en",
+   "emoji": "🦉",
+   "title": "Why Owls Stay Up at Night",
+   "paragraphs": [
+    "Ollie the owl was always awake at night. In the day, he slept in a hole in an old tree. The squirrel did not understand. \"Why do you sleep when the sun is shining?\"",
+    "\"Come with me tonight and see,\" said Ollie. When it was dark, the squirrel climbed up next to him.",
+    "Ollie could see in the dark with his big round eyes. He could hear a tiny mouse moving in the grass. He turned his head almost all the way around, and he flew without making a sound.",
+    "\"Wow!\" said the squirrel. \"The night is your time, and the day is mine.\" Each animal has its own special way of living."
+   ],
+   "quiz": [
+    {
+     "q": "When was Ollie awake?",
+     "options": [
+      "in the morning",
+      "at night",
+      "at noon",
+      "never"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Ollie sleep?",
+     "options": [
+      "in a nest",
+      "in a hole in an old tree",
+      "in a cave",
+      "on the grass"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What helps Ollie see in the dark?",
+     "options": [
+      "a torch",
+      "his big round eyes",
+      "the Moon only",
+      "his feathers"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What could Ollie hear?",
+     "options": [
+      "a car",
+      "a tiny mouse",
+      "the sea",
+      "music"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the squirrel learn?",
+     "options": [
+      "Each animal has its own way of living.",
+      "Owls are lazy.",
+      "Night is scary.",
+      "Trees are old."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-08",
+   "lang": "en",
+   "emoji": "🎨",
+   "title": "The Messy Painting",
+   "paragraphs": [
+    "In art class, Leen was painting a picture of the sea. She wanted it to be perfect. But her brush slipped, and a big black spot fell on the blue water.",
+    "Leen wanted to cry. \"My picture is ruined!\" Her teacher came and looked at the spot. \"Hmm,\" she said. \"What could this be?\"",
+    "Leen thought for a moment. Then she smiled. She added a fin, two eyes and a big tail. The black spot became a friendly whale!",
+    "She painted waves and small boats around it. At the end of the class, everyone liked her picture the most. Leen learned that mistakes can become new ideas."
+   ],
+   "quiz": [
+    {
+     "q": "What was Leen painting?",
+     "options": [
+      "a forest",
+      "the sea",
+      "a house",
+      "a cat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What colour was the spot?",
+     "options": [
+      "red",
+      "black",
+      "yellow",
+      "green"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the spot become?",
+     "options": [
+      "a rock",
+      "a whale",
+      "a boat",
+      "a cloud"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What else did Leen paint?",
+     "options": [
+      "waves and small boats",
+      "trees",
+      "a car",
+      "the Moon"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Leen learn?",
+     "options": [
+      "Mistakes can become new ideas.",
+      "Black is ugly.",
+      "Art is hard.",
+      "Brushes are bad."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-09",
+   "lang": "en",
+   "emoji": "🐫",
+   "title": "The Camel in the Desert",
+   "paragraphs": [
+    "A family was crossing the hot desert. Their camel, Zuzu, carried their food, water and tents on her back.",
+    "The sun was very hot, and there were no trees. The children were tired. \"How can Zuzu walk so far without water?\" asked little Omar.",
+    "His grandfather smiled. \"Camels are made for the desert. Zuzu can drink a lot of water at one time. Her hump stores fat for energy. Her wide feet do not sink in the sand, and her long eyelashes keep the sand out of her eyes.\"",
+    "In the evening, they reached an oasis with palm trees and cool water. Zuzu drank and drank. Omar patted her. \"Thank you, Zuzu!\""
+   ],
+   "quiz": [
+    {
+     "q": "What was the camel's name?",
+     "options": [
+      "Zuzu",
+      "Omar",
+      "Lulu",
+      "Toto"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the camel carry?",
+     "options": [
+      "only the children",
+      "food, water and tents",
+      "nothing",
+      "sand"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the hump store?",
+     "options": [
+      "water",
+      "fat for energy",
+      "sand",
+      "food from the family"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What keeps sand out of the camel's eyes?",
+     "options": [
+      "long eyelashes",
+      "sunglasses",
+      "big ears",
+      "the hump"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is an oasis?",
+     "options": [
+      "a big mountain",
+      "a place in the desert with water and trees",
+      "a kind of camel",
+      "a sandstorm"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-10",
+   "lang": "en",
+   "emoji": "⚽",
+   "title": "The Football Match",
+   "paragraphs": [
+    "Karim's class had a football match against the other Grade 2 class. Karim was the goalkeeper.",
+    "The game started. The other team kicked the ball hard. Karim jumped and caught it! Everyone cheered. But later, the ball went past him into the goal. Karim felt bad.",
+    "At half-time, his friend Ziad said, \"Don't worry. We are a team. We win together, and we lose together.\"",
+    "In the second half, Ziad scored a goal. Then Karim stopped two more shots. The match ended one to one. Both teams shook hands and laughed. Karim was happy. Playing fairly with friends was more important than winning."
+   ],
+   "quiz": [
+    {
+     "q": "What was Karim's position?",
+     "options": [
+      "goalkeeper",
+      "striker",
+      "referee",
+      "coach"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Karim feel when the ball went into the goal?",
+     "options": [
+      "happy",
+      "bad",
+      "sleepy",
+      "angry at Ziad"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who scored for Karim's team?",
+     "options": [
+      "Karim",
+      "Ziad",
+      "the teacher",
+      "nobody"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the final score?",
+     "options": [
+      "two to zero",
+      "one to one",
+      "three to one",
+      "zero to zero"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was more important than winning?",
+     "options": [
+      "playing fairly with friends",
+      "scoring many goals",
+      "having new shoes",
+      "being the captain"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-11",
+   "lang": "en",
+   "emoji": "🐛",
+   "title": "From Caterpillar to Butterfly",
+   "paragraphs": [
+    "In spring, Mia found a tiny egg on a leaf in her garden. A few days later, a small green caterpillar came out of the egg.",
+    "The caterpillar was always hungry. It ate leaves all day and grew bigger and bigger. Mia watched it every afternoon after school.",
+    "One day, the caterpillar hung from a branch and made a hard shell around itself. It was called a chrysalis. Nothing happened for two weeks. Mia waited patiently.",
+    "Then one morning, the chrysalis opened. Out came a butterfly with orange and black wings! It dried its wings in the sun and flew away. \"Goodbye!\" Mia whispered. Nature is full of wonderful changes."
+   ],
+   "quiz": [
+    {
+     "q": "What did Mia find first?",
+     "options": [
+      "a butterfly",
+      "a tiny egg",
+      "a flower",
+      "a worm"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the caterpillar eat?",
+     "options": [
+      "leaves",
+      "fruit",
+      "seeds",
+      "insects"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the hard shell called?",
+     "options": [
+      "a nest",
+      "a chrysalis",
+      "a cocoon of silk thread",
+      "an egg"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did Mia wait?",
+     "options": [
+      "two days",
+      "two weeks",
+      "two months",
+      "one year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What colours were the butterfly's wings?",
+     "options": [
+      "blue and white",
+      "orange and black",
+      "red and green",
+      "yellow only"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-12",
+   "lang": "en",
+   "emoji": "🧺",
+   "title": "Picnic in the Cedars",
+   "paragraphs": [
+    "On Sunday, Hadi's family drove up to the Cedars Forest. The air was fresh and cool, and the trees were very old and tall.",
+    "\"Some of these cedars are hundreds of years old,\" said Dad. \"The cedar is on our flag.\" Hadi touched the rough brown bark.",
+    "They found a quiet place and opened the picnic basket. There was bread, cheese, olives, cucumbers and fruit. A small bird hopped near them, and Hadi gave it some crumbs.",
+    "After lunch, they walked along a path. Before leaving, they picked up all their rubbish. \"We must protect the forest,\" said Mum. Hadi nodded. He wanted these trees to live for hundreds of years more."
+   ],
+   "quiz": [
+    {
+     "q": "Where did the family go?",
+     "options": [
+      "to the beach",
+      "to the Cedars Forest",
+      "to the city",
+      "to a farm"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which tree is on the Lebanese flag?",
+     "options": [
+      "the olive",
+      "the cedar",
+      "the palm",
+      "the oak"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Hadi give the bird?",
+     "options": [
+      "some crumbs",
+      "an olive",
+      "water",
+      "a seed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did they do before leaving?",
+     "options": [
+      "They cut a branch.",
+      "They picked up all their rubbish.",
+      "They made a fire.",
+      "They slept."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did they clean up?",
+     "options": [
+      "to protect the forest",
+      "because it was late",
+      "to find money",
+      "to play a game"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-13",
+   "lang": "en",
+   "emoji": "🐕",
+   "title": "The Lost Puppy",
+   "paragraphs": [
+    "On the way home from school, Nadine heard a small cry. Behind a car, there was a little white puppy. It was wet and shaking.",
+    "Nadine looked around. She wrapped the puppy in her scarf and carried it home. Her mother gave it warm milk and a towel.",
+    "\"Someone must be looking for it,\" said her mother. Nadine drew a picture of the puppy and wrote: \"Found! A small white puppy.\" They put the paper on the shop door.",
+    "The next day, a girl knocked on their door. \"That is my puppy, Snow!\" she cried happily. Snow jumped into her arms. Nadine felt sad to say goodbye, but she was proud."
+   ],
+   "quiz": [
+    {
+     "q": "Where did Nadine find the puppy?",
+     "options": [
+      "in the park",
+      "behind a car",
+      "at school",
+      "in a box"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What colour was the puppy?",
+     "options": [
+      "brown",
+      "black",
+      "white",
+      "grey"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Nadine wrap the puppy in?",
+     "options": [
+      "a towel",
+      "her scarf",
+      "a bag",
+      "her coat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did they put the paper?",
+     "options": [
+      "on the school wall",
+      "on the shop door",
+      "on a tree",
+      "in the newspaper"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the puppy's name?",
+     "options": [
+      "Snow",
+      "Max",
+      "Lucky",
+      "Cotton"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-14",
+   "lang": "en",
+   "emoji": "🌊",
+   "title": "The Message in a Bottle",
+   "paragraphs": [
+    "One morning, Jad and his sister walked along the beach in Batroun. Between the stones, Jad saw a glass bottle with a paper inside.",
+    "He opened it carefully. The message said: \"Hello! My name is Elena. I am eight years old and I live in Cyprus. Please write to me!\" There was an address at the bottom.",
+    "Jad was amazed. \"The sea carried this bottle all the way from Cyprus!\" That evening, with help from his mother, he wrote a letter about Lebanon, his school and his favourite food.",
+    "A month later, a letter arrived with a stamp from Cyprus. It was from Elena! Now Jad has a friend across the sea."
+   ],
+   "quiz": [
+    {
+     "q": "Where were Jad and his sister walking?",
+     "options": [
+      "in a forest",
+      "on the beach in Batroun",
+      "in the city",
+      "on a mountain"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was inside the bottle?",
+     "options": [
+      "sand",
+      "a message",
+      "a fish",
+      "money"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does Elena live?",
+     "options": [
+      "Greece",
+      "Cyprus",
+      "Turkey",
+      "Egypt"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Jad write about?",
+     "options": [
+      "Lebanon, his school and his favourite food",
+      "the weather only",
+      "football",
+      "his pet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When did a letter arrive from Elena?",
+     "options": [
+      "the next day",
+      "a week later",
+      "a month later",
+      "a year later"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-en-15",
+   "lang": "en",
+   "emoji": "💡",
+   "title": "Turn It Off!",
+   "paragraphs": [
+    "Every evening, Lara's house was bright. The lights were on in every room, even empty ones. The TV was on, but nobody watched.",
+    "At school, Lara learned about saving energy. \"Electricity costs money, and making it can make the air dirty,\" said her teacher. \"Turn off what you do not use.\"",
+    "That night, Lara became the Energy Helper. She turned off the lights in empty rooms. She unplugged the phone charger. She asked her brother to turn off the TV when he went to bed.",
+    "At the end of the month, Dad looked at the bill. \"We used less electricity!\" he said. Small actions can help our planet."
+   ],
+   "quiz": [
+    {
+     "q": "What was wrong in Lara's house?",
+     "options": [
+      "It was cold.",
+      "Lights were on in empty rooms.",
+      "The TV was broken.",
+      "There was no electricity."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Lara learn about saving energy?",
+     "options": [
+      "at school",
+      "on TV",
+      "from a book at home",
+      "at the shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Lara call herself?",
+     "options": [
+      "the Light Queen",
+      "the Energy Helper",
+      "the TV Boss",
+      "the Night Guard"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did she unplug?",
+     "options": [
+      "the fridge",
+      "the phone charger",
+      "the oven",
+      "the lamp in her room"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Dad notice?",
+     "options": [
+      "They used less electricity.",
+      "The lights were broken.",
+      "The TV was gone.",
+      "Lara was tired."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-01",
+   "lang": "ar",
+   "emoji": "🦁",
+   "title": "الأسدُ والأرنبُ الذّكيّ",
+   "paragraphs": [
+    "كانَ في الغابةِ أسدٌ قويٌّ ظالمٌ. كلَّ يومٍ يأكلُ حيوانًا مِن حيواناتِ الغابةِ. خافتِ الحيواناتُ كثيرًا، فاجتمعتْ لتجدَ حلًّا.",
+    "قالَ أرنبٌ صغيرٌ: أنا سأذهبُ إلى الأسدِ اليومَ، ولي خطّةٌ ذكيّةٌ. ذهبَ الأرنبُ متأخّرًا، فغضبَ الأسدُ وزأرَ: لماذا تأخّرْتَ؟",
+    "قالَ الأرنبُ: في الطّريقِ رأيتُ أسدًا آخرَ، يقولُ إنّه ملكُ الغابةِ! غضبَ الأسدُ وقالَ: خُذْني إليه حالًا!",
+    "أخذَه الأرنبُ إلى بئرٍ عميقةٍ، وقالَ: إنّه هناكَ في الأسفلِ. نظرَ الأسدُ في البئرِ، فرأى صورتَه في الماءِ. ظنَّ أنّه أسدٌ آخرُ، فزأرَ وقفزَ عليه، فوقعَ في البئرِ. وعاشتِ الحيواناتُ بأمانٍ، وعرفَتْ أنَّ العقلَ أقوى مِنَ القوّةِ."
+   ],
+   "quiz": [
+    {
+     "q": "كيفَ كانَ الأسد؟",
+     "options": [
+      "طيّبًا",
+      "قويًّا ظالمًا",
+      "صغيرًا",
+      "مريضًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن قرّرَ الذّهابَ إلى الأسد؟",
+     "options": [
+      "الثّعلب",
+      "الأرنب الصّغير",
+      "الفيل",
+      "الغزال"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "إلى أينَ أخذَ الأرنبُ الأسدَ؟",
+     "options": [
+      "إلى النّهر",
+      "إلى بئرٍ عميقة",
+      "إلى الجبل",
+      "إلى الكهف"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا رأى الأسدُ في الماء؟",
+     "options": [
+      "أسدًا حقيقيًّا",
+      "صورتَه",
+      "سمكة",
+      "الأرنب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الدّرسُ مِنَ القصّة؟",
+     "options": [
+      "العقلُ أقوى مِنَ القوّة",
+      "الأسدُ ملكُ الغابة",
+      "الآبارُ عميقة",
+      "الأرانبُ سريعة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-02",
+   "lang": "ar",
+   "emoji": "🧕",
+   "title": "جدّتي والمونة",
+   "paragraphs": [
+    "في آخرِ الصّيفِ، تبدأُ جدّتي بتحضيرِ المونةِ لفصلِ الشّتاءِ. تقولُ: الشّتاءُ طويلٌ، ويجبُ أن نستعدَّ لهُ.",
+    "نذهبُ معها إلى الحقلِ لنقطفَ البندورةَ الحمراءَ. نغسلُها ونعصرُها، ثمَّ تضعُها جدّتي على النّارِ حتّى تصيرَ دِبسًا كثيفًا. ونقشّرُ الخيارَ الصّغيرَ ونضعُه في المرطباناتِ معَ الخلِّ والملحِ ليصيرَ كبيسًا لذيذًا.",
+    "وفي يومٍ آخرَ، نصنعُ مربّى التّينِ والمشمشِ، ونجفّفُ أوراقَ الزّعترِ تحتَ الشّمسِ. وتصنعُ جدّتي الكشكَ مِنَ اللّبنِ والبرغلِ، ونضعُ الزّيتونَ في المرطبانات معَ الماءِ والملحِ.",
+    "في الشّتاءِ، عندما يتساقطُ الثّلجُ، نجلسُ حولَ المدفأةِ، ونأكلُ ممّا صنعْنا. أفهمُ الآنَ كلامَ جدّتي: مَن يعملُ في الصّيفِ، يرتاحُ في الشّتاءِ."
+   ],
+   "quiz": [
+    {
+     "q": "متى تبدأُ الجدّةُ بتحضيرِ المونة؟",
+     "options": [
+      "في أوّل الشّتاء",
+      "في آخر الصّيف",
+      "في الرّبيع",
+      "في العيد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يقطفونَ مِنَ الحقل؟",
+     "options": [
+      "البطاطا",
+      "البندورة",
+      "الخسّ",
+      "الجزر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مِمَّ يُصنعُ الكشك؟",
+     "options": [
+      "مِنَ اللّبن والبرغل",
+      "مِنَ التّين",
+      "مِنَ الطّحين والسّكّر",
+      "مِنَ الزّيتون"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أينَ يجفّفونَ الزّعتر؟",
+     "options": [
+      "في الفرن",
+      "تحتَ الشّمس",
+      "في البرّاد",
+      "قربَ المدفأة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تعني جملةُ الجدّة؟",
+     "options": [
+      "العملُ اليومَ يُريحُنا غدًا",
+      "الصّيفُ حارّ",
+      "الشّتاءُ جميل",
+      "لا نعملُ أبدًا"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-03",
+   "lang": "ar",
+   "emoji": "🐢",
+   "title": "السّباقُ الكبير",
+   "paragraphs": [
+    "كانَ الأرنبُ يضحكُ دائمًا مِنَ السُّلحفاةِ لأنّها بطيئةٌ. فقالتْ لهُ يومًا: هل تُسابقُني إلى الشّجرةِ الكبيرةِ عندَ التّلّةِ؟ ضحكَ الأرنبُ وقالَ: موافقٌ، سأفوزُ بسهولةٍ!",
+    "بدأ السّباقُ، فركضَ الأرنبُ بسرعةٍ كبيرةٍ، وتركَ السُّلحفاةَ بعيدًا خلفَه. وفي منتصفِ الطّريقِ نظرَ وراءَه فلم يرَها، فقالَ: سأنامُ قليلًا تحتَ هذه الشّجرةِ، فالوقتُ طويلٌ.",
+    "أمّا السُّلحفاةُ فلم تتوقّفْ. مشتْ خطوةً بعدَ خطوةٍ، تحتَ الشّمسِ الحارّةِ، ومرّتْ بجانبِ الأرنبِ النّائمِ بهدوءٍ.",
+    "استيقظَ الأرنبُ في المساءِ، فركضَ بكلِّ قوّتِه، لكنّه وجدَ السُّلحفاةَ قد وصلتْ إلى الشّجرةِ، والحيواناتُ تُصفّقُ لها. خجلَ الأرنبُ، وتعلّمَ ألّا يسخرَ مِن أحدٍ أبدًا."
+   ],
+   "quiz": [
+    {
+     "q": "لماذا كانَ الأرنبُ يضحكُ مِنَ السُّلحفاة؟",
+     "options": [
+      "لأنّها كبيرة",
+      "لأنّها بطيئة",
+      "لأنّها ملوّنة",
+      "لأنّها صغيرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "إلى أينَ كانَ السّباق؟",
+     "options": [
+      "إلى النّهر",
+      "إلى الشّجرة الكبيرة عند التّلّة",
+      "إلى البيت",
+      "إلى البحر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ الأرنبُ في منتصفِ الطّريق؟",
+     "options": [
+      "أكلَ جزرة",
+      "نامَ",
+      "رجعَ إلى البيت",
+      "ساعدَ السُّلحفاة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن فازَ بالسّباق؟",
+     "options": [
+      "الأرنب",
+      "السُّلحفاة",
+      "لم يفزْ أحد",
+      "الثّعلب"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تعلّمَ الأرنب؟",
+     "options": [
+      "ألّا يسخرَ مِن أحد",
+      "أن يركضَ أسرع",
+      "أن ينامَ أكثر",
+      "أن يأكلَ جيّدًا"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-04",
+   "lang": "ar",
+   "emoji": "🏫",
+   "title": "اليومُ الأوّلُ في المدرسةِ الجديدة",
+   "paragraphs": [
+    "انتقلتْ عائلةُ نور مِن طرابلس إلى صيدا، فصارَ عليها أن تذهبَ إلى مدرسةٍ جديدةٍ. في الصّباحِ الأوّلِ، كانتْ نور خائفةً، وقلبُها يدقُّ بسرعةٍ.",
+    "دخلتِ الصّفَّ، فنظرَ إليها التّلاميذُ. لم تكنْ تعرفُ أحدًا. جلستْ في المقعدِ الأخيرِ، وهي تُمسكُ حقيبتَها بقوّةٍ.",
+    "في الاستراحةِ، جلستْ وحدَها في زاويةِ الملعبِ. فجاءتْ بنتٌ مبتسمةٌ اسمُها ريم، وقالتْ: هل تريدينَ أن تلعبي معنا؟ نحنُ نلعبُ بالحبلِ. وقفتْ نور وقفزتْ معهنَّ، وضحكتْ لأوّلِ مرّةٍ في ذلكَ اليومِ.",
+    "في المساءِ، سألتْها أمُّها: كيفَ كانتِ المدرسةُ؟ قالتْ نور: جميلةٌ، وصارَ عندي صديقةٌ اسمُها ريم! كلمةٌ لطيفةٌ واحدةٌ تستطيعُ أن تُغيّرَ يومًا كاملًا."
+   ],
+   "quiz": [
+    {
+     "q": "إلى أينَ انتقلتْ عائلةُ نور؟",
+     "options": [
+      "إلى بيروت",
+      "إلى صيدا",
+      "إلى صور",
+      "إلى زحلة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ شعرتْ نور في الصّباح؟",
+     "options": [
+      "فرحانة",
+      "خائفة",
+      "غاضبة",
+      "نعسانة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أينَ جلستْ في الاستراحة؟",
+     "options": [
+      "في المكتبة",
+      "وحدَها في زاوية الملعب",
+      "مع المعلّمة",
+      "في الصّفّ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "بماذا كانتِ البناتُ يلعبن؟",
+     "options": [
+      "بالكرة",
+      "بالحبل",
+      "بالدّمى",
+      "بالرّمل"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الفكرةُ الرّئيسيّة؟",
+     "options": [
+      "الكلمةُ اللّطيفةُ تغيّرُ يومًا كاملًا",
+      "المدرسةُ الجديدةُ صعبة",
+      "صيدا مدينةٌ كبيرة",
+      "الحبلُ لعبةٌ قديمة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-05",
+   "lang": "ar",
+   "emoji": "🐝",
+   "title": "النّحلةُ الكسولة",
+   "paragraphs": [
+    "في خليّةٍ كبيرةٍ، كانتِ النّحلاتُ يعملْنَ مِنَ الصّباحِ حتّى المساءِ. يطِرْنَ إلى الأزهارِ، ويجمعْنَ الرّحيقَ، ويصنعْنَ العسلَ اللّذيذَ.",
+    "إلّا نحلةً واحدةً اسمُها زنّة. كانتْ تنامُ طويلًا، وتقولُ: لماذا أتعبُ؟ هناكَ نحلاتٌ كثيراتٌ يعملْنَ عنّي. وكانتْ تأكلُ مِنَ العسلِ دونَ أن تعملَ شيئًا.",
+    "جاءَ الشّتاءُ، وأقفلتِ الأزهارُ، وصارَ الطّعامُ قليلًا. قالتْ ملكةُ النّحلِ: سنأكلُ ممّا جمعْناه في الصّيفِ، وكلُّ نحلةٍ تأخذُ حصّتَها حسبَ عملِها.",
+    "نظرتْ زنّة إلى حصّتِها الصّغيرةِ، فخجلتْ كثيرًا. قالتْ: سامحْنني، في الرّبيعِ القادمِ سأعملُ معكنَّ. وعندما جاءَ الرّبيعُ، كانتْ زنّة أوّلَ نحلةٍ تخرجُ إلى الأزهارِ. وصارتْ تعملُ بجدٍّ طوالَ النّهارِ."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا تصنعُ النّحلات؟",
+     "options": [
+      "الحليب",
+      "العسل",
+      "الخبز",
+      "الشّمع فقط"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما اسمُ النّحلةِ الكسولة؟",
+     "options": [
+      "زنّة",
+      "لولو",
+      "بوبو",
+      "نونو"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا حدثَ في الشّتاء؟",
+     "options": [
+      "كثرتِ الأزهار",
+      "صارَ الطّعامُ قليلًا",
+      "طارتِ النّحلات",
+      "ذابَ العسل"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ شعرتْ زنّة عندما رأتْ حصّتَها؟",
+     "options": [
+      "بالفرح",
+      "بالخجل",
+      "بالغضب",
+      "بالنّعاس"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلتْ زنّة في الرّبيع؟",
+     "options": [
+      "نامتْ",
+      "كانتْ أوّلَ نحلةٍ تخرجُ للعمل",
+      "تركتِ الخليّة",
+      "أكلتِ العسل"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-06",
+   "lang": "ar",
+   "emoji": "🌊",
+   "title": "رحلةٌ إلى مغارةِ جعيتا",
+   "paragraphs": [
+    "في يومِ الرّحلةِ المدرسيّةِ، ركبَ تلاميذُ الصّفِّ الثّاني الحافلةَ، وذهبوا إلى مغارةِ جعيتا. كانَ الجميعُ متحمّسينَ. وغنّوا الأناشيدَ طوالَ الطّريقِ.",
+    "دخلوا المغارةَ العُليا أوّلًا. رأوا أعمدةً طويلةً تنزلُ مِنَ السّقفِ، وأخرى تصعدُ مِنَ الأرضِ. قالتِ المعلّمةُ: هذه الأعمدةُ تكوّنتْ مِن قطراتِ الماءِ خلالَ آلافِ السّنينَ.",
+    "ثمَّ نزلوا إلى المغارةِ السُّفلى، وركبوا قاربًا صغيرًا فوقَ نهرٍ تحتَ الأرضِ. كانَ الماءُ صافيًا وباردًا، والأضواءُ تلمعُ على الصّخورِ كأنّها قصرٌ مِنَ الأحلامِ.",
+    "قالتِ المعلّمةُ: مغارةُ جعيتا كنزٌ مِن كنوزِ لبنانَ، ويجبُ أن نحافظَ عليها. في طريقِ العودةِ، رسمَ كلُّ تلميذٍ ما أعجبَه، وكانَ يومًا لا يُنسى."
+   ],
+   "quiz": [
+    {
+     "q": "إلى أينَ ذهبَ التّلاميذ؟",
+     "options": [
+      "إلى قلعة بعلبك",
+      "إلى مغارة جعيتا",
+      "إلى غابة الأرز",
+      "إلى شاطئ صور"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مِمَّ تكوّنتِ الأعمدة؟",
+     "options": [
+      "مِنَ الثّلج",
+      "مِن قطرات الماء",
+      "مِنَ الرّمل",
+      "مِنَ الإسمنت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا ركبوا في المغارة السّفلى؟",
+     "options": [
+      "قطارًا",
+      "قاربًا صغيرًا",
+      "حصانًا",
+      "دراجة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ كانَ الماء؟",
+     "options": [
+      "حارًّا ووسخًا",
+      "صافيًا وباردًا",
+      "مالحًا",
+      "أحمر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ التّلاميذُ في طريقِ العودة؟",
+     "options": [
+      "ناموا",
+      "رسموا ما أعجبَهم",
+      "غنّوا فقط",
+      "أكلوا"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-07",
+   "lang": "ar",
+   "emoji": "🐓",
+   "title": "الدّيكُ المغرور",
+   "paragraphs": [
+    "في المزرعةِ ديكٌ جميلٌ، ريشُه أحمرُ وذهبيٌّ، وعُرفُه عالٍ. كلَّ صباحٍ يصعدُ على السّورِ ويصيحُ: كوكوكوكو! ثمَّ يقولُ: لولاي ما طلعتِ الشّمسُ!",
+    "كانتِ الدّجاجاتُ يضحكْنَ، والبقرةُ تهزُّ رأسَها. قالَ لهُ الحصانُ: الشّمسُ تطلعُ كلَّ يومٍ، صِحْتَ أم لم تصِحْ. لكنَّ الدّيكَ لم يصدّقْ.",
+    "في صباحٍ باردٍ، نامَ الدّيكُ طويلًا ولم يستيقظْ باكرًا. وعندما فتحَ عينَيْه، رأى الشّمسَ عاليةً في السّماءِ، والفلّاحَ يعملُ في الحقلِ، والحيواناتِ تأكلُ. وكانَ الجوُّ دافئًا والعصافيرُ تُغرّدُ فوقَ الأشجارِ.",
+    "خجلَ الدّيكُ كثيرًا، وعرفَ أنّه كانَ مغرورًا. ومنذُ ذلكَ اليومِ، صارَ يصيحُ ليوقظَ أصدقاءَه فقط، ولا يتكبّرُ على أحدٍ."
+   ],
+   "quiz": [
+    {
+     "q": "ما لونُ ريشِ الدّيك؟",
+     "options": [
+      "أبيض وأسود",
+      "أحمر وذهبي",
+      "أزرق",
+      "رمادي"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كانَ الدّيكُ يظنّ؟",
+     "options": [
+      "أنّ الشّمسَ تطلعُ بسببه",
+      "أنّه صغير",
+      "أنّ الحصانَ ملك",
+      "أنّه يطير"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مَن قالَ لهُ إنَّ الشّمسَ تطلعُ كلَّ يوم؟",
+     "options": [
+      "البقرة",
+      "الحصان",
+      "الدّجاجة",
+      "الفلّاح"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا رأى عندما استيقظَ متأخّرًا؟",
+     "options": [
+      "الظّلام",
+      "الشّمسَ عاليةً في السّماء",
+      "المطر",
+      "الثّلج"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الدّرسُ مِنَ القصّة؟",
+     "options": [
+      "لا نتكبّرُ على أحد",
+      "النّومُ مفيد",
+      "الدّيوكُ جميلة",
+      "المزرعةُ كبيرة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-08",
+   "lang": "ar",
+   "emoji": "💧",
+   "title": "قطرةُ الماءِ المسافرة",
+   "paragraphs": [
+    "أنا قطرةُ ماءٍ صغيرةٌ، أعيشُ في البحرِ الأبيضِ المتوسّطِ قُربَ شاطئِ بيروتَ. في يومٍ حارٍّ، أشرقتِ الشّمسُ بقوّةٍ، فشعرتُ أنّني أصيرُ خفيفةً جدًّا.",
+    "صعدتُ إلى السّماءِ بُخارًا، مع آلافِ القطراتِ. هناكَ في الأعلى، كانَ الجوُّ باردًا، فتجمّعْنا معًا وصِرْنا غيمةً بيضاءَ كبيرةً.",
+    "حملتْنا الرّياحُ فوقَ الجبالِ. ثمَّ صارتِ الغيمةُ ثقيلةً وسوداءَ، فنزلتُ مطرًا على جبلِ صنّين. تدحرجتُ معَ القطراتِ الأخرى إلى نبعٍ صغيرٍ، ثمَّ إلى نهرٍ. وكانَ الماءُ يجري بسرعةٍ بينَ الصّخورِ.",
+    "شربَ منّي عصفورٌ، وسقيتُ شجرةَ تفّاحٍ. وفي النّهايةِ، حملَني النّهرُ إلى البحرِ مِن جديدٍ. هكذا أسافرُ دائمًا، ولا أتوقّفُ أبدًا."
+   ],
+   "quiz": [
+    {
+     "q": "أينَ تعيشُ القطرةُ في البداية؟",
+     "options": [
+      "في نهر",
+      "في البحر الأبيض المتوسّط",
+      "في بئر",
+      "في غيمة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا جعلَ القطرةَ تصعدُ إلى السّماء؟",
+     "options": [
+      "الرّيح",
+      "حرارة الشّمس",
+      "العصفور",
+      "القمر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا صارتِ القطراتُ في الأعلى؟",
+     "options": [
+      "ثلجًا",
+      "غيمة",
+      "نهرًا",
+      "جليدًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "على أيِّ جبلٍ نزلتِ القطرة؟",
+     "options": [
+      "جبل الشّيخ",
+      "جبل صنّين",
+      "جبل الأرز",
+      "جبل الكنيسة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا تشرحُ القصّة؟",
+     "options": [
+      "دورة الماء في الطّبيعة",
+      "كيفَ نسبح",
+      "حياة العصافير",
+      "زراعة التّفّاح"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-09",
+   "lang": "ar",
+   "emoji": "🕌",
+   "title": "ضيفُ رمضان",
+   "paragraphs": [
+    "في شهرِ رمضانَ، قبلَ المغربِ بقليلٍ، كانتْ عائلةُ حسن تُحضّرُ مائدةَ الإفطارِ. الفتّوشُ والشّوربةُ والتّمرُ وعصيرُ الجلّابِ.",
+    "طرقَ أحدٌ البابَ. فتحَ حسن، فوجدَ جارَهم العمَّ أبا سمير. كانَ يعيشُ وحدَه بعدَ أن سافرَ أولادُه. قالَ أبو حسن: تفضّلْ يا جارَنا، أفطرْ معنا اليومَ!",
+    "جلسَ العمُّ أبو سمير معهم، وأكلوا معًا. ثمَّ حكى لهم قصصًا جميلةً عن رمضانَ في أيّامِ طفولتِه، عن المسحّراتي وفانوسِه وطبلتِه في الحاراتِ القديمةِ.",
+    "قبلَ أن يذهبَ، قالَ العمُّ: شكرًا لكم، لقد شعرتُ أنّني بينَ أهلي. قالَ أبو حسن لابنِه: الجارُ مثلُ الأهلِ يا حسن، وفرحتُنا تكبرُ عندما نُشاركُها."
+   ],
+   "quiz": [
+    {
+     "q": "في أيِّ شهرٍ تجري القصّة؟",
+     "options": [
+      "رمضان",
+      "شعبان",
+      "محرّم",
+      "ذي الحجّة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مَن طرقَ الباب؟",
+     "options": [
+      "عمُّ حسن",
+      "الجارُ أبو سمير",
+      "المسحّراتي",
+      "صديقُ حسن"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا كانَ أبو سمير يعيشُ وحدَه؟",
+     "options": [
+      "سافرَ أولادُه",
+      "لا يحبُّ النّاس",
+      "انتقلَ حديثًا",
+      "كانَ مريضًا"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "عَمَّ حكى أبو سمير؟",
+     "options": [
+      "عن رمضان في طفولته",
+      "عن السّفر",
+      "عن المدرسة",
+      "عن الطّبخ"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا قالَ الأبُ لحسن؟",
+     "options": [
+      "الجارُ مثلُ الأهل",
+      "الطّعامُ كثير",
+      "أغلِقِ الباب",
+      "رمضانُ طويل"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-10",
+   "lang": "ar",
+   "emoji": "🐿️",
+   "title": "السّنجابُ والجوزات",
+   "paragraphs": [
+    "في الخريفِ، كانَ السّنجابُ سامي يجمعُ الجوزاتِ والبلّوطَ مِن تحتِ الأشجارِ، ويُخبّئُها في حفرٍ صغيرةٍ في الأرضِ.",
+    "قالَ لهُ صديقُه العصفورُ: لماذا تُتعبُ نفسَك يا سامي؟ تعالَ نلعبْ! قالَ سامي: الشّتاءُ قادمٌ، ولن أجدَ طعامًا تحتَ الثّلجِ. ثمَّ عادَ يجمعُ ويحفرُ حتّى غابتِ الشّمسُ.",
+    "جاءَ الشّتاءُ وغطّى الثّلجُ كلَّ شيءٍ. كانَ سامي يحفرُ ويُخرجُ جوزةً كلَّ يومٍ. لكنّه نسيَ مكانَ بعضِ الحفرِ.",
+    "وفي الرّبيعِ، حدثَ شيءٌ عجيبٌ: نبتتْ مِنَ الجوزاتِ المنسيّةِ أشجارٌ صغيرةٌ! ضحكَ العصفورُ وقالَ: يا سامي، لقد زرعْتَ غابةً دونَ أن تدري! فرِحَ سامي، فهذه الأشجارُ ستعطي جوزًا لأولادِه في المستقبلِ."
+   ],
+   "quiz": [
+    {
+     "q": "في أيِّ فصلٍ كانَ السّنجابُ يجمعُ الجوز؟",
+     "options": [
+      "الصّيف",
+      "الخريف",
+      "الشّتاء",
+      "الرّبيع"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أينَ خبّأَ الجوزات؟",
+     "options": [
+      "في عشّ",
+      "في حفرٍ صغيرة",
+      "في الماء",
+      "في بيت العصفور"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا جمعَ سامي الطّعام؟",
+     "options": [
+      "ليبيعَه",
+      "لأنَّ الشّتاءَ قادم",
+      "ليلعبَ به",
+      "ليعطيَه للعصفور"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا حدثَ للجوزاتِ المنسيّة؟",
+     "options": [
+      "أكلَها العصفور",
+      "نبتتْ أشجارًا صغيرة",
+      "ذابتْ",
+      "سُرِقتْ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن سيستفيدُ مِنَ الأشجار الجديدة؟",
+     "options": [
+      "أولادُ سامي في المستقبل",
+      "لا أحد",
+      "العصفورُ فقط",
+      "الفلّاح"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-11",
+   "lang": "ar",
+   "emoji": "📱",
+   "title": "الهاتفُ والحديقة",
+   "paragraphs": [
+    "كانَ زياد يحبُّ ألعابَ الهاتفِ كثيرًا. يلعبُ بعدَ المدرسةِ، وفي أثناءِ الطّعامِ، وقبلَ النّومِ. صارتْ عيناه تؤلمانِه، ولم يعدْ يلعبُ مع أصدقائِه.",
+    "في يومٍ مِنَ الأيّامِ، انطفأَ الهاتفُ لأنَّ الشّاحنَ تعطّلَ. شعرَ زياد بالملل، ولم يعرفْ ماذا يفعلُ.",
+    "قالتْ أمُّه: هيّا ننزلُ إلى الحديقةِ. في الحديقةِ، وجدَ زياد أولادَ الحيِّ يلعبونَ بالكرةِ. انضمَّ إليهم، فركضَ وضحكَ وتعرّقَ. ثمَّ زرعَ معَ أمِّه شتلةَ نعناعٍ في حوضٍ صغيرٍ.",
+    "في المساءِ، قالَ زياد: كانَ اليومُ ممتعًا جدًّا! قرّرَ أن يلعبَ بالهاتفِ ساعةً واحدةً فقط في اليومِ، وأن يقضيَ باقيَ الوقتِ في القراءةِ واللّعبِ معَ أصدقائِه."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا كانَ زياد يحبُّ كثيرًا؟",
+     "options": [
+      "ألعاب الهاتف",
+      "كرة القدم",
+      "القراءة",
+      "الرّسم"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لماذا انطفأَ الهاتف؟",
+     "options": [
+      "سقطَ في الماء",
+      "تعطّلَ الشّاحن",
+      "أخذَته أمُّه",
+      "انكسر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا وجدَ زياد في الحديقة؟",
+     "options": [
+      "أولادَ الحيّ يلعبونَ بالكرة",
+      "قطّة",
+      "هاتفًا جديدًا",
+      "لا أحد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا زرعَ معَ أمِّه؟",
+     "options": [
+      "شجرة تفّاح",
+      "شتلة نعناع",
+      "وردة",
+      "بندورة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قرّرَ زياد في النّهاية؟",
+     "options": [
+      "أن يلعبَ بالهاتفِ ساعةً واحدةً في اليوم",
+      "ألّا يلعبَ أبدًا",
+      "أن يشتريَ هاتفًا جديدًا",
+      "أن ينامَ باكرًا فقط"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-12",
+   "lang": "ar",
+   "emoji": "🧩",
+   "title": "قطعةُ البازل النّاقصة",
+   "paragraphs": [
+    "اشترتْ ليلى لعبةَ بازل كبيرةً فيها صورةُ قلعةِ بعلبكَ. جلستْ معَ أخيها يوسف على الأرضِ، وبدأا يُركّبانِ القطعَ الصّغيرةَ. وكانتِ القطعُ كثيرةً جدًّا، أكثرَ مِن خمسمئةِ قطعةٍ ملوّنةٍ.",
+    "عملا ساعاتٍ طويلةً. ركّبا الأعمدةَ والسّماءَ الزّرقاءَ والجبالَ. وفي النّهايةِ، بقيَ مكانٌ واحدٌ فارغٌ. أينَ القطعةُ الأخيرةُ؟",
+    "بحثا تحتَ الكنبةِ وتحتَ السّجّادةِ وفي العُلبةِ، فلم يجداها. غضبَ يوسف وقالَ: لقد ضاعَ تعبُنا! ثمَّ سمعا صوتَ القطّةِ مِشمِش، فوجداها تلعبُ بشيءٍ صغيرٍ بينَ رِجلَيْها. إنّها القطعةُ النّاقصةُ!",
+    "ضحكَ الولدانِ، ووضعا القطعةَ في مكانِها، فاكتملتِ الصّورةُ. قالتْ ليلى: كلُّ قطعةٍ مهمّةٌ، مثلَ كلِّ واحدٍ منّا في العائلةِ."
+   ],
+   "quiz": [
+    {
+     "q": "ما الصّورةُ في البازل؟",
+     "options": [
+      "غابة الأرز",
+      "قلعة بعلبك",
+      "مغارة جعيتا",
+      "البحر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن ساعدَ ليلى؟",
+     "options": [
+      "أختُها",
+      "أخوها يوسف",
+      "أمُّها",
+      "صديقتُها"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم قطعةً كانتْ ناقصة؟",
+     "options": [
+      "واحدة",
+      "اثنتان",
+      "ثلاث",
+      "عشر"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أينَ وجدا القطعة؟",
+     "options": [
+      "تحتَ الكنبة",
+      "معَ القطّة مِشمِش",
+      "في العلبة",
+      "في الحقيبة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالتْ ليلى في النّهاية؟",
+     "options": [
+      "كلُّ قطعةٍ مهمّة مثلَ كلِّ واحدٍ في العائلة",
+      "البازلُ صعب",
+      "القطّةُ مزعجة",
+      "لن نلعبَ ثانيةً"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-13",
+   "lang": "ar",
+   "emoji": "🌧️",
+   "title": "المظلّةُ الحمراء",
+   "paragraphs": [
+    "في صباحٍ ممطرٍ، خرجَ وسيم إلى المدرسةِ ومعه مظلّتُه الحمراءُ الجديدةُ. كانَ المطرُ غزيرًا، والشّوارعُ مليئةً بالبِرَكِ.",
+    "عندَ موقفِ الحافلةِ، رأى رجلًا عجوزًا يقفُ تحتَ المطرِ دونَ مظلّةٍ. كانتْ ثيابُه مبلّلةً، ويداه ترتجفانِ مِنَ البردِ. كانَ ينتظرُ الحافلةَ، ولا يجدُ مكانًا يحتمي فيه.",
+    "تردّدَ وسيم قليلًا، ثمَّ اقتربَ ورفعَ مظلّتَه فوقَ رأسِ العجوزِ. قالَ: تفضّلْ يا عمّ، المظلّةُ تكفينا نحنُ الاثنَيْن. ابتسمَ العجوزُ وقالَ: باركَ اللهُ فيكَ يا بُنيّ.",
+    "وصلتِ الحافلةُ، فركبَ العجوزُ وهو يلوّحُ بيدِه. وصلَ وسيم إلى المدرسةِ وكتفُه مبلّلٌ قليلًا، لكنّ قلبَه كانَ دافئًا وسعيدًا طوالَ اليومِ."
+   ],
+   "quiz": [
+    {
+     "q": "ما لونُ مظلّةِ وسيم؟",
+     "options": [
+      "زرقاء",
+      "حمراء",
+      "سوداء",
+      "صفراء"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ كانَ الطّقس؟",
+     "options": [
+      "مشمسًا",
+      "ممطرًا",
+      "مثلجًا",
+      "حارًّا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن رأى وسيم عند الموقف؟",
+     "options": [
+      "صديقَه",
+      "رجلًا عجوزًا",
+      "معلّمتَه",
+      "كلبًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعلَ وسيم؟",
+     "options": [
+      "ركضَ بعيدًا",
+      "شاركَ العجوزَ مظلّتَه",
+      "أعطاهُ معطفَه",
+      "ضحكَ عليه"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيفَ شعرَ وسيم بعدَ ذلك؟",
+     "options": [
+      "حزينًا",
+      "سعيدًا ودافئَ القلب",
+      "غاضبًا",
+      "مريضًا"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-14",
+   "lang": "ar",
+   "emoji": "🎻",
+   "title": "العودُ القديم",
+   "paragraphs": [
+    "في غرفةِ جدّي عودٌ قديمٌ معلّقٌ على الحائطِ. كانَ الغبارُ يُغطّيهِ، وأحدُ أوتارِه مقطوعٌ. سألتُ جدّي: لِمَن هذا العودُ؟",
+    "تنهّدَ جدّي وقالَ: هذا عودي يا حبيبتي. كنتُ أعزفُ عليه في الأعراسِ والسّهراتِ عندما كنتُ شابًّا. لكنّني تركتُه منذُ سنواتٍ طويلةٍ.",
+    "في اليومِ التّالي، أخذتُ العودَ معَ أبي إلى محلٍّ في السّوقِ. نظّفَه البائعُ، ووضعَ لهُ وترًا جديدًا. صارَ يلمعُ مثلَ الجديدِ. وقالَ: هذا عودٌ مصنوعٌ مِن خشبِ الجوزِ، وهو قديمٌ وثمينٌ.",
+    "قدّمتُ العودَ لجدّي، فأمسكَه بيدَيْن مرتجفتَيْن، وبدأَ يعزفُ لحنًا قديمًا جميلًا. غنّتْ جدّتي، وصفّقْنا جميعًا. ثمَّ قالَ جدّي: تعالي، سأُعلّمُكِ أوّلَ لحنٍ."
+   ],
+   "quiz": [
+    {
+     "q": "أينَ كانَ العود؟",
+     "options": [
+      "في الخزانة",
+      "معلّقًا على الحائط",
+      "تحتَ السّرير",
+      "في المحلّ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كانَ في العود؟",
+     "options": [
+      "وترٌ مقطوع",
+      "ثقبٌ كبير",
+      "لونٌ جديد",
+      "لا شيء"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أينَ كانَ الجدُّ يعزف؟",
+     "options": [
+      "في المدرسة",
+      "في الأعراس والسّهرات",
+      "في التّلفاز",
+      "في الجامع"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "مَن أصلحَ العود؟",
+     "options": [
+      "الجدّ",
+      "البائعُ في السّوق",
+      "الأمّ",
+      "البنت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قالَ الجدُّ في النّهاية؟",
+     "options": [
+      "سأُعلّمُكِ أوّلَ لحن",
+      "بيعوا العود",
+      "أنا متعب",
+      "لا أحبُّ الموسيقى"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g2-ar-15",
+   "lang": "ar",
+   "emoji": "🐕",
+   "title": "وفاءُ الكلبِ ريكس",
+   "paragraphs": [
+    "عندَ عائلةِ فارس كلبٌ اسمُه ريكس. كانَ يحرسُ البيتَ ويلعبُ معَ الأولادِ، ويمشي معَ فارس كلَّ صباحٍ حتّى بابِ المدرسةِ.",
+    "في ليلةٍ مِن ليالي الشّتاءِ، كانَ الجميعُ نائمينَ. فجأةً، بدأَ ريكس ينبحُ بقوّةٍ، ويخدشُ بابَ غرفةِ الأبِ بمخالبِه. فقد كانَ الجميعُ يحبّونَه كثيرًا.",
+    "استيقظَ الأبُ غاضبًا، لكنّه شمَّ رائحةَ دخانٍ! كانتِ المدفأةُ قد أشعلتِ السّجّادةَ في غرفةِ الجلوسِ. أسرعَ الأبُ وأطفأَ النّارَ بالماءِ، وفتحَ النّوافذَ، وأيقظَ الجميعَ.",
+    "في الصّباحِ، جلسَ الأولادُ حولَ ريكس يُربّتونَ على رأسِه. قالَ الأبُ: لقد أنقذَنا ريكس. ومنذُ ذلكَ اليومِ، صاروا يُطفئونَ المدفأةَ قبلَ النّومِ دائمًا."
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الكلب؟",
+     "options": [
+      "ريكس",
+      "مِشمِش",
+      "سنو",
+      "ماكس"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا يفعلُ الكلبُ كلَّ صباح؟",
+     "options": [
+      "ينام",
+      "يمشي معَ فارس إلى المدرسة",
+      "يأكل",
+      "يلعبُ وحده"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا نبحَ ريكس في اللّيل؟",
+     "options": [
+      "رأى قطّة",
+      "كانَ جائعًا",
+      "كانَ هناكَ دخانٌ ونار",
+      "سمعَ المطر"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ما سببُ النّار؟",
+     "options": [
+      "المدفأة",
+      "الشّمعة",
+      "المطبخ",
+      "الكهرباء"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا صارتِ العائلةُ تفعلُ بعدَ ذلك؟",
+     "options": [
+      "تُطفئُ المدفأةَ قبلَ النّوم",
+      "تنامُ في الحديقة",
+      "تبيعُ الكلب",
+      "تشتري مدفأةً جديدة"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

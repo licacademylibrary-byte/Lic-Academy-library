@@ -255,6 +255,7 @@ export default function App() {
         onOpenKgs={() => handleNavigate('kgs')}
         allowedGrades={user?.role === 'teacher' ? managedGrades(user) : (studentGrades(user)?.length ?? 0) > 1 ? studentGrades(user) : null}
         onOpenRetell={user ? (g) => { setOpenRetell(g); window.scrollTo({ top: 0 }); } : undefined}
+        user={user}
       />
     );
   }

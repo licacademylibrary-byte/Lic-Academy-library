@@ -7,9 +7,10 @@ import { watchedVideos } from '../progress';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { pageOffset } from '../cinema';
 import { VideoCard } from './VideoCard';
-import type { UserRole } from '../types';
+import type { UserAccount, UserRole } from '../types';
 import { experimentsFor } from '../science/experiments';
 import { LabEntry } from '../science/LabEntry';
+import { ReadingShelf } from './ReadingShelf';
 import { loadLabBook, onLabChange, type LabBook } from '../science/labProgress';
 import type { Experiment } from '../science/types';
 import {
@@ -40,6 +41,8 @@ interface VideoLibraryViewProps {
   allowedGrades?: number[] | null;
   /** Opens a grade's Story Retelling page (students: their own grade; staff: grades they can see). */
   onOpenRetell?: (grade: number) => void;
+  /** The signed-in person (Reading Stories send quiz marks as them). */
+  user?: UserAccount | null;
 }
 
 type LengthFilter = 'any' | 'short' | 'medium' | 'long';
@@ -59,7 +62,7 @@ const SORTS: Array<{ id: SortId; label: string; compare: ((a: LibraryVideo, b: L
 ];
 
 /** Grade shelves of animated story videos. Students see only their own grade. */
-export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null, onOpenRetell }: VideoLibraryViewProps) {
+export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo = null, username = null, onOpenLab, onOpenKgs, allowedGrades = null, onOpenRetell, user = null }: VideoLibraryViewProps) {
   const [videos, setVideos] = useState<LibraryVideo[] | null>(() => peekCatalog());
   const rootRef = useRef<HTMLDivElement | null>(null);
   // A student given several levels browses them like a teacher does (grade tabs); otherwise they see only their own grade.
@@ -313,6 +316,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
                 labBook={labBook}
                 onOpenLab={onOpenLab}
                 onOpenKgs={onOpenKgs}
+                user={user}
                 // A student retells stories in their own grade (also when they were given extra levels to browse).
                 onOpenRetell={onOpenRetell && (isStaff || (userRole === 'student' && studentGrade === g)) ? () => onOpenRetell(g) : undefined}
                 renderCard={(v, i) => (
@@ -360,6 +364,7 @@ interface GradeShelfProps {
   labBook: LabBook;
   onOpenLab?: (ex: Experiment, from: { x: number; y: number }) => void;
   onOpenKgs?: () => void;
+  user: UserAccount | null;
 }
 
 /** One grade: its videos with an Arabic / English switch (own choice per grade), then its Science section. */
@@ -437,7 +442,7 @@ function KgShelf({ grade, list, showProgress, watched, renderCard }: {
   );
 }
 
-function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs, onOpenRetell }: GradeShelfProps) {
+function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCard, labs, labBook, onOpenLab, onOpenKgs, onOpenRetell, user }: GradeShelfProps) {
   const stories = list.filter((v) => v.subject !== 'science');
   const shown = stories.filter((v) => sectionLanguage(v) === lang);
   const counts = { ar: stories.filter((v) => sectionLanguage(v) === 'ar').length, en: stories.filter((v) => sectionLanguage(v) === 'en').length };
@@ -542,6 +547,8 @@ function GradeShelf({ grade, list, lang, onLang, showProgress, watched, renderCa
         </div>
       </section>
       )}
+
+      {grade >= 1 && <ReadingShelf grade={grade} lang={lang} user={user} />}
 
       {grade >= 1 && (
         <section

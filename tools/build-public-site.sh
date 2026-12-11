@@ -6,7 +6,7 @@ set -euo pipefail
 OUT="$1"; DB="$2"; ACCOUNTS="$3"
 rm -rf "$OUT" && mkdir -p "$OUT"
 cp dist-web/app.js dist-web/index.css "$OUT/"
-cp -r dist-web/assets dist-web/videos "$OUT/"
+cp -r dist-web/assets dist-web/videos dist-web/reading "$OUT/"
 cp dist-web/site-config.json "$OUT/"
 # Fonts (bundled, no Google Fonts), app icons, install manifest and the offline service worker.
 cp -r dist-web/fonts "$OUT/"

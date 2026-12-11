@@ -137,3 +137,8 @@ export async function submitResult(user: UserAccount | null, result: QuizResult)
     return false;
   }
 }
+
+/** Registers a quiz that came with other content (a Reading Story), so StoryQuiz finds it without a fetch. */
+export function primeQuiz(id: string, quiz: Quiz) {
+  quizCache.set(id, Promise.resolve(quiz));
+}
