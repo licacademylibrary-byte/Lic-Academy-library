@@ -1,0 +1,55 @@
+{
+ "language": "en",
+ "questions": [
+  {
+   "q": "Who does the little doctor take care of at the start of the song?",
+   "options": [
+    "A puppy",
+    "A teddy bear",
+    "A baby bird",
+    "Her little brother"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What toy does the little doctor play with?",
+   "options": [
+    "A toy car",
+    "A toy piano",
+    "A toy stethoscope",
+    "A toy hammer"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "When the little doctor grows up, which vehicle do we see?",
+   "options": [
+    "An ambulance",
+    "A fire truck",
+    "A school bus",
+    "A police car"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What stays the same inside the grown-up doctor?",
+   "options": [
+    "A big toy box",
+    "A loud voice",
+    "Tiny hands",
+    "A kind heart"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "What is the main message of the song?",
+   "options": [
+    "Playing is a waste of time",
+    "Only grown-ups can have dreams",
+    "Dreams that begin in play can come true when we grow up",
+    "Everyone should become a doctor"
+   ],
+   "answer": 2
+  }
+ ]
+}
