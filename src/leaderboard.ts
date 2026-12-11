@@ -6,6 +6,7 @@
 //   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
 //   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
 //   worksheets best score in each worksheet lesson of the grade (Grades 1–9)
+//   daily      days the Every Day a New Challenge word was answered right, out of the days since it started (Grades 1–9)
 //   kg         best stars in each KGS World activity of the child's KG level (3 stars = 100%)
 // Progress is kept on each device, so after any change the device sends its summary to the marks sheet
 // (tools/marks-sheet/Code.gs), which keeps one row per student and answers the grade's list.
@@ -21,9 +22,10 @@ import { loadWsBook, onWsChange } from './worksheets/wsProgress';
 import { loadBook, onBookChange, type Level } from './kgs/progress';
 import { loadCatalog, type LibraryVideo } from './videoLibrary';
 import { loadReading } from './reading';
+import { DAILY_GRADES, dailyScore, onDailyChange } from './daily/daily';
 import type { UserAccount } from './types';
 
-export type PartId = 'stories' | 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'kg';
+export type PartId = 'stories' | 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'daily' | 'kg';
 export interface Part {
   id: PartId;
   /** Amount done, in items (may be fractional: a 50% quiz is half a quiz). */
@@ -38,6 +40,7 @@ export const PART_LABEL: Record<PartId, string> = {
   retell: 'Story retelling',
   lab: 'Science Lab',
   worksheets: 'Worksheets',
+  daily: 'Daily word challenge',
   kg: 'KGS World',
 };
 
@@ -90,6 +93,10 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
       const book = loadWsBook(u);
       parts.push({ id: 'worksheets', done: round2(keys.reduce((s, k) => s + (book[k] ?? 0) / 100, 0)), total: keys.length });
     }
+  }
+  if (DAILY_GRADES.includes(grade)) {
+    const d = dailyScore(u, grade, ACTIVITY_RESET_AT.slice(0, 10));
+    parts.push({ id: 'daily', done: d.done, total: d.total });
   }
   if (grade < 0) {
     const level = (grade + 4) as Level;
@@ -146,7 +153,7 @@ export function startProgressSync(user: UserAccount | null): () => void {
     timer = window.setTimeout(() => void pushMyProgress(user), ms);
   };
   soon(1500);
-  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon())];
+  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon()), onDailyChange(() => soon())];
   return () => {
     window.clearTimeout(timer);
     offs.forEach((off) => off());

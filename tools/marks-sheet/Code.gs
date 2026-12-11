@@ -280,7 +280,7 @@ function retellPost_(d) {
 // grade's list back. Retelling is counted here from the Retells tab (approved videos, one per story).
 // =====================================================================================================
 const PROGRESS_HEADER = ['username', 'name', 'grade', 'updated', 'parts'];
-const PART_IDS = ['stories', 'quizzes', 'retell', 'lab', 'worksheets', 'kg'];
+const PART_IDS = ['stories', 'quizzes', 'retell', 'lab', 'worksheets', 'daily', 'kg'];
 
 function cleanParts_(raw) {
   if (!Array.isArray(raw)) return [];

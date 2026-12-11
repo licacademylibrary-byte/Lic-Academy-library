@@ -88,7 +88,28 @@ export function saveAnswer(u: string, c: DailyChallenge, choice: number): DailyA
   } catch {
     // storage full or blocked: the answer still shows for now
   }
+  window.dispatchEvent(new Event(DAILY_EVENT));
   return a;
+}
+
+export const DAILY_EVENT = 'lic-daily-change';
+export function onDailyChange(fn: () => void): () => void {
+  window.addEventListener(DAILY_EVENT, fn);
+  return () => window.removeEventListener(DAILY_EVENT, fn);
+}
+
+/** The first day that counts in the leaderboard: the day the challenge started, or the last activity reset if later. */
+export const DAILY_START = '2026-12-11';
+
+/** For the leaderboard: right answers for this grade since the start day, out of the days since then (today included). */
+export function dailyScore(u: string, grade: number, start: string, today = beirutDay()): { done: number; total: number } {
+  const from = start > DAILY_START ? start : DAILY_START;
+  const total = Math.max(1, dayNumber(today) - dayNumber(from) + 1);
+  const done = Object.entries(loadDaily(u)).filter(([k, a]) => {
+    const [d, g] = k.split(':');
+    return a.correct && Number(g) === grade && d >= from && d <= today;
+  }).length;
+  return { done: Math.min(done, total), total };
 }
 
 /** Days in a row (ending today, or yesterday if today isn't answered yet) with the right answer for this grade. */

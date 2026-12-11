@@ -79,7 +79,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
         </button>
       </div>
       <p className="mt-1 text-sm text-slate-600">
-        Progress out of 100% in everything {gradeLabel(grade)} has. Every part counts the same: stories watched, video and reading story quizzes, retelling, Science Lab and worksheets. Tap a name to see each part.
+        Progress out of 100% in everything {gradeLabel(grade)} has. Every part counts the same: stories watched, video and reading story quizzes, retelling, Science Lab, worksheets and the daily word challenge. Tap a name to see each part.
       </p>
 
       {state.status === 'loading' && <p className="mt-4 text-sm font-semibold text-slate-500">Loading the leaderboard…</p>}
@@ -142,7 +142,7 @@ function Parts({ parts }: { parts: Part[] }) {
       {parts.map((p) => (
         <li key={p.id} className="flex items-center justify-between gap-3 text-xs text-slate-600">
           <span>
-            {PART_LABEL[p.id]} <span className="text-slate-400">· {p.id === 'stories' || p.id === 'retell' ? `${Math.round(p.done)} of ${p.total}` : `${p.total} in all`}</span>
+            {PART_LABEL[p.id]} <span className="text-slate-400">· {p.id === 'daily' ? `${Math.round(p.done)} of ${p.total} days right` : p.id === 'stories' || p.id === 'retell' ? `${Math.round(p.done)} of ${p.total}` : `${p.total} in all`}</span>
           </span>
           <span className="font-semibold tabular-nums text-slate-800">{Math.round(partPct(p))}%</span>
         </li>
