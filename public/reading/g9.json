@@ -1,0 +1,1955 @@
+{
+ "grade": 9,
+ "stories": [
+  {
+   "id": "rs-g9-en-01",
+   "lang": "en",
+   "emoji": "🧭",
+   "title": "The Choice of Career",
+   "paragraphs": [
+    "As the Brevet exams approached, Grade 9 students had to choose their direction for secondary school: sciences, humanities or economics. For Elias, the decision felt impossible. His parents wanted him to become a doctor, like his uncle. He loved literature and dreamed of writing.",
+    "He spent nights worrying. Choosing literature felt like disappointing his family; choosing science felt like betraying himself. His grades in both were good.",
+    "The school counsellor suggested an exercise. For two weeks, Elias kept a journal recording the moments when he felt most absorbed, when time seemed to disappear. Almost every entry described reading, writing or debating ideas. Very few mentioned science.",
+    "She also encouraged him to talk honestly with his parents, not in anger, but with evidence. He showed them his journal and the poems he had published in the school magazine. His father was silent for a long time. Then he admitted that he had once wanted to study history but had chosen engineering because of his own parents.",
+    "\"I don't want you to repeat my regret,\" his father said. Elias chose humanities. He knew the path would not be easy, but for the first time, it felt like his own."
+   ],
+   "quiz": [
+    {
+     "q": "What did Elias's parents want him to become?",
+     "options": [
+      "a doctor",
+      "a lawyer",
+      "a teacher",
+      "an engineer"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Elias love?",
+     "options": [
+      "maths",
+      "music",
+      "sports",
+      "literature and writing"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What exercise did the counsellor suggest?",
+     "options": [
+      "a personality test",
+      "visiting universities",
+      "taking extra exams",
+      "keeping a journal of absorbing moments"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What had Elias's father once wanted to study?",
+     "options": [
+      "history",
+      "law",
+      "medicine",
+      "art"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which direction did Elias choose?",
+     "options": [
+      "humanities",
+      "he didn't choose",
+      "sciences",
+      "economics"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-02",
+   "lang": "en",
+   "emoji": "🧠",
+   "title": "The Bias Experiment",
+   "paragraphs": [
+    "In psychology club, Mr. Karam showed the students two short video interviews of job candidates, Candidate A and Candidate B. Both gave nearly identical answers. The only difference was their appearance: one wore a suit, the other wore casual clothes and spoke with a strong regional accent.",
+    "He asked the students to rate each candidate's intelligence and competence from one to ten. Almost everyone gave Candidate A a higher score. When Mr. Karam revealed that the answers were identical, the room fell silent.",
+    "\"This is called unconscious bias,\" he explained. \"Our brains take shortcuts. We make quick judgements based on appearance, accent, gender or background, often without realising it. These shortcuts once helped us survive, but today they can lead to unfair decisions.\"",
+    "He described real studies in which identical CVs received fewer job interviews simply because of the name at the top. Rania, who was from a village in Akkar, said quietly that people in Beirut sometimes laughed at her accent.",
+    "The students discussed ways to reduce bias: focusing on evidence, slowing down before judging, and getting to know people from different backgrounds. \"Being aware of our biases,\" Mr. Karam concluded, \"is the first step to overcoming them.\""
+   ],
+   "quiz": [
+    {
+     "q": "What was the only difference between the candidates?",
+     "options": [
+      "their age",
+      "their questions",
+      "their answers",
+      "their appearance and accent"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Which candidate did most students rate higher?",
+     "options": [
+      "neither",
+      "Candidate A",
+      "both equally",
+      "Candidate B"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is unconscious bias?",
+     "options": [
+      "quick judgements we make without realising",
+      "a deliberate lie",
+      "a medical condition",
+      "a type of exam"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened to identical CVs in real studies?",
+     "options": [
+      "they were lost",
+      "some received fewer interviews because of the name",
+      "nothing",
+      "they all got jobs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the first step to overcoming bias, according to Mr. Karam?",
+     "options": [
+      "changing your accent",
+      "being aware of it",
+      "ignoring it",
+      "avoiding people"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-03",
+   "lang": "en",
+   "emoji": "⚡",
+   "title": "The Grid That Wasn't",
+   "paragraphs": [
+    "For years, Lebanon's public electricity provided only a few hours of power each day. Families depended on expensive private generators that filled neighbourhoods with noise and smoke. In economics class, Ms. Hala asked her Grade 9 students to analyse the problem as if they were advisers to the government.",
+    "The students divided into groups. One group studied the costs: the country spent huge amounts importing fuel for old, inefficient power plants, while a large share of electricity was lost through damaged lines and illegal connections.",
+    "Another group examined alternatives. Lebanon has around three hundred sunny days a year, strong winds in some mountain areas and rivers that could produce hydroelectric power. A third group studied countries that had transformed their energy systems, such as Morocco, which built one of the world's largest solar plants.",
+    "Their final presentation proposed a mixed plan: repair transmission lines, encourage rooftop solar panels with low-interest loans, build wind farms in suitable regions and gradually replace the oldest power plants.",
+    "Ms. Hala was impressed. \"You've just done what policymakers should do,\" she said: \"use evidence, compare options and think long term. One day, some of you might actually be the ones making these decisions.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did families depend on for electricity?",
+     "options": [
+      "private generators",
+      "solar panels only",
+      "candles",
+      "batteries"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was one cause of losses in the system?",
+     "options": [
+      "cheap fuel",
+      "damaged lines and illegal connections",
+      "too much rain",
+      "too many power plants"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many sunny days does Lebanon have per year approximately?",
+     "options": [
+      "fifty",
+      "three hundred and sixty-five",
+      "three hundred",
+      "one hundred"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which country built one of the world's largest solar plants?",
+     "options": [
+      "Jordan",
+      "Egypt",
+      "Morocco",
+      "Tunisia"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What kind of plan did the students propose?",
+     "options": [
+      "a mixed plan",
+      "importing electricity",
+      "only nuclear power",
+      "more generators"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-04",
+   "lang": "en",
+   "emoji": "📝",
+   "title": "The Plagiarist",
+   "paragraphs": [
+    "Two days before her history essay was due, Lara had not written a single word. Panicking, she found a well-written article online about the Lebanese independence of 1943 and copied several paragraphs, changing a few words.",
+    "She submitted the essay and felt relieved, until her teacher, Mr. Michel, asked to see her after class. He placed two pages side by side: her essay and the original article. \"Plagiarism detection software found ninety percent similarity,\" he said calmly.",
+    "Lara's face burned with shame. She expected a zero. Instead, he asked her why she had done it. She admitted that she had been overwhelmed, afraid of failing and too embarrassed to ask for an extension.",
+    "Mr. Michel explained that plagiarism is not just breaking a rule; it is taking someone else's thinking and calling it your own, so you learn nothing. He gave her a choice: accept a zero, or rewrite the essay in her own words within a week, with proper references.",
+    "Lara chose to rewrite it. She read four sources, took notes and built her own argument. The essay was not perfect, but it was hers. \"This,\" Mr. Michel wrote on it, \"is worth more than any copied page.\""
+   ],
+   "quiz": [
+    {
+     "q": "What was the essay about?",
+     "options": [
+      "the Phoenicians",
+      "the Ottomans",
+      "the civil war",
+      "Lebanese independence of 1943"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much similarity did the software find?",
+     "options": [
+      "ninety percent",
+      "fifty percent",
+      "ten percent",
+      "none"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why had Lara copied?",
+     "options": [
+      "she was lazy",
+      "she was overwhelmed and afraid of failing",
+      "she didn't care",
+      "a friend told her to"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What choice did Mr. Michel give her?",
+     "options": [
+      "write a poem",
+      "a zero or rewrite it in her own words",
+      "copy another source",
+      "leave the school"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many sources did she read for the new essay?",
+     "options": [
+      "one",
+      "four",
+      "ten",
+      "none"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-05",
+   "lang": "en",
+   "emoji": "🔬",
+   "title": "CRISPR and the Ethics Debate",
+   "paragraphs": [
+    "In biology class, the Grade 9 students learned about CRISPR, a technology that allows scientists to edit DNA, the instructions inside every living cell, almost like using the find-and-replace function in a word processor.",
+    "Ms. Joëlle explained that CRISPR has enormous potential. Scientists are using it to develop treatments for genetic diseases such as sickle cell anaemia, to create crops that resist drought and to study how diseases work.",
+    "Then she presented a more controversial question: should scientists be allowed to edit the genes of human embryos, changes that would be passed on to future generations? She told them about a scientist who, in 2018, announced he had edited the genes of twin babies, causing an international scandal.",
+    "The class divided into two sides for a debate. One side argued that editing embryos could eliminate terrible inherited diseases. The other side warned of unknown long-term risks, and of a future where wealthy families might design children with chosen traits, creating new inequalities.",
+    "At the end, Ms. Joëlle did not declare a winner. \"Science tells us what we can do,\" she said. \"Ethics helps us decide what we should do. Your generation will have to answer these questions.\""
+   ],
+   "quiz": [
+    {
+     "q": "What does CRISPR allow scientists to do?",
+     "options": [
+      "edit DNA",
+      "see atoms",
+      "clone planets",
+      "travel in space"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What comparison did the teacher use?",
+     "options": [
+      "a calculator",
+      "a camera",
+      "a microscope",
+      "find-and-replace in a word processor"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Which disease is mentioned as a possible target?",
+     "options": [
+      "the flu",
+      "sickle cell anaemia",
+      "chickenpox",
+      "a cold"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened in 2018?",
+     "options": [
+      "CRISPR was invented",
+      "a disease was cured",
+      "a scientist edited the genes of twin babies",
+      "a law was passed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Ms. Joëlle say ethics helps us decide?",
+     "options": [
+      "what we can do",
+      "what we should do",
+      "what is fastest",
+      "what costs less"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-06",
+   "lang": "en",
+   "emoji": "🕊️",
+   "title": "The Two Grandfathers",
+   "paragraphs": [
+    "Youssef and Charbel had been best friends since kindergarten. They played on the same football team. Their families lived in neighbouring villages in the mountains.",
+    "For a Grade 9 oral history project, each of them interviewed his grandfather about the civil war. Youssef's grandfather spoke of fear, of fleeing his home and of losing a brother. When Charbel interviewed his own grandfather, he heard almost the same story, but told from the other side of the conflict.",
+    "The boys were shaken. They realised that their grandfathers had once been on opposing sides in the same tragic period. Both men had suffered, and both still carried pain they rarely spoke about.",
+    "With their teacher's help, the boys organised something unusual: a meeting between the two grandfathers. At first, the old men were stiff and cautious. Then they began to share memories of the villages before the war, the shared festivals and the market where everyone once traded together.",
+    "By the end of the afternoon, they were drinking coffee and laughing. Charbel's grandfather put his hand on Youssef's shoulder. \"We lost too many years to hatred,\" he said. \"Promise me you two will never let anyone divide you.\""
+   ],
+   "quiz": [
+    {
+     "q": "How long had Youssef and Charbel been friends?",
+     "options": [
+      "since Grade 9",
+      "since kindergarten",
+      "for one year",
+      "since university"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the project about?",
+     "options": [
+      "village recipes",
+      "climate change",
+      "football",
+      "oral history of the civil war"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the boys discover?",
+     "options": [
+      "their grandfathers never met",
+      "nothing",
+      "their grandfathers were brothers",
+      "their grandfathers had been on opposing sides"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the grandfathers remember together?",
+     "options": [
+      "school exams",
+      "life in the villages before the war",
+      "the war only",
+      "travelling abroad"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Charbel's grandfather ask the boys to promise?",
+     "options": [
+      "to become soldiers",
+      "never to let anyone divide them",
+      "to move away",
+      "to study hard"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-07",
+   "lang": "en",
+   "emoji": "🌐",
+   "title": "The Algorithm's Bubble",
+   "paragraphs": [
+    "Mira noticed that her social media feed seemed to agree with everything she believed. Every video and post confirmed her opinions. At first, it felt comfortable. Then, in a class debate, she was shocked to discover how many intelligent classmates held completely different views.",
+    "Her computer science teacher, Mr. Fadi, explained the concept of a filter bubble. \"Platforms use algorithms that learn what you like and show you more of it, because that keeps you scrolling,\" he said. \"Over time, you see less and less of what challenges you.\"",
+    "He described research showing that such bubbles can increase polarisation, making people more certain they are right and more hostile to those who disagree. \"The algorithm isn't evil,\" he added. \"It's simply designed to maximise attention, not understanding.\"",
+    "Mira decided to experiment. For one month, she deliberately followed reliable sources with different perspectives, searched for counterarguments to her own opinions and limited her scrolling time.",
+    "It was uncomfortable at first. But by the end of the month, she understood the reasons behind views she had once dismissed. \"I didn't change all my opinions,\" she wrote in her reflection, \"but I changed how I hold them: with more curiosity and less certainty.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did Mira notice about her feed?",
+     "options": [
+      "it was boring",
+      "it agreed with everything she believed",
+      "it was empty",
+      "it showed only sports"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is a filter bubble?",
+     "options": [
+      "a privacy setting",
+      "a soap game",
+      "seeing mostly content that matches your views",
+      "a type of virus"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What are the algorithms designed to maximise?",
+     "options": [
+      "attention",
+      "understanding",
+      "honesty",
+      "learning"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did Mira's experiment last?",
+     "options": [
+      "one day",
+      "one month",
+      "one week",
+      "one year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Mira change by the end?",
+     "options": [
+      "her phone",
+      "her school",
+      "how she holds her opinions",
+      "all her opinions"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-08",
+   "lang": "en",
+   "emoji": "🏛️",
+   "title": "The Constitution Project",
+   "paragraphs": [
+    "For their civics project, the Grade 9 class was asked to design a constitution for an imaginary island nation called Nova, with fifty thousand inhabitants from different religions, languages and backgrounds.",
+    "It seemed simple until they began. How would leaders be chosen? Should the majority always decide, or should minorities have special protections? Who would control the army? How could they prevent one person from becoming too powerful?",
+    "Debates became intense. Karim wanted a strong president who could make quick decisions. Nour argued that power should be divided between a parliament, a government and independent courts, so that each could check the others. Sami insisted that freedom of speech and religion must be guaranteed and impossible to remove.",
+    "Their teacher, Ms. Rima, connected their discussions to real history: the ideas of philosophers like Montesquieu, the Lebanese constitution of 1926 and the challenges of balancing different communities in one state.",
+    "After three weeks, the class produced a twelve-page constitution, with a bill of rights, separation of powers and a process for peaceful change. \"Now you understand,\" Ms. Rima said, \"why building a fair state is one of the hardest things humans try to do, and why it is worth protecting.\""
+   ],
+   "quiz": [
+    {
+     "q": "What was the imaginary nation called?",
+     "options": [
+      "Nova",
+      "Utopia",
+      "Atlantis",
+      "Phoenicia"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many inhabitants did it have?",
+     "options": [
+      "fifty thousand",
+      "five thousand",
+      "five million",
+      "five hundred"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Nour argue for?",
+     "options": [
+      "no government",
+      "a king",
+      "a strong president",
+      "dividing power between parliament, government and courts"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Which philosopher was mentioned?",
+     "options": [
+      "Aristotle",
+      "Plato",
+      "Montesquieu",
+      "Ibn Khaldun"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In which year was the Lebanese constitution adopted?",
+     "options": [
+      "1943",
+      "1926",
+      "1920",
+      "1990"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-09",
+   "lang": "en",
+   "emoji": "🌍",
+   "title": "Climate Refugees",
+   "paragraphs": [
+    "In geography class, Ms. Dalia showed satellite images of Lake Chad in Africa taken over fifty years. At first it was a vast lake; in the latest, it had shrunk to a fraction of its original size.",
+    "She explained that millions of people who depended on the lake for fishing, farming and drinking water had been forced to leave their homes. \"They are sometimes called climate refugees,\" she said, \"people who must move because of droughts, floods, rising seas or extreme heat.\"",
+    "The students learned that the World Bank estimates that by 2050, more than two hundred million people could be displaced within their own countries because of climate change. Small island nations in the Pacific might disappear entirely under rising seas.",
+    "Ahmad asked whether this could affect Lebanon. Ms. Dalia explained that the Eastern Mediterranean is warming faster than the global average. Longer droughts could threaten water supplies and agriculture, while coastal areas face rising sea levels.",
+    "The class then discussed solutions: reducing emissions, investing in water management and helping vulnerable communities adapt. Ms. Dalia concluded, \"Climate change is not only an environmental issue. It is about justice, because those who did least to cause it often suffer most.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did the satellite images show?",
+     "options": [
+      "Lake Chad shrinking",
+      "a new island",
+      "a growing forest",
+      "a volcano"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What are climate refugees?",
+     "options": [
+      "soldiers",
+      "tourists",
+      "scientists",
+      "people forced to move because of climate effects"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many people could be displaced by 2050 according to the World Bank?",
+     "options": [
+      "twenty",
+      "two thousand",
+      "two million",
+      "more than two hundred million"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How is the Eastern Mediterranean warming?",
+     "options": [
+      "faster than the global average",
+      "not at all",
+      "slower than average",
+      "it is cooling"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did Ms. Dalia say climate change is about justice?",
+     "options": [
+      "it affects rich countries only",
+      "it is expensive",
+      "it is a law",
+      "those who did least to cause it often suffer most"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-10",
+   "lang": "en",
+   "emoji": "🎨",
+   "title": "Art in the Ruins",
+   "paragraphs": [
+    "After the economic collapse, many young people in Tripoli felt hopeless. Unemployment was high, and the city's beautiful old buildings were crumbling. Sixteen-year-old Ghina spent her afternoons sketching the abandoned Mamluk-era houses near the old souks.",
+    "One day, she posted her drawings online with short stories about each building's history: who had lived there, what the carvings meant and why the architecture was unique. The posts went viral. People who had never visited Tripoli's old city began asking how to see it.",
+    "Ghina teamed up with friends who studied architecture and photography. Together, they organised free walking tours on weekends, guided by local residents who shared their memories. Tourists and Lebanese visitors started coming, buying from local craftsmen and eating in family-run restaurants.",
+    "A cultural foundation noticed their work and offered funding to restore the façade of one historic house, which would become an art centre for young people from the neighbourhood.",
+    "At the opening, Ghina spoke to the crowd. \"Everyone told us our city was dying,\" she said. \"But a city only dies when its people stop believing in it. Art reminded us who we are.\""
+   ],
+   "quiz": [
+    {
+     "q": "In which city does the story take place?",
+     "options": [
+      "Tripoli",
+      "Saida",
+      "Zahle",
+      "Beirut"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Ghina sketch?",
+     "options": [
+      "cars",
+      "abandoned Mamluk-era houses",
+      "portraits",
+      "landscapes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened when she posted online?",
+     "options": [
+      "the posts went viral",
+      "she was criticised",
+      "nothing",
+      "the account was closed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who guided the walking tours?",
+     "options": [
+      "teachers",
+      "local residents",
+      "the mayor",
+      "foreign guides"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What would the restored house become?",
+     "options": [
+      "a shop",
+      "a museum of weapons",
+      "an art centre for young people",
+      "a hotel"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-11",
+   "lang": "en",
+   "emoji": "💉",
+   "title": "The Vaccine Hesitation",
+   "paragraphs": [
+    "When a measles outbreak hit parts of Lebanon, the Ministry of Health launched a vaccination campaign. But Jana's aunt refused to vaccinate her young son. She had read posts online claiming that vaccines were dangerous.",
+    "Jana, who was in Grade 9 and loved biology, decided to understand both sides. Vaccines, she read, train the immune system to recognise a virus without causing the disease, like a fire drill that prepares people for a real emergency.",
+    "She discovered that the most famous claim linking vaccines to autism came from a 1998 study that was later shown to be fraudulent; its author lost his medical licence. Dozens of large studies involving millions of children found no such link.",
+    "She also learned about herd immunity: when enough people are vaccinated, the disease cannot spread easily, protecting babies too young to be vaccinated and people with weak immune systems.",
+    "Jana did not lecture her aunt; she listened to her fears and then gently shared what she had learned, with reliable sources. Her aunt asked their family doctor for more information. A week later, she took her son to be vaccinated. \"Thank you for not making me feel stupid,\" she told Jana."
+   ],
+   "quiz": [
+    {
+     "q": "What disease caused the outbreak?",
+     "options": [
+      "polio",
+      "measles",
+      "malaria",
+      "flu"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How do vaccines work, according to Jana's reading?",
+     "options": [
+      "they kill all bacteria",
+      "they cause the disease",
+      "they train the immune system to recognise a virus",
+      "they replace blood"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened to the 1998 study?",
+     "options": [
+      "it was shown to be fraudulent",
+      "it was proven correct",
+      "it was never published",
+      "it won a prize"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is herd immunity?",
+     "options": [
+      "protecting animals",
+      "staying at home",
+      "a type of medicine",
+      "enough people vaccinated so the disease can't spread easily"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did Jana approach her aunt?",
+     "options": [
+      "she called the police",
+      "she shouted at her",
+      "she listened and gently shared reliable information",
+      "she ignored her"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-12",
+   "lang": "en",
+   "emoji": "🚀",
+   "title": "Mars by 2050?",
+   "paragraphs": [
+    "In astronomy club, a heated discussion broke out. Companies and space agencies had announced plans to send humans to Mars within the coming decades. Should humanity really spend billions on colonising another planet while so many problems remain on Earth?",
+    "Fadi was passionate about space. \"Exploring Mars will lead to new technologies,\" he argued. \"Space research gave us satellite navigation, water purification systems and better medical imaging. And if something catastrophic happened to Earth, humanity would have a backup.\"",
+    "Noura disagreed. \"Mars has no breathable air, deadly radiation and temperatures far below zero,\" she said. \"It would be easier to fix the climate on Earth than to make Mars livable. The money could fight poverty and disease.\"",
+    "Their club leader, Mr. Antoine, encouraged them to look at the evidence. Space budgets are actually small compared with military spending in most countries. At the same time, there are serious ethical questions about who would control a Mars colony and whether it might become only for the rich.",
+    "By the end, Fadi and Noura agreed on one thing: whatever humanity decides, the decision should be made openly, with science, ethics and the needs of all people in mind, not only the wealthiest."
+   ],
+   "quiz": [
+    {
+     "q": "What were companies and agencies planning?",
+     "options": [
+      "to visit the Moon",
+      "to send humans to Mars",
+      "to stop space research",
+      "to build a space hotel"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which technology did Fadi say came from space research?",
+     "options": [
+      "the printing press",
+      "satellite navigation",
+      "electricity",
+      "the wheel"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What problems on Mars did Noura mention?",
+     "options": [
+      "too many people",
+      "no breathable air, radiation and extreme cold",
+      "too much water",
+      "strong rain"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Mr. Antoine say about space budgets?",
+     "options": [
+      "they are only private",
+      "they are larger than everything",
+      "they are small compared with military spending",
+      "they don't exist"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Fadi and Noura agree on?",
+     "options": [
+      "Mars is easy to live on",
+      "decisions should be made openly considering everyone",
+      "only rich people matter",
+      "space is useless"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-13",
+   "lang": "en",
+   "emoji": "🫂",
+   "title": "The Silent Struggle",
+   "paragraphs": [
+    "From the outside, Hadi seemed fine. He had good grades, friends and basketball. But for months, he had been feeling empty and exhausted. He struggled to sleep, lost interest in the things he loved and sometimes felt that nothing mattered.",
+    "He told no one. Boys in his circle rarely talked about feelings, and he worried that people would think he was weak or dramatic. He kept smiling.",
+    "One day, during a health education class, the teacher talked about depression, describing it as a real medical condition, not a weakness or a choice. She listed symptoms that matched exactly what Hadi had been feeling. She also explained that depression is common among teenagers and that it is treatable.",
+    "After class, Hadi stayed behind. His voice shook as he told the teacher what he had been experiencing. She listened without judging, thanked him for his courage and helped him speak to the school counsellor and, later, to his parents.",
+    "With professional support, Hadi gradually began to feel better. Months later, he volunteered to speak at a school assembly. \"Asking for help was the hardest thing I've ever done,\" he said. \"It was also the bravest. If you're struggling, please tell someone.\""
+   ],
+   "quiz": [
+    {
+     "q": "How did Hadi seem from the outside?",
+     "options": [
+      "sick",
+      "fine, with good grades and friends",
+      "angry",
+      "sad and alone"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why didn't he tell anyone?",
+     "options": [
+      "he worried people would think he was weak",
+      "he forgot",
+      "he had no phone",
+      "he was busy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did the teacher describe depression?",
+     "options": [
+      "as laziness",
+      "as a weakness",
+      "as a real medical condition that is treatable",
+      "as rare"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who did the teacher help him speak to?",
+     "options": [
+      "the school counsellor and his parents",
+      "the police",
+      "nobody",
+      "his coach only"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Hadi say at the assembly?",
+     "options": [
+      "stay silent",
+      "basketball solved everything",
+      "asking for help was the bravest thing",
+      "never ask for help"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-14",
+   "lang": "en",
+   "emoji": "📈",
+   "title": "The Startup Pitch",
+   "paragraphs": [
+    "For the school's innovation competition, Lea, Omar and Karen had three minutes to pitch a business idea to a panel of judges, including a real investor. Their idea: an app connecting families who had surplus homemade food with elderly people living alone who struggled to cook.",
+    "They had interviewed thirty elderly residents and twenty families, calculated costs and built a prototype. But during rehearsal, Omar talked for almost six minutes, filling the pitch with technical details. Their mentor stopped them. \"Investors don't buy features,\" she said. \"They buy a problem worth solving, a clear solution and a team they trust.\"",
+    "They rewrote everything. They opened with the story of Mrs. Samia, an eighty-year-old widow who ate cold bread most evenings. Then they explained the app in one sentence, showed their survey results and ended with a clear plan for the first six months.",
+    "On competition day, Lea's voice trembled slightly at the start, but the story captured the judges' attention. When the investor asked about funding, Karen answered with numbers.",
+    "They won second place and an offer of mentoring from the investor. \"The best ideas,\" he told them, \"are the ones that make life better for real people.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did their app do?",
+     "options": [
+      "book taxis",
+      "connect families with surplus food to elderly people",
+      "sell clothes",
+      "teach coding"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many elderly residents did they interview?",
+     "options": [
+      "three",
+      "three hundred",
+      "thirteen",
+      "thirty"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was wrong with Omar's rehearsal?",
+     "options": [
+      "he forgot the app",
+      "he talked too long with technical details",
+      "he was silent",
+      "he was late"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did they open the new pitch?",
+     "options": [
+      "with numbers",
+      "with the story of Mrs. Samia",
+      "with a video",
+      "with a joke"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What place did they win?",
+     "options": [
+      "first",
+      "third",
+      "none",
+      "second"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-en-15",
+   "lang": "en",
+   "emoji": "📚",
+   "title": "Why We Read Old Books",
+   "paragraphs": [
+    "When Ms. Nadia announced that the Grade 9 class would study a nineteenth-century novel, groans filled the room. \"Why read old books?\" asked Marc. \"The world has changed completely. They have nothing to do with us.\"",
+    "Ms. Nadia smiled and asked the class to list the main themes of their favourite modern series and films. They wrote: friendship, betrayal, love, ambition, injustice, the struggle between generations, finding one's identity.",
+    "Then she read aloud a passage from the novel, in which a young man from a poor family struggles with ambition, shame about his background and the desire to be accepted by wealthy society. The class was quiet. Several students admitted it felt surprisingly familiar.",
+    "\"Technology changes,\" Ms. Nadia said, \"but human nature changes very slowly. Old books are conversations with people who faced the same questions we face. They show us that we are not alone, and they help us see our own world more clearly.\"",
+    "Marc remained sceptical but agreed to try. Two weeks later, he admitted that he had stayed up late to finish the novel. \"The ending was better than any series I've watched this year,\" he said, a little embarrassed."
+   ],
+   "quiz": [
+    {
+     "q": "What did the class react to the announcement with?",
+     "options": [
+      "cheers",
+      "groans",
+      "applause",
+      "silence"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When was the novel written?",
+     "options": [
+      "last year",
+      "in the twenty-first century",
+      "in ancient times",
+      "in the nineteenth century"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What were the themes of their favourite series?",
+     "options": [
+      "cooking",
+      "space and robots",
+      "only action",
+      "friendship, betrayal, love, ambition and identity"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did Ms. Nadia say changes very slowly?",
+     "options": [
+      "human nature",
+      "fashion",
+      "language",
+      "technology"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Marc admit two weeks later?",
+     "options": [
+      "he stayed up late to finish it",
+      "he watched the film instead",
+      "he hated the book",
+      "he didn't read it"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-01",
+   "lang": "ar",
+   "emoji": "🏺",
+   "title": "جبيل: مدينةُ الحرفِ الأوّل",
+   "paragraphs": [
+    "تُعَدُّ جبيلُ من أقدمِ المدنِ المأهولةِ باستمرارٍ في العالم، إذ سكنها الإنسانُ منذ أكثرَ من سبعةِ آلافِ عام. وفي رحلةٍ مدرسيّةٍ، وقف تلاميذُ الصفِّ التاسعِ أمامَ آثارِها مندهشين من طبقاتِ التاريخِ المتراكمةِ فوق بعضِها.",
+    "شرحت المرشدةُ أنّ الفينيقيّين في جبيلَ طوّروا أبجديّةً من اثنين وعشرين حرفًا، وهي من أقدمِ الأبجديّاتِ في التاريخ. وقد انتقلت هذه الأبجديّةُ عبرَ التجارةِ البحريّةِ إلى اليونانيّين، ومنها نشأت أبجديّاتٌ كثيرةٌ ما زالت مستعملةً حتّى اليوم.",
+    "وأرتهم تابوتَ الملكِ أحيرام المحفوظَ اليومَ في المتحفِ الوطنيِّ في بيروت، والذي يحملُ نقشًا يُعَدُّ من أقدمِ النصوصِ المكتوبةِ بالأبجديّةِ الفينيقيّة. كما حدّثتهم عن تجارةِ خشبِ الأرزِ مع مصرَ القديمة، ومن هنا أطلق اليونانيّون على المدينةِ اسمَ «بيبلوس» المرتبطَ بالورقِ والكتاب.",
+    "سألت التلميذةُ ريم: «لماذا كانت الأبجديّةُ اختراعًا عظيمًا إلى هذا الحدّ؟» فأجابت المرشدةُ: «لأنّ الكتابةَ قبلها كانت تحتاجُ إلى مئاتِ الرموز، فلا يتقنُها إلّا الكهنةُ والكتبة. أمّا الأبجديّةُ فجعلت القراءةَ والكتابةَ ممكنتين لعددٍ أكبرَ بكثيرٍ من الناس.»",
+    "في طريقِ العودة، فكّرت ريم في أنّ كلَّ رسالةٍ تكتبُها على هاتفِها اليومَ تحملُ أثرًا بعيدًا من تلك المدينةِ الصغيرةِ على شاطئِ المتوسّط، وشعرت بفخرٍ ومسؤوليّةٍ في آنٍ معًا."
+   ],
+   "quiz": [
+    {
+     "q": "منذ متى سكن الإنسانُ جبيل؟",
+     "options": [
+      "منذ خمسين عامًا",
+      "منذ أكثرَ من سبعةِ آلافِ عام",
+      "منذ مئةِ عام",
+      "منذ ألفِ عام"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم حرفًا في الأبجديّةِ الفينيقيّة؟",
+     "options": [
+      "مئة",
+      "اثنان وعشرون",
+      "ثمانيةٌ وعشرون",
+      "عشرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أين يُحفَظُ تابوتُ أحيرام اليوم؟",
+     "options": [
+      "في المتحفِ الوطنيِّ في بيروت",
+      "في مصر",
+      "في اليونان",
+      "في جبيل"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا أطلق اليونانيّون على جبيل؟",
+     "options": [
+      "صيدا",
+      "أثينا",
+      "بيبلوس",
+      "صور"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا كانت الأبجديّةُ اختراعًا عظيمًا؟",
+     "options": [
+      "لأنّها سرّيّة",
+      "لأنّها للكهنةِ فقط",
+      "لأنّها جعلت الكتابةَ ممكنةً لعددٍ أكبرَ من الناس",
+      "لأنّها جميلة"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-02",
+   "lang": "ar",
+   "emoji": "🧭",
+   "title": "اختيارُ الطريق",
+   "paragraphs": [
+    "مع اقترابِ امتحاناتِ الشهادةِ المتوسّطة، كان على تلاميذِ الصفِّ التاسعِ أن يختاروا فرعَهم في المرحلةِ الثانويّة. أمّا سلمى فكانت حائرةً تمامًا: والداها يريدانِها أن تدرسَ العلوم لتصبحَ مهندسة، وهي تعشقُ الرسمَ والتصميم.",
+    "أمضت ليالي طويلةً في القلق. شعرت أنّ اختيارَ الفنِّ سيخيّبُ أملَ أهلِها، وأنّ اختيارَ العلومِ سيكونُ خيانةً لنفسِها. وكانت علاماتُها جيّدةً في المادّتين، ممّا زاد الأمرَ صعوبة.",
+    "اقترحت عليها المرشدةُ التربويّةُ تمرينًا بسيطًا: أن تكتبَ يوميًّا، لمدّةِ أسبوعين، اللحظاتِ التي تنسى فيها الوقتَ تمامًا. وحين قرأتا الدفترَ معًا، وجدتا أنّ معظمَ تلك اللحظاتِ كانت أثناءَ الرسمِ أو تصميمِ الملصقاتِ لنشاطاتِ المدرسة.",
+    "ثمّ اكتشفت سلمى أمرًا لم تتوقّعه: هناك اختصاصاتٌ تجمعُ بين العلمِ والفنّ، مثلَ الهندسةِ المعماريّةِ وتصميمِ المنتجات. وهذه الاختصاصاتُ تحتاجُ إلى الرياضيّاتِ والخيالِ معًا.",
+    "جلست مع والدَيها وعرضت عليهما دفترَها ورسوماتِها وما تعلّمته عن هذه الاختصاصات. أصغى الوالدان باهتمام، ثمّ ابتسم أبوها وقال: «ما نريدُه حقًّا أن تكوني ناجحةً وسعيدة.» واختارت سلمى فرعَ العلومِ وهي تحلمُ بأن تصبحَ مهندسةً معماريّة، فشعرت لأوّلِ مرّةٍ أنّ القرارَ قرارُها."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا أراد والدا سلمى أن تصبح؟",
+     "options": [
+      "طبيبة",
+      "مهندسة",
+      "معلّمة",
+      "محامية"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كانت سلمى تعشق؟",
+     "options": [
+      "الرسمَ والتصميم",
+      "الغناء",
+      "الطبخ",
+      "الرياضة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما التمرينُ الذي اقترحته المرشدة؟",
+     "options": [
+      "زيارةُ جامعة",
+      "كتابةُ اللحظاتِ التي تنسى فيها الوقت",
+      "امتحانٌ إضافيّ",
+      "قراءةُ رواية"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أيُّ اختصاصٍ يجمعُ بين العلمِ والفنّ؟",
+     "options": [
+      "الطبّ",
+      "المحاسبة",
+      "الهندسةُ المعماريّة",
+      "القانون"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا قال الأب في النهاية؟",
+     "options": [
+      "ادرسي الطبّ",
+      "انتظري سنة",
+      "لا ترسمي",
+      "نريدُكِ ناجحةً وسعيدة"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-03",
+   "lang": "ar",
+   "emoji": "🧠",
+   "title": "تجربةُ الأحكامِ المسبقة",
+   "paragraphs": [
+    "في نادي علمِ النفس، عرض الأستاذ كرم على التلاميذِ مقابلتين مصوّرتين لمرشّحَين لوظيفةٍ واحدة. أجاب الاثنان بالإجاباتِ نفسِها تقريبًا، وكان الفرقُ الوحيدُ في المظهر: الأوّلُ يرتدي بدلةً أنيقة، والثاني يرتدي ثيابًا بسيطةً ويتكلّمُ بلهجةٍ ريفيّةٍ واضحة.",
+    "طلب منهم أن يقيّموا ذكاءَ كلٍّ منهما وكفاءتَه من واحدٍ إلى عشرة. أعطى معظمُ التلاميذِ المرشّحَ الأوّلَ علامةً أعلى. وحين كشف الأستاذُ أنّ الإجاباتِ متطابقة، ساد الصمتُ في القاعة.",
+    "قال: «هذا ما يُسمّى التحيّزَ اللاواعي. فالدماغُ يختصرُ الطريق، فيصدرُ أحكامًا سريعةً بناءً على المظهرِ أو اللهجةِ أو الخلفيّة، من دونِ أن ننتبه. هذه الاختصاراتُ ساعدت أجدادَنا على النجاة، لكنّها اليومَ قد تقودُنا إلى قراراتٍ ظالمة.»",
+    "وذكر دراساتٍ حقيقيّةً تلقّت فيها سِيَرٌ ذاتيّةٌ متطابقةٌ عددًا أقلَّ من المقابلات، فقط بسببِ الاسمِ المكتوبِ في أعلاها. عندها قالت رانيا، القادمةُ من قريةٍ في عكّار، بصوتٍ خافت إنّ بعضَ الناسِ يسخرون أحيانًا من لهجتِها.",
+    "ناقش التلاميذُ طرقًا لتقليلِ التحيّز: الاعتمادُ على الأدلّة، والتمهّلُ قبلَ الحكم، والتعرّفُ إلى أشخاصٍ من خلفيّاتٍ مختلفة. وختم الأستاذ كرم: «الوعيُ بتحيّزاتِنا هو الخطوةُ الأولى للتغلّبِ عليها.»"
+   ],
+   "quiz": [
+    {
+     "q": "ما الفرقُ الوحيدُ بين المرشّحَين؟",
+     "options": [
+      "الإجابات",
+      "العمر",
+      "الأسئلة",
+      "المظهرُ واللهجة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "أيُّ مرشّحٍ نال علامةً أعلى عند معظمِ التلاميذ؟",
+     "options": [
+      "الأوّل",
+      "لا أحد",
+      "الاثنان بالتساوي",
+      "الثاني"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما التحيّزُ اللاواعي؟",
+     "options": [
+      "أحكامٌ سريعةٌ نصدرُها من دونِ أن ننتبه",
+      "مرضٌ جسديّ",
+      "كذبٌ متعمَّد",
+      "نوعٌ من الامتحانات"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "من أين جاءت رانيا؟",
+     "options": [
+      "من بيروت",
+      "من خارجِ لبنان",
+      "من صيدا",
+      "من قريةٍ في عكّار"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ما الخطوةُ الأولى للتغلّبِ على التحيّز؟",
+     "options": [
+      "تجاهلُه",
+      "الوعيُ به",
+      "تغييرُ اللهجة",
+      "تجنّبُ الناس"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-04",
+   "lang": "ar",
+   "emoji": "📝",
+   "title": "النصُّ المنسوخ",
+   "paragraphs": [
+    "قبلَ يومين من موعدِ تسليمِ بحثِ التاريخ، لم تكن لارا قد كتبت كلمةً واحدة. وفي لحظةِ ذعرٍ، وجدت على الإنترنت مقالةً جيّدةً عن استقلالِ لبنانَ عامَ ١٩٤٣، فنسخت منها فقراتٍ كاملةً بعدما غيّرت بعضَ الكلمات.",
+    "سلّمت البحثَ وشعرت بالارتياح، إلى أن طلب منها الأستاذ ميشال أن تبقى بعد الحصّة. وضع أمامَها ورقتين: بحثَها والمقالةَ الأصليّة، وقال بهدوء: «أظهر برنامجُ كشفِ الانتحالِ تشابهًا بنسبةِ تسعين بالمئة.»",
+    "احمرّ وجهُ لارا خجلًا، وتوقّعت أن يعطيَها صفرًا. لكنّه سألها لماذا فعلت ذلك. فاعترفت بأنّها كانت مُرهَقةً وخائفةً من الرسوب، ومُحرَجةً من أن تطلبَ تأجيلَ الموعد.",
+    "شرح لها الأستاذ أنّ الانتحالَ ليس مجرّدَ مخالفةٍ لقاعدة، بل هو أخذُ تفكيرِ شخصٍ آخرَ ونسبتُه إلى النفس، وبذلك لا يتعلّمُ الإنسانُ شيئًا. ثمّ خيّرها: أن تقبلَ الصفر، أو أن تعيدَ كتابةَ البحثِ بكلماتِها خلالَ أسبوع، مع ذكرِ المراجعِ بدقّة.",
+    "اختارت لارا إعادةَ الكتابة. قرأت أربعةَ مصادر، ودوّنت ملاحظاتِها، وبنت حجّتَها الخاصّة. لم يكن البحثُ الجديدُ كاملًا، لكنّه كان بحثَها هي. وكتب الأستاذ ميشال على الصفحةِ الأولى: «هذا أثمنُ من أيِّ صفحةٍ منسوخة.»"
+   ],
+   "quiz": [
+    {
+     "q": "عن أيِّ موضوعٍ كان البحث؟",
+     "options": [
+      "الأرز",
+      "العثمانيّين",
+      "الفينيقيّين",
+      "استقلالِ لبنانَ عامَ ١٩٤٣"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ما نسبةُ التشابهِ التي أظهرها البرنامج؟",
+     "options": [
+      "صفر",
+      "خمسون بالمئة",
+      "عشرة بالمئة",
+      "تسعون بالمئة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "لماذا نسخت لارا؟",
+     "options": [
+      "لأنّها كسولة",
+      "لأنّها كانت مرهقةً وخائفةً من الرسوب",
+      "لأنّ صديقتَها طلبت",
+      "لأنّها لا تهتمّ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الخيارُ الذي قدّمه الأستاذ؟",
+     "options": [
+      "كتابة قصيدة",
+      "الصفر أو إعادةُ الكتابةِ بكلماتِها",
+      "ترك المدرسة",
+      "نسخ مصدرٍ آخر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم مصدرًا قرأت لارا للبحثِ الجديد؟",
+     "options": [
+      "عشرةَ مصادر",
+      "أربعةَ مصادر",
+      "مصدرًا واحدًا",
+      "لا شيء"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-05",
+   "lang": "ar",
+   "emoji": "🕊️",
+   "title": "الجدّان",
+   "paragraphs": [
+    "كان يوسف وشربل صديقَين منذ الروضة، يلعبان في فريقِ كرةِ القدمِ نفسِه، وتسكنُ عائلتاهما في قريتين متجاورتين في الجبل. وفي مشروعٍ للتاريخِ الشفهيّ، طُلب من كلِّ تلميذٍ أن يحاورَ أحدَ كبارِ السنِّ في عائلتِه عن الحرب.",
+    "حدّث جدُّ يوسف حفيدَه عن الخوفِ والتهجيرِ وعن أخٍ فقده في تلك السنوات. وحين حاور شربل جدَّه، سمع القصّةَ نفسَها تقريبًا، لكن من الجهةِ الأخرى. أدرك الصديقان أنّ جدَّيهما كانا في صفّين متقابلين في تلك المرحلةِ المؤلمة.",
+    "شعر الصبيّان بالحيرةِ والحزن، فكلا الرجلين قد تألّم، وكلاهما ما زال يحملُ جرحًا قلّما يتحدّثُ عنه. وبمساعدةِ معلّمتهما، قرّرا أن يفعلا شيئًا غيرَ مألوف: أن يرتّبا لقاءً بين الجدّين.",
+    "في البداية، كان العجوزان متحفّظين وحذرَين. ثمّ بدآ يتذكّران القريتين قبلَ الحرب: الأعيادَ المشتركة، والسوقَ الذي كان يجمعُ الجميع، والأعراسَ التي كان يحضرُها أهلُ القريتين معًا.",
+    "ومع نهايةِ العصر، كانا يشربان القهوةَ ويضحكان. ووضع جدُّ شربل يدَه على كتفِ يوسف وقال: «لقد أضعنا سنواتٍ طويلةً في الكراهية. عِداني أنتما الاثنين ألّا تسمحا لأحدٍ أن يفرّقَكما.»"
+   ],
+   "quiz": [
+    {
+     "q": "منذ متى صداقةُ يوسف وشربل؟",
+     "options": [
+      "منذ الروضة",
+      "منذ سنة",
+      "منذ الصفِّ التاسع",
+      "منذ الجامعة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "عمّ كان المشروع؟",
+     "options": [
+      "التاريخِ الشفهيِّ للحرب",
+      "المناخ",
+      "كرةِ القدم",
+      "وصفاتِ القرية"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا اكتشف الصديقان؟",
+     "options": [
+      "لا شيء",
+      "أنّ جدَّيهما أخوان",
+      "أنّ جدَّيهما لم يلتقيا",
+      "أنّ جدَّيهما كانا في صفّين متقابلين"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا تذكّر الجدّان معًا؟",
+     "options": [
+      "الامتحانات",
+      "السفر",
+      "الحربَ فقط",
+      "الحياةَ في القريتين قبلَ الحرب"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا طلب جدُّ شربل من الصبيّين؟",
+     "options": [
+      "أن يصبحا جنديّين",
+      "أن يدرسا",
+      "ألّا يسمحا لأحدٍ أن يفرّقَهما",
+      "أن يهاجرا"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-06",
+   "lang": "ar",
+   "emoji": "🌐",
+   "title": "فقاعةُ الخوارزميّات",
+   "paragraphs": [
+    "لاحظت ميرا أنّ صفحاتِها على وسائلِ التواصلِ الاجتماعيّ تؤيّدُ كلَّ ما تؤمنُ به، فكلُّ مقطعٍ وكلُّ منشورٍ يؤكّدُ آراءَها. شعرت بالراحةِ في البداية، ثمّ صُدمت خلالَ نقاشٍ صفّيٍّ حين اكتشفت كم من زملائِها الأذكياءِ يحملون آراءً مختلفةً تمامًا.",
+    "شرح أستاذُ المعلوماتيّة فادي مفهومَ «فقاعةِ التصفية»، فقال: «تستعملُ المنصّاتُ خوارزميّاتٍ تتعلّمُ ما تحبّينه وتعرضُ لكِ المزيدَ منه، لأنّ ذلك يُبقيكِ تتصفّحين. ومع الوقت، يقلُّ ما ترينَه ممّا يتحدّى أفكارَك.»",
+    "وأضاف أنّ أبحاثًا أظهرت أنّ هذه الفقاعاتِ قد تزيدُ الاستقطاب، فيصبحُ الناسُ أكثرَ يقينًا بأنّهم على حقّ وأكثرَ عداءً لمن يخالفُهم. وقال: «الخوارزميّةُ ليست شرّيرة، لكنّها مصمّمةٌ لجذبِ الانتباه، لا لتعميقِ الفهم.»",
+    "قرّرت ميرا أن تجرّب. فطوالَ شهرٍ كامل، تابعت مصادرَ موثوقةً ذاتَ وجهاتِ نظرٍ مختلفة، وبحثت عن الحججِ المضادّةِ لآرائِها، وحدّدت وقتًا أقصرَ للتصفّح.",
+    "كان الأمرُ مزعجًا في البداية، لكنّها مع نهايةِ الشهرِ صارت تفهمُ أسبابَ آراءٍ كانت ترفضُها من قبل. وكتبت في تأمّلِها: «لم أغيّر كلَّ آرائي، لكنّني غيّرتُ طريقةَ حملي لها: بفضولٍ أكبرَ ويقينٍ أقلّ.»"
+   ],
+   "quiz": [
+    {
+     "q": "ماذا لاحظت ميرا في صفحاتِها؟",
+     "options": [
+      "أنّها تؤيّدُ كلَّ ما تؤمنُ به",
+      "أنّها رياضيّةٌ فقط",
+      "أنّها فارغة",
+      "أنّها مملّة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما «فقاعةُ التصفية»؟",
+     "options": [
+      "رؤيةُ محتوًى يوافقُ آراءَك في الغالب",
+      "لعبة",
+      "إعدادُ خصوصيّة",
+      "فيروس"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لأيِّ هدفٍ صُمّمت الخوارزميّات؟",
+     "options": [
+      "التعليم",
+      "تعميقِ الفهم",
+      "قولِ الحقيقة",
+      "جذبِ الانتباه"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كم دامت تجربةُ ميرا؟",
+     "options": [
+      "سنة",
+      "يومًا",
+      "أسبوعًا",
+      "شهرًا كاملًا"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا غيّرت ميرا في النهاية؟",
+     "options": [
+      "طريقةَ حملِها لآرائِها",
+      "كلَّ آرائِها",
+      "هاتفَها",
+      "مدرستَها"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-07",
+   "lang": "ar",
+   "emoji": "⚡",
+   "title": "الكهرباءُ الغائبة",
+   "paragraphs": [
+    "لسنواتٍ طويلة، لم توفّرْ كهرباءُ الدولةِ في لبنانَ إلّا ساعاتٍ قليلةً يوميًّا، فاعتمدت العائلاتُ على مولّداتٍ خاصّةٍ مكلفةٍ تملأُ الأحياءَ بالضجيجِ والدخان. وفي حصّةِ الاقتصاد، طلبت المعلّمةُ هالة من التلاميذِ أن يحلّلوا المشكلةَ كأنّهم مستشارون للحكومة.",
+    "درست المجموعةُ الأولى الكلفة: فالبلدُ أنفق مبالغَ ضخمةً على استيرادِ الوقودِ لمعاملَ قديمةٍ قليلةِ الكفاءة، في حين ضاعت نسبةٌ كبيرةٌ من الكهرباءِ بسببِ الشبكاتِ المهترئةِ والتعليقِ غيرِ الشرعيّ.",
+    "وبحثت المجموعةُ الثانيةُ في البدائل: فلبنانُ يتمتّعُ بنحوِ ثلاثمئةِ يومٍ مشمسٍ في السنة، وبرياحٍ قويّةٍ في بعضِ المناطقِ الجبليّة، وبأنهارٍ يمكنُ أن تولّدَ طاقةً كهرمائيّة. أمّا المجموعةُ الثالثةُ فدرست تجاربَ دولٍ أخرى، كالمغربِ الذي بنى واحدةً من أكبرِ محطّاتِ الطاقةِ الشمسيّةِ في العالم.",
+    "اقترح التلاميذُ في عرضِهم النهائيِّ خطّةً متكاملة: إصلاحُ خطوطِ النقل، وتشجيعُ الألواحِ الشمسيّةِ على الأسطحِ بقروضٍ ميسّرة، وبناءُ مزارعِ رياحٍ في المناطقِ المناسبة، واستبدالُ المعاملِ القديمةِ تدريجيًّا.",
+    "أُعجبت المعلّمةُ هالة وقالت: «لقد فعلتم ما ينبغي أن يفعلَه صانعو القرار: اعتمدتم على الأدلّة، وقارنتم الخيارات، وفكّرتم على المدى البعيد. وربّما يكونُ بعضُكم يومًا من يتّخذُ هذه القرارات.»"
+   ],
+   "quiz": [
+    {
+     "q": "على ماذا اعتمدت العائلاتُ للكهرباء؟",
+     "options": [
+      "الشموع",
+      "الألواحِ الشمسيّةِ فقط",
+      "البطّاريّات",
+      "المولّداتِ الخاصّة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ما سببٌ من أسبابِ ضياعِ الكهرباء؟",
+     "options": [
+      "كثرةُ المطر",
+      "رخصُ الوقود",
+      "كثرةُ المعامل",
+      "الشبكاتُ المهترئةُ والتعليقُ غيرُ الشرعيّ"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كم يومًا مشمسًا في لبنانَ تقريبًا في السنة؟",
+     "options": [
+      "عشرون",
+      "مئة",
+      "ثلاثمئة",
+      "خمسون"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "أيُّ دولةٍ بنت من أكبرِ محطّاتِ الطاقةِ الشمسيّة؟",
+     "options": [
+      "الأردن",
+      "المغرب",
+      "تونس",
+      "مصر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما نوعُ الخطّةِ التي اقترحها التلاميذ؟",
+     "options": [
+      "مزيدٌ من المولّدات",
+      "خطّةٌ متكاملة",
+      "استيرادُ الكهرباء",
+      "طاقةٌ نوويّةٌ فقط"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-08",
+   "lang": "ar",
+   "emoji": "🔬",
+   "title": "تعديلُ الجينات: إلى أين؟",
+   "paragraphs": [
+    "في حصّةِ علومِ الحياة، تعرّف تلاميذُ الصفِّ التاسعِ إلى تقنيّةِ «كريسبر» التي تسمحُ للعلماءِ بتعديلِ الحمضِ النوويّ، أي التعليماتِ الموجودةِ داخلَ كلِّ خليّةٍ حيّة، كما نستعملُ أداةَ «البحثِ والاستبدال» في برنامجِ معالجةِ النصوص.",
+    "شرحت المعلّمةُ جويل أنّ لهذه التقنيّةِ إمكاناتٍ هائلة: فالعلماءُ يستعملونها لتطويرِ علاجاتٍ لأمراضٍ وراثيّةٍ مثلِ فقرِ الدمِ المنجليّ، ولإنتاجِ محاصيلَ تقاومُ الجفاف، ولفهمِ طريقةِ عملِ الأمراض.",
+    "ثمّ طرحت سؤالًا أكثرَ إثارةً للجدل: هل يجوزُ تعديلُ جيناتِ الأجنّةِ البشريّة، وهي تعديلاتٌ تنتقلُ إلى الأجيالِ القادمة؟ وأخبرتهم عن عالِمٍ أعلن عامَ ٢٠١٨ أنّه عدّل جيناتِ توأمين، فأثار فضيحةً عالميّة.",
+    "انقسم الصفُّ إلى فريقين للمناظرة. رأى الفريقُ الأوّلُ أنّ تعديلَ الأجنّةِ قد يقضي على أمراضٍ وراثيّةٍ قاسية. وحذّر الفريقُ الثاني من مخاطرَ مجهولةٍ على المدى البعيد، ومن مستقبلٍ قد تختارُ فيه العائلاتُ الثريّةُ صفاتِ أطفالِها، فتنشأُ أشكالٌ جديدةٌ من اللامساواة.",
+    "في الختام، لم تعلن المعلّمةُ فائزًا، بل قالت: «العلمُ يخبرُنا بما نستطيعُ فعلَه، أمّا الأخلاقُ فتساعدُنا على تقريرِ ما ينبغي أن نفعلَه. وجيلُكم هو الذي سيجيبُ عن هذه الأسئلة.»"
+   ],
+   "quiz": [
+    {
+     "q": "ماذا تتيحُ تقنيّةُ «كريسبر»؟",
+     "options": [
+      "تعديلَ الحمضِ النوويّ",
+      "السفرَ إلى الفضاء",
+      "استنساخَ الكواكب",
+      "رؤيةَ الذرّات"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "بأيِّ أداةٍ شبّهت المعلّمةُ التقنيّة؟",
+     "options": [
+      "الآلةِ الحاسبة",
+      "البحثِ والاستبدالِ في معالجةِ النصوص",
+      "المجهر",
+      "الكاميرا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "أيُّ مرضٍ ذُكر مثالًا على العلاج؟",
+     "options": [
+      "الجدري",
+      "الزكام",
+      "فقرُ الدمِ المنجليّ",
+      "الحصبة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا حدث عامَ ٢٠١٨؟",
+     "options": [
+      "اختُرعت التقنيّة",
+      "شُفي مرضٌ نهائيًّا",
+      "عدّل عالِمٌ جيناتِ توأمين",
+      "صدر قانون"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "بماذا تساعدُنا الأخلاقُ بحسبِ المعلّمة؟",
+     "options": [
+      "بتقريرِ ما ينبغي أن نفعل",
+      "بمعرفةِ ما نستطيع",
+      "بتوفيرِ المال",
+      "بالسرعة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-09",
+   "lang": "ar",
+   "emoji": "🏛️",
+   "title": "دستورٌ لجزيرةٍ متخيَّلة",
+   "paragraphs": [
+    "في مشروعِ التربيةِ المدنيّة، طُلب من الصفِّ التاسعِ أن يكتبَ دستورًا لدولةٍ متخيَّلةٍ على جزيرةٍ اسمُها «نوفا»، يسكنُها خمسون ألفَ شخصٍ من أديانٍ ولغاتٍ وخلفيّاتٍ مختلفة.",
+    "بدت المهمّةُ سهلةً حتّى بدأوا العمل. كيف يُختارُ الحكّام؟ هل تقرّرُ الأكثريّةُ دائمًا، أم تحتاجُ الأقلّيّاتُ إلى ضماناتٍ خاصّة؟ من يقودُ الجيش؟ وكيف نمنعُ شخصًا واحدًا من أن يجمعَ السلطةَ كلَّها في يدِه؟",
+    "احتدم النقاش. أراد كريم رئيسًا قويًّا يتّخذُ القراراتِ بسرعة. وأصرّت نور على توزيعِ السلطةِ بين برلمانٍ وحكومةٍ ومحاكمَ مستقلّة، بحيث تراقبُ كلُّ سلطةٍ الأخرى. وأكّد سامي أنّ حرّيّةَ التعبيرِ والمعتقدِ يجبُ أن تكونَ مضمونةً لا يمكنُ إلغاؤها.",
+    "ربطت المعلّمةُ ريما نقاشاتِهم بالتاريخِ الحقيقيّ: بأفكارِ الفيلسوفِ مونتسكيو عن فصلِ السلطات، وبالدستورِ اللبنانيِّ الصادرِ عامَ ١٩٢٦، وبتحدّياتِ تحقيقِ التوازنِ بين جماعاتٍ مختلفةٍ في دولةٍ واحدة.",
+    "بعد ثلاثةِ أسابيع، أنجز الصفُّ دستورًا من اثنتي عشرةَ صفحة، فيه شرعةٌ للحقوق، وفصلٌ للسلطات، وآليّةٌ للتغييرِ السلميّ. قالت المعلّمة: «الآن تفهمون لماذا يُعَدُّ بناءُ دولةٍ عادلةٍ من أصعبِ ما يحاولُه البشر، ولماذا يستحقُّ أن نحميَه.»"
+   ],
+   "quiz": [
+    {
+     "q": "ما اسمُ الجزيرةِ المتخيَّلة؟",
+     "options": [
+      "فينيقيا",
+      "يوتوبيا",
+      "أطلانتس",
+      "نوفا"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كم عددُ سكّانِها؟",
+     "options": [
+      "خمسةُ آلاف",
+      "خمسةُ ملايين",
+      "خمسمئة",
+      "خمسون ألفًا"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "بماذا طالبت نور؟",
+     "options": [
+      "بملك",
+      "برئيسٍ قويّ",
+      "بتوزيعِ السلطةِ بين برلمانٍ وحكومةٍ ومحاكم",
+      "بلا حكومة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "أيُّ فيلسوفٍ ذُكر في القصّة؟",
+     "options": [
+      "أفلاطون",
+      "ابن خلدون",
+      "مونتسكيو",
+      "أرسطو"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "في أيِّ عامٍ صدر الدستورُ اللبنانيّ؟",
+     "options": [
+      "١٩٩٠",
+      "١٩٢٦",
+      "١٩٤٣",
+      "١٩٢٠"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-10",
+   "lang": "ar",
+   "emoji": "🌍",
+   "title": "لاجئو المناخ",
+   "paragraphs": [
+    "في حصّةِ الجغرافيا، عرضت المعلّمةُ داليا صورًا بالأقمارِ الصناعيّةِ لبحيرةِ تشاد في أفريقيا، التُقطت على مدى خمسين عامًا. في الصورةِ الأولى بدت البحيرةُ واسعةً زرقاء، وفي الأخيرةِ تقلّصت إلى جزءٍ صغيرٍ من مساحتِها الأصليّة.",
+    "شرحت أنّ ملايينَ الناسِ الذين اعتمدوا على البحيرةِ في الصيدِ والزراعةِ والشرب اضطرّوا إلى ترك بيوتِهم. وقالت: «يُطلَقُ عليهم أحيانًا اسمُ لاجئي المناخ، أي الذين يُجبَرون على الرحيلِ بسببِ الجفافِ أو الفيضاناتِ أو ارتفاعِ البحارِ أو الحرِّ الشديد.»",
+    "وعرف التلاميذُ أنّ البنكَ الدوليَّ يقدّرُ أنّ أكثرَ من مئتي مليونِ شخصٍ قد ينزحون داخلَ بلدانِهم بحلولِ عامِ ٢٠٥٠ بسببِ تغيّرِ المناخ، وأنّ بعضَ الجزرِ الصغيرةِ في المحيطِ الهادئ قد تختفي تحت مياهِ البحر.",
+    "سأل أحمد: «هل يمكنُ أن يصيبَ هذا لبنان؟» فأوضحت المعلّمةُ أنّ منطقةَ شرقِ المتوسّطِ تسخنُ بوتيرةٍ أسرعَ من المعدّلِ العالميّ، وأنّ موجاتِ الجفافِ الطويلةَ قد تهدّدُ المياهَ والزراعة، في حين تواجهُ المناطقُ الساحليّةُ ارتفاعَ مستوى البحر.",
+    "ناقش الصفُّ الحلول: خفضُ الانبعاثات، وتحسينُ إدارةِ المياه، ومساعدةُ المجتمعاتِ الضعيفةِ على التكيّف. وختمت المعلّمة: «تغيّرُ المناخِ ليس قضيّةً بيئيّةً فقط، بل قضيّةُ عدالة، لأنّ الذين تسبّبوا فيه أقلَّ من غيرِهم كثيرًا ما يعانون أكثر.»"
+   ],
+   "quiz": [
+    {
+     "q": "ماذا أظهرت صورُ الأقمارِ الصناعيّة؟",
+     "options": [
+      "جزيرةً جديدة",
+      "تقلّصَ بحيرةِ تشاد",
+      "غابةً تكبر",
+      "بركانًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "من هم لاجئو المناخ؟",
+     "options": [
+      "جنود",
+      "علماء",
+      "أشخاصٌ أُجبروا على الرحيلِ بسببِ آثارِ المناخ",
+      "سيّاح"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم شخصًا قد ينزحُ بحلولِ ٢٠٥٠ بحسبِ البنكِ الدوليّ؟",
+     "options": [
+      "عشرون",
+      "ألفان",
+      "مليونان",
+      "أكثرُ من مئتي مليون"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كيف تسخنُ منطقةُ شرقِ المتوسّط؟",
+     "options": [
+      "أسرعَ من المعدّلِ العالميّ",
+      "لا تسخن",
+      "تبرد",
+      "أبطأَ من المعدّل"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لماذا قالت المعلّمةُ إنّ المناخَ قضيّةُ عدالة؟",
+     "options": [
+      "لأنّه قانون",
+      "لأنّه مكلف",
+      "لأنّ الأقلَّ تسبّبًا فيه يعانون أكثر",
+      "لأنّه يصيبُ الأغنياءَ فقط"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-11",
+   "lang": "ar",
+   "emoji": "🎨",
+   "title": "الفنُّ بين الأنقاض",
+   "paragraphs": [
+    "بعد الانهيارِ الاقتصاديّ، شعر كثيرٌ من الشبابِ في طرابلس باليأس. كانت البطالةُ مرتفعة، والأبنيةُ القديمةُ الجميلةُ في المدينةِ تتداعى. وكانت غنى، ابنةُ السادسةَ عشرة، تقضي عصريّاتِها في رسمِ البيوتِ المملوكيّةِ المهجورةِ قربَ الأسواقِ القديمة.",
+    "في أحدِ الأيّام، نشرت رسوماتِها على الإنترنت مع حكاياتٍ قصيرةٍ عن تاريخِ كلِّ مبنى: من سكنه، وماذا تعني نقوشُه، ولماذا كانت عمارتُه فريدة. انتشرت المنشوراتُ انتشارًا واسعًا، وبدأ أناسٌ لم يزوروا طرابلسَ القديمةَ يسألون كيف يمكنُهم رؤيتُها.",
+    "تعاونت غنى مع أصدقاءَ يدرسون العمارةَ والتصوير، فنظّموا جولاتٍ مجّانيّةً في عطلةِ نهايةِ الأسبوع، يرشدُ فيها سكّانُ الحيِّ الزوّارَ ويروون ذكرياتِهم. وصار الزوّارُ يشترون من الحِرفيّين المحلّيّين ويأكلون في المطاعمِ العائليّة.",
+    "لاحظت مؤسّسةٌ ثقافيّةٌ عملَهم، فعرضت تمويلَ ترميمِ واجهةِ أحدِ البيوتِ التاريخيّة، ليصبحَ مركزًا فنّيًّا لشبابِ الحيّ، يتعلّمون فيه الرسمَ والتصويرَ والحِرفَ القديمةَ مجّانًا.",
+    "في حفلِ الافتتاح، وقفت غنى أمامَ الحاضرين وقالت: «قال لنا الجميعُ إنّ مدينتَنا تموت. لكنّ المدينةَ لا تموتُ إلّا حين يتوقّفُ أهلُها عن الإيمانِ بها. لقد ذكّرنا الفنُّ بمن نكون.»"
+   ],
+   "quiz": [
+    {
+     "q": "في أيِّ مدينةٍ تجري القصّة؟",
+     "options": [
+      "صيدا",
+      "طرابلس",
+      "زحلة",
+      "بيروت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا كانت غنى ترسم؟",
+     "options": [
+      "سيّارات",
+      "مناظرَ طبيعيّة",
+      "وجوهًا",
+      "البيوتَ المملوكيّةَ المهجورة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا حدث حين نشرت رسوماتِها؟",
+     "options": [
+      "انتشرت انتشارًا واسعًا",
+      "لا شيء",
+      "انتُقدت",
+      "أُغلق حسابُها"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "من كان يرشدُ الزوّارَ في الجولات؟",
+     "options": [
+      "المعلّمون",
+      "رئيسُ البلديّة",
+      "سكّانُ الحيّ",
+      "مرشدون أجانب"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا سيصبحُ البيتُ المرمَّم؟",
+     "options": [
+      "مركزًا فنّيًّا للشباب",
+      "متحفًا للأسلحة",
+      "فندقًا",
+      "متجرًا"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-12",
+   "lang": "ar",
+   "emoji": "💉",
+   "title": "الخوفُ من اللقاح",
+   "paragraphs": [
+    "حين انتشرت الحصبةُ في عدّةِ مناطقَ من لبنان، أطلقت وزارةُ الصحّةِ حملةَ تلقيح. لكنّ خالةَ جنى رفضت تلقيحَ ابنِها الصغير، لأنّها قرأت منشوراتٍ على الإنترنت تزعمُ أنّ اللقاحاتِ خطيرة.",
+    "قرّرت جنى، تلميذةُ الصفِّ التاسعِ التي تحبُّ علومَ الحياة، أن تفهمَ الموضوعَ جيّدًا. فقرأت أنّ اللقاحاتِ تدرّبُ جهازَ المناعةِ على التعرّفِ إلى الفيروسِ من دونِ أن تسبّبَ المرض، كما تُعِدُّ مناورةُ الحريقِ الناسَ لحالةِ طوارئَ حقيقيّة.",
+    "واكتشفت أنّ أشهرَ ادّعاءٍ يربطُ اللقاحاتِ بالتوحّدِ جاء من دراسةٍ نُشرت عامَ ١٩٩٨، ثمّ تبيّن أنّها مزوّرة، وسُحبت رخصةُ كاتبِها الطبّيّة. أمّا عشراتُ الدراساتِ الكبيرةِ التي شملت ملايينَ الأطفال، فلم تجد أيَّ صلةٍ من هذا النوع.",
+    "وتعلّمت أيضًا معنى «مناعةِ القطيع»: فحين يتلقّى عددٌ كافٍ من الناسِ اللقاح، يصعبُ على المرضِ أن ينتشر، فيُحمى الرضّعُ الصغارُ جدًّا على التلقيحِ والأشخاصُ ذوو المناعةِ الضعيفة.",
+    "لم تُلقِ جنى محاضرةً على خالتِها، بل أصغت إلى مخاوفِها أوّلًا، ثمّ شاركتها بلطفٍ ما تعلّمته من مصادرَ موثوقة. فسألت الخالةُ طبيبَ العائلةِ عن الأمر، وبعد أسبوعٍ أخذت ابنَها ليتلقّى اللقاح، وقالت لجنى: «شكرًا لأنّكِ لم تُشعريني بأنّني غبيّة.»"
+   ],
+   "quiz": [
+    {
+     "q": "أيُّ مرضٍ انتشر؟",
+     "options": [
+      "شللُ الأطفال",
+      "الملاريا",
+      "الحصبة",
+      "الإنفلونزا"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كيف تعملُ اللقاحاتُ بحسبِ ما قرأته جنى؟",
+     "options": [
+      "تستبدلُ الدم",
+      "تقتلُ كلَّ البكتيريا",
+      "تسبّبُ المرض",
+      "تدرّبُ جهازَ المناعةِ على التعرّفِ إلى الفيروس"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا تبيّن بشأنِ دراسةِ ١٩٩٨؟",
+     "options": [
+      "أنّها لم تُنشر",
+      "أنّها مزوّرة",
+      "أنّها صحيحة",
+      "أنّها نالت جائزة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما معنى «مناعةِ القطيع»؟",
+     "options": [
+      "نوعٌ من الأدوية",
+      "البقاءُ في البيت",
+      "تلقيحُ عددٍ كافٍ يمنعُ انتشارَ المرض",
+      "حمايةُ الحيوانات"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كيف تعاملت جنى مع خالتِها؟",
+     "options": [
+      "اشتكت عليها",
+      "تجاهلتها",
+      "أصغت إليها ثمّ شاركتها معلوماتٍ موثوقة",
+      "صرخت عليها"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-13",
+   "lang": "ar",
+   "emoji": "🫂",
+   "title": "المعاناةُ الصامتة",
+   "paragraphs": [
+    "من الخارج، كان هادي يبدو بخير: علاماتٌ جيّدة، وأصدقاءُ كثيرون، ومكانٌ ثابتٌ في فريقِ كرةِ السلّة. لكنّه منذ أشهرٍ كان يشعرُ بالفراغِ والتعب، يصعبُ عليه النوم، وفقد اهتمامَه بما كان يحبّه، وأحيانًا كان يشعرُ أنّ لا شيءَ له معنى.",
+    "لم يخبر أحدًا. فالشبابُ من حولِه نادرًا ما يتحدّثون عن مشاعرِهم، وكان يخشى أن يظنَّ الناسُ أنّه ضعيفٌ أو يبالغ. فظلَّ يبتسمُ ويتظاهرُ بأنّ كلَّ شيءٍ على ما يرام.",
+    "وفي حصّةِ التربيةِ الصحّيّة، تحدّثت المعلّمةُ عن الاكتئاب، ووصفته بأنّه حالةٌ صحّيّةٌ حقيقيّة، لا ضعفٌ ولا اختيار. وعدّدت أعراضًا تطابقُ تمامًا ما كان هادي يشعرُ به، وأوضحت أنّه شائعٌ بين المراهقين وأنّه قابلٌ للعلاج.",
+    "بعد الحصّة، بقي هادي في الصفّ، وارتجف صوتُه وهو يخبرُ المعلّمةَ بما يمرُّ به. أصغت إليه من دونِ أن تحكمَ عليه، وشكرته على شجاعتِه، وساعدته على التحدّثِ إلى المرشدِ المدرسيّ ثمّ إلى والدَيه.",
+    "ومع الدعمِ المتخصّص، بدأ هادي يتحسّنُ شيئًا فشيئًا. وبعد أشهر، تطوّع ليتحدّثَ في لقاءٍ مدرسيٍّ عامّ، فقال: «كان طلبُ المساعدةِ أصعبَ ما فعلتُه في حياتي، وكان أيضًا أشجعَه. إن كنتَ تعاني، أرجوك أخبر أحدًا.»"
+   ],
+   "quiz": [
+    {
+     "q": "كيف كان هادي يبدو من الخارج؟",
+     "options": [
+      "غاضبًا",
+      "مريضًا",
+      "بخير، بعلاماتٍ جيّدةٍ وأصدقاء",
+      "حزينًا ووحيدًا"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا لم يخبر أحدًا؟",
+     "options": [
+      "نسي",
+      "خشي أن يظنَّ الناسُ أنّه ضعيف",
+      "كان مشغولًا",
+      "لم يكن لديه هاتف"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كيف وصفت المعلّمةُ الاكتئاب؟",
+     "options": [
+      "كسلًا",
+      "أمرًا نادرًا",
+      "ضعفًا",
+      "حالةً صحّيّةً حقيقيّةً قابلةً للعلاج"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "إلى من ساعدته المعلّمةُ على التحدّث؟",
+     "options": [
+      "الشرطة",
+      "المرشدِ المدرسيِّ ثمّ والدَيه",
+      "لا أحد",
+      "المدرّبِ فقط"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا قال هادي في اللقاءِ المدرسيّ؟",
+     "options": [
+      "لا تطلبوا المساعدة",
+      "طلبُ المساعدةِ كان أشجعَ ما فعله",
+      "اصمتوا",
+      "كرةُ السلّةِ حلّت كلَّ شيء"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-14",
+   "lang": "ar",
+   "emoji": "📈",
+   "title": "عرضُ المشروعِ الريادي",
+   "paragraphs": [
+    "في مسابقةِ الابتكارِ المدرسيّة، كان أمامَ ليا وعمر وكارين ثلاثُ دقائقَ لعرضِ فكرةِ مشروعٍ على لجنةٍ من الحكّام، بينهم مستثمرٌ حقيقيّ. وكانت فكرتُهم تطبيقًا يصلُ العائلاتِ التي لديها فائضٌ من الطعامِ البيتيِّ بكبارِ السنِّ الذين يعيشون وحدَهم ويصعبُ عليهم الطبخ.",
+    "عملوا أسابيع: حاوروا ثلاثين مسنًّا وعشرين عائلة، وحسبوا الكلفة، وصمّموا نموذجًا أوّليًّا بسيطًا. لكنّ عمر تكلّم في التدريبِ قرابةَ ستِّ دقائق، وملأ العرضَ بالتفاصيلِ التقنيّة. فأوقفتهم مرشدتُهم وقالت: «المستثمرون لا يشترون الميّزات، بل مشكلةً تستحقُّ الحلّ، وحلًّا واضحًا، وفريقًا يثقون به.»",
+    "أعادوا كتابةَ كلِّ شيء. افتتحوا العرضَ بقصّةِ السيّدةِ سامية، الأرملةِ الثمانينيّةِ التي كانت تأكلُ خبزًا باردًا في معظمِ الأمسيات. ثمّ شرحوا التطبيقَ بجملةٍ واحدة، وعرضوا نتائجَ استطلاعِهم، وختموا بخطّةٍ واضحةٍ للأشهرِ الستّةِ الأولى.",
+    "يومَ المسابقة، ارتجف صوتُ ليا قليلًا في البداية، لكنّ القصّةَ شدّت انتباهَ الحكّام. وحين سأل المستثمرُ عن التمويل، أجابت كارين بثقةٍ وبالأرقام.",
+    "فاز الفريقُ بالمركزِ الثاني، وعرض عليهم المستثمرُ أن يرافقَهم بالإرشاد، وقال لهم: «أفضلُ الأفكارِ هي التي تجعلُ حياةَ الناسِ الحقيقيّين أفضل.»"
+   ],
+   "quiz": [
+    {
+     "q": "ماذا يفعلُ التطبيق؟",
+     "options": [
+      "يحجزُ سيّاراتِ الأجرة",
+      "يعلّمُ البرمجة",
+      "يصلُ العائلاتِ ذاتَ الطعامِ الفائضِ بكبارِ السنّ",
+      "يبيعُ الملابس"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم مسنًّا حاور الفريق؟",
+     "options": [
+      "ثلاثين",
+      "ثلاثمئة",
+      "ثلاثة",
+      "ثلاثةَ عشر"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما المشكلةُ في تدريبِ عمر؟",
+     "options": [
+      "تكلّم طويلًا بتفاصيلَ تقنيّة",
+      "صمت",
+      "تأخّر",
+      "نسي التطبيق"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "بماذا افتتحوا العرضَ الجديد؟",
+     "options": [
+      "بقصّةِ السيّدةِ سامية",
+      "بالأرقام",
+      "بفيديو",
+      "بنكتة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "بأيِّ مركزٍ فاز الفريق؟",
+     "options": [
+      "الأوّل",
+      "لم يفز",
+      "الثاني",
+      "الثالث"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g9-ar-15",
+   "lang": "ar",
+   "emoji": "📚",
+   "title": "لماذا نقرأُ الكتبَ القديمة؟",
+   "paragraphs": [
+    "حين أعلنت المعلّمةُ نادية أنّ الصفَّ التاسعَ سيدرسُ روايةً كُتبت قبلَ أكثرَ من مئةِ عام، علت التنهّداتُ في القاعة. وسأل مارك: «لماذا نقرأُ الكتبَ القديمة؟ لقد تغيّر العالمُ كلُّه، ولا علاقةَ لها بنا.»",
+    "ابتسمت المعلّمةُ وطلبت من التلاميذِ أن يذكروا الموضوعاتِ الأساسيّةَ في مسلسلاتِهم وأفلامِهم المفضّلة. فكتبوا: الصداقة، والخيانة، والحبّ، والطموح، والظلم، والصراعُ بين الأجيال، والبحثُ عن الهويّة.",
+    "ثمّ قرأت عليهم مقطعًا من الرواية، يعاني فيه شابٌّ من عائلةٍ فقيرةٍ صراعًا بين طموحِه وخجلِه من أصلِه ورغبتِه في أن يقبلَه المجتمعُ الثريّ. ساد الصمت، واعترف عددٌ من التلاميذِ بأنّ المقطعَ بدا مألوفًا على نحوٍ مدهش.",
+    "قالت المعلّمة: «التكنولوجيا تتغيّر، أمّا الطبيعةُ الإنسانيّةُ فتتغيّرُ ببطءٍ شديد. الكتبُ القديمةُ حواراتٌ مع أناسٍ واجهوا الأسئلةَ نفسَها التي نواجهُها. إنّها تُرينا أنّنا لسنا وحدَنا، وتساعدُنا على رؤيةِ عالمِنا بوضوحٍ أكبر.»",
+    "ظلّ مارك متشكّكًا، لكنّه وافق على المحاولة. وبعد أسبوعين، اعترف بأنّه سهر حتّى وقتٍ متأخّرٍ ليُنهيَ الرواية، وقال وقد احمرّ وجهُه قليلًا: «كانت النهايةُ أجملَ من أيِّ مسلسلٍ شاهدتُه هذه السنة.»"
+   ],
+   "quiz": [
+    {
+     "q": "كيف استقبل الصفُّ إعلانَ المعلّمة؟",
+     "options": [
+      "بالهتاف",
+      "بالتصفيق",
+      "بالتنهّدات",
+      "بالصمت"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "متى كُتبت الرواية؟",
+     "options": [
+      "في العصورِ الحجريّة",
+      "السنةَ الماضية",
+      "قبلَ أكثرَ من مئةِ عام",
+      "قبلَ شهر"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ما الموضوعاتُ في مسلسلاتِهم المفضّلة؟",
+     "options": [
+      "الطبخ",
+      "الصداقةُ والخيانةُ والحبُّ والطموحُ والهويّة",
+      "الحركةُ فقط",
+      "الفضاءُ والروبوتات"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الذي يتغيّرُ ببطءٍ شديدٍ بحسبِ المعلّمة؟",
+     "options": [
+      "التكنولوجيا",
+      "الموضة",
+      "الطبيعةُ الإنسانيّة",
+      "الأسعار"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا اعترف مارك بعد أسبوعين؟",
+     "options": [
+      "أنّه شاهد الفيلم",
+      "أنّه كره الرواية",
+      "أنّه لم يقرأها",
+      "أنّه سهر ليُنهيَها"
+     ],
+     "answer": 3
+    }
+   ]
+  }
+ ]
+}

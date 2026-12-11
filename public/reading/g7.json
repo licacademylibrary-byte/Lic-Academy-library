@@ -1,0 +1,1958 @@
+{
+ "grade": 7,
+ "stories": [
+  {
+   "id": "rs-g7-en-01",
+   "lang": "en",
+   "emoji": "🌲",
+   "title": "The Last Ranger of Horsh Ehden",
+   "paragraphs": [
+    "Every morning at dawn, Abu Elias walked the trails of the Horsh Ehden nature reserve. He had been a ranger there for thirty-two years, and he knew every spring, every rare orchid and every hollow tree where owls nested.",
+    "This year, he was supposed to retire. The problem was that no young person from the village wanted his job. \"It doesn't pay well,\" they said, \"and you spend all day alone in the forest.\"",
+    "Abu Elias's granddaughter, Nour, was fourteen. She began joining him on weekends, carrying a notebook and a camera. He taught her to recognise the tracks of wolves and wild boars, to identify the calls of the Syrian woodpecker, and to spot the first signs of a forest fire.",
+    "Gradually, Nour started posting her photos online with short explanations. Within months, her page had thousands of followers, and school groups began booking guided walks with her grandfather.",
+    "On the day of his retirement, the reserve committee announced a new youth ranger programme. Twelve teenagers had already signed up. Abu Elias smiled. \"The forest has found new guardians,\" he said."
+   ],
+   "quiz": [
+    {
+     "q": "How long had Abu Elias been a ranger?",
+     "options": [
+      "thirty-two years",
+      "two years",
+      "fifty years",
+      "twelve years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why didn't young people want his job?",
+     "options": [
+      "it was too far",
+      "it was dangerous",
+      "it paid badly and was lonely",
+      "it needed a degree"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How old was Nour?",
+     "options": [
+      "ten",
+      "eighteen",
+      "twelve",
+      "fourteen"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What made the reserve more popular?",
+     "options": [
+      "a new road",
+      "a festival",
+      "a TV show",
+      "Nour's online photos"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many teenagers joined the programme?",
+     "options": [
+      "twelve",
+      "a hundred",
+      "two",
+      "twenty"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-02",
+   "lang": "en",
+   "emoji": "🧠",
+   "title": "The Memory Palace",
+   "paragraphs": [
+    "Rami had a history exam on Friday, and he could never remember dates. Every time he read the list of events, they slipped out of his head like water through his fingers.",
+    "His uncle, a university professor, taught him an ancient technique called the memory palace. \"Imagine a place you know very well, like your house,\" he said. \"Then place each piece of information in a specific room, attached to a strange or funny image.\"",
+    "Rami tried it. He imagined the Phoenicians sailing a ship through his front door, dropping purple cloth on the carpet. In the kitchen, a Roman soldier was building columns out of bread for the temple of Baalbek. In his bedroom, an Ottoman sultan was sleeping on his bed, snoring loudly.",
+    "The images were so ridiculous that he laughed out loud, but when he closed his eyes and walked through the house in his mind, every fact was waiting in its place.",
+    "On Friday, Rami finished the exam early. His teacher was surprised by his answers. \"What's your secret?\" she asked. Rami grinned. \"I study at home, literally.\""
+   ],
+   "quiz": [
+    {
+     "q": "What did Rami struggle to remember?",
+     "options": [
+      "formulas",
+      "dates",
+      "maps",
+      "names"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who taught him the technique?",
+     "options": [
+      "a classmate",
+      "his teacher",
+      "his uncle",
+      "his father"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What place did Rami use?",
+     "options": [
+      "his school",
+      "a museum",
+      "his house",
+      "a park"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was in the kitchen?",
+     "options": [
+      "a Roman soldier building columns of bread",
+      "an Ottoman sultan",
+      "a teacher",
+      "Phoenicians on a ship"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did the images work so well?",
+     "options": [
+      "they were short",
+      "they were strange and funny",
+      "they were written",
+      "they were boring"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-03",
+   "lang": "en",
+   "emoji": "🌊",
+   "title": "The Fisherman's Daughter",
+   "paragraphs": [
+    "In the port of Tripoli, the fishermen had been complaining for years. Every season, their nets brought up fewer fish. \"The sea is empty,\" they said. \"Our grandfathers caught three times more.\"",
+    "Hala, a marine biology student whose father was a fisherman, decided to find out why. For six months, she recorded the size and species of every fish her father caught. She also interviewed older fishermen about how they used to work.",
+    "Her findings surprised everyone. Many boats were using nets with very small holes, which caught young fish before they could grow and reproduce. Others fished during the spawning season, when fish lay their eggs.",
+    "Hala presented her research at a meeting of the fishermen's union. Some men laughed. \"What does a girl know about fishing?\" one of them shouted. But her father stood up. \"She has numbers,\" he said. \"We only have complaints.\"",
+    "The union agreed to try her suggestions for two years: larger net holes and no fishing during spawning months. By the end of the second year, catches had already begun to increase."
+   ],
+   "quiz": [
+    {
+     "q": "What were the fishermen complaining about?",
+     "options": [
+      "bad weather",
+      "low prices",
+      "fewer fish",
+      "broken boats"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Hala study?",
+     "options": [
+      "law",
+      "engineering",
+      "marine biology",
+      "medicine"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long did she record the catches?",
+     "options": [
+      "two years",
+      "one week",
+      "ten years",
+      "six months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What problem did small net holes cause?",
+     "options": [
+      "nets broke",
+      "boats sank",
+      "they caught young fish",
+      "fish escaped"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did her father say?",
+     "options": [
+      "the sea is empty",
+      "she should stop",
+      "she has numbers, we only have complaints",
+      "fishing is for men"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-04",
+   "lang": "en",
+   "emoji": "🎹",
+   "title": "The Piano in the Street",
+   "paragraphs": [
+    "One morning, the people of Hamra Street in Beirut found an old piano standing on the pavement. A small sign was taped to it: \"Play me. I belong to everyone.\"",
+    "At first, people walked past, embarrassed or too busy. Then a little girl tapped a few keys while waiting for her mother. A taxi driver joined her, playing an old Fairuz song with two fingers. Soon a small crowd had gathered, singing along.",
+    "Over the following weeks, the piano became the heart of the street. University students played jazz in the afternoons. An elderly woman who had been a concert pianist before the war came every evening and played Chopin, her eyes closed. Strangers began talking to each other.",
+    "Nobody knew who had left the piano there. Some said it was an artist; others said a music shop owner. One day, a journalist finally discovered the truth: it had belonged to a retired music teacher who wanted his piano to keep making people happy after he moved abroad.",
+    "When the rain season came, the shop owners built a small wooden shelter over it. The piano still stands there today."
+   ],
+   "quiz": [
+    {
+     "q": "What did the sign on the piano say?",
+     "options": [
+      "free lessons",
+      "play me, I belong to everyone",
+      "for sale",
+      "do not touch"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which singer's song did the taxi driver play?",
+     "options": [
+      "Marcel Khalife",
+      "Sabah",
+      "Fairuz",
+      "Wadih El Safi"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who played Chopin every evening?",
+     "options": [
+      "a student",
+      "a little girl",
+      "a former concert pianist",
+      "a taxi driver"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who had left the piano?",
+     "options": [
+      "a retired music teacher",
+      "an artist",
+      "a music shop",
+      "the municipality"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did shop owners build?",
+     "options": [
+      "a café",
+      "a stage",
+      "a wooden shelter",
+      "a fence"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-05",
+   "lang": "en",
+   "emoji": "🏃‍♀️",
+   "title": "Running for Two",
+   "paragraphs": [
+    "Maya had always been the fastest runner in her school, and she dreamed of winning the national cross-country championship. But two months before the race, her best friend Rita was diagnosed with a serious illness and had to start long hospital treatments.",
+    "Maya stopped training. She spent her afternoons at the hospital, reading to Rita and telling her school gossip. \"You're going to miss the championship,\" Rita said one day. \"Don't you dare give up because of me.\"",
+    "So Maya made a promise: she would run for both of them. She started training again at six in the morning, before school, and visited Rita in the afternoons. She printed Rita's name on a small card and pinned it inside her running shirt.",
+    "On the day of the race, the course was muddy and steep. In the last kilometre, Maya was in third place, and her legs felt like stone. She touched the card on her chest and found new strength. She crossed the finish line first.",
+    "That evening, she hung the gold medal on Rita's hospital bed. \"This one is half yours,\" she said."
+   ],
+   "quiz": [
+    {
+     "q": "What did Maya dream of winning?",
+     "options": [
+      "the national cross-country championship",
+      "a football cup",
+      "a swimming race",
+      "a spelling contest"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened to Rita?",
+     "options": [
+      "she became seriously ill",
+      "she joined another team",
+      "she broke her leg",
+      "she moved away"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When did Maya train again?",
+     "options": [
+      "on weekends only",
+      "at night",
+      "during lunch",
+      "at six in the morning"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did she pin inside her shirt?",
+     "options": [
+      "a photo",
+      "a flower",
+      "a card with Rita's name",
+      "a medal"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where did she hang the medal?",
+     "options": [
+      "on Rita's hospital bed",
+      "in a museum",
+      "at school",
+      "in her room"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-06",
+   "lang": "en",
+   "emoji": "💡",
+   "title": "The Inventor of Bourj Hammoud",
+   "paragraphs": [
+    "In a cramped workshop in Bourj Hammoud, sixteen-year-old Aram spent his evenings surrounded by wires, broken radios and old car batteries. His neighbours thought he was wasting his time.",
+    "During one long power cut, Aram noticed that the corner shop owner had to throw away all his milk and cheese because his fridge stopped working. That gave him an idea. Could he build a cheap device that would warn shopkeepers by phone when the temperature in their fridges rose too high?",
+    "He experimented for months. His first version caught fire. The second sent hundreds of messages in one night. The third worked perfectly, and it cost less than twenty dollars.",
+    "Aram installed it for free in the corner shop. Within a week, the owner had saved more than the device's cost. Soon other shopkeepers were knocking on Aram's door, and a pharmacy asked him to adapt it for medicines that must stay cold.",
+    "His story reached a national innovation competition, where he won first prize and a scholarship to study engineering. \"Every problem,\" Aram said in his speech, \"is an invention waiting to happen.\""
+   ],
+   "quiz": [
+    {
+     "q": "Where was Aram's workshop?",
+     "options": [
+      "Hamra",
+      "Jounieh",
+      "Zahle",
+      "Bourj Hammoud"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What problem gave him the idea?",
+     "options": [
+      "noisy neighbours",
+      "expensive phones",
+      "food spoiling during power cuts",
+      "traffic"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened to the first version?",
+     "options": [
+      "it was too big",
+      "it worked well",
+      "it caught fire",
+      "it was stolen"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did the final device cost?",
+     "options": [
+      "five dollars",
+      "less than twenty dollars",
+      "a thousand dollars",
+      "two hundred dollars"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Aram win?",
+     "options": [
+      "a car",
+      "a new workshop",
+      "a trip abroad",
+      "first prize and a scholarship"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-07",
+   "lang": "en",
+   "emoji": "📜",
+   "title": "The Diary in the Attic",
+   "paragraphs": [
+    "While helping her grandmother clear out the attic of their old house in Deir el Qamar, Joumana found a leather notebook wrapped in a faded scarf. The handwriting inside was elegant and old-fashioned.",
+    "It was the diary of her great-great-grandmother, Salma, written more than a hundred years ago during the famine of the First World War. Joumana sat on a dusty box and read for hours.",
+    "Salma described how food became so scarce that families ate wild plants and boiled leather. She wrote about neighbours who shared their last bags of flour, and about her own mother, who walked to distant villages to exchange her wedding jewellery for wheat.",
+    "One entry made Joumana cry: \"Today little Farid asked me for bread, and I had none to give. I told him a story instead, until he fell asleep. I pray he will remember the story and not the hunger.\"",
+    "Joumana's grandmother explained that Farid was her own father. He survived and later became a teacher. Joumana decided to type the diary and share it with her history class, so that Salma's voice would not be forgotten."
+   ],
+   "quiz": [
+    {
+     "q": "Where was the old house?",
+     "options": [
+      "Byblos",
+      "Batroun",
+      "Tyre",
+      "Deir el Qamar"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Whose diary was it?",
+     "options": [
+      "a soldier's",
+      "her great-great-grandmother's",
+      "her teacher's",
+      "her grandmother's"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "During which event was it written?",
+     "options": [
+      "the famine of the First World War",
+      "an earthquake",
+      "the civil war",
+      "a flood"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Salma give Farid when she had no bread?",
+     "options": [
+      "a story",
+      "money",
+      "nothing",
+      "milk"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Farid later become?",
+     "options": [
+      "a doctor",
+      "a farmer",
+      "a soldier",
+      "a teacher"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-08",
+   "lang": "en",
+   "emoji": "🔭",
+   "title": "Counting Exoplanets",
+   "paragraphs": [
+    "Karim had always loved space, but he never imagined that a fifteen-year-old in Saida could help discover a planet.",
+    "Then his physics teacher told the class about a citizen science project run by a space agency. Volunteers around the world look at graphs showing the brightness of distant stars. When a planet passes in front of its star, the star's light dims very slightly for a few hours. Computers sometimes miss these small dips, but human eyes can spot them.",
+    "Karim spent his evenings studying the graphs. Most showed nothing but random noise. After three weeks, he noticed a tiny, regular drop in brightness that repeated every eleven days. He flagged it and almost forgot about it.",
+    "Six months later, he received an email. Astronomers had confirmed his signal: it was a planet about twice the size of Earth, orbiting a star more than three hundred light-years away. Karim's name was included in the list of people who contributed to the discovery.",
+    "\"I didn't need a telescope,\" he told a local newspaper. \"I only needed patience and curiosity.\""
+   ],
+   "quiz": [
+    {
+     "q": "Where does Karim live?",
+     "options": [
+      "Baalbek",
+      "Beirut",
+      "Tripoli",
+      "Saida"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens when a planet passes in front of its star?",
+     "options": [
+      "nothing",
+      "the star explodes",
+      "the star turns red",
+      "the star's light dims slightly"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How often did the drop repeat?",
+     "options": [
+      "every year",
+      "every hour",
+      "every day",
+      "every eleven days"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How big was the planet?",
+     "options": [
+      "the size of the Moon",
+      "about twice the size of Earth",
+      "tiny",
+      "as big as Jupiter"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Karim say he needed?",
+     "options": [
+      "patience and curiosity",
+      "a computer lab",
+      "a telescope",
+      "money"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-09",
+   "lang": "en",
+   "emoji": "🫒",
+   "title": "The Olive Press",
+   "paragraphs": [
+    "Every November, the old stone olive press in Hasbaya came alive. Families arrived with sacks of olives, and the air filled with the rich smell of fresh oil.",
+    "Ghassan had worked at the press with his father since he was a boy. But this year, his son Wassim, who studied business in Beirut, had a different plan. \"We should replace these old stones with modern machines,\" he said. \"We could press three times more olives.\"",
+    "Ghassan was hurt. The stones had been in the family for four generations. They argued for days. Finally, Wassim suggested a test: they would press half the olives the old way and half with a rented machine, then compare.",
+    "The machine was faster, but the cold stone-pressed oil had a deeper flavour, and several restaurants offered a higher price for it. Wassim had an idea. \"What if we keep both? The machine for large orders, and the stones for a special premium oil.\"",
+    "The next year, their stone-pressed oil appeared in shops in Beirut with a label showing the old press and the words: \"Four generations, one taste.\" Ghassan finally smiled."
+   ],
+   "quiz": [
+    {
+     "q": "Where was the olive press?",
+     "options": [
+      "Hasbaya",
+      "Zgharta",
+      "Koura",
+      "Batroun"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Wassim study?",
+     "options": [
+      "art",
+      "business",
+      "medicine",
+      "agriculture"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long had the stones been in the family?",
+     "options": [
+      "four generations",
+      "ten years",
+      "a century and a half exactly",
+      "one generation"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was better about the stone-pressed oil?",
+     "options": [
+      "it was cheaper",
+      "it was faster",
+      "it had a deeper flavour",
+      "it was lighter"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was written on the label?",
+     "options": [
+      "Modern oil",
+      "Fresh from Beirut",
+      "Made by machines",
+      "Four generations, one taste"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-10",
+   "lang": "en",
+   "emoji": "🐋",
+   "title": "The Whale in the Bay",
+   "paragraphs": [
+    "Early one spring morning, fishermen near Byblos saw something enormous lying in the shallow water close to the shore. It was a young whale, at least eight metres long, breathing heavily and unable to move.",
+    "Within an hour, a crowd had gathered. Some people took selfies; others tried to push the whale back into the sea, which only frightened it more. Then Dr. Lara, a marine biologist, arrived with a team of volunteers.",
+    "She asked everyone to step back and stay quiet. \"Whales can overheat and their skin dries out quickly,\" she explained. The volunteers covered the whale with wet sheets and poured seawater over it continuously, while keeping its blowhole clear.",
+    "They waited for high tide. As the water rose in the afternoon, the team gently guided the whale toward deeper water using inflatable supports. For a long moment, it didn't move. Then, with a powerful stroke of its tail, it swam away.",
+    "The crowd erupted in cheers. Dr. Lara explained later that whales are rare in the eastern Mediterranean, and that this one may have been confused by underwater noise from ships."
+   ],
+   "quiz": [
+    {
+     "q": "Where was the whale found?",
+     "options": [
+      "near Byblos",
+      "in Beirut port",
+      "near Tyre",
+      "near Tripoli"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long was the whale?",
+     "options": [
+      "one metre",
+      "thirty metres",
+      "two metres",
+      "at least eight metres"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did volunteers cover the whale with?",
+     "options": [
+      "wet sheets",
+      "sand",
+      "plastic bags",
+      "leaves"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When did they move the whale?",
+     "options": [
+      "at high tide",
+      "at midnight",
+      "the next week",
+      "immediately"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What may have confused the whale?",
+     "options": [
+      "bright lights",
+      "underwater noise from ships",
+      "other whales",
+      "cold water"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-11",
+   "lang": "en",
+   "emoji": "🖋️",
+   "title": "The Calligrapher's Apprentice",
+   "paragraphs": [
+    "Ali wanted to become a graphic designer, so he spent hours on his laptop creating logos. His grandfather, a traditional Arabic calligrapher, watched him one day and offered him a reed pen. \"Before you design letters,\" he said, \"learn how they breathe.\"",
+    "Ali agreed, thinking it would take a few days. His grandfather made him practise a single letter, the alif, for two whole weeks. \"Its height must be exactly right,\" he said. \"It is the measure of every other letter.\"",
+    "Ali grew impatient. His hand ached, and his lines were shaky. But slowly, he began to notice things he had never seen before: how the thickness of a line changes with the angle of the pen, how empty space around a word is as important as the ink itself.",
+    "After six months, Ali could write a full verse of poetry in the Thuluth style. When he returned to his laptop, his designs had changed. They were simpler, more balanced and more elegant.",
+    "A year later, he won a regional design competition with a logo inspired by calligraphy. He dedicated the prize to his grandfather."
+   ],
+   "quiz": [
+    {
+     "q": "What did Ali want to become?",
+     "options": [
+      "a poet",
+      "a graphic designer",
+      "a painter",
+      "a calligrapher"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did his grandfather give him?",
+     "options": [
+      "a laptop",
+      "a reed pen",
+      "a book",
+      "paint"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which letter did Ali practise for two weeks?",
+     "options": [
+      "the nun",
+      "the ba",
+      "the mim",
+      "the alif"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did Ali learn about empty space?",
+     "options": [
+      "it is ugly",
+      "it should be filled",
+      "it is useless",
+      "it is as important as the ink"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "To whom did he dedicate the prize?",
+     "options": [
+      "his teacher",
+      "his parents",
+      "his school",
+      "his grandfather"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-12",
+   "lang": "en",
+   "emoji": "🚲",
+   "title": "Bicycle Beirut",
+   "paragraphs": [
+    "Beirut's traffic was famous for being terrible. Cars crawled along the roads, horns honked constantly, and the air smelled of exhaust. Fifteen-year-old Christelle wanted to cycle to school, but her parents said it was far too dangerous.",
+    "So she started a survey. She asked two hundred students at her school how they travelled and how they would like to travel. To her surprise, more than half said they would cycle if there were safe routes.",
+    "With her friends, she created a map of the quietest streets connecting their neighbourhoods to the school, avoiding the busiest roads. They organised a group ride on Saturday mornings, accompanied by parent volunteers wearing bright vests.",
+    "The first ride had only seven participants. By the third month, there were sixty. A local bike shop offered free repairs, and the municipality noticed. They agreed to paint a trial cycle lane on one street and add signs warning drivers to share the road.",
+    "Christelle knows the lane is only a small start. \"But every big change,\" she says, \"starts with a few people who refuse to accept that things can't change.\""
+   ],
+   "quiz": [
+    {
+     "q": "What was Beirut famous for in the story?",
+     "options": [
+      "clean air",
+      "quiet streets",
+      "terrible traffic",
+      "many bike lanes"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many students answered the survey?",
+     "options": [
+      "two hundred",
+      "fifty",
+      "twenty",
+      "two thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did more than half say?",
+     "options": [
+      "they would cycle if routes were safe",
+      "they hate cycling",
+      "they prefer buses",
+      "they walk"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many joined the first ride?",
+     "options": [
+      "sixty",
+      "seven",
+      "two hundred",
+      "one"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the municipality agree to do?",
+     "options": [
+      "close all roads",
+      "ban cars",
+      "paint a trial cycle lane",
+      "buy bikes for everyone"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-13",
+   "lang": "en",
+   "emoji": "🧪",
+   "title": "The Failed Experiment",
+   "paragraphs": [
+    "For the national science fair, Yara wanted to prove that a natural extract from rosemary leaves could stop bread from growing mould. She was sure it would work. She had read that rosemary contains substances that fight bacteria.",
+    "She baked twenty identical loaves, sprayed ten with rosemary extract and left ten untreated. Every day, she photographed them and measured the mould. After two weeks, the results were clear and disappointing: there was no real difference between the two groups.",
+    "Yara was devastated. She wanted to change her project or hide the results. Her science teacher, Mr. Joseph, stopped her. \"A negative result is still a result,\" he said. \"Science moves forward when people honestly report what didn't work. Otherwise, others will waste time repeating your mistake.\"",
+    "So Yara presented her project exactly as it happened. She explained her hypothesis, her method, her results and possible reasons for failure: perhaps the extract was too weak, or it evaporated too quickly.",
+    "The judges were impressed by her honesty and careful method. She didn't win first prize, but she received a special award for scientific integrity."
+   ],
+   "quiz": [
+    {
+     "q": "What did Yara want to prove?",
+     "options": [
+      "rosemary extract stops mould",
+      "mould is useful",
+      "rosemary makes bread rise",
+      "bread is healthy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many loaves did she bake?",
+     "options": [
+      "ten",
+      "twenty",
+      "five",
+      "a hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What were the results?",
+     "options": [
+      "there was no real difference",
+      "all bread burned",
+      "the untreated bread was better",
+      "rosemary worked very well"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Mr. Joseph say about negative results?",
+     "options": [
+      "they should be hidden",
+      "they are failures",
+      "they don't matter",
+      "they are still results"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Which award did Yara receive?",
+     "options": [
+      "scientific integrity",
+      "public choice",
+      "first prize",
+      "best design"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-14",
+   "lang": "en",
+   "emoji": "🏔️",
+   "title": "Snow on the Cedars Road",
+   "paragraphs": [
+    "The weather forecast warned of heavy snow, but Mr. Antoine decided to drive his Grade 7 class back from the ski trip anyway. Halfway down the mountain road, the bus slid gently into a snowbank and stopped. The engine refused to start again.",
+    "It was getting dark, and the temperature was falling quickly. Some students began to panic. Mr. Antoine stayed calm. He called the civil defence, who said they would arrive in about three hours because several roads were blocked.",
+    "He organised the students. Two volunteers collected all the extra jackets, gloves and blankets from everyone's bags and distributed them fairly. Another group gathered all the snacks and water and divided them equally. Everyone moved to the middle of the bus, where it was warmer, and sat close together.",
+    "To keep spirits up, the students took turns telling stories and jokes. Someone started singing, and soon the whole bus was singing together.",
+    "When the rescue team finally arrived, they found thirty-two cold but cheerful students. \"That was the best part of the trip,\" one of them said later. Mr. Antoine laughed. \"Next time,\" he said, \"I'll listen to the weather forecast.\""
+   ],
+   "quiz": [
+    {
+     "q": "Where was the class coming back from?",
+     "options": [
+      "the beach",
+      "a ski trip",
+      "a concert",
+      "a museum"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened to the bus?",
+     "options": [
+      "it crashed",
+      "it ran out of fuel only",
+      "it lost its way",
+      "it slid into a snowbank and wouldn't start"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long would the civil defence take?",
+     "options": [
+      "one hour",
+      "about three hours",
+      "one day",
+      "ten minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did everyone move to the middle of the bus?",
+     "options": [
+      "to sing",
+      "it was warmer",
+      "to see better",
+      "to sleep"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many students were on the bus?",
+     "options": [
+      "twenty",
+      "fifty",
+      "thirty-two",
+      "twelve"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-en-15",
+   "lang": "en",
+   "emoji": "🌱",
+   "title": "The Rooftop Farmers",
+   "paragraphs": [
+    "When food prices in Lebanon rose sharply, Tarek's family began to struggle. His mother sometimes skipped meals so that her children could eat more. Tarek, who was thirteen, felt helpless.",
+    "In his science class, they had studied hydroponics, a way of growing plants in water with nutrients instead of soil. Tarek wondered whether he could build a system on the flat roof of their building.",
+    "Using old plastic pipes, a small pump and recycled bottles, he and his cousin built a simple system. They planted lettuce, mint, parsley and cherry tomatoes. Many seedlings died at first, because the water was too warm. They added shade from an old sheet, and the plants began to thrive.",
+    "Within two months, the family no longer bought herbs or lettuce. Neighbours came to see the rooftop garden and asked for help building their own. Tarek wrote simple instructions with drawings and shared them in the building's group chat.",
+    "By the end of the year, five rooftops in the street had small gardens. \"We can't change the economy,\" Tarek said, \"but we can change what's on our table.\""
+   ],
+   "quiz": [
+    {
+     "q": "Why was Tarek's family struggling?",
+     "options": [
+      "his father was ill",
+      "they moved",
+      "food prices rose sharply",
+      "they lost their house"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is hydroponics?",
+     "options": [
+      "growing plants in sand",
+      "a type of fishing",
+      "farming animals",
+      "growing plants in water with nutrients"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did many seedlings die at first?",
+     "options": [
+      "the water was too warm",
+      "too much sun",
+      "insects",
+      "no water"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did they use for shade?",
+     "options": [
+      "a tree",
+      "an old sheet",
+      "an umbrella",
+      "cardboard"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many rooftops had gardens by the end of the year?",
+     "options": [
+      "fifty",
+      "one",
+      "five",
+      "two"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-01",
+   "lang": "ar",
+   "emoji": "📻",
+   "title": "إذاعةُ المدرسة",
+   "paragraphs": [
+    "قرّرت إدارةُ المدرسةِ أن تطلقَ إذاعةً صباحيّةً يقدّمُها التّلاميذُ بأنفسِهم، وتُبثُّ عبر مكبّراتِ الصّوتِ في كلِّ الصّفوف. تقدّمت سلمى للمشاركة، مع أنّها كانت معروفةً بخجلِها الشّديدِ وصوتِها المنخفض.",
+    "في التّجربةِ الأولى، ارتجفَ صوتُها وتلعثمت في قراءةِ الأخبار، فضحكَ بعضُ زملائِها. عادت إلى البيتِ حزينة، وقرّرت أن تنسحب. لكنّ أخاها الأكبر، الّذي يدرسُ الإعلامَ في الجامعة، جلسَ معها وقال: الصّوتُ الجميلُ ليس صوتًا عاليًا، بل صوتٌ صادقٌ يعرفُ ما يقول.",
+    "علّمها أن تتنفّسَ ببطءٍ من بطنِها، وأن تقرأَ النّصَّ مرّاتٍ عدّة حتّى تفهمَه جيّدًا، وأن تتخيّلَ أنّها تكلّمُ صديقًا واحدًا لا مدرسةً كاملة. وصارت تتدرّبُ كلَّ مساءٍ وتسجّلُ صوتَها على الهاتفِ لتسمعَ أخطاءَها.",
+    "بعد أسابيع، صارت سلمى تقدّمُ فقرةً أسبوعيّةً بعنوان: حكايةٌ من بلدي، تروي فيها قصصًا عن قرى لبنانَ وعاداتِها القديمة. وصارَ التّلاميذُ ينتظرونها كلَّ يومِ خميس، ويطلبون منها المزيد.",
+    "في نهايةِ السّنة، اختيرت سلمى لتقدّمَ الحفلَ الختاميَّ أمام الأهالي. وقفت على المسرحِ بثقة، وقالت في كلمتِها: تعلّمتُ أنّ الخجلَ ليس عيبًا، لكنّه بابٌ مغلقٌ نستطيعُ أن نفتحَه بالتّدريبِ والصّبر."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا قرّرت إدارة المدرسة؟",
+     "options": [
+      "إلغاء الحصص",
+      "تنظيم رحلة",
+      "إطلاق إذاعة صباحيّة",
+      "بناء مسرح"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "بماذا كانت سلمى معروفة؟",
+     "options": [
+      "بصوتها العالي",
+      "بخجلها الشّديد",
+      "بكثرة كلامها",
+      "بتفوّقها في الرّياضة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يدرس أخوها؟",
+     "options": [
+      "الطّبّ",
+      "الحقوق",
+      "الهندسة",
+      "الإعلام"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ما عنوان فقرتها الأسبوعيّة؟",
+     "options": [
+      "حكاية من بلدي",
+      "عالم العلوم",
+      "أخبار المدرسة",
+      "صباح الخير"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا قالت عن الخجل؟",
+     "options": [
+      "إنّه باب مغلق نفتحه بالتّدريب والصّبر",
+      "إنّه لا يزول",
+      "إنّه مفيد دائمًا",
+      "إنّه عيب كبير"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-02",
+   "lang": "ar",
+   "emoji": "🏛️",
+   "title": "حارسُ هياكلِ بعلبك",
+   "paragraphs": [
+    "كان أبو محمّد يعملُ حارسًا في قلعةِ بعلبكَ منذ أكثرَ من أربعين سنة. يعرفُ كلَّ حجرٍ فيها، وكلَّ عمودٍ من أعمدةِ معبدِ جوبيتر السّتّةِ الباقية، ويحفظُ القصصَ الّتي رواها له أبوه وجدُّه عن هذا المكان.",
+    "في أحدِ أيّامِ الصّيف، جاءَ حفيدُه حسن ليقضيَ معه العطلة. كان حسن يشعرُ بالملل، ويقولُ إنّ القلعةَ مجرّدُ حجارةٍ قديمةٍ لا تعني له شيئًا. ابتسمَ الجدُّ ولم يجادلْه، بل أخذَه في جولةٍ عند الغروب.",
+    "وقفَ به أمام حجرِ الحبلى، الحجرِ الضّخمِ الّذي يزنُ نحو ألفِ طنّ، وقال: الرّومانُ قطعوا هذا الحجرَ قبل ألفي سنة، ولا أحدَ يعرفُ تمامًا كيف كانوا ينوون نقلَه. ثمّ أراه النّقوشَ الدّقيقةَ على سقفِ معبدِ باخوس، والأسودَ المنحوتةَ والعناقيد.",
+    "وحكى له كيف يأتي آلافُ الزّوّارِ من كلِّ العالم ليشاهدوا هذه الهياكل، وكيف تُقامُ فيها المهرجاناتُ الموسيقيّةُ الكبرى منذ عقود، فيغنّي فيها كبارُ الفنّانين تحت النّجوم.",
+    "في آخرِ العطلة، كان حسن قد صارَ يرافقُ جدَّه كلَّ يوم، ويشرحُ للسّيّاحِ الأجانبِ بالإنكليزيّةِ ما تعلّمه. وقالَ لجدِّه قبل أن يعود: كنتُ أرى حجارة، والآن أرى تاريخًا كاملًا يتكلّم."
+   ],
+   "quiz": [
+    {
+     "q": "منذ كم سنة يعمل الجدّ حارسًا؟",
+     "options": [
+      "أكثر من أربعين سنة",
+      "عشر سنوات",
+      "سنتين",
+      "مئة سنة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "كم عمودًا بقي من معبد جوبيتر؟",
+     "options": [
+      "عشرون",
+      "ستّة",
+      "ثلاثة",
+      "عشرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "كم يزن حجر الحبلى تقريبًا؟",
+     "options": [
+      "عشرة أطنان",
+      "نحو ألف طنّ",
+      "مئة كيلو",
+      "طنّ واحد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا يُقام في الهياكل منذ عقود؟",
+     "options": [
+      "أسواق",
+      "مهرجانات موسيقيّة",
+      "سباقات خيل",
+      "مباريات كرة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا صار حسن يفعل في آخر العطلة؟",
+     "options": [
+      "يلعب على الهاتف",
+      "يعود إلى بيروت",
+      "يشرح للسّيّاح ما تعلّمه",
+      "ينام طويلًا"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-03",
+   "lang": "ar",
+   "emoji": "🌍",
+   "title": "المهاجرُ العائد",
+   "paragraphs": [
+    "هاجرَ جدُّ رامي إلى البرازيل وهو في السّادسةَ عشرةَ من عمرِه، بحثًا عن عملٍ وحياةٍ أفضل، كما فعلَ آلافُ اللّبنانيّين في بدايةِ القرنِ الماضي. عملَ بائعًا متجوّلًا يحملُ بضاعتَه على ظهرِه، ثمّ فتحَ متجرًا صغيرًا صارَ مع الوقتِ شركةً كبيرة.",
+    "لكنّه لم ينسَ قريتَه في جبلِ لبنانَ يومًا. كان يرسلُ المالَ لبناءِ المدرسةِ والكنيسةِ ومدِّ قساطلِ الماء، ويكتبُ لأهلِه رسائلَ طويلةً يسألُ فيها عن الزّيتونِ والتّينِ والجيران.",
+    "بعد ستّين سنة، قرّرَ أن يعودَ ليقضيَ آخرَ أيّامِه في قريتِه. ذهبَ رامي مع والدِه لاستقبالِه في المطار. كان الجدُّ يتكلّمُ العربيّةَ بلهجةٍ قديمةٍ ممزوجةٍ بكلماتٍ برتغاليّة، فضحكَ رامي في البداية.",
+    "لكنّه حين رافقَه إلى القرية، رأى دموعَه وهو يلمسُ جذعَ شجرةِ التّوتِ أمام البيت، ويقول: هنا كنتُ ألعبُ مع إخوتي. لقد عشتُ عمري كلَّه وأنا أحلمُ بهذه الشّجرة.",
+    "جلسَ رامي مع جدِّه أسابيعَ طويلة، يسجّلُ حكاياتِه عن السّفرِ والغربةِ والنّجاح. ثمّ كتبَ بحثًا مدرسيًّا عن الهجرةِ اللّبنانيّة، ختمَه بجملةٍ قالها جدُّه: يمكنُ أن تغادرَ الوطن، لكنّ الوطنَ لا يغادرُك أبدًا."
+   ],
+   "quiz": [
+    {
+     "q": "إلى أين هاجر الجدّ؟",
+     "options": [
+      "إلى فرنسا",
+      "إلى كندا",
+      "إلى البرازيل",
+      "إلى أستراليا"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم كان عمره عندما هاجر؟",
+     "options": [
+      "عشر سنوات",
+      "ستّ عشرة سنة",
+      "عشرين سنة",
+      "ثلاثين سنة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا موّل في قريته؟",
+     "options": [
+      "المدرسة والكنيسة وقساطل الماء",
+      "مصنعًا",
+      "فندقًا",
+      "ملعبًا"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "أمام أيّ شجرة بكى الجدّ؟",
+     "options": [
+      "شجرة التّين",
+      "شجرة الزّيتون",
+      "شجرة الأرز",
+      "شجرة التّوت"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ما الجملة الّتي ختم بها رامي بحثه؟",
+     "options": [
+      "البرازيل جميلة",
+      "المال مهمّ",
+      "السّفر ممتع",
+      "الوطن لا يغادرك أبدًا"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-04",
+   "lang": "ar",
+   "emoji": "💧",
+   "title": "قطرةٌ تكفي",
+   "paragraphs": [
+    "في صيفٍ شديدِ الحرارة، أعلنت مصلحةُ المياهِ أنّ الماءَ سيصلُ إلى الأحياءِ يومين فقط في الأسبوع، بسببِ قلّةِ الأمطارِ وانخفاضِ مستوى الينابيع. شعرت عائلةُ تالا بالقلق، فقد كانوا يستهلكون الماءَ دون حساب.",
+    "قرّرت تالا، تلميذةُ الصّفِّ السّابع، أن تجعلَ من المشكلةِ مشروعًا مدرسيًّا. وضعت جدولًا على باب البرّاد، وطلبت من كلِّ فردٍ في العائلةِ أن يسجّلَ كم دقيقةً يستعملُ الماءَ كلَّ يوم، وفيمَ يستعملُه.",
+    "اكتشفت أنّ أخاها يتركُ الحنفيّةَ مفتوحةً أثناء تنظيفِ أسنانِه، وأنّ أمَّها تغسلُ الخضارَ تحت الماءِ الجاري، وأنّ والدَها يغسلُ السّيّارةَ بالخرطوم كلَّ أسبوع. حسبت أنّ هذه العاداتِ وحدَها تهدرُ مئاتِ اللّيتراتِ شهريًّا.",
+    "اقترحت حلولًا بسيطة: إغلاقَ الحنفيّةِ أثناء التّنظيف، وغسلَ الخضارِ في وعاء، واستعمالَ هذا الماءِ لسقي النّباتات، وغسلَ السّيّارةِ بالدّلو. كما ركّبَ والدُها خزّانًا صغيرًا على السّطحِ لجمعِ مياهِ المطرِ في الشّتاء.",
+    "بعد شهر، انخفضَ استهلاكُ العائلةِ إلى النّصفِ تقريبًا، وصارَ الماءُ يكفيهم الأسبوعَ كلَّه. عرضت تالا مشروعَها في المدرسة، فطلبَ المديرُ تعميمَه على كلِّ الصّفوف، وكتبَ على لوحةِ الإعلانات: كلُّ قطرةٍ تُحسَب."
+   ],
+   "quiz": [
+    {
+     "q": "كم يومًا في الأسبوع سيصل الماء؟",
+     "options": [
+      "كلّ يوم",
+      "يومًا واحدًا",
+      "يومين",
+      "خمسة أيّام"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "أين وضعت تالا الجدول؟",
+     "options": [
+      "في غرفتها",
+      "في الحمّام",
+      "على باب البرّاد",
+      "في المدرسة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا اكتشفت عن أخيها؟",
+     "options": [
+      "يترك الحنفيّة مفتوحة أثناء تنظيف أسنانه",
+      "يستحمّ طويلًا",
+      "يغسل السّيّارة",
+      "لا يشرب الماء"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا ركّب والدها على السّطح؟",
+     "options": [
+      "خزّانًا لجمع مياه المطر",
+      "مكيّفًا",
+      "هوائيًّا",
+      "ألواحًا شمسيّة"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "بكم انخفض الاستهلاك؟",
+     "options": [
+      "إلى العُشر",
+      "لم ينخفض",
+      "إلى النّصف تقريبًا",
+      "إلى الرّبع"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-05",
+   "lang": "ar",
+   "emoji": "🎨",
+   "title": "جدارُ الألوان",
+   "paragraphs": [
+    "كان الجدارُ الطّويلُ المحاذي لملعبِ المدرسةِ رماديًّا وقبيحًا، تملؤُه الكتاباتُ العشوائيّةُ والشّعاراتُ الممسوحة. وكلّما مرَّ به التّلاميذُ في الصّباح، شعروا بالكآبة.",
+    "اقترحت لارا على أستاذِ الفنونِ أن يحوّلوا الجدارَ إلى لوحةٍ جداريّةٍ كبيرة يرسمُها التّلاميذُ معًا. وافقَ الأستاذ، لكنّه وضعَ شرطًا: يجبُ أن تختارَ المدرسةُ كلُّها موضوعَ اللّوحة.",
+    "أجرى التّلاميذُ استفتاءً، فاختارت الأغلبيّةُ موضوعَ: لبنانُ من البحرِ إلى الجبل. رسمت لارا مع فريقِها مخطّطًا يبدأُ بالأمواجِ والقواربِ في صور، ثمّ البساتينِ في السّهل، ثمّ القرى الجبليّةِ والأرزِ والثّلج في الأعلى.",
+    "عملَ أكثرُ من خمسين تلميذًا من صفوفٍ مختلفةٍ في عطلِ نهايةِ الأسبوعِ مدّةَ شهرين. تبرّعَ أحدُ الأهالي بالدّهانات، وجاءَ فنّانٌ معروفٌ ليعلّمَهم تقنيّاتِ الرّسمِ على الجدران، وكيف يمزجون الألوانَ ويرسمون الظّلال.",
+    "يومَ افتتاحِ الجداريّة، وقفَ التّلاميذُ والأهلُ مذهولين أمام الألوانِ الزّاهية. ولاحظت لارا شيئًا غريبًا: لم يكتبْ أحدٌ على الجدارِ منذ ذلك اليوم. قالَ المدير: النّاسُ يحترمون ما يشعرون أنّه ملكُهم.",
+    "وفي آخرِ السّنة، طلبت مدارسُ أخرى في المنطقةِ من لارا وفريقِها أن يساعدوها في رسمِ جداريّاتٍ مشابهة، فصارَ المشروعُ الصّغيرُ حملةً لتجميلِ جدرانِ البلدة كلِّها."
+   ],
+   "quiz": [
+    {
+     "q": "كيف كان الجدار في البداية؟",
+     "options": [
+      "مغطّى بالصّور",
+      "رماديًّا وقبيحًا",
+      "جديدًا",
+      "ملوّنًا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما الشّرط الّذي وضعه الأستاذ؟",
+     "options": [
+      "أن تختار المدرسة كلّها الموضوع",
+      "أن تدفع لارا الدّهانات",
+      "أن ينتهوا في يوم",
+      "أن يرسم وحده"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما موضوع اللّوحة؟",
+     "options": [
+      "تاريخ المدرسة",
+      "الفضاء",
+      "لبنان من البحر إلى الجبل",
+      "الحيوانات"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم تلميذًا شارك في الرّسم؟",
+     "options": [
+      "مئتان",
+      "عشرة",
+      "أكثر من خمسين",
+      "خمسة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا لاحظت لارا بعد الافتتاح؟",
+     "options": [
+      "أنّ أحدًا لم يكتب على الجدار",
+      "أنّ الألوان بهتت",
+      "أنّ النّاس لم يحبّوه",
+      "أنّ الجدار سقط"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-06",
+   "lang": "ar",
+   "emoji": "🐎",
+   "title": "الفارسُ والحصانُ العجوز",
+   "paragraphs": [
+    "يُروى أنّ فارسًا عربيًّا كان يملكُ حصانًا أصيلًا رافقَه في كلِّ أسفارِه ومعاركِه ثلاثين سنة. وعندما شاخَ الحصانُ وضعفت قوائمُه، نصحَه أصدقاؤه أن يبيعَه أو يتركَه في البرّيّة، ويشتريَ حصانًا شابًّا قويًّا.",
+    "رفضَ الفارسُ وقال: هذا الحصانُ حملني حين كنتُ شابًّا، وأنقذني من الموتِ مرّاتٍ كثيرة، فكيف أتخلّى عنه حين يحتاجُ إليّ؟ إنّ الوفاءَ لا يكونُ في أيّامِ القوّةِ فقط.",
+    "وظلَّ يطعمُه بيدِه، ويسقيه الماءَ النّقيَّ، ويمشّطُ شعرَه كلَّ صباح، ويتحدّثُ إليه كما يتحدّثُ إلى صديقٍ قديم. وكان النّاسُ يمرّون فيتعجّبون، وبعضُهم يسخرُ منه.",
+    "وفي ليلةٍ مظلمة، ضلَّ الفارسُ طريقَه في الصّحراءِ أثناء عاصفةٍ رمليّة، ولم يكن معه إلّا حصانُه العجوز. أرخى الفارسُ اللّجام، فسارَ الحصانُ ببطءٍ وثقة، مستعينًا بذاكرتِه وغريزتِه، حتّى أوصلَه إلى البئرِ والمخيّمِ عند الفجر.",
+    "عندما رأى النّاسُ ما حدث، عرفوا أنّ الوفاءَ يُردُّ بالوفاء، وأنّ الخبرةَ قد تنقذُ حين تعجزُ القوّة. ومنذ ذلك الحين، صارَ أهلُ القبيلةِ يقولون لأبنائِهم: لا تحتقروا الكبار، فعندهم ما ليس عندكم."
+   ],
+   "quiz": [
+    {
+     "q": "كم سنة رافق الحصان الفارس؟",
+     "options": [
+      "خمس سنوات",
+      "مئة سنة",
+      "ثلاثين سنة",
+      "عشر سنوات"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "بماذا نصحه أصدقاؤه؟",
+     "options": [
+      "أن يشتري حصانين",
+      "أن يسافر",
+      "أن يترك الفروسيّة",
+      "أن يبيع الحصان أو يتركه"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كيف كان الفارس يعامل حصانه؟",
+     "options": [
+      "يضربه",
+      "يبيعه",
+      "يتركه وحده",
+      "يطعمه بيده ويمشّط شعره"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا حدث في اللّيلة المظلمة؟",
+     "options": [
+      "مات الحصان",
+      "سُرق الحصان",
+      "ضلّ الفارس طريقه في عاصفة",
+      "مرض الفارس"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ما العبرة من القصّة؟",
+     "options": [
+      "الوفاء يُردّ بالوفاء",
+      "الصّحراء خطيرة",
+      "القوّة أهمّ شيء",
+      "الخيل سريعة"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-07",
+   "lang": "ar",
+   "emoji": "🔬",
+   "title": "مختبرُ الحيّ",
+   "paragraphs": [
+    "لاحظَ جوزف أنّ كثيرًا من أطفالِ حيِّه يصابون بالسّعالِ والرّبوِ أكثرَ من أطفالِ الأحياءِ الأخرى. تساءلَ: هل للأمرِ علاقةٌ بالمولّدِ الكهربائيِّ الضّخمِ القائمِ في آخرِ الشّارع، الّذي ينفثُ دخانًا أسودَ ليلًا ونهارًا؟",
+    "قرّرَ أن يتحقّقَ بنفسِه. استعارَ من نادي العلومِ جهازًا صغيرًا لقياسِ جودةِ الهواء، وصارَ يأخذُ قراءاتٍ في أماكنَ مختلفةٍ من الحيّ، وفي أوقاتٍ مختلفةٍ من اليوم، ويسجّلُها في جدولٍ دقيق.",
+    "بعد شهر، رسمَ خريطةً ملوّنة: كانت نسبةُ الجزيئاتِ الملوّثةِ قربَ المولّدِ أعلى بأربعِ مرّاتٍ من الحدِّ الّذي تنصحُ به منظّمةُ الصّحّةِ العالميّة، وتقلُّ كلّما ابتعدنا عنه.",
+    "عرضَ جوزف نتائجَه على معلّمِ العلوم، فساعدَه على كتابةِ تقريرٍ واضحٍ أُرسلَ إلى البلديّة. وفي البداية، لم يردَّ أحد. لكنّ جوزف لم يستسلم، فنشرَ الخريطةَ مع شرحٍ مبسّطٍ في مجموعةِ الحيّ، فاجتمعَ الأهالي وطالبوا بحلّ.",
+    "بعد أشهر، ركّبَ صاحبُ المولّدِ فلترًا حديثًا ورفعَ المدخنةَ عاليًا. وعندما أعادَ جوزف القياسات، وجدَ أنّ التّلوّثَ انخفضَ كثيرًا. قالت له جارتُه، وهي أمٌّ لطفلين: أنت لم تكتبْ تقريرًا فقط، بل أعدتَ الهواءَ إلى أولادِنا."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا لاحظ جوزف عن أطفال حيّه؟",
+     "options": [
+      "أنّهم أطول",
+      "أنّهم يصابون بالسّعال والرّبو أكثر",
+      "أنّهم كثيرون",
+      "أنّهم لا يلعبون"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما مصدر الدّخان الّذي شكّ فيه؟",
+     "options": [
+      "فرن",
+      "سيّارات",
+      "مولّد كهربائيّ ضخم",
+      "مصنع"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "من أين استعار جهاز القياس؟",
+     "options": [
+      "من المستشفى",
+      "من جاره",
+      "من نادي العلوم",
+      "من البلديّة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "كم مرّة كانت النّسبة أعلى من الحدّ المسموح قرب المولّد؟",
+     "options": [
+      "عشر مرّات",
+      "أربع مرّات",
+      "مرّتين",
+      "مرّة واحدة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا فعل صاحب المولّد في النّهاية؟",
+     "options": [
+      "رفع الأسعار",
+      "ركّب فلترًا ورفع المدخنة",
+      "أغلق المولّد",
+      "نقل المولّد"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-08",
+   "lang": "ar",
+   "emoji": "🌙",
+   "title": "ليلةٌ في الصّحراء",
+   "paragraphs": [
+    "في رحلةٍ مدرسيّةٍ إلى الأردن، قضى صفُّ زياد ليلةً في مخيّمٍ بدويٍّ وسطَ صحراءِ وادي رم. كانت الجبالُ الحمراءُ تحيطُ بهم من كلِّ جانب، والرّمالُ تمتدُّ بلا نهاية.",
+    "عندما غابت الشّمس، انخفضت الحرارةُ بسرعةٍ كبيرة، فتعجّبَ التّلاميذُ كيف تكونُ الصّحراءُ حارقةً في النّهارِ وباردةً في اللّيل. شرحَ لهم الدّليلُ البدويّ، أبو سالم، أنّ الرّمالَ والهواءَ الجافَّ لا يحتفظانِ بالحرارة، فتهربُ سريعًا إلى السّماءِ الصّافية.",
+    "جلسوا حولَ النّار، وقدّمَ لهم أبو سالم القهوةَ العربيّةَ والخبزَ المخبوزَ تحت الرّمل. ثمّ أطفأَ المصابيحَ كلَّها، وقال: انظروا إلى الأعلى. شهقَ الجميع، فلم يروا في حياتِهم هذا العددَ من النّجوم، ورأوا درب التّبّانةِ يمتدُّ كنهرٍ من الضّوء.",
+    "علّمهم أبو سالم أسماءَ النّجومِ كما يعرفُها البدو، وكيف كان أجدادُه يهتدون بها في أسفارِهم، وكيف يعرفون مواسمَ المطرِ من ظهورِ بعضِها. وحكى لهم أنّ كثيرًا من أسماءِ النّجومِ في العالمِ أصلُها عربيّ، مثلُ الدّبرانِ والطّائرِ والنّسرِ الواقع.",
+    "في الصّباح، كتبَ زياد في دفترِه: في المدينةِ نعيشُ تحت سماءٍ مطفأة، وهنا اكتشفتُ أنّ فوقنا كونًا كاملًا ننساه كلَّ ليلة."
+   ],
+   "quiz": [
+    {
+     "q": "أين قضى الصّفّ ليلته؟",
+     "options": [
+      "في صحراء وادي رم",
+      "على شاطئ البحر",
+      "في جبل لبنان",
+      "في فندق"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "لماذا تبرد الصّحراء ليلًا؟",
+     "options": [
+      "بسبب الرّياح",
+      "بسبب القمر",
+      "لأنّ الرّمال والهواء الجافّ لا يحتفظان بالحرارة",
+      "بسبب المطر"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا قدّم لهم أبو سالم؟",
+     "options": [
+      "القهوة العربيّة والخبز المخبوز تحت الرّمل",
+      "العصير",
+      "الفواكه",
+      "الشّاي والحلوى"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا رأوا يمتدّ كنهر من الضّوء؟",
+     "options": [
+      "البرق",
+      "القمر",
+      "درب التّبّانة",
+      "الشّفق"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ما أصل كثير من أسماء النّجوم في العالم؟",
+     "options": [
+      "عربيّ",
+      "يونانيّ",
+      "صينيّ",
+      "فرنسيّ"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-09",
+   "lang": "ar",
+   "emoji": "⚽",
+   "title": "الكابتنُ الجديد",
+   "paragraphs": [
+    "عندما أصيبَ كابتنُ فريقِ المدرسةِ قبل البطولة، اختارَ المدرّبُ وليد ليحلَّ مكانَه. استغربَ الجميع، فوليد لم يكن أمهرَ اللّاعبين ولا أسرعَهم، بل كان لاعبًا هادئًا يلعبُ في خطِّ الوسط.",
+    "في المباراةِ الأولى، خسرَ الفريقُ بثلاثةِ أهداف. تبادلَ اللّاعبون الاتّهامات في غرفةِ الملابس، وكادوا يتشاجرون. لم يصرخْ وليد، بل انتظرَ حتّى هدؤوا، ثمّ قال: لم يخسرْ واحدٌ منّا، بل خسرنا كلُّنا، وسنفوزُ كلُّنا أيضًا.",
+    "في التّمارينِ التّالية، لاحظَ وليد أنّ المهاجمَ سامر يحاولُ أن يسجّلَ وحدَه دائمًا، وأنّ المدافعَ جاد يشعرُ بأنّ أحدًا لا يقدّرُ جهدَه. تحدّثَ مع كلٍّ منهما على حدة، وشجّعَ سامر على التّمرير، وشكرَ جاد أمام الفريقِ على دفاعِه الشّجاع.",
+    "بدأ الفريقُ يتغيّر. صارَ اللّاعبون يمرّرون الكرةَ أكثر، ويغطّي بعضُهم بعضًا، ويشجّعون من يخطئُ بدلًا من لومِه. وفازوا في المبارياتِ الأربعِ التّالية، حتّى وصلوا إلى النّهائيّ.",
+    "خسروا النّهائيَّ بفارقِ هدفٍ واحد، لكنّ المدرّبَ قالَ لهم: لقد ربحتم شيئًا أهمَّ من الكأس. وعندما سُئلَ لماذا اختارَ وليد، أجاب: الكابتنُ الحقيقيُّ ليس من يسجّلُ الأهداف، بل من يجعلُ الآخرين يلعبون أفضل."
+   ],
+   "quiz": [
+    {
+     "q": "لماذا استغرب الجميع اختيار وليد؟",
+     "options": [
+      "لأنّه صغير",
+      "لأنّه حارس مرمى",
+      "لأنّه جديد",
+      "لأنّه ليس أمهر اللّاعبين ولا أسرعهم"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "بكم هدفًا خسروا المباراة الأولى؟",
+     "options": [
+      "ثلاثة أهداف",
+      "لم يخسروا",
+      "هدف واحد",
+      "خمسة أهداف"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما مشكلة المهاجم سامر؟",
+     "options": [
+      "يتأخّر",
+      "بطيء",
+      "يخاف",
+      "يحاول أن يسجّل وحده دائمًا"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كم مباراة فازوا بعد التّغيير؟",
+     "options": [
+      "عشر مباريات",
+      "أربع مباريات",
+      "لا شيء",
+      "مباراتين"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "من هو الكابتن الحقيقيّ حسب المدرّب؟",
+     "options": [
+      "الأطول",
+      "من يجعل الآخرين يلعبون أفضل",
+      "الأسرع",
+      "من يسجّل الأهداف"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-10",
+   "lang": "ar",
+   "emoji": "📚",
+   "title": "مكتبةُ البلدة",
+   "paragraphs": [
+    "كانت مكتبةُ البلدةِ العامّةُ مغلقةً منذ سنوات، وكتبُها مكدّسةٌ في صناديقَ يأكلُها الغبارُ والرّطوبة. وكلّما مرّت ريم أمام بابِها المقفل، شعرت بالحزن، فقد سمعت من أمِّها كيف كانت تقضي فيها ساعاتٍ في صغرِها.",
+    "ذهبت ريم مع صديقتيها إلى رئيسِ البلديّة، وطلبن أن يُعادَ فتحُ المكتبة. قالَ لهنّ: لا نملكُ ميزانيّةً لموظّفين ولا لترميمِ المبنى. فقالت ريم: نحن سنعمل متطوّعات، وسنجمعُ المالَ للتّرميم.",
+    "نظّمت الفتياتُ سوقًا خيريًّا باعت فيه الحلوياتِ والمشغولاتِ اليدويّة، وأطلقن حملةً على مواقعِ التّواصلِ تدعو المغتربين من أبناءِ البلدةِ إلى التّبرّع. وصلت التّبرّعاتُ من أستراليا وكندا والبرازيل، ومعها رسائلُ مؤثّرةٌ عن ذكرياتِ المكتبة.",
+    "أمضت المتطوّعاتُ الصّيفَ كلَّه في تنظيفِ الكتبِ وترتيبِها وتصنيفِها، وتعلّمن من أمينةِ مكتبةٍ متقاعدةٍ كيف يُسجّلن الكتبَ في نظامٍ إلكترونيٍّ بسيط. وأضفن ركنًا للأطفالِ مليئًا بالوسائدِ الملوّنةِ والقصصِ المصوّرة.",
+    "في الخريف، افتُتحت المكتبةُ من جديد، وامتلأت في اليومِ الأوّلِ بالأطفالِ والشّبابِ وكبارِ السّنّ. وقفت أمُّ ريم عند البابِ وقالت بتأثّر: أعدتِ لي جزءًا من طفولتي، وأعطيتِ أولادَ البلدةِ مستقبلًا أجمل."
+   ],
+   "quiz": [
+    {
+     "q": "كيف كانت حالة المكتبة؟",
+     "options": [
+      "متنقّلة",
+      "جديدة",
+      "مفتوحة ومزدحمة",
+      "مغلقة منذ سنوات"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا قال رئيس البلديّة؟",
+     "options": [
+      "اذهبن إلى المدرسة",
+      "سنفتحها غدًا",
+      "المكتبة ليست مهمّة",
+      "لا نملك ميزانيّة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "من أين وصلت التّبرّعات؟",
+     "options": [
+      "من المدرسة",
+      "من المغتربين في أستراليا وكندا والبرازيل",
+      "من المصارف",
+      "من الدّولة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ممّن تعلّمت المتطوّعات تسجيل الكتب؟",
+     "options": [
+      "من أمينة مكتبة متقاعدة",
+      "من رئيس البلديّة",
+      "من المعلّمة",
+      "من الإنترنت"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا قالت أمّ ريم؟",
+     "options": [
+      "لا أحبّ القراءة",
+      "الكتب قديمة",
+      "أعدتِ لي جزءًا من طفولتي",
+      "المكتبة صغيرة"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-11",
+   "lang": "ar",
+   "emoji": "🧑‍🌾",
+   "title": "الأرضُ الّتي لا تخون",
+   "paragraphs": [
+    "ورثَ خليل عن أبيه قطعةَ أرضٍ صغيرةً في الجنوب، مزروعةً بأشجارِ الزّيتونِ والتّين. لكنّه كان يعملُ في بيروت، ولم يكن يزورُها إلّا نادرًا، حتّى أهملها وغطّتها الأشواكُ والأعشاب.",
+    "عندما فقدَ خليل عملَه بسببِ الأزمةِ الاقتصاديّة، عادَ مع عائلتِه إلى القرية، وهو يشعرُ باليأسِ والخجل. قالَ لابنِه أنطوني، تلميذِ الصّفِّ السّابع: لم يبقَ لنا شيء. فأجابه أنطوني: بقيت لنا الأرض يا أبي.",
+    "بدأ الاثنانِ ينظّفان الأرضَ معًا كلَّ صباح، ويقلّمان الأشجار، ويحرثان الأرضَ بين صفوفِها. وزرعا خضارًا موسميّة: البندورةَ والكوسى والفاصوليا. علّمهما الجيرانُ الكبارُ أسرارَ المواسمِ والتّسميدِ الطّبيعيّ.",
+    "في الخريف، أعطت الأشجارُ موسمًا وفيرًا من الزّيتون، فعصرا منه زيتًا كفى العائلةَ وفاضَ للبيع. وباعت أمُّ أنطوني المربّياتِ والمخلّلاتِ في سوقِ المدينة، فصارَ للعائلةِ دخلٌ جديد.",
+    "في مساءٍ هادئ، جلسَ خليل تحت شجرةِ التّينِ الّتي زرعها أبوه، وقال لابنِه: كنتُ أظنُّ أنّ الأرضَ عبءٌ، فإذا بها كنزٌ ينتظرُ من يعتني به. ابتسمَ أنطوني وقال: كما يقولُ جدّي دائمًا، الأرضُ لا تخونُ من لا يخونُها."
+   ],
+   "quiz": [
+    {
+     "q": "ماذا ورث خليل؟",
+     "options": [
+      "بيتًا في بيروت",
+      "سيّارة",
+      "قطعة أرض في الجنوب",
+      "متجرًا"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا عاد إلى القرية؟",
+     "options": [
+      "لأنّه تقاعد",
+      "لأنّه يحبّ الزّراعة",
+      "لأنّه مرض",
+      "لأنّه فقد عمله"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا قال أنطوني لأبيه؟",
+     "options": [
+      "لنعد إلى بيروت",
+      "بقيت لنا الأرض",
+      "لا أحبّ القرية",
+      "لنهاجر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ماذا باعت أمّ أنطوني؟",
+     "options": [
+      "المربّيات والمخلّلات",
+      "الخبز",
+      "الملابس",
+      "الزّهور"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ما القول الّذي يردّده الجدّ؟",
+     "options": [
+      "العمل عبادة",
+      "المال كنز",
+      "الأرض لا تخون من لا يخونها",
+      "الصّبر مفتاح الفرج"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-12",
+   "lang": "ar",
+   "emoji": "🛰️",
+   "title": "رسالةٌ من الفضاء",
+   "paragraphs": [
+    "في حصّةِ العلوم، أعلنت المعلّمةُ عن مسابقةٍ عالميّة: يمكنُ لطلّابِ المدارسِ أن يتحدّثوا عبر اللّاسلكيّ مع روّادِ الفضاءِ في محطّةِ الفضاءِ الدّوليّة، إذا كتبوا أفضلَ الأسئلة. تحمّسَ الصّفُّ كلُّه.",
+    "عملَ التّلاميذُ أسابيعَ في كتابةِ الأسئلةِ ومناقشتِها. كان سؤالُ مريم: كيف تبكون في الفضاء، وأين تذهبُ الدّموعُ بلا جاذبيّة؟ ضحكَ زملاؤها، لكنّ المعلّمةَ قالت إنّه سؤالٌ علميٌّ ممتاز.",
+    "بعد أشهر، وصلت رسالةٌ مفرحة: اختيرت مدرستُهم مع عشرِ مدارسَ فقط من العالم. ساعدَ مهندسون من نادي الهواةِ في تركيبِ هوائيٍّ كبيرٍ على سطحِ المدرسة، وتدرّبَ التّلاميذُ على التّحدّثِ بسرعةٍ ووضوح، لأنّ المحطّةَ تمرُّ فوق لبنانَ في عشرِ دقائقَ فقط.",
+    "في اليومِ الموعود، اجتمعت المدرسةُ كلُّها في القاعة. وسمعوا صوتَ رائدةِ الفضاءِ يأتي مع بعضِ التّشويش. سألت مريم سؤالَها، فأجابت الرّائدة: الدّموعُ لا تسقط، بل تتجمّعُ حولَ العينِ ككرةٍ صغيرةٍ من الماء، وتحتاجُ إلى منديلٍ لإزالتِها.",
+    "انتهى الاتّصالُ بعد ثماني دقائق، وانفجرت القاعةُ بالتّصفيق. وفي المساء، كتبت مريم في دفترِها: اليومَ تكلّمتُ مع السّماء، وغدًا ربّما أصعدُ إليها."
+   ],
+   "quiz": [
+    {
+     "q": "مع من كان الاتّصال؟",
+     "options": [
+      "مع طلّاب من أوروبا",
+      "مع روّاد محطّة الفضاء الدّوليّة",
+      "مع رئيس الجمهوريّة",
+      "مع عالم مشهور"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ما سؤال مريم؟",
+     "options": [
+      "ماذا تأكلون",
+      "كيف تنامون",
+      "متى تعودون",
+      "أين تذهب الدّموع في الفضاء"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كم مدرسة اختيرت من العالم؟",
+     "options": [
+      "خمسون مدرسة",
+      "مئة مدرسة",
+      "عشر مدارس فقط",
+      "مدرسة واحدة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا تدرّبوا على التّحدّث بسرعة؟",
+     "options": [
+      "لأنّ القاعة صغيرة",
+      "لأنّ الهاتف غالٍ",
+      "لأنّ الرّائدة مشغولة",
+      "لأنّ المحطّة تمرّ في عشر دقائق فقط"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا يحدث للدّموع في الفضاء؟",
+     "options": [
+      "تتجمّع حول العين ككرة صغيرة",
+      "تسقط بسرعة",
+      "تتبخّر فورًا",
+      "تتجمّد"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-13",
+   "lang": "ar",
+   "emoji": "🕯️",
+   "title": "شمعةُ الامتحان",
+   "paragraphs": [
+    "قبل أسبوعٍ من الامتحاناتِ الرّسميّة، انقطعت الكهرباءُ عن حيِّ نادين انقطاعًا طويلًا، ولم يعد المولّدُ يعملُ إلّا ساعاتٍ قليلة. كانت نادين تخافُ أن تخسرَ سنتَها الدّراسيّة.",
+    "في الطّابقِ الأرضيّ، كانت جارتُهم السّيّدةُ وداد، المعلّمةُ المتقاعدة، تملكُ مصباحًا يعملُ على الطّاقةِ الشّمسيّة. وعندما سمعت بقلقِ نادين، دعتها مع ثلاثةٍ من أولادِ البنايةِ إلى الدّراسةِ في بيتِها كلَّ مساء.",
+    "تحوّلت غرفةُ الجلوسِ الصّغيرةُ إلى صفٍّ هادئ. كانت السّيّدةُ وداد تشرحُ لهم ما يصعبُ عليهم في الرّياضيّاتِ والعربيّة، وتصنعُ لهم الشّايَ والكعك، وتحكي لهم عن سنواتِ تعليمِها أيّامَ الحرب، حين كان التّلاميذُ يدرسون في الملاجئِ على ضوءِ الشّموع.",
+    "قالت لهم ذاتَ مساء: الظّروفُ الصّعبةُ لا تمنعُ النّجاح، لكنّها تختبرُ إرادتَنا. والعلمُ هو الشّيءُ الوحيدُ الّذي لا يستطيعُ أحدٌ أن يأخذَه منكم.",
+    "نجحَ الأولادُ الأربعةُ في امتحاناتِهم، ونالت نادين تقديرًا ممتازًا. وفي يومِ النّتائج، اشتروا للسّيّدةِ وداد باقةَ وردٍ كبيرة، وكتبوا على البطاقة: إلى من أضاءت لنا الطّريقَ حين انطفأت الأنوار.",
+    "واحتفظت نادين بالمصباحِ الصّغيرِ الّذي أهدتها إيّاه السّيّدةُ وداد، ووعدت أن تساعدَ بدورِها أولادًا آخرين."
+   ],
+   "quiz": [
+    {
+     "q": "ما المشكلة الّتي واجهتها نادين؟",
+     "options": [
+      "سفر أهلها",
+      "ضياع كتبها",
+      "انقطاع الكهرباء الطّويل",
+      "مرضت"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "من هي السّيّدة وداد؟",
+     "options": [
+      "قريبة نادين",
+      "معلّمة متقاعدة",
+      "طبيبة",
+      "مديرة المدرسة"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "على ماذا يعمل مصباحها؟",
+     "options": [
+      "على البطّاريّات العاديّة",
+      "على الغاز",
+      "على الطّاقة الشّمسيّة",
+      "على المولّد"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "أين كان التّلاميذ يدرسون أيّام الحرب؟",
+     "options": [
+      "في المكتبات",
+      "في البيوت الكبيرة",
+      "في الملاجئ على ضوء الشّموع",
+      "في الحدائق"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا كتبوا على البطاقة؟",
+     "options": [
+      "شكرًا على الكعك",
+      "إلى من أضاءت لنا الطّريق حين انطفأت الأنوار",
+      "نجحنا",
+      "نحبّك يا معلّمة"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-14",
+   "lang": "ar",
+   "emoji": "🐦",
+   "title": "طيورُ عمّيق",
+   "paragraphs": [
+    "في سهلِ البقاع، تقعُ مستنقعاتُ عمّيق، آخرُ الأراضي الرّطبةِ الكبيرةِ في لبنان. وفي كلِّ ربيعٍ وخريف، تمرُّ بها ملايينُ الطّيورِ المهاجرة لتستريحَ وتأكلَ قبل أن تكملَ رحلتَها الطّويلة.",
+    "كان جوني يرافقُ والدَه في رحلاتِ الصّيدِ منذ صغرِه، وكان يفتخرُ بعددِ الطّيورِ الّتي يصطادُها. لكنّه في أحدِ الأيّام، رأى طائرَ لقلقٍ جريحًا يحاولُ الطّيرانَ دون جدوى، فشعرَ بشيءٍ يتغيّرُ في داخلِه.",
+    "حملَ الطّائرَ إلى مركزٍ لحمايةِ الطّيورِ قريبٍ من المستنقعات. هناك، شرحَ له المتطوّعون أنّ بعضَ الطّيورِ المهاجرةِ مهدّدةٌ بالانقراض، وأنّ الصّيدَ العشوائيَّ يقتلُ في لبنانَ وحدَه مئاتِ الآلافِ منها كلَّ سنة.",
+    "صارَ جوني يزورُ المركزَ أسبوعيًّا. تعلّمَ كيف يراقبُ الطّيورَ بالمنظار ويسجّلُ أنواعَها، وكيف تُعلَّقُ حلقاتٌ صغيرةٌ في أرجلِها ليتتبّعَها العلماءُ في رحلتِها بين أوروبا وأفريقيا.",
+    "بعد شهرين، أُطلقَ اللّقلقُ وقد شُفي تمامًا. وقفَ جوني يراقبُه وهو يحلّقُ عاليًا نحو الجنوب، ثمّ التفتَ إلى والدِه وقال: يا أبي، ما رأيُك أن نصطادَ الطّيورَ بالكاميرا هذه المرّة؟ ضحكَ الأبُ ووافق.",
+    "ومنذ ذلك اليوم، صارَ جوني ووالدُه من أنشطِ المتطوّعين في المركز."
+   ],
+   "quiz": [
+    {
+     "q": "أين تقع مستنقعات عمّيق؟",
+     "options": [
+      "في بيروت",
+      "في الجنوب",
+      "في سهل البقاع",
+      "في الشّمال على البحر"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا كان جوني يفعل مع والده؟",
+     "options": [
+      "يصوّر",
+      "يزرع",
+      "يصطاد الطّيور",
+      "يسبح"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "أيّ طائر وجده جريحًا؟",
+     "options": [
+      "حمامة",
+      "نسرًا",
+      "لقلقًا",
+      "بومة"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "لماذا تُعلّق حلقات في أرجل الطّيور؟",
+     "options": [
+      "لبيعها",
+      "للزّينة",
+      "ليتتبّعها العلماء",
+      "لمنعها من الطّيران"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "ماذا اقترح جوني على والده؟",
+     "options": [
+      "أن يصطادا الطّيور بالكاميرا",
+      "أن يربّيا الطّيور",
+      "أن يشتريا بندقيّة جديدة",
+      "أن يتوقّفا عن الخروج"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rs-g7-ar-15",
+   "lang": "ar",
+   "emoji": "🏺",
+   "title": "صانعُ الفخّار",
+   "paragraphs": [
+    "في قريةِ راشيّا الفخّار، كان العمُّ نعمان آخرَ من بقيَ يعملُ في صناعةِ الجرارِ الفخّاريّةِ بالطّريقةِ القديمة. ورثَ المهنةَ عن أبيه وجدِّه، وكان مشغلُه الصّغيرُ مليئًا بالجرارِ والأباريقِ والقدورِ الّتي تنتظرُ الشّاري.",
+    "لكنّ الزّبائنَ قلّوا كثيرًا، فالنّاسُ صاروا يشترون الأواني البلاستيكيّةَ والمعدنيّةَ الرّخيصة. وكان العمُّ نعمان يقولُ بحزن: ستموتُ هذه المهنةُ معي.",
+    "في عطلةِ الصّيف، جاءت حفيدتُه سارة، تلميذةُ الصّفِّ السّابع، وطلبت أن تتعلّم. ضحكَ في البداية، لكنّه أجلسَها أمام الدّولاب، وعلّمها كيف تعجنُ الطّين، وكيف تضغطُ بأصابعِها برفقٍ وهو يدور، حتّى يرتفعَ الإناءُ شيئًا فشيئًا. تكسّرت عشراتُ المحاولاتِ بين يديها، لكنّها لم تيأس.",
+    "خطرت لسارة فكرة: صوّرت جدَّها وهو يعمل، ونشرت المقاطعَ على الإنترنت مع شرحٍ عن تاريخِ الفخّارِ في القرية، وفوائدِ الأواني الفخّاريّةِ لحفظِ الماءِ باردًا. فانتشرت المقاطعُ بسرعة، وصارت الطّلباتُ تصلُ من بيروت ومن خارجِ لبنان.",
+    "وفي نهايةِ الصّيف، افتتحَ العمُّ نعمان مع حفيدتِه ورشةً لتعليمِ الأطفالِ صناعةَ الفخّار. وقالَ لها والدموعُ في عينيه: كنتُ أظنُّ أنّني آخرُ الفخّارين، فإذا بكِ أوّلُ الجيلِ الجديد."
+   ],
+   "quiz": [
+    {
+     "q": "في أيّ قرية كان العمّ نعمان؟",
+     "options": [
+      "جزّين",
+      "راشيّا الفخّار",
+      "بشرّي",
+      "دير القمر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لماذا قلّ الزّبائن؟",
+     "options": [
+      "لأنّ المشغل أُغلق",
+      "لأنّ القرية بعيدة",
+      "لأنّ الفخّار غالٍ جدًّا",
+      "لأنّ النّاس صاروا يشترون أواني بلاستيكيّة ومعدنيّة"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "ماذا تعلّمت سارة؟",
+     "options": [
+      "الخياطة",
+      "الطّبخ",
+      "الرّسم",
+      "صناعة الفخّار على الدّولاب"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "كيف ساعدت سارة جدّها؟",
+     "options": [
+      "نشرت مقاطع مصوّرة على الإنترنت",
+      "فتحت متجرًا في بيروت",
+      "كتبت كتابًا",
+      "باعت المشغل"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "ماذا افتتحا في نهاية الصّيف؟",
+     "options": [
+      "متحفًا",
+      "ورشة لتعليم الأطفال",
+      "مدرسة",
+      "مطعمًا"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}
