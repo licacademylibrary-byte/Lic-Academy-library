@@ -1,4 +1,4 @@
-// Interactive worksheets (Grades 6–9, Lebanese CRDP curriculum, English track).
+// Interactive worksheets (Grades 1–9, Lebanese CRDP curriculum, English track).
 // Each lesson = a short "rules" page (what to know, with examples) + an interactive sheet.
 
 export type SubjectId = 'english' | 'math' | 'sciences' | 'biology' | 'physics' | 'chemistry';

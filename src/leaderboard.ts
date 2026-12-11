@@ -5,7 +5,7 @@
 //   quizzes    best score in each story quiz of the shelf (a quiz never taken counts 0%)
 //   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
 //   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
-//   worksheets best score in each worksheet lesson of the grade (Grades 6–9)
+//   worksheets best score in each worksheet lesson of the grade (Grades 1–9)
 //   kg         best stars in each KGS World activity of the child's KG level (3 stars = 100%)
 // Progress is kept on each device, so after any change the device sends its summary to the marks sheet
 // (tools/marks-sheet/Code.gs), which keeps one row per student and answers the grade's list.
@@ -82,7 +82,7 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
     }, 0);
     parts.push({ id: 'lab', done: round2(got), total: labs.length });
   }
-  if (grade >= 6) {
+  if (grade >= 1) {
     const { subjectsFor, unitsFor } = await import('./worksheets/catalog');
     const keys = subjectsFor(grade).flatMap((s) => unitsFor(grade, s).flatMap((un) => un.lessons.map((l) => `${un.id}/${l.id}`)));
     if (keys.length) {

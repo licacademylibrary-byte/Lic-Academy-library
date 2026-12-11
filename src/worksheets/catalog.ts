@@ -1,4 +1,4 @@
-// Which subjects each grade has (Lebanese CRDP curriculum), and the units built so far.
+// Which subjects each grade has (Grades 1–9) (Lebanese CRDP curriculum), and the units built so far.
 import { g6English } from './content/g6-english';
 import { g6Math } from './content/g6-math';
 import { g6Sciences } from './content/g6-sciences';
@@ -107,9 +107,14 @@ import { g9ChemistryIonic } from './content/g9-chemistry-ionic';
 import { g9ChemistryElectrolysis } from './content/g9-chemistry-electrolysis';
 import { g9ChemistryHydrocarbons } from './content/g9-chemistry-hydrocarbons';
 import { g9ChemistryMaterials } from './content/g9-chemistry-materials';
+import { g1Units } from './content/g1';
+import { g2Units } from './content/g2';
+import { g3Units } from './content/g3';
+import { g4Units } from './content/g4';
+import { g5Units } from './content/g5';
 import type { SubjectId, Unit } from './types';
 
-export const WORKSHEET_GRADES = [6, 7, 8, 9] as const;
+export const WORKSHEET_GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export interface SubjectInfo {
   id: SubjectId;
@@ -129,12 +134,17 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
   chemistry: { id: 'chemistry', name: 'Chemistry', nameAr: 'الكيمياء', accent: ['#7e22ce', '#c084fc'], emoji: '⚗️' },
 };
 
-/** Grade 6 has one combined Sciences subject; Biology, Physics and Chemistry are separate from Grade 7. */
+/** Grades 1–6 have one combined Sciences subject; Biology, Physics and Chemistry are separate from Grade 7. */
 export function subjectsFor(grade: number): SubjectId[] {
-  return grade === 6 ? ['english', 'math', 'sciences'] : ['english', 'math', 'biology', 'physics', 'chemistry'];
+  return grade <= 6 ? ['english', 'math', 'sciences'] : ['english', 'math', 'biology', 'physics', 'chemistry'];
 }
 
 export const UNITS: Unit[] = [
+  ...g1Units,
+  ...g2Units,
+  ...g3Units,
+  ...g4Units,
+  ...g5Units,
   g6English,
   g6EnglishPresent,
   g6EnglishPast,

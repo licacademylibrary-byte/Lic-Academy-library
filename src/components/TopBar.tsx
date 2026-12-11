@@ -26,8 +26,8 @@ export function visibleSections(user: UserAccount | null): SectionItem[] {
     {
       id: 'worksheets',
       label: 'Worksheets',
-      // Grades 6–9 students, and every teacher and admin.
-      visible: Boolean(user) && (user!.role !== 'student' || (user!.grade !== null && user!.grade !== undefined && user!.grade >= 6 && user!.grade <= 9)),
+      // Grades 1–9 students, and every teacher and admin.
+      visible: Boolean(user) && (user!.role !== 'student' || (user!.grade !== null && user!.grade !== undefined && user!.grade >= 1 && user!.grade <= 9)),
     },
     { id: 'teacher', label: 'Teacher Hub', visible: user?.role === 'teacher' || user?.role === 'admin' },
     { id: 'admin', label: 'Admin Panel', visible: user?.role === 'admin' },

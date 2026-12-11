@@ -1,4 +1,4 @@
-// Worksheets: Grades 6–9 → subject → unit → lesson (rules, then an interactive sheet).
+// Worksheets: Grades 1–9 → subject → unit → lesson (rules, then an interactive sheet).
 import { recordWorksheet } from './wsProgress';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ClipboardList, Lightbulb, PencilLine } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -43,7 +43,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
         <div className="ws-empty">
           <ClipboardList className="h-8 w-8" aria-hidden="true" />
           <h1>Worksheets</h1>
-          <p>Interactive worksheets are for Grades 6 to 9.</p>
+          <p>Interactive worksheets are for Grades 1 to 9.</p>
         </div>
       </main>
     );
@@ -196,7 +196,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
   return (
     <main className="ws-page">
       <header className="ws-home-head">
-        <p className="ws-eyebrow">Lebanese curriculum · Grades 6–9</p>
+        <p className="ws-eyebrow">Lebanese curriculum · Grades 1–9</p>
         <h1>Interactive Worksheets</h1>
         <p className="ws-lead">Each lesson starts with the rules and examples, then an interactive worksheet that marks your answers straight away.</p>
       </header>
