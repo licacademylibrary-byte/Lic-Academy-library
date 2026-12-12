@@ -135,7 +135,14 @@ export async function pushMyProgress(user: UserAccount): Promise<void> {
   const { marksUrl } = await loadConfig();
   if (!auth || !marksUrl) return;
   const catalog = await loadCatalog();
-  const parts = (await myParts(user, catalog)).filter((p) => p.id !== 'retell' || p.total > 0);
+  const local = (await myParts(user, catalog)).filter((p) => p.id !== 'retell' || p.total > 0);
+  // Progress lives on each device (and on iPhone, Safari and the home-screen app are separate), so a device that
+  // has seen less must not wipe what another device sent: each part keeps the higher of this device and the sheet.
+  const saved = await savedRow(auth);
+  const parts = local.map((p) => {
+    const s = p.id === 'retell' ? undefined : saved?.find((x) => x.id === p.id);
+    return s && s.done > p.done ? { ...p, done: Math.min(p.total, s.done) } : p;
+  });
   const body = JSON.stringify({ action: 'progress-save', ...auth, name: user.fullName, parts });
   if (body === lastSent) return;
   try {
@@ -146,6 +153,19 @@ export async function pushMyProgress(user: UserAccount): Promise<void> {
   }
 }
 let lastSent = '';
+// This student's row as the marks sheet last had it, read once per page load (null: none yet or unreachable).
+let savedPromise: Promise<Part[] | null> | null = null;
+function savedRow(auth: RetellAuth): Promise<Part[] | null> {
+  if (!savedPromise) {
+    savedPromise = loadBoard(auth)
+      .then((rows) => rows.find((r) => r.username.toLowerCase() === auth.username)?.parts ?? null)
+      .catch(() => {
+        savedPromise = null; // try again on the next send
+        return null;
+      });
+  }
+  return savedPromise;
+}
 
 /** Keeps the marks sheet up to date while a student is signed in: sends a few seconds after any progress changes. */
 export function startProgressSync(user: UserAccount | null): () => void {
