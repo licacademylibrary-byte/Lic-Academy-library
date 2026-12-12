@@ -23,14 +23,14 @@ export interface LibraryVideo {
   category?: string;
   /** The video has a quiz. */
   hasQuiz?: boolean;
-  /** Language standard check: Arabic must be Modern Standard Arabic, English must be American English.
+  /** Language standard check: Arabic must be Modern Standard Arabic, English may be American or British English.
    *  'approved' = confirmed; 'review' = a person still has to listen and confirm. */
   accent?: 'approved' | 'review';
   accentNote?: string;
 }
 
 /** The library's two language standards, shown on every card and used by the language filter. */
-export const LANGUAGE_LABEL = { ar: 'العربية الفصحى', en: 'American English' } as const;
+export const LANGUAGE_LABEL = { ar: 'العربية الفصحى', en: 'English' } as const;
 export interface TranscriptLine {
   start: number;
   end: number;
