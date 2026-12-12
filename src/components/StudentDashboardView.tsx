@@ -22,7 +22,7 @@ import { badges, readingStats, type Badge } from '../achievements';
 import { localResults } from '../quizzes';
 import { watchedVideos } from '../progress';
 import type { UserAccount } from '../types';
-import { formatDuration, loadCatalog, peekCatalog, sectionLanguage, thumbnailFor, type LibraryVideo } from '../videoLibrary';
+import { formatDuration, isPlayable, loadCatalog, peekCatalog, sectionLanguage, thumbnailFor, type LibraryVideo } from '../videoLibrary';
 import { VideoCard } from './VideoCard';
 import { gradeLabel } from '../grades';
 import { EXPERIMENTS, experimentsFor } from '../science/experiments';
@@ -76,7 +76,7 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab, o
   const all = catalog ?? [];
   const byId = useMemo(() => new Map(all.map((v) => [v.id, v])), [all]);
   const isStudent = user.role === 'student' && user.grade !== null;
-  const shelf = useMemo(() => (isStudent ? all.filter((v) => v.grade === user.grade && v.youtubeId) : []), [all, isStudent, user.grade]);
+  const shelf = useMemo(() => (isStudent ? all.filter((v) => v.grade === user.grade && isPlayable(v)) : []), [all, isStudent, user.grade]);
   const [labBook, setLabBook] = useState(() => loadLabBook(u));
   useEffect(() => onLabChange(() => setLabBook(loadLabBook(u))), [u]);
   const labList = isStudent ? experimentsFor(user.grade as number) : EXPERIMENTS;

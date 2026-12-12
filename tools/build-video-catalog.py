@@ -79,7 +79,8 @@ if os.path.exists(picks):
         if tf and os.path.exists(tf):
             json.dump(json.load(open(tf, encoding='utf-8')), open(os.path.join(out, 'transcripts', p['id'] + '.json'), 'w'), ensure_ascii=False)
         videos.append({'id': p['id'], 'grade': p['grade'], 'title': p['title'], 'language': p.get('language', 'en'),
-                       'youtubeId': p['youtubeId'], 'durationSec': p.get('durationSec', 0), 'vertical': False, 'channel': p.get('channel', ''),
+                       'youtubeId': p.get('youtubeId'), **({'tiktokId': p['tiktokId']} if p.get('tiktokId') else {}),
+                       'durationSec': p.get('durationSec', 0), 'vertical': bool(p.get('vertical', False)), 'channel': p.get('channel', ''),
                        **({'subject': p['subject']} if p.get('subject') else {})})
 videos.sort(key=lambda v: (v['grade'], v['id']))
 # Story quizzes: content/quizzes/<id>.json -> public/videos/quizzes/<id>.json
@@ -92,4 +93,4 @@ for v in videos:
     if v['hasQuiz']:
         shutil.copyfile(qf, os.path.join(qdir, v['id'] + '.json'))
 json.dump({'videos': videos}, open(os.path.join(out, 'catalog.json'), 'w'), ensure_ascii=False, indent=1)
-print(f'{len(videos)} videos, {sum(1 for v in videos if v["youtubeId"])} with a YouTube link, {sum(1 for v in videos if v["hasQuiz"])} with a quiz')
+print(f'{len(videos)} videos, {sum(1 for v in videos if v["youtubeId"])} with a YouTube link, {sum(1 for v in videos if v.get("tiktokId"))} from TikTok, {sum(1 for v in videos if v["hasQuiz"])} with a quiz')

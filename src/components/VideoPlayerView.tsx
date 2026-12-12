@@ -46,7 +46,7 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpen
         grade: (g: number) => gradeLabel(g, true),
         loading: 'جارٍ تحميل النص…',
         none: 'لا يوجد نص مكتوب لهذا الفيديو بعد. يمكنك تشغيل الترجمة من زر CC في المشغّل.',
-        unavailable: 'هذا الفيديو غير متاح على يوتيوب الآن.',
+        unavailable: video.tiktokId ? 'هذا الفيديو غير متاح على تيك توك الآن.' : 'هذا الفيديو غير متاح على يوتيوب الآن.',
         offline: 'تعذّر الوصول إلى يوتيوب. تحقّق من الاتصال بالإنترنت وحاول مرة أخرى.',
       }
     : {
@@ -56,7 +56,7 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpen
         grade: (g: number) => gradeLabel(g),
         loading: 'Loading transcript…',
         none: 'No written transcript for this video yet. Turn on subtitles with the CC button in the player.',
-        unavailable: 'This video is not available on YouTube right now.',
+        unavailable: video.tiktokId ? 'This video is not available on TikTok right now (it may have been removed, or TikTok is blocked on this network).' : 'This video is not available on YouTube right now.',
         offline: 'YouTube could not be reached. Check the internet connection and try again.',
       };
   const watchedRef = useRef(false);
@@ -158,6 +158,82 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpen
       mount.remove();
     };
   }, [video.youtubeId]);
+
+  // TikTok stories: TikTok's embed player, which reports its playback to this page with postMessage.
+  useEffect(() => {
+    if (video.youtubeId || !video.tiktokId || !holderRef.current) return;
+    let pending = 0;
+    let lastT = 0;
+    let playing = false;
+    let heard = false; // the player has reported its time at least once
+    let openFor = 0; // seconds this page has been open and visible (backup when the player reports nothing)
+    const markDone = () => {
+      if (watchedRef.current) return;
+      watchedRef.current = true;
+      markWatched(userName, video.id);
+    };
+    const params = new URLSearchParams({ autoplay: '0', music_info: '0', description: '0', rel: '0', native_context_menu: '0', closed_caption: '1' });
+    if (resumeAt) params.set('timestamp', String(resumeAt));
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.tiktok.com/player/v1/${encodeURIComponent(video.tiktokId)}?${params.toString()}`;
+    frame.title = video.title;
+    frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.style.border = '0';
+    holderRef.current.appendChild(frame);
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== 'https://www.tiktok.com' || e.source !== frame.contentWindow) return;
+      let m: { type?: string; value?: unknown; 'x-tiktok-player'?: boolean } | null = null;
+      try {
+        m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (!m || typeof m !== 'object') return;
+      if (m.type === 'onStateChange') {
+        playing = m.value === 1;
+        if (m.value === 0) {
+          setFinished(true);
+          setJustFinished(true);
+          markDone();
+        }
+      } else if (m.type === 'onCurrentTime' && m.value && typeof m.value === 'object') {
+        const { currentTime, duration } = m.value as { currentTime?: number; duration?: number };
+        if (typeof currentTime !== 'number') return;
+        heard = true;
+        setTime(currentTime);
+        if (currentTime > 0) lastT = currentTime;
+        const d = typeof duration === 'number' && duration > 0 ? duration : video.durationSec;
+        if (d > 0 && currentTime >= d - 1.5) setFinished(true);
+        if (d > 0 && currentTime >= d * 0.8) markDone(); // counts as watched once 80% has played
+      } else if (m.type === 'onError') {
+        setError(L.unavailable);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    let ticks = 0;
+    const flush = () => {
+      if (pending > 0 || lastT > 0) recordWatch(userName, video.id, pending, lastT);
+      pending = 0;
+    };
+    const timer = window.setInterval(() => {
+      const visible = document.visibilityState === 'visible';
+      if (heard ? playing : visible) pending += 1;
+      if (visible) openFor += 1;
+      // If TikTok never reports playback, the story counts once the page has been open for 80% of its length.
+      if (!heard && video.durationSec > 0 && openFor >= video.durationSec * 0.8) {
+        setFinished(true);
+        markDone();
+      }
+      if (++ticks % 5 === 0) flush();
+    }, 1000);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      window.clearInterval(timer);
+      flush();
+      frame.remove();
+    };
+  }, [video.tiktokId, video.youtubeId]);
 
   const activeIndex = (lines ?? []).findIndex((l) => l.start >= 0 && time >= l.start && time < l.end + 0.2);
   // The caption under the video: the line being spoken, kept briefly after it ends so it doesn't flicker.

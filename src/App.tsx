@@ -10,7 +10,7 @@ import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
 import { QuizPage } from './components/QuizPage';
 import { RetellPage, RetellSafe } from './components/RetellPage';
-import { inShelfOrder, loadCatalog, type LibraryVideo } from './videoLibrary';
+import { inShelfOrder, isPlayable, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { StudentDashboardView } from './components/StudentDashboardView';
 import { MarksDashboardView } from './components/MarksDashboardView';
 import { startProgressSync } from './leaderboard';
@@ -135,7 +135,7 @@ export default function App() {
   const playlist = useMemo(
     () =>
       openVideo
-        ? inShelfOrder(catalog.filter((v) => v.grade === openVideo.grade && v.youtubeId && v.language === openVideo.language && (v.subject ?? '') === (openVideo.subject ?? '')))
+        ? inShelfOrder(catalog.filter((v) => v.grade === openVideo.grade && isPlayable(v) && v.language === openVideo.language && (v.subject ?? '') === (openVideo.subject ?? '')))
         : [],
     [catalog, openVideo],
   );

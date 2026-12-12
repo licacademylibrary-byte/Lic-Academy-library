@@ -2,7 +2,7 @@ import { Check, Clock, PlayCircle, Star } from 'lucide-react';
 import { useState } from 'react';
 import { preloadStory, warmYouTube } from '../cinema';
 import { passed, type QuizResult } from '../quizzes';
-import { LANGUAGE_LABEL, formatDuration, thumbnailFor, type LibraryVideo } from '../videoLibrary';
+import { LANGUAGE_LABEL, formatDuration, isPlayable, thumbnailFor, type LibraryVideo } from '../videoLibrary';
 import { FavoriteButton } from './FavoriteButton';
 import { gradeLabel } from '../grades';
 
@@ -39,7 +39,7 @@ export function VideoCard({
 }: VideoCardProps) {
   const [thumbFailed, setThumbFailed] = useState(false);
   const thumb = thumbFailed ? null : thumbnailFor(video);
-  const playable = Boolean(video.youtubeId);
+  const playable = isPlayable(video);
   const ar = video.language === 'ar';
   // Finished: watched to the end and, when the story has a quiz, the quiz done too. The card then turns grey.
   const completed = watched && (!video.hasQuiz || Boolean(result));

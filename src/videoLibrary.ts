@@ -10,6 +10,10 @@ export interface LibraryVideo {
   language: 'en' | 'ar';
   /** YouTube video id; null while the link is still missing (the video is then not shown to students). */
   youtubeId: string | null;
+  /** TikTok video id (the number in a tiktok.com/@user/video/<id> link), for stories played from TikTok instead. */
+  tiktokId?: string | null;
+  /** Local cover image under public/videos/ (TikTok covers are not hot-linkable). */
+  thumb?: string;
   durationSec: number;
   /** Vertical (phone / YouTube Shorts) video. */
   vertical?: boolean;
@@ -81,7 +85,11 @@ async function fetchTranscript(id: string): Promise<TranscriptLine[] | null> {
   }
 }
 
+/** The story can be played (it has a YouTube or a TikTok video). */
+export const isPlayable = (v: LibraryVideo) => Boolean(v.youtubeId || v.tiktokId);
+
 export function thumbnailFor(v: LibraryVideo): string | null {
+  if (v.thumb) return `${base()}${v.thumb}`;
   return v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : null;
 }
 

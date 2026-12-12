@@ -1,7 +1,7 @@
 // Achievement badges, each worked out from the person's real activity (never awarded by hand).
 import { streak, totalSeconds, type Activity } from './activity';
 import { passed, type QuizResult } from './quizzes';
-import type { LibraryVideo } from './videoLibrary';
+import { isPlayable, type LibraryVideo } from './videoLibrary';
 import { gradeLabel } from './grades';
 
 export interface Badge {
@@ -45,7 +45,7 @@ export function badges(input: StatsInput): Badge[] {
   const s = readingStats(input);
   const byId = new Map(input.catalog.map((v) => [v.id, v]));
   const langs = new Set([...input.watched].map((id) => byId.get(id)?.language).filter(Boolean));
-  const shelf = input.grade !== null ? input.catalog.filter((v) => v.grade === input.grade && v.youtubeId) : [];
+  const shelf = input.grade !== null ? input.catalog.filter((v) => v.grade === input.grade && isPlayable(v)) : [];
   const shelfDone = shelf.filter((v) => input.watched.has(v.id)).length;
   const list: Array<Omit<Badge, 'earned'>> = [
     { id: 'first', title: 'First story', detail: 'Finish your first story', icon: 'book', have: s.finished, need: 1 },

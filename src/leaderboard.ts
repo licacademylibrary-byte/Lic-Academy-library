@@ -20,7 +20,7 @@ import { experimentsFor } from './science/experiments';
 import { loadLabBook, onLabChange } from './science/labProgress';
 import { loadWsBook, onWsChange } from './worksheets/wsProgress';
 import { loadBook, onBookChange, type Level } from './kgs/progress';
-import { loadCatalog, type LibraryVideo } from './videoLibrary';
+import { isPlayable, loadCatalog, type LibraryVideo } from './videoLibrary';
 import { loadReading } from './reading';
 import { DAILY_GRADES, dailyScore, onDailyChange } from './daily/daily';
 import type { UserAccount } from './types';
@@ -55,7 +55,7 @@ export function overall(parts: Part[]): number {
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
-const shelfOf = (catalog: LibraryVideo[], grade: number) => catalog.filter((v) => v.grade === grade && v.youtubeId);
+const shelfOf = (catalog: LibraryVideo[], grade: number) => catalog.filter((v) => v.grade === grade && isPlayable(v));
 
 /** This student's parts, worked out from what this device remembers (retelling is added by the marks sheet). */
 export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promise<Part[]> {

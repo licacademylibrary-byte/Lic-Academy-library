@@ -20,6 +20,7 @@ import {
   peekCatalog,
   sectionLanguage,
   thumbnailFor,
+  isPlayable,
   LANGUAGE_LABEL,
   type LibraryVideo,
 } from '../videoLibrary';
@@ -153,7 +154,7 @@ export function VideoLibraryView({ userRole, studentGrade, onOpenVideo, returnTo
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = (videos ?? []).filter((v) => {
-      if (!v.youtubeId && !isStaff) return false; // students only see playable videos
+      if (!isPlayable(v) && !isStaff) return false; // students only see playable videos
       if (grade !== 'all' && v.grade !== grade) return false;
       if (langFilter !== 'all' && v.language !== langFilter) return false;
       if (allowedGrades && !allowedGrades.includes(v.grade)) return false; // a teacher sees only the grades they teach

@@ -6,7 +6,7 @@ import {
   retellVideoUrl, uploadRetell, type RetellAuth, type RetellItem,
 } from '../retell';
 import type { UserAccount } from '../types';
-import { loadCatalog, type LibraryVideo } from '../videoLibrary';
+import { isPlayable, loadCatalog, type LibraryVideo } from '../videoLibrary';
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 const when = (iso: string) => {
@@ -52,7 +52,7 @@ export function RetellPage({ grade, user, onBack }: { grade: number; user: UserA
   useEffect(() => {
     window.scrollTo({ top: 0 });
     void refresh();
-    loadCatalog().then((c) => setStories(c.filter((v) => v.grade === grade && v.youtubeId && v.subject !== 'science')));
+    loadCatalog().then((c) => setStories(c.filter((v) => v.grade === grade && isPlayable(v) && v.subject !== 'science')));
   }, [grade, auth]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
