@@ -1,0 +1,25 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": -1,
+   "end": -1,
+   "text": "He can see."
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "I can see."
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "She can see."
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "We can see."
+  }
+ ]
+}

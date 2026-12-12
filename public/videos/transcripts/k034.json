@@ -1,0 +1,695 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Jack Hartmann"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Jack Hartmann Kids Music Channel"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Learn the letters and their sounds"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Feel the music"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Feel the beat"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Build your brain"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And your body"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Start with A"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And go to Z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Sing and learn the alphabet with me"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "The letters of the alphabet are consonants and vowels"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Let's learn about each letter"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And learn the letter sounds"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Listen, look and practice"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And you'll get it right"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "The letters of the alphabet will help you read and write"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Look and learn the uppercase letters"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "A"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "B"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "C"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "D"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "E"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "F"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "G"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "H"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "I"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "J"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "K"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "L"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "M"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "N"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "O"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "P"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Q"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "R"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "S"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "T"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "U"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "V"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "W"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "X"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Y"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Look and learn the lowercase letters"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "a"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "b"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "c"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "d"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "e"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "f"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "g"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "h"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "i"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "j"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "k"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "l"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "m"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "n"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "o"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "p"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "q"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "r"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "s"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "t"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "u"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "v"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "w"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "x"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "y"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Let's sing the letters faster"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Listen and learn the sounds"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "a"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "æ"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "b"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "b"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "c"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "k"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "d"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "d"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "e"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "ɛ"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "f"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "f"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "g"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "g"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "h"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "h"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "i"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "ɪ"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "j"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "j"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "k"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "k"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "l"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "l"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "m"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "m"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "n"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "n"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "o"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "ɑ"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "p"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "p"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "q"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "kw"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "r"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "r"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "s"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "s"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "t"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "t"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "u"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "ʌ"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "v"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "v"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "w"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "w"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "x"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "ks"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "y"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "y"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Feel the music"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Feel the beat"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Build your brain"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And your body"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Start with A"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And go to Z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Sing and learn the alphabet with me"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Sing and learn the alphabet with me"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Let's be friends"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Place your mouse on my guitar"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And click the red subscribe button"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Also, you can click this icon to visit my website"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "And click on one of these boxes to see more fun educational videos"
+  }
+ ]
+}

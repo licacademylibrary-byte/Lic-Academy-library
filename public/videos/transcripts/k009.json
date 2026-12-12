@@ -1,0 +1,135 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": 7,
+   "end": 14,
+   "text": "Letter A - Apple, Alligator"
+  },
+  {
+   "start": 14,
+   "end": 19,
+   "text": "Letter B - Bubbles, Ball"
+  },
+  {
+   "start": 19,
+   "end": 23,
+   "text": "Letter C - Cupcake, Cobra"
+  },
+  {
+   "start": 23,
+   "end": 28,
+   "text": "Letter D - Dinosaur, Doll"
+  },
+  {
+   "start": 28,
+   "end": 33,
+   "text": "Letter E - Egg, Elephant"
+  },
+  {
+   "start": 33,
+   "end": 38,
+   "text": "Letter F - Fairy, Fish, Fan"
+  },
+  {
+   "start": 38,
+   "end": 43,
+   "text": "Letter G - Goose, Girl, Go"
+  },
+  {
+   "start": 43,
+   "end": 49,
+   "text": "Letter H - Happy, Hello"
+  },
+  {
+   "start": 49,
+   "end": 54,
+   "text": "Letter I - Itch, Igloo"
+  },
+  {
+   "start": 54,
+   "end": 59,
+   "text": "Letter J - Jet, Jeep"
+  },
+  {
+   "start": 59,
+   "end": 64,
+   "text": "Letter K - Kite, Kangaroo"
+  },
+  {
+   "start": 64,
+   "end": 69,
+   "text": "Letter L - Lion, Leap"
+  },
+  {
+   "start": 69,
+   "end": 74,
+   "text": "Letter M - Mouse, Motorcycle"
+  },
+  {
+   "start": 74,
+   "end": 79,
+   "text": "Letter N - Nine, Nest, Nap"
+  },
+  {
+   "start": 79,
+   "end": 83,
+   "text": "Letter O - Octopus, On"
+  },
+  {
+   "start": 83,
+   "end": 91,
+   "text": "Letter P - Penguin, Pawn"
+  },
+  {
+   "start": 91,
+   "end": 96,
+   "text": "Letter Q - Quiet, Queen"
+  },
+  {
+   "start": 96,
+   "end": 101,
+   "text": "Letter R - Rhino, Rain"
+  },
+  {
+   "start": 101,
+   "end": 106,
+   "text": "Letter S - Soccer, Sunny"
+  },
+  {
+   "start": 106,
+   "end": 110,
+   "text": "Letter T - Tiger, Tummy"
+  },
+  {
+   "start": 110,
+   "end": 115,
+   "text": "Letter U - Umbrella, Up"
+  },
+  {
+   "start": 115,
+   "end": 120,
+   "text": "Letter V - Volcano, Violin"
+  },
+  {
+   "start": 120,
+   "end": 125,
+   "text": "Letter W - Whale, Watch"
+  },
+  {
+   "start": 125,
+   "end": 129,
+   "text": "Letter X - Fox, Box"
+  },
+  {
+   "start": 129,
+   "end": 134,
+   "text": "Letter Y - Yellow, You"
+  },
+  {
+   "start": 134,
+   "end": 140,
+   "text": "Letter Z - Zebra, Zoo"
+  }
+ ]
+}

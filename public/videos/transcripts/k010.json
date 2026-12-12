@@ -1,0 +1,525 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": -1,
+   "end": -1,
+   "text": "A, A, A"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/æ/, /æ/, /æ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Apple, apple"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/æ/, /æ/, /æ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "B, B, B"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/b/, /b/, /b/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Ball, ball"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/b/, /b/, /b/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "C, C, C"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/k/, /k/, /k/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Cat, cat"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/k/, /k/, /k/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "D, D, D"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/d/, /d/, /d/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Dog, dog"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/d/, /d/, /d/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "E, E, E"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/e/, /e/, /e/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Elephant, elephant"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/e/, /e/, /e/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "F, F, F"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/f/, /f/, /f/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Fish, fish"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/f/, /f/, /f/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "G, G, G"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/g/, /g/, /g/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Girl, girl"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/g/, /g/, /g/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "H, H, H"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/h/, /h/, /h/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Hat, hat"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/h/, /h/, /h/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "I, I, I"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ɪ/, /ɪ/, /ɪ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Igloo, igloo"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ɪ/, /ɪ/, /ɪ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "J, J, J"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/dʒ/, /dʒ/, /dʒ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Juice, juice"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/dʒ/, /dʒ/, /dʒ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "K, K, K"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/k/, /k/, /k/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Kangaroo, kangaroo"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/k/, /k/, /k/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "L, L, L"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/l/, /l/, /l/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Lion, lion"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/l/, /l/, /l/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "M, M, M"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/m/, /m/, /m/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Monkey, monkey"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/m/, /m/, /m/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "N, N, N"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/n/, /n/, /n/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Nose, nose"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/n/, /n/, /n/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "O, O, O"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ɑː/, /ɑː/, /ɑː/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Octopus, octopus"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ɑː/, /ɑː/, /ɑː/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "P, P, P"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/p/, /p/, /p/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Pig, pig"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/p/, /p/, /p/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Q, Q, Q"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/kw/, /kw/, /kw/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Queen, queen"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/kw/, /kw/, /kw/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "R, R, R"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/r/, /r/, /r/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Ring, ring"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/r/, /r/, /r/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "S, S, S"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/s/, /s/, /s/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Sun, sun"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/s/, /s/, /s/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "T, T, T"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/t/, /t/, /t/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Train, train"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/t/, /t/, /t/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "U, U, U"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ʌ/, /ʌ/, /ʌ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Umbrella, umbrella"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ʌ/, /ʌ/, /ʌ/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "V, V, V"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/v/, /v/, /v/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Van, van"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/v/, /v/, /v/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "W, W, W"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/w/, /w/, /w/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Watch, watch"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/w/, /w/, /w/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "X, X, X"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ks/, /ks/, /ks/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Box, box"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/ks/, /ks/, /ks/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Y, Y, Y"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/j/, /j/, /j/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Yo-yo, yo-yo"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/j/, /j/, /j/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Z, Z, Z"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/z/, /z/, /z/"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "Zoo, zoo"
+  },
+  {
+   "start": -1,
+   "end": -1,
+   "text": "/z/, /z/, /z/"
+  }
+ ]
+}

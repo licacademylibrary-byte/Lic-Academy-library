@@ -79,7 +79,8 @@ export function VideoPlayerView({ video, user = null, onBack, nav = null, onOpen
     recordOpen(userName, video.id);
   }, [userName, video.id]);
   const hasTranscriptRef = useRef(true);
-  hasTranscriptRef.current = lines === null || lines.length > 0;
+  // YouTube's own subtitles stay on unless our transcript is timed (untimed text can't follow the video).
+  hasTranscriptRef.current = lines === null || lines.some((l) => l.start >= 0);
 
   useEffect(() => {
     let alive = true;
