@@ -12,7 +12,7 @@
 // (tools/marks-sheet/Code.gs), which keeps one row per student and answers the grade's list.
 import { loadActivity, onActivityChange } from './activity';
 import { ACTIVITY_RESET_AT } from './activityReset';
-import { localResults } from './quizzes';
+import { localResults, onQuizChange } from './quizzes';
 import { watchedVideos } from './progress';
 import { retellAuth, type RetellAuth } from './retell';
 import { loadConfig } from './quizzes';
@@ -46,9 +46,12 @@ export const PART_LABEL: Record<PartId, string> = {
 
 export const partPct = (p: Part) => (p.total > 0 ? Math.min(100, (p.done / p.total) * 100) : 0);
 /** Overall progress: the average of the parts, so each counts equally. */
+export const fmtPct = (n: number) => `${n > 0 && n < 10 ? n.toFixed(1).replace(/\.0$/, '') : Math.round(n)}%`;
 export function overall(parts: Part[]): number {
   const list = parts.filter((p) => p.total > 0);
-  return list.length ? Math.round(list.reduce((s, p) => s + partPct(p), 0) / list.length) : 0;
+  if (!list.length) return 0;
+  // Kept to one decimal so a first quiz or story shows (0.4%) instead of rounding down to 0%.
+  return Math.round((list.reduce((s, p) => s + partPct(p), 0) / list.length) * 10) / 10;
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -153,7 +156,7 @@ export function startProgressSync(user: UserAccount | null): () => void {
     timer = window.setTimeout(() => void pushMyProgress(user), ms);
   };
   soon(1500);
-  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon()), onDailyChange(() => soon())];
+  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon()), onDailyChange(() => soon()), onQuizChange(() => soon(1000))];
   return () => {
     window.clearTimeout(timer);
     offs.forEach((off) => off());

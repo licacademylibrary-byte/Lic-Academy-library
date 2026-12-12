@@ -108,6 +108,13 @@ export async function loadAllMarks(): Promise<MarksLoad> {
  * the row to a Google Sheet and to grades.csv in the school's private GitHub repository).
  * Resolves to true when the marks sheet received it.
  */
+const QUIZ_EVENT = 'lic-quiz-change';
+/** Runs fn whenever a quiz result is saved on this device (so the leaderboard summary is sent again). */
+export function onQuizChange(fn: () => void): () => void {
+  window.addEventListener(QUIZ_EVENT, fn);
+  return () => window.removeEventListener(QUIZ_EVENT, fn);
+}
+
 export async function submitResult(user: UserAccount | null, result: QuizResult): Promise<boolean> {
   try {
     const all = localResults(user?.username);
@@ -117,6 +124,7 @@ export async function submitResult(user: UserAccount | null, result: QuizResult)
   } catch {
     // storage unavailable: the marks sheet still gets it
   }
+  window.dispatchEvent(new Event(QUIZ_EVENT));
   const { marksUrl } = await loadConfig();
   if (!marksUrl || !user) return false;
   try {

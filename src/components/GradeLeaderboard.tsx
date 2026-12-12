@@ -2,7 +2,7 @@
 import { ChevronDown, Medal, RefreshCw, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { gradeLabel } from '../grades';
-import { PART_LABEL, loadBoard, myParts, overall, partPct, pushMyProgress, retellAuth, type BoardRow, type Part } from '../leaderboard';
+import { PART_LABEL, fmtPct, loadBoard, myParts, overall, partPct, pushMyProgress, retellAuth, type BoardRow, type Part } from '../leaderboard';
 import type { UserAccount } from '../types';
 import { loadCatalog } from '../videoLibrary';
 
@@ -117,7 +117,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
                       <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${r.percent}%` }} />
                     </span>
                   </span>
-                  <span className="w-12 shrink-0 text-right text-sm font-bold tabular-nums text-slate-900">{r.percent}%</span>
+                  <span className="w-12 shrink-0 text-right text-sm font-bold tabular-nums text-slate-900">{fmtPct(r.percent)}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
                 {isOpen && <Parts parts={r.parts} />}
