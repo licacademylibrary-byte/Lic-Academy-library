@@ -49,6 +49,8 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  // Signs this device back in to the account it remembered (web build only).
+  resume: () => request<{ token: string; user: UserAccount }>('/api/auth/resume', { method: 'POST' }),
   getMe: (token: string) => request<{ user: UserAccount }>('/api/auth/me', {}, token),
 
   getStories: (

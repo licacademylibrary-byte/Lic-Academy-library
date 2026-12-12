@@ -48,6 +48,10 @@ export default function App() {
   const [user, setUser] = useState<UserAccount | null>(null);
   const [needsAdminSetup, setNeedsAdminSetup] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  // Stay signed in: a device that remembers an account signs it back in on load (see web/boot.ts).
+  const [resuming, setResuming] = useState(() => {
+    try { return Boolean(localStorage.getItem('lic-remember')); } catch { return false; }
+  });
 
   const [stories, setStories] = useState<Story[]>([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
@@ -98,6 +102,15 @@ export default function App() {
     loadAuthStatus();
   }, [loadAuthStatus]);
 
+  useEffect(() => {
+    if (!resuming) return;
+    api.resume()
+      .then((r) => handleAuthenticated(r.token, r.user))
+      .catch(() => undefined)
+      .finally(() => setResuming(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function handleAuthenticated(newToken: string, loggedInUser: UserAccount) {
     setToken(newToken);
     setUser(loggedInUser);
@@ -112,6 +125,7 @@ export default function App() {
   }
 
   function handleLogout() {
+    try { localStorage.removeItem('lic-remember'); } catch { /* storage unavailable */ }
     (globalThis as { __licMarksKey?: string }).__licMarksKey = undefined; // the marks key leaves with the teacher
     (globalThis as { __licRetellKey?: string }).__licRetellKey = undefined;
     setOpenVideo(null);
@@ -372,7 +386,13 @@ export default function App() {
                   : { opacity: 0, scale: 1.05, transition: { duration: 0.45, ease: EASE_OUT_SCENE } }
               }
             >
-              {signIn}
+              {resuming ? (
+                <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] text-sm font-semibold text-slate-500">
+                  Signing you in… · جارٍ تسجيل الدخول…
+                </div>
+              ) : (
+                signIn
+              )}
             </m.div>
           ) : (
             // After signing in the library opens like an iris from the centre of the screen.

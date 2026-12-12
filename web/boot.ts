@@ -159,15 +159,19 @@ async function boot() {
       }
     } finally { g.__dbLogging = before; }
   }
-  async function unlockAccount(username: string, password: string): Promise<void> {
-    if (!lockedAccounts || !username || !password) return;
+  // "Stay signed in": after a successful sign-in this device keeps the account's unlock key (never the password),
+  // so reopening the site or the app signs the same person back in. Signing out forgets it.
+  const REMEMBER = 'lic-remember';
+  const toB64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+  async function entryHash(username: string): Promise<string> {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('lic-account:' + username.trim().toLowerCase()));
-    const h = [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, '0')).join('');
-    const entry = lockedAccounts.entries.find((e: any) => e.h === h);
-    if (!entry) return;
-    const { N, r, p } = lockedAccounts.kdf;
+    return [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  // Opens one account with its derived key; returns its row, or null when the key no longer fits.
+  async function openWithKey(h: string, key: Uint8Array): Promise<any | null> {
+    const entry = lockedAccounts?.entries.find((e: any) => e.h === h);
+    if (!entry) return null;
     try {
-      const key = await scryptAsync(new TextEncoder().encode(password), fromB64(entry.s), { N, r, p, dkLen: 32 });
       const payload = await openSealed(key, entry);
       // Extra levels the school gave a student (accounts.json "grants", found by the same username hash).
       const grant = lockedAccounts.grants?.[h];
@@ -176,7 +180,37 @@ async function boot() {
       if (payload.rosterKey) putUsers(await openSealed(fromB64(payload.rosterKey), lockedAccounts.roster));
       if (payload.marksKey) g.__licMarksKey = payload.marksKey; // staff only: read quiz marks (memory only)
       if (payload.retellKey) g.__licRetellKey = payload.retellKey; // students: their own story-retelling key (memory only)
-    } catch { /* wrong password: the account stays locked and sign-in fails normally */ }
+      return payload.row;
+    } catch {
+      return null;
+    }
+  }
+  async function unlockAccount(username: string, password: string): Promise<void> {
+    if (!lockedAccounts || !username || !password) return;
+    const h = await entryHash(username);
+    const entry = lockedAccounts.entries.find((e: any) => e.h === h);
+    if (!entry) return;
+    const { N, r, p } = lockedAccounts.kdf;
+    const key = await scryptAsync(new TextEncoder().encode(password), fromB64(entry.s), { N, r, p, dkLen: 32 });
+    const row = await openWithKey(h, key); // wrong password: the account stays locked and sign-in fails normally
+    if (row) { try { localStorage.setItem(REMEMBER, JSON.stringify({ h, k: toB64(key) })); } catch { /* storage unavailable */ } }
+  }
+  const { signSessionToken } = await import('../server/db.ts');
+  async function resumeSession(): Promise<Response> {
+    const forget = () => { try { localStorage.removeItem(REMEMBER); } catch { /* ignore */ } };
+    const fail = () => new Response(JSON.stringify({ error: 'Please sign in.' }), { status: 401, headers: { 'content-type': 'application/json' } });
+    let saved: { h?: string; k?: string } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(REMEMBER) || 'null'); } catch { saved = null; }
+    if (!saved?.h || !saved.k) return fail();
+    if (!lockedAccounts) await loadAccounts(3);
+    if (!lockedAccounts) return new Response(JSON.stringify({ error: 'offline' }), { status: 503, headers: { 'content-type': 'application/json' } });
+    const row = await openWithKey(saved.h, fromB64(saved.k));
+    if (!row || row.id == null) { forget(); return fail(); } // password changed or account removed
+    const token = signSessionToken(row.id, row.role);
+    const me = await window.fetch('/api/auth/me', { headers: { authorization: `Bearer ${token}` } });
+    if (!me.ok) { forget(); return fail(); } // account switched off
+    const { user } = await me.json();
+    return new Response(JSON.stringify({ token, user }), { status: 200, headers: { 'content-type': 'application/json' } });
   }
 
   // Writes made from now on are saved.
@@ -236,6 +270,7 @@ async function boot() {
         return new Response(JSON.stringify({ error: "Couldn't reach the school's account list. Check your internet connection and try again." }), { status: 503, headers: { 'content-type': 'application/json' } });
       }
     }
+    if (u.pathname === '/api/auth/resume') return resumeSession();
     if (lockedAccounts && u.pathname === '/api/auth/login' && body && typeof body === 'object') {
       const b = body as { username?: string; password?: string };
       await unlockAccount(String(b.username ?? ''), String(b.password ?? ''));
