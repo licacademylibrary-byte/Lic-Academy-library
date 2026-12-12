@@ -1,8 +1,8 @@
 // A grade's leaderboard: every student's overall progress (0–100%), best first, with the parts behind it.
 import { ChevronDown, Medal, RefreshCw, Trophy } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gradeLabel } from '../grades';
-import { PART_LABEL, fmtPct, loadBoard, myParts, overall, partPct, pushMyProgress, retellAuth, type BoardRow, type Part } from '../leaderboard';
+import { PART_LABEL, fmtPct, loadBoard, myParts, onProgressSent, overall, partPct, pushMyProgress, retellAuth, type BoardRow, type Part } from '../leaderboard';
 import type { UserAccount } from '../types';
 import { loadCatalog } from '../videoLibrary';
 
@@ -24,21 +24,49 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const [tick, setTick] = useState(0);
+  // Background refreshes (another student's progress, this student's new quiz) keep the list on screen.
+  const [quiet, setQuiet] = useState(0);
+  const seenQuiet = useRef(0);
   const me = user.username.toLowerCase();
+
+  // Live: refresh every 15 seconds while the board is on screen, when the page comes back into view,
+  // and right after this device sends new progress.
+  useEffect(() => {
+    const bump = () => { if (document.visibilityState === 'visible') setQuiet((q) => q + 1); };
+    const every = window.setInterval(bump, 15000);
+    document.addEventListener('visibilitychange', bump);
+    window.addEventListener('focus', bump);
+    const off = onProgressSent(bump);
+    return () => {
+      window.clearInterval(every);
+      document.removeEventListener('visibilitychange', bump);
+      window.removeEventListener('focus', bump);
+      off();
+    };
+  }, []);
 
   useEffect(() => {
     let live = true;
-    setState({ status: 'loading' });
+    const silent = quiet !== seenQuiet.current && state.status === 'ok';
+    seenQuiet.current = quiet;
+    if (!silent) setState({ status: 'loading' });
     (async () => {
       const auth = retellAuth(user, grade);
       if (!auth) return live && setState({ status: 'no-access' });
-      if (user.role === 'student') await pushMyProgress(user); // so the student's own line is current
+      if (user.role === 'student' && !silent) await pushMyProgress(user); // so the student's own line is current
       try {
         let rows = await loadBoard(auth);
-        // The student's own line from this device, in case the marks sheet hasn't got it yet.
-        if (user.role === 'student' && !rows.some((r) => r.username.toLowerCase() === me)) {
-          const parts = await myParts(user, await loadCatalog());
-          rows = [...rows, { username: me, name: user.fullName, parts, percent: overall(parts), updated: new Date().toISOString() }];
+        // The student's own line comes from this device too, so it moves the moment they finish something,
+        // before the marks sheet has it: each part shows the higher of this device and the sheet.
+        if (user.role === 'student') {
+          const local = await myParts(user, await loadCatalog());
+          const sheet = rows.find((r) => r.username.toLowerCase() === me);
+          const parts = local.map((p) => {
+            const s = sheet?.parts.find((x) => x.id === p.id);
+            return s && s.done > p.done ? { ...p, done: Math.min(p.total, s.done) } : p;
+          });
+          const mine = { username: me, name: user.fullName, parts, percent: overall(parts), updated: new Date().toISOString() };
+          rows = [...rows.filter((r) => r.username.toLowerCase() !== me), mine];
         }
         for (const s of roster ?? []) {
           if (!rows.some((r) => r.username.toLowerCase() === s.username.toLowerCase())) {
@@ -49,13 +77,14 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
         if (live) setState({ status: 'ok', rows });
       } catch (e) {
         const msg = e instanceof Error ? e.message : '';
-        if (live) setState({ status: msg === 'not set up' ? 'not-set-up' : msg === 'not allowed' ? 'no-access' : 'error' });
+        if (live && !silent) setState({ status: msg === 'not set up' ? 'not-set-up' : msg === 'not allowed' ? 'no-access' : 'error' });
       }
     })();
     return () => {
       live = false;
     };
-  }, [user, grade, roster, tick, me]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, grade, roster, tick, quiet, me]);
 
   // Equal percentages share a rank (1, 2, 2, 4 …).
   const rows = state.status === 'ok' ? state.rows : [];

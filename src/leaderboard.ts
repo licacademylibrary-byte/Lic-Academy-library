@@ -146,13 +146,21 @@ export async function pushMyProgress(user: UserAccount): Promise<void> {
   const body = JSON.stringify({ action: 'progress-save', ...auth, name: user.fullName, parts });
   if (body === lastSent) return;
   try {
-    await fetch(marksUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    // keepalive: the send still finishes when the student closes the page right after a quiz.
+    await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: body.length < 60000, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
     lastSent = body;
+    window.dispatchEvent(new Event(SENT_EVENT));
   } catch {
     // offline: the next change sends it again
   }
 }
 let lastSent = '';
+const SENT_EVENT = 'lic-progress-sent';
+/** Runs after this device's progress reached the marks sheet (so an open leaderboard can refresh). */
+export function onProgressSent(fn: () => void): () => void {
+  window.addEventListener(SENT_EVENT, fn);
+  return () => window.removeEventListener(SENT_EVENT, fn);
+}
 // This student's row as the marks sheet last had it, read once per page load (null: none yet or unreachable).
 let savedPromise: Promise<Part[] | null> | null = null;
 function savedRow(auth: RetellAuth): Promise<Part[] | null> {
@@ -167,17 +175,26 @@ function savedRow(auth: RetellAuth): Promise<Part[] | null> {
   return savedPromise;
 }
 
-/** Keeps the marks sheet up to date while a student is signed in: sends a few seconds after any progress changes. */
+/** Keeps the marks sheet up to date while a student is signed in: sends straight after any progress changes. */
 export function startProgressSync(user: UserAccount | null): () => void {
   if (!user || user.role !== 'student') return () => {};
   let timer: number | undefined;
-  const soon = (ms = 4000) => {
+  const soon = (ms = 400) => {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => void pushMyProgress(user), ms);
   };
-  soon(1500);
-  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon()), onDailyChange(() => soon()), onQuizChange(() => soon(1000))];
+  soon(800);
+  const offs = [onActivityChange(() => soon()), onLabChange(() => soon()), onWsChange(() => soon()), onBookChange(() => soon()), onDailyChange(() => soon()), onQuizChange(() => soon(0))];
+  // Leaving the page or switching apps: send anything still waiting.
+  const flush = () => {
+    if (document.visibilityState === 'hidden' && timer !== undefined) {
+      window.clearTimeout(timer);
+      void pushMyProgress(user);
+    }
+  };
+  document.addEventListener('visibilitychange', flush);
   return () => {
+    document.removeEventListener('visibilitychange', flush);
     window.clearTimeout(timer);
     offs.forEach((off) => off());
   };
