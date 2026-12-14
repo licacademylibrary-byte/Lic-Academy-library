@@ -1,0 +1,22 @@
+# XcodeGen spec: on a Mac run `brew install xcodegen && xcodegen` in this folder to create PhoenixAcademy.xcodeproj.
+name: PhoenixAcademy
+options:
+  bundleIdPrefix: com.phoenixacademy
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  PhoenixAcademy:
+    type: application
+    platform: iOS
+    sources: [PhoenixAcademy]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.phoenixacademy.library
+        PRODUCT_NAME: Phoenix Academy
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: PhoenixAcademy/Info.plist
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic

@@ -1,0 +1,33 @@
+# Checks that the iPhone app (ios-app/) builds. Runs only on the ios-app branch; no signing, nothing is published.
+name: iOS app build check
+on:
+  push:
+    branches: [ios-app]
+    paths: ['ios-app/**', '.github/workflows/ios-build.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Xcode project
+        run: brew install xcodegen && cd ios-app && xcodegen
+      - name: Build for the iPhone simulator (unsigned)
+        run: |
+          cd ios-app
+          xcodebuild -project PhoenixAcademy.xcodeproj -scheme PhoenixAcademy \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -30
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Build for a real iPhone (unsigned)
+        run: |
+          cd ios-app
+          xcodebuild -project PhoenixAcademy.xcodeproj -scheme PhoenixAcademy \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO build | tail -30
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Keep the generated Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoenixAcademy-xcodeproj
+          path: ios-app/PhoenixAcademy.xcodeproj
