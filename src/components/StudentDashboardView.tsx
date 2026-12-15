@@ -214,6 +214,7 @@ export function StudentDashboardView({ user, onOpenVideo, onBrowse, onOpenLab, o
       </section>
 
       {isStudent && <GradeLeaderboard user={user} grade={user.grade as number} />}
+      {isStudent && <GradeLeaderboard user={user} grade={user.grade as number} school />}
 
       {/* Grade progress */}
       {isStudent && shelf.length > 0 && (

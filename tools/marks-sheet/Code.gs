@@ -39,6 +39,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action && String(p.action).indexOf('retell-') === 0) return reply(retellGet_(p));
   if (p.action === 'progress-board') return reply(progressBoard_(p));
+  if (p.action === 'school-board') return reply(schoolBoard_(p));
   if (p.action !== 'marks') return reply({ ok: true, service: 'LIC library marks' });
   const key = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
   if (!key || p.key !== key) return reply({ ok: false, error: 'not allowed' });
@@ -322,24 +323,34 @@ function progressSave_(d) {
 function progressBoard_(p) {
   const me = who_(p);
   if (!me) return { ok: false, error: 'not allowed' };
-  const since = String(p.since || '');
+  return { ok: true, rows: boardRows_(me.grade, String(p.since || '')) };
+}
+
+// The whole school's list (every grade), for the school leaderboard on each dashboard. Each row has its grade.
+function schoolBoard_(p) {
+  const me = who_(p);
+  if (!me) return { ok: false, error: 'not allowed' };
+  return { ok: true, rows: boardRows_(null, String(p.since || '')) };
+}
+
+// Progress rows of one grade (or every grade when grade is null), with retelling counted from approved videos.
+function boardRows_(grade, since) {
   const retold = {};
   rows_(tab_('Retells', RETELL_HEADER)).forEach(function (r) {
     const at = r[1] instanceof Date ? r[1].toISOString() : String(r[1]);
-    if (Number(r[4]) !== me.grade || r[10] !== 'approved' || (since && at < since)) return;
+    if ((grade !== null && Number(r[4]) !== grade) || r[10] !== 'approved' || (since && at < since)) return;
     const u = String(r[2]);
     (retold[u] = retold[u] || {})[String(r[5])] = true;
   });
-  const rows = rows_(tab_('Progress', PROGRESS_HEADER)).filter(function (r) {
+  return rows_(tab_('Progress', PROGRESS_HEADER)).filter(function (r) {
     const at = r[3] instanceof Date ? r[3].toISOString() : String(r[3]);
-    return Number(r[2]) === me.grade && (!since || at >= since);
+    return (grade === null || Number(r[2]) === grade) && (!since || at >= since);
   }).map(function (r) {
     let parts = [];
     try { parts = cleanParts_(JSON.parse(String(r[4] || '[]'))); } catch (err) { parts = []; }
     parts.forEach(function (x) {
       if (x.id === 'retell') x.done = Math.min(x.total, Object.keys(retold[String(r[0])] || {}).length);
     });
-    return { username: String(r[0]), name: String(r[1]), updated: r[3] instanceof Date ? r[3].toISOString() : String(r[3]), parts: parts };
+    return { username: String(r[0]), name: String(r[1]), grade: Number(r[2]), updated: r[3] instanceof Date ? r[3].toISOString() : String(r[3]), parts: parts };
   });
-  return { ok: true, rows: rows };
 }

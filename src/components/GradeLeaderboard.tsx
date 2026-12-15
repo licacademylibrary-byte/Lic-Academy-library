@@ -1,5 +1,5 @@
 // A grade's leaderboard: every student's overall progress (0–100%), best first, with the parts behind it.
-import { ChevronDown, Medal, RefreshCw, Trophy } from 'lucide-react';
+import { ChevronDown, Medal, RefreshCw, School, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { gradeLabel } from '../grades';
 import { PART_LABEL, fmtPct, loadBoard, myParts, onProgressSent, overall, partPct, pushMyProgress, retellAuth, type BoardRow, type Part } from '../leaderboard';
@@ -13,13 +13,15 @@ interface Props {
   roster?: Array<{ username: string; fullName: string }>;
   /** Show only the top rows until "Show everyone" is pressed. */
   top?: number;
+  /** The whole school (every grade) instead of one grade. */
+  school?: boolean;
 }
 
 type State = { status: 'loading' } | { status: 'ok'; rows: BoardRow[] } | { status: 'not-set-up' | 'no-access' | 'error' };
 
 const MEDAL = ['#E8B10E', '#9AA6B2', '#C27A3A'];
 
-export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
+export function GradeLeaderboard({ user, grade, roster, top = 10, school = false }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
@@ -55,7 +57,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
       if (!auth) return live && setState({ status: 'no-access' });
       if (user.role === 'student' && !silent) await pushMyProgress(user); // so the student's own line is current
       try {
-        let rows = await loadBoard(auth);
+        let rows = await loadBoard(auth, school);
         // The student's own line comes from this device too, so it moves the moment they finish something,
         // before the marks sheet has it: each part shows the higher of this device and the sheet.
         if (user.role === 'student') {
@@ -65,7 +67,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
             const s = sheet?.parts.find((x) => x.id === p.id);
             return s && s.done > p.done ? { ...p, done: Math.min(p.total, s.done) } : p;
           });
-          const mine = { username: me, name: user.fullName, parts, percent: overall(parts), updated: new Date().toISOString() };
+          const mine = { username: me, name: user.fullName, parts, percent: overall(parts), updated: new Date().toISOString(), ...(school ? { grade: user.grade as number } : {}) };
           rows = [...rows.filter((r) => r.username.toLowerCase() !== me), mine];
         }
         for (const s of roster ?? []) {
@@ -84,7 +86,7 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, grade, roster, tick, quiet, me]);
+  }, [user, grade, roster, tick, quiet, me, school]);
 
   // Equal percentages share a rank (1, 2, 2, 4 …).
   const rows = state.status === 'ok' ? state.rows : [];
@@ -94,10 +96,10 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
   const shown = all ? rows : rows.filter((_, i) => i < top || i === myIndex);
 
   return (
-    <section aria-labelledby={`board-${grade}-h`} className="surface-card mt-5 p-5 sm:p-6">
+    <section aria-labelledby={`board-${school ? 'school' : grade}-h`} className="surface-card mt-5 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={`board-${grade}-h`} className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
-          <Trophy className="h-5 w-5 text-[var(--brand)]" aria-hidden="true" /> {gradeLabel(grade)} leaderboard
+        <h2 id={`board-${school ? 'school' : grade}-h`} className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
+          {school ? <School className="h-5 w-5 text-[var(--brand)]" aria-hidden="true" /> : <Trophy className="h-5 w-5 text-[var(--brand)]" aria-hidden="true" />} {school ? 'Whole school leaderboard' : `${gradeLabel(grade)} leaderboard`}
         </h2>
         <button
           type="button"
@@ -108,12 +110,12 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
         </button>
       </div>
       <p className="mt-1 text-sm text-slate-600">
-        Progress out of 100% in everything {gradeLabel(grade)} has. Every part counts the same: video and reading story quizzes, retelling, Science Lab, worksheets and the daily word challenge. Tap a name to see each part.
+        {school ? 'Every student from KG to Grade 9, each measured against everything in their own grade.' : `Progress out of 100% in everything ${gradeLabel(grade)} has.`} Every part counts the same: video and reading story quizzes, retelling, Science Lab, worksheets and the daily word challenge. Tap a name to see each part.
       </p>
 
       {state.status === 'loading' && <p className="mt-4 text-sm font-semibold text-slate-500">Loading the leaderboard…</p>}
       {state.status === 'not-set-up' && (
-        <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">The leaderboard isn't connected to the school's marks sheet yet.</p>
+        <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{school ? 'The school leaderboard is coming soon.' : "The leaderboard isn't connected to the school's marks sheet yet."}</p>
       )}
       {state.status === 'no-access' && <p className="mt-4 text-sm text-slate-600">Sign in again to see the leaderboard.</p>}
       {state.status === 'error' && <p className="mt-4 text-sm text-slate-600">The leaderboard couldn't load. Check the connection and press Refresh.</p>}
@@ -138,9 +140,12 @@ export function GradeLeaderboard({ user, grade, roster, top = 10 }: Props) {
                     {rank <= 3 && r.percent > 0 ? <Medal className="h-5 w-5" style={{ color: MEDAL[rank - 1] }} aria-label={`Rank ${rank}`} /> : rank}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span dir="auto" className="block truncate text-sm font-semibold text-slate-900">
-                      {r.name || r.username}
-                      {mine && <span className="ml-1.5 text-xs font-semibold text-[var(--brand)]">(you)</span>}
+                    <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-slate-900">
+                      <span dir="auto" className="min-w-0 truncate">{r.name || r.username}</span>
+                      {mine && <span className="shrink-0 text-xs font-semibold text-[var(--brand)]">(you)</span>}
+                      {school && typeof r.grade === 'number' && Number.isFinite(r.grade) && (
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">{gradeLabel(r.grade)}</span>
+                      )}
                     </span>
                     <span className="mt-1 block h-2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
                       <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${r.percent}%` }} />

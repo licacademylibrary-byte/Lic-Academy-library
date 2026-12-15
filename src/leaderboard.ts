@@ -120,6 +120,8 @@ export interface BoardRow {
   parts: Part[];
   percent: number;
   updated: string;
+  /** School leaderboard only: the student's grade. */
+  grade?: number;
 }
 
 /** Sends this student's summary. Quietly does nothing when the marks sheet isn't set up or the key is missing. */
@@ -204,10 +206,10 @@ function cleanParts(raw: unknown): Part[] {
 }
 
 /** The grade's leaderboard, best first. Students see their own grade; teachers and admins any grade. */
-export async function loadBoard(auth: RetellAuth): Promise<BoardRow[]> {
+export async function loadBoard(auth: RetellAuth, school = false): Promise<BoardRow[]> {
   const { marksUrl } = await loadConfig();
   if (!marksUrl) throw new Error('not set up');
-  const q = new URLSearchParams({ action: 'progress-board', username: auth.username, grade: String(auth.grade), key: auth.key, since: ACTIVITY_RESET_AT });
+  const q = new URLSearchParams({ action: school ? 'school-board' : 'progress-board', username: auth.username, grade: String(auth.grade), key: auth.key, since: ACTIVITY_RESET_AT });
   const r = await fetch(`${marksUrl}?${q.toString()}`);
   const d = (await r.json()) as { ok?: boolean; error?: string; rows?: unknown };
   if (!d.ok) throw new Error(d.error || 'failed');
@@ -216,7 +218,7 @@ export async function loadBoard(auth: RetellAuth): Promise<BoardRow[]> {
   return (d.rows as Array<Record<string, unknown>>)
     .map((x) => {
       const parts = cleanParts(x.parts);
-      return { username: String(x.username ?? ''), name: String(x.name ?? ''), parts, percent: overall(parts), updated: String(x.updated ?? '') };
+      return { username: String(x.username ?? ''), name: String(x.name ?? ''), parts, percent: overall(parts), updated: String(x.updated ?? ''), ...(school ? { grade: Number(x.grade) } : {}) };
     })
     .filter((x) => x.username)
     .sort((a, b) => b.percent - a.percent || a.name.localeCompare(b.name));
