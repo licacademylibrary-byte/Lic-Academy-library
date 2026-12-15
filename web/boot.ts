@@ -356,6 +356,19 @@ async function boot() {
   await import('../src/main.tsx');
 }
 
+// Phone apps (and phones generally) keep the page in memory for hours, so names, new stories and site updates
+// would not show until the app was fully closed. Coming back after a long break loads the latest copy; "stay
+// signed in" signs the same person straight back in.
+{
+  const AWAY_MS = 15 * 60 * 1000;
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt >= AWAY_MS && navigator.onLine !== false) location.reload();
+    hiddenAt = 0;
+  });
+}
+
 boot().catch((e) => {
   console.error(e);
   setStatus('The library could not start: ' + (e instanceof Error ? e.message : String(e)));
