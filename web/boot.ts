@@ -173,6 +173,8 @@ async function boot() {
     if (!entry) return null;
     try {
       const payload = await openSealed(key, entry);
+      // A temporary account stops working at its expiry time (the account is also removed from the file then).
+      if (payload.expires && !(Date.now() < Date.parse(payload.expires))) return null;
       // Extra levels the school gave a student (accounts.json "grants", found by the same username hash).
       const grant = lockedAccounts.grants?.[h];
       if (grant && typeof grant.scope === 'string' && payload.row?.role === 'student') payload.row.scope = grant.scope;
