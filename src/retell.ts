@@ -44,6 +44,8 @@ async function get<T>(params: Record<string, string | number>): Promise<T> {
  *  Google without a permission check first. (An upload-progress listener would force that check, and Apps Script
  *  does not answer it, so phones reported a network error.) Progress is estimated from the size while it sends. */
 async function post<T>(body: Record<string, unknown>, onProgress?: (f: number) => void): Promise<T> {
+  // View-only accounts can watch retellings but not approve, remove, post, like or comment.
+  if ((globalThis as { __licReadOnly?: boolean }).__licReadOnly) throw new Error('This is a view-only account, so changes are not allowed.');
   const url = await endpoint();
   if (!url) throw new Error('not set up');
   const text = JSON.stringify(body);

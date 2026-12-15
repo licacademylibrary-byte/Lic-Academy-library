@@ -181,11 +181,22 @@ async function boot() {
       putUsers([payload.row]);
       if (payload.rosterKey) putUsers(await openSealed(fromB64(payload.rosterKey), lockedAccounts.roster));
       if (payload.marksKey) g.__licMarksKey = payload.marksKey; // staff only: read quiz marks (memory only)
+      g.__licReadOnly = !!payload.readOnly; // view-only staff: may look at everything, change nothing
+      if (g.__licReadOnly) showViewOnly();
       if (payload.retellKey) g.__licRetellKey = payload.retellKey; // students: their own story-retelling key (memory only)
       return payload.row;
     } catch {
       return null;
     }
+  }
+  function showViewOnly() {
+    if (document.getElementById('lic-view-only')) return;
+    const b = document.createElement('div');
+    b.id = 'lic-view-only';
+    b.textContent = 'View only · للعرض فقط';
+    b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;background:#1e293b;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';
+    (document.body || document.documentElement).appendChild(b);
   }
   async function unlockAccount(username: string, password: string): Promise<void> {
     if (!lockedAccounts || !username || !password) return;
@@ -255,6 +266,10 @@ async function boot() {
     if (!u.pathname.startsWith('/api/') || (u.host !== 'app.local' && u.origin !== location.origin)) return realFetch(input as any, init);
     const headers: Record<string, string> = {};
     new Headers(init?.headers).forEach((v, k) => (headers[k] = v));
+    // View-only staff: every change in the Admin Panel and Teacher Hub is refused.
+    if (g.__licReadOnly && (init?.method || 'GET').toUpperCase() !== 'GET' && /^\/api\/(admin|teacher)\//.test(u.pathname)) {
+      return new Response(JSON.stringify({ error: 'This is a view-only account, so changes are not allowed.' }), { status: 403, headers: { 'content-type': 'application/json' } });
+    }
 
     // Picture uploads: store the file in the page's own file storage, then record its address in the database.
     const uploadMatch = /^\/api\/admin\/stories\/(\d+)\/upload-image$/.exec(u.pathname);

@@ -304,6 +304,9 @@ export function AdminPanelView({
   }, [filteredUsers, safeUserPage]);
 
 
+  // View-only staff accounts see everything here but get no editing controls.
+  const readOnly = Boolean((globalThis as { __licReadOnly?: boolean }).__licReadOnly);
+
   return (
     <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       {/* Header + Segmented Tabs */}
@@ -315,7 +318,7 @@ export function AdminPanelView({
               Academy Management Console
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Manage student and teacher accounts.
+              {readOnly ? 'View only: you can look at the accounts but not change them.' : 'Manage student and teacher accounts.'}
             </p>
           </div>
 
@@ -363,7 +366,7 @@ export function AdminPanelView({
       {/* TAB 1: USER ACCOUNTS */}
       {activeTab === 'users' && (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-4">
+          {!readOnly && <div className="space-y-6 lg:col-span-4">
             {/* Bulk Import Students (Excel / PDF) */}
             <section className="rounded-2xl border border-slate-200 bg-white p-6">
               <div className="flex items-center gap-2">
@@ -587,9 +590,9 @@ export function AdminPanelView({
                 </button>
               </form>
             </section>
-          </div>
+          </div>}
 
-          <section className="rounded-2xl border border-slate-200 bg-white lg:col-span-8 self-start">
+          <section className={`rounded-2xl border border-slate-200 bg-white self-start ${readOnly ? 'lg:col-span-12' : 'lg:col-span-8'}`}>
             <div className="flex flex-col gap-3 border-b border-slate-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-display text-lg font-bold text-slate-900">
@@ -666,7 +669,7 @@ export function AdminPanelView({
                           <td data-label="Status" className="px-4 py-3 text-xs">
                             <button
                               type="button"
-                              disabled={u.id === currentUserId}
+                              disabled={readOnly || u.id === currentUserId}
                               onClick={() => handleToggleActive(u)}
                               className={`font-semibold ${
                                 u.isActive ? 'text-slate-800' : 'text-slate-400 line-through'
@@ -676,7 +679,7 @@ export function AdminPanelView({
                             </button>
                           </td>
                           <td className="rt-actions px-6 py-3 text-right">
-                            <div className="inline-flex items-center gap-2">
+                            {!readOnly && <div className="inline-flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -708,7 +711,7 @@ export function AdminPanelView({
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </button>
                                 ))}
-                            </div>
+                            </div>}
                           </td>
                         </tr>
                       ))}

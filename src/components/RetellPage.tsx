@@ -74,7 +74,7 @@ export function RetellPage({ grade, user, onBack }: { grade: number; user: UserA
         <p className="retell-note">Sign in with a {gradeLabel(grade)} account (or as a teacher) to see this class's videos.</p>
       ) : (
         <>
-          {user && <ShareBox auth={auth} user={user} stories={stories} staff={staff} onDone={refresh} />}
+          {user && !(globalThis as { __licReadOnly?: boolean }).__licReadOnly && <ShareBox auth={auth} user={user} stories={stories} staff={staff} onDone={refresh} />}
           <section aria-labelledby="retell-feed-h" className="mt-6">
             <h2 id="retell-feed-h" className="kgs-h2 retell-h2">📺 {gradeLabel(grade)} videos <span className="font-arabic" lang="ar">· فيديوهات الصف</span></h2>
             {error === 'setup' ? (
@@ -88,7 +88,7 @@ export function RetellPage({ grade, user, onBack }: { grade: number; user: UserA
             ) : (
               <div className="retell-grid">
                 {items.map((it) => (
-                  <RetellCard key={it.id} item={it} auth={auth} user={user!} staff={staff} mine={it.username === auth.username} onChange={refresh} />
+                  <RetellCard key={it.id} item={it} auth={auth} user={user!} staff={staff && !(globalThis as { __licReadOnly?: boolean }).__licReadOnly} mine={it.username === auth.username} onChange={refresh} />
                 ))}
               </div>
             )}
