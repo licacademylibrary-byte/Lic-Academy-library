@@ -1,7 +1,7 @@
 // Grade leaderboard: each student's progress as one percentage, made of every part of the library their grade has.
 // Each part is "how much of it you have done" from 0–100%, and the overall percentage is the average of the parts,
 // so every part counts the same:
-//   stories    stories of the grade's shelf watched to the end
+// (Watching no longer counts: a story could be skipped to the end. Its quiz shows what the student understood.)
 //   quizzes    best score in each story quiz of the shelf and each Reading Stories quiz (a quiz never taken counts 0%)
 //   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
 //   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
@@ -13,7 +13,6 @@
 import { loadActivity, onActivityChange } from './activity';
 import { ACTIVITY_RESET_AT } from './activityReset';
 import { localResults, onQuizChange } from './quizzes';
-import { watchedVideos } from './progress';
 import { retellAuth, type RetellAuth } from './retell';
 import { loadConfig } from './quizzes';
 import { experimentsFor } from './science/experiments';
@@ -25,7 +24,7 @@ import { loadReading } from './reading';
 import { DAILY_GRADES, dailyScore, onDailyChange } from './daily/daily';
 import type { UserAccount } from './types';
 
-export type PartId = 'stories' | 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'daily' | 'kg';
+export type PartId = 'quizzes' | 'retell' | 'lab' | 'worksheets' | 'daily' | 'kg';
 export interface Part {
   id: PartId;
   /** Amount done, in items (may be fractional: a 50% quiz is half a quiz). */
@@ -35,7 +34,6 @@ export interface Part {
 }
 
 export const PART_LABEL: Record<PartId, string> = {
-  stories: 'Stories watched',
   quizzes: 'Video & reading story quizzes',
   retell: 'Story retelling',
   lab: 'Science Lab',
@@ -70,10 +68,6 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
     const r = results[id];
     return r && r.total > 0 ? Math.min(1, r.score / r.total) : 0;
   };
-  if (shelf.length) {
-    const watched = watchedVideos(u);
-    parts.push({ id: 'stories', done: shelf.filter((v) => watched.has(v.id)).length, total: shelf.length });
-  }
   const quizIds = [...shelf.filter((v) => v.hasQuiz).map((v) => v.id), ...reading.map((s) => s.id)];
   if (quizIds.length) parts.push({ id: 'quizzes', done: round2(quizIds.reduce((s, id) => s + best(id), 0)), total: quizIds.length });
   if (shelf.length) parts.push({ id: 'retell', done: 0, total: shelf.length });
