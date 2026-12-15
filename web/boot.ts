@@ -95,6 +95,9 @@ async function boot() {
   const bytes = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const raw = new SQL.Database(bytes);
   raw.exec('PRAGMA foreign_keys = ON');
+  // The story list counts each story's quiz questions; without this index that read every question again for
+  // every story (about 750,000 rows), which kept phones on a blank screen for several seconds before sign-in.
+  raw.exec('CREATE INDEX IF NOT EXISTS idx_quiz_questions_story ON quiz_questions(story_id)');
   g.__sqljsDb = raw;
 
   // Replay saved changes.
