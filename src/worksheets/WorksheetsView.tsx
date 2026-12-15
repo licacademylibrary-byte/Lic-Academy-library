@@ -120,7 +120,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
             </div>
           </section>
         ) : (
-          <Sheet key={`${unit.id}-${lesson.id}`} questions={lesson.questions} lessonTitle={lesson.title} onScored={(pct) => recordWorksheet(user.username, `${unit.id}/${lesson.id}`, pct)} />
+          <Sheet key={`${unit.id}-${lesson.id}`} questions={lesson.questions} lessonTitle={lesson.title} mathKeys={unit.subject === 'math'} onScored={(pct) => recordWorksheet(user.username, `${unit.id}/${lesson.id}`, pct)} />
         )}
 
         <nav className="ws-pager" aria-label="Lessons">

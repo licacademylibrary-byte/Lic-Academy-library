@@ -266,3 +266,22 @@ html.dark .ws-fig-airway { stroke: #cbd5e1; }
 @media (prefers-reduced-motion: reduce) {
   .ws-subject, .ws-lesson, .ws-progress span { transition: none; }
 }
+
+/* On-screen math keyboard under typed answers. */
+.ws-typed { display: flex; flex-direction: column; gap: 10px; }
+.ws-mathkeys { max-width: 420px; padding: 10px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-2); }
+.ws-mathkeys-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ws-mk { min-height: 46px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text);
+  font-size: 18px; font-weight: 700; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.ws-mk:active { transform: translateY(1px); filter: brightness(0.95); }
+.ws-mk:focus-visible, .ws-mk-letters:focus-visible, .ws-mk-open:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ws-mk-num { font-size: 20px; }
+.ws-mk-op { background: color-mix(in srgb, var(--brand) 12%, var(--surface-1)); color: var(--brand); font-size: 21px; }
+.ws-mk-fn { font-size: 17px; font-style: normal; }
+.ws-mk-ctl { font-size: 14px; background: var(--surface-2); }
+.ws-mk-letters { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+.ws-mk-open { min-width: 64px; min-height: 48px; padding: 0 10px; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+@media (max-width: 420px) { .ws-mk { min-height: 44px; font-size: 17px; } .ws-mathkeys { padding: 8px; } .ws-mathkeys-grid { gap: 5px; } }

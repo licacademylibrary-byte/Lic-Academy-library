@@ -1,7 +1,8 @@
 // The interactive worksheet: every question type, instant marking, explanations and a score (the best score is kept for progress).
 import { ArrowDown, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { Figure } from './figures';
+import { MathKeys } from './MathKeys';
 import type { Question } from './types';
 
 /** *bold* → <strong>. */
@@ -29,11 +30,13 @@ function scramble<T>(arr: T[]): T[] {
   return [...arr].reverse();
 }
 
+// Typed answers: the math keyboard's − and phone dashes count as a minus, and subscript digits (O₂) as digits.
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const norm = (s: string) =>
-  s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
+  s.replace(/[−–]/g, '-').replace(/[₀-₉]/g, (c) => String(SUB.indexOf(c))).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
 
 function parseNum(raw: string): number | null {
-  let s = raw.replace(/[−–]/g, '-').replace(/\s+/g, '');
+  let s = raw.replace(/[−–]/g, '-').replace(/÷/g, '/').replace(/\s+/g, '');
   // "2,5" is a decimal comma (as written in Lebanon); "1,000" is a thousands separator.
   s = /^[+-]?\d+,\d{1,2}$|^[+-]?\d+,\d{4,}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
   if (!s) return null;
@@ -155,7 +158,8 @@ const TYPE_HINT: Record<Question['type'], string> = {
   label: 'Label the figure',
 };
 
-export function Sheet({ questions, lessonTitle, onScored }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void }) {
+/** mathKeys: show the on-screen math keyboard for typed answers (math lessons; number answers always get it). */
+export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void; mathKeys?: boolean }) {
   const [attempt, setAttempt] = useState(0);
   const [prepared, setPrepared] = useState<Prepared[]>(() => questions.map(prepare));
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map((q, i) => initial(q, prepared[i])));
@@ -221,7 +225,7 @@ export function Sheet({ questions, lessonTitle, onScored }: { questions: Questio
                   <Figure id={q.figure} />
                 </div>
               )}
-              <QuestionBody q={q} prep={prepared[i]} value={answers[i]} onChange={(v) => set(i, v)} checked={checked} />
+              <QuestionBody q={q} prep={prepared[i]} value={answers[i]} onChange={(v) => set(i, v)} checked={checked} mathKeys={mathKeys} />
               {checked && (showCorrect || q.explain) && (
                 <div className="ws-feedback">
                   {showCorrect && (
@@ -270,7 +274,7 @@ export function Sheet({ questions, lessonTitle, onScored }: { questions: Questio
   );
 }
 
-function QuestionBody({ q, prep, value, onChange, checked }: { q: Question; prep: Prepared; value: Answer; onChange: (v: Answer) => void; checked: boolean }) {
+function QuestionBody({ q, prep, value, onChange, checked, mathKeys }: { q: Question; prep: Prepared; value: Answer; onChange: (v: Answer) => void; checked: boolean; mathKeys: boolean }) {
   switch (q.type) {
     case 'mcq':
       return (
@@ -303,29 +307,7 @@ function QuestionBody({ q, prep, value, onChange, checked }: { q: Question; prep
       );
     case 'fill':
     case 'num':
-      return (
-        <div className="ws-input-row">
-          <input
-            className="ws-input"
-            type="text"
-            inputMode={q.type === 'num' ? 'text' : undefined}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            placeholder={q.type === 'num' ? 'e.g. −12 or 3/4' : 'Your answer'}
-            value={String(value ?? '')}
-            disabled={checked}
-            onChange={(e) => onChange(e.target.value)}
-            aria-label="Answer"
-          />
-          {q.type === 'num' && q.unit && <span className="ws-num-unit">{q.unit}</span>}
-          {q.type === 'num' && !checked && (
-            <button type="button" className="ws-minus" onClick={() => onChange(String(value ?? '').startsWith('−') || String(value ?? '').startsWith('-') ? String(value).slice(1) : `−${value ?? ''}`)} aria-label="Toggle the minus sign">
-              ±
-            </button>
-          )}
-        </div>
-      );
+      return <TypedAnswer q={q} value={String(value ?? '')} onChange={onChange} checked={checked} math={mathKeys || q.type === 'num'} />;
     case 'match': {
       const arr = value as string[];
       return (
@@ -442,4 +424,54 @@ function QuestionBody({ q, prep, value, onChange, checked }: { q: Question; prep
       );
     }
   }
+}
+
+/** A typed answer, with the math keyboard under it for math. */
+function TypedAnswer({ q, value, onChange, checked, math }: { q: Question & { type: 'fill' | 'num' }; value: string; onChange: (v: Answer) => void; checked: boolean; math: boolean }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [keys, setKeys] = useState(math);
+  const showKeys = math && keys && !checked;
+  return (
+    <div className="ws-typed">
+      <div className="ws-input-row">
+        <input
+          ref={ref}
+          className="ws-input"
+          type="text"
+          // With the math keys open, the phone's own keyboard stays closed so the question stays in view.
+          inputMode={showKeys ? 'none' : undefined}
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          placeholder={q.type === 'num' ? 'e.g. −12 or 3/4' : 'Your answer'}
+          value={value}
+          disabled={checked}
+          onChange={(e) => onChange(e.target.value)}
+          aria-label="Answer"
+        />
+        {q.type === 'num' && q.unit && <span className="ws-num-unit">{q.unit}</span>}
+        {q.type === 'num' && !checked && (
+          <button type="button" className="ws-minus" onClick={() => onChange(value.startsWith('−') || value.startsWith('-') ? value.slice(1) : `−${value}`)} aria-label="Toggle the minus sign">
+            ±
+          </button>
+        )}
+        {math && !checked && !keys && (
+          <button type="button" className="ws-mk-open" onClick={() => setKeys(true)} aria-label="Show the math keyboard">
+            ∑ 123
+          </button>
+        )}
+      </div>
+      {showKeys && (
+        <MathKeys
+          inputRef={ref}
+          value={value}
+          onChange={(v) => onChange(v)}
+          onUseLetters={() => {
+            setKeys(false);
+            requestAnimationFrame(() => ref.current?.focus());
+          }}
+        />
+      )}
+    </div>
+  );
 }
