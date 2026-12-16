@@ -1,5 +1,5 @@
-// A one-time announcement poster, shown floating over the site the first time each person signs in after it is
-// published (on each device). Closing it with ✕, the backdrop or Escape remembers that this person has seen it.
+// An announcement poster floating over the site. Each person sees it at each sign-in or page load until they have
+// seen it TIMES times (counted on each device). It closes with ✕, the backdrop or Escape.
 // To announce something new, change ANNOUNCEMENT (a new id shows it to everyone again) and publish.
 import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -13,25 +13,25 @@ const ANNOUNCEMENT = {
     'إعادة سرد القصة: فيديو واحد فقط! لا حاجة لإعادة سرد كل القصص. ارفع فيديو واحدًا تعيد فيه سرد أي قصة، وبعد موافقة المعلّم يكتمل قسم إعادة السرد في لوحة المتصدرين بنسبة ١٠٠٪.',
 };
 
-const seenKey = (u: string) => `lic-ann:${ANNOUNCEMENT.id}:${u.toLowerCase()}`;
+/** How many times each person sees it: once per sign-in or page load, until this many. */
+const TIMES = 3;
+const countKey = (u: string) => `lic-ann-count:${ANNOUNCEMENT.id}:${u.toLowerCase()}`;
 
 export function Announcement({ user }: { user: UserAccount }) {
+  // Decided once when the site opens for this person (sign-in or reload); that showing is counted straight away.
   const [open, setOpen] = useState(() => {
     try {
-      return !localStorage.getItem(seenKey(user.username));
+      const k = countKey(user.username);
+      const n = Number(localStorage.getItem(k) || 0);
+      if (n >= TIMES) return false;
+      localStorage.setItem(k, String(n + 1));
+      return true;
     } catch {
       return true;
     }
   });
 
-  const close = () => {
-    setOpen(false);
-    try {
-      localStorage.setItem(seenKey(user.username), new Date().toISOString());
-    } catch {
-      /* storage unavailable: it may show again next time */
-    }
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
