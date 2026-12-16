@@ -229,8 +229,8 @@ export const MATH_1_3: NewLessons = {
       { type: 'num', prompt: 'Pets in our class: cats 7, dogs 5, fish 3. How many pets altogether?', answer: 15 },
       { type: 'num', prompt: 'Pets in our class: cats 7, dogs 5, fish 3. How many more cats than fish?', answer: 4 },
       { type: 'sort', prompt: 'Sort the numbers.', groups: ['Less than 50', '50 or more'], items: [['23', 0], ['67', 1], ['49', 0], ['50', 1], ['91', 1], ['8', 0]] },
-      { type: 'mcq', prompt: 'Lara is 7 years old and has 3 brothers. She buys 2 books for 5 000 L.L. each. How much does she pay? Which fact is NOT needed?', options: ['Lara is 7 years old', '2 books', '5 000 L.L. each'], answer: 0 },
-      { type: 'num', prompt: 'Lara buys 2 books for 5 000 L.L. each. How much does she pay (in L.L.)?', answer: 10000 },
+      { type: 'mcq', prompt: 'Tala is 7 years old and has 3 brothers. She buys 2 books for 5 000 L.L. each. How much does she pay? Which fact is NOT needed?', options: ['Tala is 7 years old', '2 books', '5 000 L.L. each'], answer: 0 },
+      { type: 'num', prompt: 'Tala buys 2 books for 5 000 L.L. each. How much does she pay (in L.L.)?', answer: 10000 },
     ],
   },
 
