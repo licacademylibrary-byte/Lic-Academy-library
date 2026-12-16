@@ -84,11 +84,14 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
     parts.push({ id: 'lab', done: round2(got), total: labs.length });
   }
   if (grade >= 1) {
-    const { subjectsFor, unitsFor } = await import('./worksheets/catalog');
+    const { subjectsFor, unitsFor, RETIRED_UNITS } = await import('./worksheets/catalog');
     const keys = subjectsFor(grade).flatMap((s) => unitsFor(grade, s).flatMap((un) => un.lessons.map((l) => `${un.id}/${l.id}`)));
     if (keys.length) {
       const book = loadWsBook(u);
-      parts.push({ id: 'worksheets', done: round2(keys.reduce((s, k) => s + (book[k] ?? 0) / 100, 0)), total: keys.length });
+      // Lessons retired from the curriculum still count for students who solved them (never above the grade's total).
+      const retired = RETIRED_UNITS.filter((un) => un.grade === grade).flatMap((un) => un.lessons.map((l) => `${un.id}/${l.id}`));
+      const done = [...keys, ...retired].reduce((s, k) => s + (book[k] ?? 0) / 100, 0);
+      parts.push({ id: 'worksheets', done: round2(Math.min(keys.length, done)), total: keys.length });
     }
   }
   if (DAILY_GRADES.includes(grade)) {

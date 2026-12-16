@@ -1,0 +1,272 @@
+// The 2026–2027 CRDP curriculum plan (generated from the official PDFs): for each grade and subject, its units and
+// lessons in order. Each lesson is `unitId/lessonId`. `retired` lessons are no longer in the curriculum; they are kept
+// only so students who already solved them keep their saved work.
+import type { SubjectId } from './types';
+
+export interface PlanUnit {
+  id: string;
+  title: string;
+  lessons: string[];
+  retired: string[];
+}
+
+export interface PlanEntry {
+  grade: number;
+  subject: SubjectId;
+  units: PlanUnit[];
+}
+
+export const CURRICULUM: PlanEntry[] = [
+  { grade: 7, subject: 'biology', units: [
+    { id: 'g7-bio-plant-nutrition', title: 'Nutrition in Plants', lessons: ['photosynthesis', 'leaf', 'roots', 'transport', 'non-chlorophyllic'], retired: ['plants-and-humans'] },
+    { id: 'g7-bio-respiration', title: 'Respiration in Living Things', lessons: ['movements', 'gas-exchange', 'air-water', 'fermentation'], retired: [] },
+    { id: 'g7-bio-energy', title: 'Activity, Temperature and Food', lessons: ['temperature', 'energy', 'hibernation'], retired: [] },
+    { id: 'g7-bio-reproduction', title: 'Reproduction in Animals', lessons: ['courtship', 'gametes', 'viviparous', 'parental-care', 'diversity'], retired: [] },
+    { id: 'g7-bio-ecosystems', title: 'Ecosystems', lessons: ['ecosystem', 'feeding-roles', 'food-chains', 'food-webs', 'human-impact', 'biomass', 'relations', 'water-management'], retired: [] },
+    { id: 'g7-bio-cell', title: '(retired)', lessons: [], retired: ['living-things', 'animal-cell', 'plant-cell', 'microscope', 'organisation'] },
+    { id: 'g7-bio-classification', title: '(retired)', lessons: [], retired: ['kingdoms', 'vertebrates', 'invertebrates', 'plant-groups', 'dichotomous-key'] },
+    { id: 'g7-bio-digestion', title: '(retired)', lessons: [], retired: ['digestive-system', 'mechanical-chemical', 'enzymes', 'absorption', 'balanced-diet'] },
+    { id: 'g7-bio-flowering-plants', title: '(retired)', lessons: [], retired: ['flower-parts', 'pollination', 'fertilisation', 'dispersal', 'germination'] },
+  ] },
+  { grade: 8, subject: 'biology', units: [
+    { id: 'g8-bio-microbes', title: 'Immunology', lessons: ['body-defences', 'vaccines-antibiotics', 'self', 'immune-cells', 'specific', 'asepsis', 'aids', 'allergies'], retired: ['microorganisms', 'bacteria-viruses-fungi', 'transmission'] },
+    { id: 'g8-bio-geology', title: 'Earth and the Environment', lessons: ['rocks', 'deformations', 'plates', 'resources'], retired: [] },
+    { id: 'g8-bio-diet', title: '(retired)', lessons: [], retired: ['nutrients', 'food-groups', 'energy-needs', 'diet-diseases', 'food-hygiene'] },
+    { id: 'g8-bio-respiration-circulation', title: '(retired)', lessons: [], retired: ['respiratory-system', 'breathing', 'gas-exchange', 'heart-vessels', 'blood'] },
+    { id: 'g8-bio-excretion', title: '(retired)', lessons: [], retired: ['what-is-excretion', 'urinary-system', 'kidney-nephron', 'urine-sweat', 'kidney-health'] },
+    { id: 'g8-bio-movement', title: '(retired)', lessons: [], retired: ['skeleton', 'bones', 'joints', 'muscles', 'posture-health'] },
+    { id: 'g8-bio-reproduction', title: '(retired)', lessons: [], retired: ['puberty', 'male-system', 'female-system', 'fertilisation-pregnancy', 'reproductive-health'] },
+  ] },
+  { grade: 9, subject: 'biology', units: [
+    { id: 'g9-bio-digestion', title: 'Digestion and Nutrients', lessons: ['food', 'enzymes', 'absorption'], retired: [] },
+    { id: 'g9-bio-respiration', title: 'Respiration and Circulation', lessons: ['respiratory', 'gas-transport', 'heart', 'vessels', 'cells-use'], retired: [] },
+    { id: 'g9-bio-kidneys', title: 'The Urinary Function', lessons: ['kidneys', 'renal'], retired: [] },
+    { id: 'g9-bio-chromosomes', title: 'Chromosomes and Cell Division', lessons: ['nucleus-dna', 'chromosomes', 'genes', 'mitosis', 'meiosis', 'fertilisation'], retired: [] },
+    { id: 'g9-bio-heredity', title: 'Heredity', lessons: ['traits', 'alleles', 'punnett', 'sex-determination', 'genetic-diseases'], retired: [] },
+    { id: 'g9-bio-senses', title: '(retired)', lessons: [], retired: ['eye', 'eye-defects', 'ear', 'hearing-protection', 'skin-taste-smell'] },
+    { id: 'g9-bio-nervous-system', title: '(retired)', lessons: [], retired: ['organisation', 'neurone', 'reflexes', 'brain', 'health'] },
+    { id: 'g9-bio-hormones', title: '(retired)', lessons: [], retired: ['glands', 'blood-sugar', 'diabetes', 'adrenaline', 'growth-thyroid'] },
+    { id: 'g9-bio-environment', title: '(retired)', lessons: [], retired: ['biodiversity', 'deforestation', 'pollution', 'endangered', 'reserves-sustainable'] },
+  ] },
+  { grade: 7, subject: 'physics', units: [
+    { id: 'g7-phys-matter', title: 'Matter and Its States', lessons: ['solids-liquids', 'gases', 'constitution', 'change-of-state'], retired: [] },
+    { id: 'g7-phys-measurement', title: 'Volume', lessons: ['area-volume-units', 'measuring-volume'], retired: ['quantities-si-units', 'measuring-length', 'measuring-time'] },
+    { id: 'g7-phys-mass-density', title: 'Mass and Density', lessons: ['mass-balance', 'density', 'floating-sinking'], retired: ['weight', 'weight-and-mass'] },
+    { id: 'g7-phys-heat', title: 'Transfer of Heat', lessons: ['heat-vs-temperature', 'thermometer', 'heat-transfer', 'conductors-insulators'], retired: ['thermal-expansion'] },
+    { id: 'g7-phys-electricity', title: 'Electric Circuits and Measurements', lessons: ['simple-circuit', 'conductors-insulators', 'series-circuits', 'parallel-circuits', 'short-circuit-safety', 'ammeter', 'voltmeter'], retired: [] },
+    { id: 'g7-phys-forces', title: '(retired)', lessons: [], retired: ['effects-of-forces', 'contact-non-contact', 'representing-force', 'friction', 'balanced-forces'] },
+    { id: 'g7-phys-motion', title: '(retired)', lessons: [], retired: ['rest-and-motion', 'trajectories', 'average-speed', 'speed-units', 'types-of-motion'] },
+  ] },
+  { grade: 8, subject: 'physics', units: [
+    { id: 'g8-phys-mechanics', title: 'Motion, Velocity and Forces', lessons: ['motion', 'trajectory', 'velocity', 'actions', 'forces'], retired: [] },
+    { id: 'g8-phys-weight', title: 'Weight', lessons: ['weight-force', 'dynamometer', 'p-equals-mg', 'moon-planets', 'centre-of-gravity'], retired: [] },
+    { id: 'g8-phys-sound', title: 'Waves and Sound', lessons: ['vibrations', 'propagation', 'speed-of-sound', 'echo', 'pitch-loudness-noise', 'mechanical-waves', 'em-waves'], retired: [] },
+    { id: 'g8-phys-light', title: 'Light', lessons: ['sources-propagation', 'shadows-eclipses', 'reflection', 'mirror-images'], retired: ['refraction', 'lenses'] },
+    { id: 'g8-phys-pressure', title: '(retired)', lessons: [], retired: ['what-is-pressure', 'pressure-formula', 'pressure-in-liquids', 'atmospheric-pressure', 'pressure-everyday'] },
+    { id: 'g8-phys-energy', title: '(retired)', lessons: [], retired: ['forms-of-energy', 'kinetic-potential', 'conversions-chains', 'energy-sources', 'saving-energy'] },
+    { id: 'g8-phys-magnetism', title: '(retired)', lessons: [], retired: ['magnets-poles', 'attraction-repulsion', 'magnetic-materials', 'field-compass', 'earth-electromagnet'] },
+  ] },
+  { grade: 9, subject: 'physics', units: [
+    { id: 'g9-phys-electrical-quantities', title: 'Voltage, Resistors and Power', lessons: ['voltage', 'ohms-law', 'power', 'energy', 'resistors'], retired: ['current'] },
+    { id: 'g9-phys-generators', title: 'Alternating Voltage', lessons: ['induction', 'generators-power-stations', 'ac-dc', 'oscilloscope'], retired: ['electromagnets', 'electric-motor'] },
+    { id: 'g9-phys-safety', title: 'The Voltage of the Mains', lessons: ['mains-supply', 'live-neutral-earth', 'fuses-breakers', 'short-circuit-overload', 'safe-habits'], retired: [] },
+    { id: 'g9-phys-equilibrium', title: 'Mechanical Actions and Equilibrium', lessons: ['resultant', 'two-force-equilibrium', 'weight-support', 'tension', 'turning-effect'], retired: [] },
+    { id: 'g9-phys-fluids', title: 'Pressure and Up-Thrust', lessons: ['pressure-liquids', 'archimedes'], retired: [] },
+    { id: 'g9-phys-optics', title: 'Lenses', lessons: ['lenses', 'images'], retired: [] },
+    { id: 'g9-phys-motion', title: '(retired)', lessons: [], retired: ['reference-frame', 'average-speed-journey', 'uniform-non-uniform', 'distance-time-graphs', 'stopping-distance'] },
+    { id: 'g9-phys-mechanical-energy', title: '(retired)', lessons: [], retired: ['work', 'kinetic-energy', 'potential-energy', 'conservation', 'power'] },
+  ] },
+  { grade: 7, subject: 'chemistry', units: [
+    { id: 'g7-chem-safety', title: 'Safety in the Laboratory', lessons: ['rules', 'glassware', 'techniques'], retired: [] },
+    { id: 'g7-chem-mixtures', title: 'Matter: Classification and Separation', lessons: ['pure-vs-mixture', 'homo-hetero', 'separating-heterogeneous', 'separating-homogeneous', 'solutions', 'concentration', 'solubility'], retired: [] },
+    { id: 'g7-chem-changes', title: 'Chemical Reactions', lessons: ['physical-changes', 'chemical-changes', 'conservation-of-mass', 'energy'], retired: ['reversible-irreversible', 'everyday-changes'] },
+    { id: 'g7-chem-combustion', title: 'Combustion', lessons: ['fire-triangle', 'combustion-of-carbon', 'combustion-of-gases', 'incomplete-combustion', 'fire-safety'], retired: [] },
+    { id: 'g7-chem-particles', title: '(retired)', lessons: [], retired: ['made-of-particles', 'particles-in-states', 'compression-diffusion', 'melting-boiling-points', 'heating-cooling-curves'] },
+    { id: 'g7-chem-air', title: '(retired)', lessons: [], retired: ['air-is-matter', 'composition-of-air', 'testing-gases', 'uses-of-gases', 'air-pollution'] },
+    { id: 'g7-chem-water', title: '(retired)', lessons: [], retired: ['water-in-nature', 'properties-of-water', 'testing-for-water', 'water-treatment', 'saving-water'] },
+  ] },
+  { grade: 8, subject: 'chemistry', units: [
+    { id: 'g8-chem-atoms', title: 'Pure Substances and Their Structure', lessons: ['atom', 'elements-symbols', 'molecules-formulas', 'elements-compounds', 'reactions', 'ions'], retired: [] },
+    { id: 'g8-chem-periodic', title: 'Metals and Non-Metals', lessons: ['metals-non-metals'], retired: ['first-20-elements', 'electron-shells', 'groups-periods', 'families'] },
+    { id: 'g8-chem-metals', title: 'Properties of Metals', lessons: ['properties-of-metals'], retired: ['metals-and-oxygen', 'rusting', 'preventing-rust', 'alloys-recycling'] },
+    { id: 'g8-chem-equations', title: 'Chemical Equations', lessons: ['reactants-products', 'lavoisier', 'counting-atoms', 'balancing', 'using-equations', 'rates'], retired: [] },
+    { id: 'g8-chem-acids', title: 'Acids and Bases', lessons: ['everyday', 'properties', 'conductivity'], retired: [] },
+    { id: 'g8-chem-solutions', title: '(retired)', lessons: [], retired: ['solute-solvent', 'solubility', 'saturated', 'mass-concentration', 'dilution'] },
+    { id: 'g8-chem-environment', title: '(retired)', lessons: [], retired: ['fuels', 'greenhouse-effect', 'acid-rain', 'pollutants', 'reducing-pollution'] },
+  ] },
+  { grade: 9, subject: 'chemistry', units: [
+    { id: 'g9-chem-atom', title: 'The Atom and the Periodic Table', lessons: ['nucleus', 'isotopes', 'electrons', 'periodic'], retired: [] },
+    { id: 'g9-chem-bonding', title: 'Chemical Bonding', lessons: ['why-atoms-bond', 'covalent-bonds', 'lewis-h2-cl2-h2o', 'lewis-nh3-ch4-co2', 'ionic-bonds'], retired: [] },
+    { id: 'g9-chem-ionic', title: 'Ions and Ionic Compounds', lessons: ['forming-ions', 'ionic-formulas', 'polyatomic-ions', 'naming', 'properties'], retired: [] },
+    { id: 'g9-chem-electrolysis', title: 'Electrochemistry', lessons: ['batteries', 'redox', 'cells'], retired: ['conducting-solutions', 'copper-chloride', 'electrolysis-water', 'electroplating'] },
+    { id: 'g9-chem-hydrocarbons', title: 'Organic Chemistry', lessons: ['organic-chemistry', 'alkanes', 'formulas-models', 'combustion-alkanes', 'alkenes-alkynes'], retired: ['petroleum'] },
+    { id: 'g9-chem-materials', title: 'Chemistry and the Environment', lessons: ['environment', 'air-pollution', 'water-pollution'], retired: ['polymers', 'recycling-codes', 'soaps-detergents', 'fertilisers'] },
+    { id: 'g9-chem-acids-bases', title: '(retired)', lessons: [], retired: ['ions', 'acid-base-neutral', 'ph-indicators', 'neutralisation', 'daily-life'] },
+  ] },
+  { grade: 1, subject: 'english', units: [
+    { id: 'g1-english-letters', title: 'Letters and Sounds', lessons: ['alphabet', 'vowels', 'first-sounds', 'sh-ch', 'blends', 'rhymes'], retired: [] },
+    { id: 'g1-english-words', title: 'Words and Meanings', lessons: ['naming-words', 'colours-numbers', 'a-an', 'ed-ing', 'opposites'], retired: [] },
+    { id: 'g1-english-sentences', title: 'Reading and Writing Sentences', lessons: ['capital-full-stop', 'wh-questions', 'story-parts'], retired: ['i-am-he-is', 'plurals'] },
+  ] },
+  { grade: 2, subject: 'english', units: [
+    { id: 'g2-english-nouns', title: 'Words and Their Forms', lessons: ['common-proper', 'plurals', 'suffixes', 'contractions', 'compound'], retired: ['irregular-plurals'] },
+    { id: 'g2-english-sounds', title: 'Sounds and Spelling', lessons: ['vowel-sounds', 'digraphs', 'soft-c-g'], retired: [] },
+    { id: 'g2-english-describe', title: 'Meaning and Comprehension', lessons: ['adjectives', 'opposites', 'questions', 'pronouns', 'sequence'], retired: [] },
+    { id: 'g2-english-verbs', title: '(retired)', lessons: [], retired: ['verbs', 'present-simple', 'present-continuous'] },
+  ] },
+  { grade: 3, subject: 'english', units: [
+    { id: 'g3-english-past', title: 'Word Building', lessons: ['regular-ed', 'suffixes', 'prefixes', 'compound', 'homophones'], retired: ['was-were', 'irregular'] },
+    { id: 'g3-english-words', title: 'Pronouns and Describing Words', lessons: ['pronouns', 'possessives', 'comparing', 'synonyms'], retired: [] },
+    { id: 'g3-english-sentences', title: 'Sentences and Paragraphs', lessons: ['kinds', 'joining', 'punctuation', 'paragraph'], retired: [] },
+    { id: 'g3-english-reading', title: 'Reading Skills', lessons: ['vowel-teams', 'story-elements', 'fact-opinion'], retired: [] },
+  ] },
+  { grade: 4, subject: 'english', units: [
+    { id: 'g4-english-grammar', title: 'Parts of Speech', lessons: ['adverbs', 'prepositions', 'parts-of-speech', 'pronoun-referents', 'word-families'], retired: ['countable'] },
+    { id: 'g4-english-writing', title: 'Reading and Writing Skills', lessons: ['synonyms', 'paragraph', 'fact-opinion', 'context-clues', 'cause-effect', 'connectors', 'titles', 'notes'], retired: [] },
+    { id: 'g4-english-tenses', title: '(retired)', lessons: [], retired: ['present', 'past-simple', 'past-continuous'] },
+  ] },
+  { grade: 5, subject: 'english', units: [
+    { id: 'g5-english-skills', title: 'Words and Writing', lessons: ['affixes', 'letter', 'connectives', 'joining', 'descriptive', 'forms'], retired: ['quotation'] },
+    { id: 'g5-english-reading', title: 'Reading Skills', lessons: ['cause-effect', 'compare-contrast', 'predict-infer', 'summary'], retired: [] },
+    { id: 'g5-english-tenses', title: '(retired)', lessons: [], retired: ['present-perfect', 'future', 'review'] },
+    { id: 'g5-english-grammar', title: '(retired)', lessons: [], retired: ['modals', 'comparison', 'relatives'] },
+  ] },
+  { grade: 6, subject: 'english', units: [
+    { id: 'g6-eng-parts-of-speech', title: 'Words and Meaning', lessons: ['pronouns', 'derivatives', 'word-parts', 'synonyms'], retired: ['nouns-plurals', 'adjectives-comparison', 'adverbs', 'prepositions'] },
+    { id: 'g6-english-sentences', title: 'Writing Paragraphs', lessons: ['capitals-full-stops', 'and-but', 'because-so', 'question-marks-commas', 'discourse-markers', 'topic-sentences', 'scrambled'], retired: ['sentence-types'] },
+    { id: 'g6-english-reading', title: 'Reading Skills', lessons: ['cause-effect', 'fact-opinion', 'fiction', 'charts', 'characters'], retired: [] },
+    { id: 'g6-english-present', title: '(retired)', lessons: [], retired: ['present-simple', 'present-continuous', 'simple-or-continuous', 'stative-verbs', 'questions-negatives'] },
+    { id: 'g6-english-past', title: '(retired)', lessons: [], retired: ['regular-verbs', 'irregular-verbs', 'was-were', 'negatives-questions', 'past-time-expressions'] },
+    { id: 'g6-english-future', title: '(retired)', lessons: [], retired: ['going-to-plans', 'going-to-evidence', 'will', 'present-continuous-future', 'future-time-words'] },
+    { id: 'g6-english-articles', title: '(retired)', lessons: [], retired: ['a-an', 'the-no-article', 'countable-uncountable', 'some-any', 'much-many-a-lot'] },
+  ] },
+  { grade: 7, subject: 'english', units: [
+    { id: 'g7-english-sentences', title: 'Writing Skills', lessons: ['g7-simple-compound', 'g7-capitals-end-punctuation', 'g7-commas-apostrophes', 'g7-linking-words', 'g7-sequencing-paragraphs', 'g7-relevant', 'g7-process'], retired: [] },
+    { id: 'g7-english-vocabulary', title: 'Vocabulary', lessons: ['g7-context-clues', 'g7-synonyms', 'g7-affixes'], retired: [] },
+    { id: 'g7-english-reading', title: 'Reading Critically', lessons: ['g7-fact-opinion', 'g7-cause-effect', 'g7-purpose-title', 'g7-story', 'g7-charts'], retired: [] },
+    { id: 'g7-english-tenses', title: '(retired)', lessons: [], retired: ['present-simple', 'present-continuous', 'past-simple', 'past-continuous', 'future'] },
+    { id: 'g7-english-nouns', title: '(retired)', lessons: [], retired: ['g7-countable-uncountable', 'g7-articles', 'g7-some-any', 'g7-much-many', 'g7-few-little'] },
+    { id: 'g7-english-pronouns', title: '(retired)', lessons: [], retired: ['g7-reflexive-pronouns', 'g7-indefinite-pronouns', 'g7-possessives-whose', 'g7-demonstratives', 'g7-each-every-both-all'] },
+    { id: 'g7-english-modals', title: '(retired)', lessons: [], retired: ['g7-can-could', 'g7-must-have-to', 'g7-mustnt-dont-have-to', 'g7-should', 'g7-may-might'] },
+    { id: 'g7-english-questions', title: '(retired)', lessons: [], retired: ['g7-yes-no-questions', 'g7-wh-questions', 'g7-subject-object-questions', 'g7-question-tags', 'g7-indirect-questions'] },
+  ] },
+  { grade: 8, subject: 'english', units: [
+    { id: 'g8-english-linking', title: 'Writing Skills', lessons: ['g8-adding-contrasting', 'g8-reasons-results', 'g8-sequencing', 'g8-commas-full-stops', 'g8-apostrophes-capitals', 'g8-notices'], retired: [] },
+    { id: 'g8-english-phrasal', title: 'Vocabulary', lessons: ['g8-phrasal-verbs', 'g8-phrasal-objects', 'g8-synonyms-idioms', 'g8-affixes', 'g8-collocations'], retired: ['g8-prepositions-time', 'g8-prepositions-place', 'g8-verb-preposition'] },
+    { id: 'g8-english-comparison', title: 'Describing', lessons: ['g8-adverbs', 'g8-figures'], retired: ['g8-comparatives', 'g8-superlatives', 'g8-as-as', 'g8-comparing-adverbs'] },
+    { id: 'g8-english-reading', title: 'Reading Critically', lessons: ['g8-purpose-attitude', 'g8-fact-opinion', 'g8-compare', 'g8-inference'], retired: [] },
+    { id: 'g8-eng-perfect-passive', title: '(retired)', lessons: [], retired: ['present-perfect', 'perfect-vs-past', 'passive-present', 'passive-past', 'first-conditional'] },
+    { id: 'g8-english-future', title: '(retired)', lessons: [], retired: ['g8-will-shall', 'g8-going-to', 'g8-present-for-future', 'g8-future-time-clauses', 'g8-choosing-future'] },
+    { id: 'g8-english-gerunds', title: '(retired)', lessons: [], retired: ['g8-verb-ing', 'g8-verb-to', 'g8-ing-or-to', 'g8-preposition-ing', 'g8-purpose'] },
+  ] },
+  { grade: 9, subject: 'english', units: [
+    { id: 'g9-english-words', title: 'Vocabulary', lessons: ['g9-noun-suffixes', 'g9-adjective-suffixes', 'g9-verbs-adverbs', 'g9-prefixes', 'g9-collocations', 'g9-idioms'], retired: [] },
+    { id: 'g9-english-narrative', title: 'Writing Skills', lessons: ['g9-telling-a-story', 'g9-topic-sentences', 'g9-essay', 'g9-letters', 'g9-revising'], retired: ['g9-past-simple-continuous', 'g9-past-perfect', 'g9-past-perfect-continuous', 'g9-used-to-would'] },
+    { id: 'g9-english-reading', title: 'Reading Critically', lessons: ['g9-cause-effect', 'g9-attitude', 'g9-figures', 'g9-literature', 'g9-charts'], retired: [] },
+    { id: 'g9-english-passive', title: '(retired)', lessons: [], retired: ['g9-passive-continuous', 'g9-passive-perfect-future', 'g9-passive-modals', 'g9-using-passive', 'g9-have-something-done'] },
+    { id: 'g9-eng-structures', title: '(retired)', lessons: [], retired: ['reported-statements', 'reported-questions', 'second-conditional', 'third-conditional', 'relative-clauses'] },
+    { id: 'g9-english-wishes', title: '(retired)', lessons: [], retired: ['g9-wish-present', 'g9-wish-past', 'g9-wish-would', 'g9-mixed-conditionals', 'g9-regrets'] },
+    { id: 'g9-english-deduction', title: '(retired)', lessons: [], retired: ['g9-must-cant', 'g9-might-could', 'g9-deduction-continuous', 'g9-must-have', 'g9-might-have'] },
+  ] },
+  { grade: 1, subject: 'math', units: [
+    { id: 'g1-math-numbers', title: 'Numbers up to 99', lessons: ['counting', 'tens-ones', 'compare', 'more-fewer', 'ordinal'], retired: [] },
+    { id: 'g1-math-add-sub', title: 'Adding and Subtracting', lessons: ['addition', 'subtraction', 'word-problems', 'number-line'], retired: [] },
+    { id: 'g1-math-shapes-measure', title: 'Shapes, Lines and Length', lessons: ['shapes', 'length', 'measure-length', 'lines', 'solids', 'symmetry', 'figures'], retired: ['time'] },
+  ] },
+  { grade: 2, subject: 'math', units: [
+    { id: 'g2-math-numbers', title: 'Numbers up to 999', lessons: ['place-value', 'compare-order'], retired: ['odd-even'] },
+    { id: 'g2-math-operations', title: 'Adding, Subtracting and Multiplying', lessons: ['add-carry', 'subtract-borrow', 'multiplication', 'tables', 'grouping', 'choose-operation'], retired: [] },
+    { id: 'g2-math-measure', title: 'Geometry, Length and Information', lessons: ['length-mass', 'segment', 'grid', 'plane-figures', 'symmetry', 'information'], retired: ['money', 'time'] },
+  ] },
+  { grade: 3, subject: 'math', units: [
+    { id: 'g3-math-numbers', title: 'Numbers up to 99 999', lessons: ['thousands', 'compare', 'rounding', 'add-sub', 'problems'], retired: [] },
+    { id: 'g3-math-mult-div', title: 'Multiplication and Division', lessons: ['tables', 'multiply', 'division', 'double-triple', 'times-ten', 'two-digit'], retired: [] },
+    { id: 'g3-math-fractions-geometry', title: 'Fractions, Geometry and Measures', lessons: ['fractions', 'perimeter', 'right-angle', 'square-rectangle', 'midpoint', 'visual', 'length-units', 'mass', 'time'], retired: ['solids'] },
+  ] },
+  { grade: 4, subject: 'math', units: [
+    { id: 'g4-math-numbers', title: 'Numbers and Operations', lessons: ['large-numbers', 'multiply-2digit', 'division', 'multiples', 'divisibility', 'divide-numeral', 'divide-tens'], retired: [] },
+    { id: 'g4-math-fractions-decimals', title: 'Fractions and Decimals', lessons: ['equivalent', 'add-fractions', 'decimals', 'add-sub-decimals', 'multiply-decimal'], retired: [] },
+    { id: 'g4-math-geometry', title: 'Geometry and Measures', lessons: ['angles-lines', 'area', 'circle', 'quadrilaterals', 'locating', 'length', 'mass'], retired: ['data'] },
+  ] },
+  { grade: 5, subject: 'math', units: [
+    { id: 'g5-math-numbers', title: 'Numbers and Divisibility', lessons: ['millions', 'divisibility'], retired: ['order-ops'] },
+    { id: 'g5-math-fractions-decimals', title: 'Fractions and Decimals', lessons: ['fractions', 'decimals', 'fraction-meaning', 'fraction-equivalence', 'mixed-numbers', 'decimal-representation'], retired: ['percentages'] },
+    { id: 'g5-math-measure', title: 'Geometry and Measures', lessons: ['units', 'solids-patterns', 'circle', 'perimeter', 'parallel-distance', 'quadrilaterals', 'angles', 'area', 'statistics'], retired: ['area-volume', 'proportion'] },
+  ] },
+  { grade: 6, subject: 'math', units: [
+    { id: 'g6-math-numbers', title: 'Natural Numbers and Powers', lessons: ['place-value', 'order-of-operations', 'powers'], retired: ['rounding', 'add-subtract', 'multiply-divide'] },
+    { id: 'g6-math-divisibility', title: 'Prime Numbers, GCD and LCM', lessons: ['multiples', 'divisors', 'prime-numbers', 'lcm-gcd'], retired: ['divisibility-rules'] },
+    { id: 'g6-math-fractions', title: 'Fractions, Ratio and Percentage', lessons: ['equivalent-simplify', 'multiply', 'divide-fractions', 'quotient-ratio', 'percentage', 'proportionality'], retired: ['meaning', 'comparing', 'add-subtract'] },
+    { id: 'g6-math-decimals', title: 'Decimals and Literal Expressions', lessons: ['place-value', 'times-ten', 'literal'], retired: ['compare-round', 'add-subtract', 'multiply'] },
+    { id: 'g6-math-signed', title: 'Signed Numbers', lessons: ['signed', 'compare-signed', 'add-sub-signed', 'mult-div-signed'], retired: [] },
+    { id: 'g6-math-geometry', title: 'Angles, Lines and Triangles', lessons: ['angles', 'triangles-quadrilaterals', 'circle', 'angle-bisector', 'perpendicular-bisector', 'central-symmetry', 'congruent'], retired: ['points-lines', 'parallel-perpendicular'] },
+    { id: 'g6-math-perimeter-area', title: 'Calculating Areas', lessons: ['area-rectangle', 'area-right-triangle'], retired: ['perimeter', 'circumference', 'units'] },
+  ] },
+  { grade: 7, subject: 'math', units: [
+    { id: 'g7-math-fractions-decimals', title: 'Fractions and Decimals', lessons: ['fractions-decimals-percentages', 'reducing', 'simplifying', 'decimal-fractions'], retired: ['dividing-fractions', 'negative-fractions', 'mixed-operations-fractions', 'decimals-operations-rounding'] },
+    { id: 'g7-math-algebra', title: 'Coordinates, Expressions and Equations', lessons: ['orthogonal', 'monomials', 'expressions', 'equations'], retired: [] },
+    { id: 'g7-math-proportion', title: 'Proportion and Statistics', lessons: ['proportional-tables', 'unit-rate-rule-of-three', 'scales-maps-plans', 'statistics'], retired: ['percentage-of-quantity', 'percentage-increase-decrease'] },
+    { id: 'g7-math-angles', title: 'Angles, Bisectors and Loci', lessons: ['parallel-lines-transversal', 'euclid', 'perp-bisector', 'angle-bisector', 'loci'], retired: ['measuring-classifying-angles', 'angle-pairs', 'triangle-angle-sum', 'isosceles-equilateral'] },
+    { id: 'g7-math-integers', title: '(retired)', lessons: [], retired: ['integers-number-line', 'comparing-integers', 'adding-integers', 'subtracting-integers', 'multiplying-dividing-integers'] },
+    { id: 'g7-math-powers', title: '(retired)', lessons: [], retired: ['powers-natural-exponents', 'squares-cubes-roots', 'powers-of-ten', 'order-of-operations-powers', 'expressions-with-negatives'] },
+    { id: 'g7-math-measure', title: '(retired)', lessons: [], retired: ['rectangles-squares-triangles', 'parallelograms-trapeziums', 'circle-circumference-area', 'volume-cubes-prisms', 'area-volume-units'] },
+  ] },
+  { grade: 8, subject: 'math', units: [
+    { id: 'g8-math-powers-roots', title: 'Powers and Square Roots', lessons: ['negative-exponents', 'rules-of-powers', 'powers-of-ten', 'scientific-notation', 'square-roots'], retired: [] },
+    { id: 'g8-math-algebra', title: 'Identities, Fractions and Equations', lessons: ['expand-factorise', 'literal-fractions', 'rational-fractions', 'product-equations'], retired: ['expressions', 'like-terms', 'solving-equations', 'word-problems'] },
+    { id: 'g8-math-inequalities', title: 'Inequalities', lessons: ['order', 'order-operations', 'solving', 'number-line', 'problems'], retired: [] },
+    { id: 'g8-math-pythagoras', title: 'Pythagoras and the Right Triangle', lessons: ['theorem', 'find-hypotenuse', 'find-leg', 'converse', 'problems', 'right-congruent'], retired: [] },
+    { id: 'g8-math-triangles', title: 'Midpoints, Coordinates and Circles', lessons: ['midpoint-theorem', 'median-hypotenuse', 'midpoint-coordinates', 'two-circles', 'arcs-angles'], retired: ['medians-centroid', 'altitudes', 'perpendicular-bisectors', 'angle-bisectors'] },
+    { id: 'g8-math-quadrilaterals', title: 'Special Quadrilaterals', lessons: ['parallelogram', 'rectangle', 'rhombus', 'square'], retired: [] },
+    { id: 'g8-math-statistics', title: 'Statistical Surveys', lessons: ['frequency-tables', 'relative-frequency', 'charts', 'polygons'], retired: ['mean', 'median-mode-range'] },
+  ] },
+  { grade: 9, subject: 'math', units: [
+    { id: 'g9-math-factorising', title: 'Real Numbers and Algebraic Expressions', lessons: ['identities', 'common-factor', 'factorising-identities', 'real-numbers', 'real-operations', 'rational-equations'], retired: ['product-equations', 'x-squared'] },
+    { id: 'g9-math-functions-systems', title: 'Lines and Systems', lessons: ['linear-affine', 'slope-two-points', 'substitution', 'elimination', 'parallel-perpendicular', 'graphic-systems', 'segment-length'], retired: ['functions'] },
+    { id: 'g9-math-thales', title: 'Thales and Similar Triangles', lessons: ['thales', 'calculating-lengths', 'converse', 'similar-triangles', 'enlargement', 'proportion'], retired: [] },
+    { id: 'g9-math-trigonometry', title: 'Trigonometric Relations', lessons: ['ratios', 'finding-sides', 'finding-angles', 'relations', 'problems'], retired: [] },
+    { id: 'g9-math-circles', title: 'Lines, Circles and Vectors', lessons: ['tangent', 'line-circle', 'translation', 'vector-sum'], retired: ['central-inscribed', 'same-arc', 'regular-polygons', 'constructing-polygons'] },
+    { id: 'g9-math-statistics', title: 'Statistical Surveys', lessons: ['data', 'mean'], retired: [] },
+    { id: 'g9-math-probability', title: '(retired)', lessons: [], retired: ['experiments', 'events', 'calculating', 'complementary', 'tree-diagrams'] },
+  ] },
+  { grade: 1, subject: 'sciences', units: [
+    { id: 'g1-sciences-body', title: 'Man and His Health', lessons: ['senses', 'hygiene', 'growing', 'daily-life'], retired: ['body-parts'] },
+    { id: 'g1-sciences-living', title: 'Animals and Plants', lessons: ['animals', 'plant-parts', 'domestic-wild', 'baby-animals', 'seeds', 'plant-care'], retired: ['living-nonliving'] },
+    { id: 'g1-sciences-world', title: 'The Sun, Air, Day and Seasons', lessons: ['seasons', 'sun-day-night', 'sun', 'air-water'], retired: ['materials'] },
+  ] },
+  { grade: 2, subject: 'sciences', units: [
+    { id: 'g2-sciences-animals', title: 'Animals and Their Habitat', lessons: ['animal-groups', 'animal-food', 'animal-benefits'], retired: ['animal-babies'] },
+    { id: 'g2-sciences-health', title: 'Man and His Health', lessons: ['food-groups', 'healthy-meal', 'teeth', 'body-movement', 'eyes-hands'], retired: [] },
+    { id: 'g2-sciences-matter', title: 'Matter, Water and Movement', lessons: ['states', 'water-changes', 'sand-clay', 'push-pull'], retired: ['water-uses'] },
+    { id: 'g2-sciences-plants', title: 'Plants and Gardens', lessons: ['gardens', 'seasonal'], retired: [] },
+  ] },
+  { grade: 3, subject: 'sciences', units: [
+    { id: 'g3-sciences-living', title: 'Plants, Animals and Habitats', lessons: ['plant-parts', 'habitats', 'sea-pollution'], retired: ['needs', 'seeds', 'food-chains'] },
+    { id: 'g3-sciences-body', title: 'Man and His Health', lessons: ['skeleton', 'muscles', 'safety', 'breathing-digestion', 'nervous-health'], retired: [] },
+    { id: 'g3-sciences-physical', title: 'Heat, Matter and Forces', lessons: ['light', 'magnets', 'forces', 'heat', 'states', 'heat-transfer'], retired: [] },
+    { id: 'g3-sciences-earth', title: 'The Moon and the Weather', lessons: ['moon', 'weather', 'rocks-water'], retired: [] },
+  ] },
+  { grade: 4, subject: 'sciences', units: [
+    { id: 'g4-sciences-digestion', title: 'Bones, Muscles and Food', lessons: ['nutrients', 'skeleton', 'muscles', 'balanced-diet'], retired: ['digestive-system', 'teeth'] },
+    { id: 'g4-sciences-animals', title: 'Animals and Their Habitats', lessons: ['wild-animals', 'vertebrates', 'invertebrates', 'classification', 'freshwater'], retired: [] },
+    { id: 'g4-sciences-plants', title: 'Plants of Lebanon', lessons: ['wild-cultivated', 'plant-groups'], retired: [] },
+    { id: 'g4-sciences-matter', title: 'Matter, Magnets and Sound', lessons: ['matter-mass', 'mixtures', 'magnets-charges', 'sound'], retired: ['states', 'changes', 'water-cycle'] },
+    { id: 'g4-sciences-earth', title: 'Soil and Rocks', lessons: ['soil-clay', 'rocks-water'], retired: [] },
+    { id: 'g4-sciences-energy', title: '(retired)', lessons: [], retired: ['circuits', 'conductors', 'food-webs'] },
+  ] },
+  { grade: 5, subject: 'sciences', units: [
+    { id: 'g5-sciences-plants', title: 'Plants and Animals', lessons: ['photosynthesis', 'plant-respiration', 'plant-adaptation', 'animal-nutrition', 'food-chains', 'animal-adaptation'], retired: ['flower', 'dispersal'] },
+    { id: 'g5-sciences-body', title: 'Man and His Health', lessons: ['respiration', 'circulation', 'healthy-heart', 'nutrients-water', 'digestion', 'food-safety'], retired: [] },
+    { id: 'g5-sciences-light', title: 'Light and Electricity', lessons: ['light', 'reflection-refraction', 'eye', 'circuits'], retired: [] },
+    { id: 'g5-sciences-earth', title: 'Water and Air', lessons: ['water-composition', 'air', 'water-cycle'], retired: ['rocks-soil', 'mixtures', 'heat'] },
+  ] },
+  { grade: 6, subject: 'sciences', units: [
+    { id: 'g6-sci-living', title: 'Cells and Reproduction', lessons: ['cells', 'adaptation', 'reproduction', 'animal-reproduction', 'flower-reproduction', 'asexual', 'human-role'], retired: ['signs-of-life', 'animals-plants', 'vertebrates-invertebrates'] },
+    { id: 'g6-sci-body', title: 'The Human Body', lessons: ['organs-systems', 'nervous', 'endocrine', 'urinary-skin', 'smoking-drugs'], retired: ['skeleton', 'teeth', 'healthy-food', 'hygiene-exercise'] },
+    { id: 'g6-sci-environment', title: 'Man and the Environment', lessons: ['environment', 'pollution', 'resources'], retired: [] },
+    { id: 'g6-sci-matter', title: 'Matter and Energy', lessons: ['mass-volume', 'chemical', 'work-power', 'machines', 'energy'], retired: ['states', 'changes-of-state', 'water-cycle', 'dissolving'] },
+    { id: 'g6-sci-earth', title: 'The Earth\'s Motion', lessons: ['day-night', 'seasons'], retired: ['sun-moon-planets', 'rocks-soil', 'weather'] },
+    { id: 'g6-sci-plants', title: '(retired)', lessons: [], retired: ['plant-parts', 'plant-needs', 'seeds-germination', 'making-food', 'plants-in-lebanon'] },
+    { id: 'g6-sci-electricity', title: '(retired)', lessons: [], retired: ['simple-circuit', 'conductors-insulators', 'switches', 'lamps-in-series', 'electrical-safety'] },
+  ] },
+];

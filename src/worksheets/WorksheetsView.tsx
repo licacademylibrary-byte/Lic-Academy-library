@@ -1,12 +1,12 @@
 // Worksheets: Grades 1–9 → subject → unit → lesson (rules, then an interactive sheet).
-import { recordWorksheet } from './wsProgress';
+import { loadWsBook, recordWorksheet } from './wsProgress';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ClipboardList, Lightbulb, PencilLine } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackStep } from '../back';
 import { managedGrades } from '../grades';
 import type { UserAccount } from '../types';
 import { Figure } from './figures';
-import { SUBJECTS, WORKSHEET_GRADES, subjectsFor, unitsFor } from './catalog';
+import { SUBJECTS, WORKSHEET_GRADES, retiredSolvedFor, subjectsFor, unitsFor } from './catalog';
 import { Sheet, rich } from './Sheet';
 import type { SubjectId, Unit } from './types';
 import './worksheets.css';
@@ -145,6 +145,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
   if (subject) {
     const info = SUBJECTS[subject];
     const units = unitsFor(grade, subject);
+    const earlier = retiredSolvedFor(grade, subject, loadWsBook(user.username));
     return (
       <main className="ws-page" style={{ '--ws-a': info.accent[0], '--ws-b': info.accent[1] } as React.CSSProperties}>
         <nav className="ws-crumbs" aria-label="Breadcrumb">
@@ -177,7 +178,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
                       <span className="ws-lesson-body">
                         <span className="ws-lesson-title">{l.title}</span>
                         <span className="ws-lesson-meta">
-                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {l.rules.length} rules · {l.questions.length} questions
+                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {l.rules.length} {l.rules.length === 1 ? 'rule' : 'rules'} · {l.questions.length} questions
                         </span>
                       </span>
                       <ArrowRight className="ws-lesson-go h-4 w-4" aria-hidden="true" />
@@ -187,6 +188,28 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
               </ol>
             </section>
           ))
+        )}
+        {earlier.length > 0 && (
+          <section className="ws-unit ws-unit-earlier">
+            <h2>My earlier worksheets</h2>
+            <p className="ws-unit-sum">Lessons you already solved that are no longer in this year’s curriculum. Your scores are kept.</p>
+            <ol className="ws-lessons">
+              {earlier.flatMap((u) =>
+                u.lessons.map((l, i) => (
+                  <li key={`${u.id}/${l.id}`}>
+                    <button type="button" className="ws-lesson" onClick={() => { setLessonRef({ unit: u, index: i }); setTab('rules'); }}>
+                      <span className="ws-lesson-n">✓</span>
+                      <span className="ws-lesson-body">
+                        <span className="ws-lesson-title">{l.title}</span>
+                        <span className="ws-lesson-meta">{u.title}</span>
+                      </span>
+                      <ArrowRight className="ws-lesson-go h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                )),
+              )}
+            </ol>
+          </section>
         )}
       </main>
     );

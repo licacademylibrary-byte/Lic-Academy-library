@@ -112,7 +112,9 @@ import { g2Units } from './content/g2';
 import { g3Units } from './content/g3';
 import { g4Units } from './content/g4';
 import { g5Units } from './content/g5';
-import type { SubjectId, Unit } from './types';
+import type { Lesson, SubjectId, Unit } from './types';
+import { CURRICULUM } from './curriculum';
+import { NEW_LESSONS } from './content/new';
 
 export const WORKSHEET_GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
@@ -139,7 +141,8 @@ export function subjectsFor(grade: number): SubjectId[] {
   return grade <= 6 ? ['english', 'math', 'sciences'] : ['english', 'math', 'biology', 'physics', 'chemistry'];
 }
 
-export const UNITS: Unit[] = [
+/** The worksheets as first built (before the 2026–2027 curriculum check). Lessons are picked from here by id. */
+const LEGACY_UNITS: Unit[] = [
   ...g1Units,
   ...g2Units,
   ...g3Units,
@@ -255,6 +258,40 @@ export const UNITS: Unit[] = [
   g9ChemistryMaterials,
 ];
 
+const legacyById = new Map(LEGACY_UNITS.map((u) => [u.id, u]));
+const legacyLesson = (unitId: string, lessonId: string): Lesson | undefined => legacyById.get(unitId)?.lessons.find((l) => l.id === lessonId);
+
+const summaryOf = (lessons: Lesson[]) => {
+  const t = lessons.map((l) => l.title);
+  return t.length <= 1 ? `${t[0] ?? ''}.` : `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}.`;
+};
+
+/** The worksheets of the 2026–2027 curriculum, in the PDFs' order. Lesson keys (`unitId/lessonId`) never change. */
+export const UNITS: Unit[] = CURRICULUM.flatMap((entry) =>
+  entry.units.flatMap((pu) => {
+    const lessons = pu.lessons
+      .map((id) => NEW_LESSONS[`${pu.id}/${id}`] ?? legacyLesson(pu.id, id))
+      .filter((l): l is Lesson => Boolean(l));
+    return lessons.length ? [{ id: pu.id, grade: entry.grade, subject: entry.subject, title: pu.title, summary: summaryOf(lessons), lessons }] : [];
+  }),
+);
+
+/** Lessons taken out of the curriculum, by unit. Shown only to students who already have a saved score in them. */
+export const RETIRED_UNITS: Unit[] = CURRICULUM.flatMap((entry) =>
+  entry.units.flatMap((pu) => {
+    const lessons = pu.retired.map((id) => legacyLesson(pu.id, id)).filter((l): l is Lesson => Boolean(l));
+    const old = legacyById.get(pu.id);
+    return lessons.length ? [{ id: pu.id, grade: entry.grade, subject: entry.subject, title: old?.title ?? pu.title, summary: '', lessons }] : [];
+  }),
+);
+
 export function unitsFor(grade: number, subject: SubjectId): Unit[] {
   return UNITS.filter((u) => u.grade === grade && u.subject === subject);
+}
+
+/** Retired lessons this person already solved (a saved score), so their work stays visible. */
+export function retiredSolvedFor(grade: number, subject: SubjectId, book: Record<string, number>): Unit[] {
+  return RETIRED_UNITS.filter((u) => u.grade === grade && u.subject === subject)
+    .map((u) => ({ ...u, lessons: u.lessons.filter((l) => book[`${u.id}/${l.id}`] !== undefined) }))
+    .filter((u) => u.lessons.length > 0);
 }
