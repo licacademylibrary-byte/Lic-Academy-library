@@ -285,3 +285,20 @@ html.dark .ws-fig-airway { stroke: #cbd5e1; }
 .ws-mk-open { min-width: 64px; min-height: 48px; padding: 0 10px; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong);
   background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 @media (max-width: 420px) { .ws-mk { min-height: 44px; font-size: 17px; } .ws-mathkeys { padding: 8px; } .ws-mathkeys-grid { gap: 5px; } }
+
+/* Timed worksheet: start card, per-question countdown, timeout note. */
+.ws-start { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 28px 20px; border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border); box-shadow: var(--shadow-sm); color: var(--text); }
+.ws-start > svg { color: var(--ws-a, currentColor); }
+.ws-start h2 { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; font-size: var(--text-xl, 1.25rem); font-weight: 800; }
+.ws-start p { margin: 0; }
+.ws-start ul { margin: 4px 0 8px; padding-inline-start: 20px; text-align: start; max-width: 560px; display: grid; gap: 4px; color: var(--text-muted, inherit); font-size: var(--text-sm); }
+.ws-clock { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-faint); }
+.ws-clock-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.ws-clock-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ws-a, #4f8cff), var(--ws-b, #7b5cff)); transition: width 0.25s linear; }
+.ws-clock-text { min-width: 3.2em; text-align: end; color: var(--text); }
+.ws-clock.is-amber .ws-clock-bar > span { background: var(--ws-part); }
+.ws-clock.is-amber .ws-clock-text { color: var(--ws-part); }
+.ws-clock.is-red .ws-clock-bar > span { background: var(--ws-wrong); }
+.ws-clock.is-red .ws-clock-text { color: var(--ws-wrong); }
+.ws-q-timeout { margin: 0 0 6px; font-size: var(--text-sm); font-weight: 700; color: var(--ws-wrong); }
+@media (prefers-reduced-motion: reduce) { .ws-clock-bar > span { transition: none; } }

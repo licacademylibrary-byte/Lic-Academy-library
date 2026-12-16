@@ -1,9 +1,10 @@
 // The interactive worksheet: every question type, instant marking, explanations and a score (the best score is kept for progress).
-import { ArrowDown, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
-import { Fragment, useRef, useState, type ReactNode } from 'react';
+import { ArrowDown, ArrowRight, ArrowUp, Check, RotateCcw, Timer, X } from 'lucide-react';
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Figure } from './figures';
 import { MathKeys } from './MathKeys';
-import type { Question } from './types';
+import { formatClock, questionSeconds } from './timing';
+import type { Question, SubjectId } from './types';
 
 /** *bold* → <strong>. */
 export function rich(text: string): ReactNode {
@@ -99,7 +100,7 @@ function isAnswered(q: Question, a: Answer): boolean {
 }
 
 /** Fraction of the question that is right (0…1). Multi-part questions earn partial credit. */
-function grade(q: Question, a: Answer): number {
+function markOf(q: Question, a: Answer): number {
   switch (q.type) {
     case 'mcq':
       return a === q.answer ? 1 : 0;
@@ -159,15 +160,55 @@ const TYPE_HINT: Record<Question['type'], string> = {
 };
 
 /** mathKeys: show the on-screen math keyboard for typed answers (math lessons; number answers always get it). */
-export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void; mathKeys?: boolean }) {
+export function Sheet({ questions, lessonTitle, onScored, mathKeys = false, grade, subject }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void; mathKeys?: boolean; grade: number; subject: SubjectId }) {
   const [attempt, setAttempt] = useState(0);
   const [prepared, setPrepared] = useState<Prepared[]>(() => questions.map(prepare));
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map((q, i) => initial(q, prepared[i])));
   const [checked, setChecked] = useState(false);
+  // Timed: one question at a time, each with its own time; when it runs out the answer is locked and the next one opens.
+  const limits = useMemo(() => questions.map((q) => questionSeconds(q, grade, subject)), [questions, grade, subject]);
+  const totalSeconds = limits.reduce((a, b) => a + b, 0);
+  const [started, setStarted] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [timedOut, setTimedOut] = useState<boolean[]>(() => questions.map(() => false));
+  const [left, setLeft] = useState(limits[0] ?? 0);
+  const deadline = useRef(0);
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
+
+  function finish(final: Answer[]) {
+    setChecked(true);
+    const got = questions.reduce((n, q, i) => n + markOf(q, final[i]), 0);
+    onScored?.(questions.length ? (got / questions.length) * 100 : 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function advance(outOfTime: boolean) {
+    if (outOfTime) setTimedOut((prev) => prev.map((x, k) => (k === current ? true : x)));
+    if (current + 1 >= questions.length) finish(answersRef.current);
+    else setCurrent(current + 1);
+  }
+
+  // Each question's clock runs on real time, so it keeps going if the pupil leaves the page.
+  useEffect(() => {
+    if (!started || checked) return;
+    deadline.current = Date.now() + limits[current] * 1000;
+    setLeft(limits[current]);
+    const id = window.setInterval(() => {
+      const s = Math.ceil((deadline.current - Date.now()) / 1000);
+      setLeft(Math.max(0, s));
+      if (s <= 0) {
+        window.clearInterval(id);
+        advance(true);
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, checked, current, attempt]);
 
   const set = (i: number, v: Answer) => setAnswers((prev) => prev.map((x, k) => (k === i ? v : x)));
   const answered = questions.filter((q, i) => isAnswered(q, answers[i])).length;
-  const scores = checked ? questions.map((q, i) => grade(q, answers[i])) : [];
+  const scores = checked ? questions.map((q, i) => markOf(q, answers[i])) : [];
   const total = scores.reduce((s, x) => s + x, 0);
   const pct = checked ? Math.round((total / questions.length) * 100) : 0;
 
@@ -178,6 +219,9 @@ export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { 
     setPrepared(prep);
     setAnswers(questions.map((q, i) => initial(q, prep[i])));
     setChecked(false);
+    setCurrent(0);
+    setTimedOut(questions.map(() => false));
+    setStarted(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -202,8 +246,29 @@ export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { 
         </div>
       )}
 
-      <ol className="ws-questions">
+      {!checked && !started && (
+        <div className="ws-start">
+          <Timer className="h-8 w-8" aria-hidden="true" />
+          <h2>Timed worksheet</h2>
+          <p>
+            {questions.length} questions · about <strong>{Math.ceil(totalSeconds / 60)} min</strong> in total.
+          </p>
+          <ul>
+            <li>Each question has its own timer, set for what a Grade {grade} pupil needs to read it and solve it.</li>
+            <li>When the time is up, your answer is saved as it is and the next question opens.</li>
+            <li>You can go on early with “Next question”, but you can’t go back.</li>
+            <li>The timer keeps running if you leave the page.</li>
+          </ul>
+          <button type="button" className="ws-btn" onClick={() => setStarted(true)}>
+            Start the worksheet <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {(checked || started) && (
+      <ol className="ws-questions" start={checked ? 1 : current + 1}>
         {questions.map((q, i) => {
+          if (!checked && i !== current) return null;
           const s = scores[i];
           const state = !checked ? '' : s === 1 ? 'is-right' : s > 0 ? 'is-partial' : 'is-wrong';
           const showCorrect = checked && s < 1 ? correctAnswerText(q) : null;
@@ -218,6 +283,8 @@ export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { 
                   </span>
                 )}
               </div>
+              {!checked && <QuestionClock left={left} limit={limits[i]} />}
+              {checked && timedOut[i] && <p className="ws-q-timeout">⏱ Time ran out on this question.</p>}
               <p className="ws-q-prompt">{rich(q.prompt)}</p>
               {/* A diagram is drawn once; the questions right after it that use the same one refer to it above. */}
               {q.figure && q.type !== 'label' && questions[i - 1]?.figure !== q.figure && (
@@ -240,26 +307,26 @@ export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { 
           );
         })}
       </ol>
+      )}
 
-      {!checked && (
+      {!checked && started && (
         <div className="ws-submit">
           <p className="ws-progress-text">
-            {answered} of {questions.length} answered
+            Question {current + 1} of {questions.length} · {answered} answered
           </p>
           <div className="ws-progress" aria-hidden="true">
-            <span style={{ width: `${(answered / questions.length) * 100}%` }} />
+            <span style={{ width: `${(current / questions.length) * 100}%` }} />
           </div>
-          <button
-            type="button"
-            className="ws-btn"
-            onClick={() => {
-              setChecked(true);
-              const got = questions.reduce((n, q, i) => n + grade(q, answers[i]), 0);
-              onScored?.(questions.length ? (got / questions.length) * 100 : 0);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
-            <Check className="h-4 w-4" aria-hidden="true" /> Check my answers
+          <button type="button" className="ws-btn" onClick={() => advance(false)}>
+            {current + 1 < questions.length ? (
+              <>
+                Next question <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <Check className="h-4 w-4" aria-hidden="true" /> Check my answers
+              </>
+            )}
           </button>
         </div>
       )}
@@ -270,6 +337,21 @@ export function Sheet({ questions, lessonTitle, onScored, mathKeys = false }: { 
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The countdown for the open question: a bar that empties, amber near the end, red in the last seconds. */
+function QuestionClock({ left, limit }: { left: number; limit: number }) {
+  const frac = limit ? left / limit : 0;
+  const level = left <= 5 ? 'is-red' : frac <= 0.3 ? 'is-amber' : '';
+  return (
+    <div className={`ws-clock ${level}`} role="timer" aria-live="off" aria-label={`${left} seconds left`}>
+      <Timer className="h-4 w-4" aria-hidden="true" />
+      <span className="ws-clock-bar" aria-hidden="true">
+        <span style={{ width: `${Math.max(0, Math.min(1, frac)) * 100}%` }} />
+      </span>
+      <span className="ws-clock-text">{formatClock(left)}</span>
     </div>
   );
 }
