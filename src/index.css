@@ -1629,6 +1629,7 @@ html.dark .quiz-gate-again { background: transparent; color: #fde68a; }
 .retell-hero-emoji { font-size: 2.6rem; line-height: 1; }
 .retell-title { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.1rem); font-weight: 800; color: var(--text); line-height: 1.15; }
 .retell-sub { margin-top: 0.35rem; font-size: 0.9rem; color: var(--text-muted); }
+.retell-one { margin-top: 0.6rem; display: inline-flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: baseline; padding: 0.45rem 0.85rem; border-radius: 999px; background: #fff7e0; color: #5e1217; font-size: 0.9rem; font-weight: 600; border: 1px solid #f3d98f; }
 .retell-note { padding: 1rem; border-radius: 16px; border: 1px dashed var(--border-strong); background: var(--surface-2); color: var(--text-muted); font-weight: 600; }
 .retell-share { padding: 1rem 1.1rem 1.2rem; border-radius: 22px; background: linear-gradient(180deg, #fffbeb, #fff7ed); border: 2px solid #fdba74; }
 html.dark .retell-share { background: linear-gradient(180deg, #2b1f08, #26170c); border-color: #9a3412; }
@@ -1686,3 +1687,14 @@ html.dark .retell-like.is-on { background: rgb(136 19 55 / 0.35); }
 html.dark .floating-back { background-color: rgb(17 24 39 / 0.92); color: var(--text); border-color: var(--border-strong); }
 html.dark .floating-back:hover { background-color: var(--surface-2); }
 @media print { .floating-back { display: none; } }
+
+/* One-time announcement poster floating over the site. */
+.lic-ann { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgb(15 18 32 / 0.62); backdrop-filter: blur(3px); animation: lic-ann-in 0.25s ease-out; }
+.lic-ann-card { position: relative; width: min(560px, 100%); max-height: calc(100dvh - 32px); }
+.lic-ann-card img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 32px); object-fit: contain; border-radius: 22px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); background: #fbf6ee; }
+.lic-ann-x { position: absolute; top: -10px; right: -10px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #1d2238; border: 0; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); cursor: pointer; }
+.lic-ann-x:hover { background: #f3f4f6; }
+.lic-ann-x:focus-visible { outline: 3px solid #8B1E24; outline-offset: 2px; }
+@media (max-width: 600px) { .lic-ann-x { top: 6px; right: 6px; } }
+@keyframes lic-ann-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lic-ann { animation: none; } }

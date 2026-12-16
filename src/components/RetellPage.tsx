@@ -66,6 +66,7 @@ export function RetellPage({ grade, user, onBack }: { grade: number; user: UserA
           <p className="text-xs font-bold uppercase tracking-wide text-[#8B1E24]">{gradeLabel(grade)}</p>
           <h1 className="retell-title">Story Retelling <span className="font-arabic" lang="ar">· إعادة سرد القصة</span></h1>
           <p className="retell-sub">Watch a story, then record yourself telling it in your own words. Your classmates can watch, like and comment.</p>
+          <p className="retell-one">⭐ You only need <strong>one</strong> video — no need to retell every story. <span className="font-arabic" lang="ar" dir="rtl">يكفي فيديو واحد، لا حاجة لإعادة سرد كل القصص.</span></p>
           <p className="retell-sub font-arabic" dir="rtl" lang="ar">شاهد قصة، ثم سجّل نفسك وأنت ترويها بكلماتك. يستطيع زملاؤك المشاهدة والإعجاب والتعليق.</p>
         </div>
       </header>

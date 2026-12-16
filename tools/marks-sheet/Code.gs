@@ -349,7 +349,7 @@ function boardRows_(grade, since) {
     let parts = [];
     try { parts = cleanParts_(JSON.parse(String(r[4] || '[]'))); } catch (err) { parts = []; }
     parts.forEach(function (x) {
-      if (x.id === 'retell') x.done = Math.min(x.total, Object.keys(retold[String(r[0])] || {}).length);
+      if (x.id === 'retell') { x.total = 1; x.done = Math.min(1, Object.keys(retold[String(r[0])] || {}).length); } // one approved video completes it
     });
     return { username: String(r[0]), name: String(r[1]), grade: Number(r[2]), updated: r[3] instanceof Date ? r[3].toISOString() : String(r[3]), parts: parts };
   });

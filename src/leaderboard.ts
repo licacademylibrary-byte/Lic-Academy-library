@@ -3,7 +3,7 @@
 // so every part counts the same:
 // (Watching no longer counts: a story could be skipped to the end. Its quiz shows what the student understood.)
 //   quizzes    best score in each story quiz of the shelf and each Reading Stories quiz (a quiz never taken counts 0%)
-//   retell     stories of the shelf retold in an approved retelling video (counted by the marks sheet)
+//   retell     one approved retelling video completes it (counted by the marks sheet)
 //   lab        each Science Lab experiment of the grade: finished, best lab-quiz score and challenges done
 //   worksheets best score in each worksheet lesson of the grade (Grades 1–9)
 //   daily      days the Every Day a New Challenge word was answered right, out of the days since it started (Grades 1–9)
@@ -70,7 +70,8 @@ export async function myParts(user: UserAccount, catalog: LibraryVideo[]): Promi
   };
   const quizIds = [...shelf.filter((v) => v.hasQuiz).map((v) => v.id), ...reading.map((s) => s.id)];
   if (quizIds.length) parts.push({ id: 'quizzes', done: round2(quizIds.reduce((s, id) => s + best(id), 0)), total: quizIds.length });
-  if (shelf.length) parts.push({ id: 'retell', done: 0, total: shelf.length });
+  // One approved retelling video completes the part (the marks sheet fills in done, capped at total).
+  if (shelf.length) parts.push({ id: 'retell', done: 0, total: 1 });
   const labs = grade > 0 ? experimentsFor(grade) : [];
   if (labs.length) {
     const book = loadLabBook(u);
@@ -220,7 +221,8 @@ export async function loadBoard(auth: RetellAuth, school = false): Promise<Board
   if (!Array.isArray(d.rows)) throw new Error('not set up');
   return (d.rows as Array<Record<string, unknown>>)
     .map((x) => {
-      const parts = cleanParts(x.parts);
+      // Rows saved before "one video is enough" still say one retelling per story: one approved video completes it.
+      const parts = cleanParts(x.parts).map((p) => (p.id === 'retell' ? { ...p, done: Math.min(1, p.done), total: 1 } : p));
       return { username: String(x.username ?? ''), name: String(x.name ?? ''), parts, percent: overall(parts), updated: String(x.updated ?? ''), ...(school ? { grade: Number(x.grade) } : {}) };
     })
     .filter((x) => x.username)

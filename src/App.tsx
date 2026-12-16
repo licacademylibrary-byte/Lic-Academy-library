@@ -1,5 +1,6 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Announcement } from './components/Announcement';
 import { DUR, EASE_IN_SCENE, EASE_OUT_SCENE, LITE, aimZoom, pageOffset, sceneVariants, type SceneTransition } from './cinema';
 import { SceneSweep, StoryBook } from './components/Cinema';
 import { useIntroStage } from './intro';
@@ -298,6 +299,7 @@ export default function App() {
         onOpenAuth={() => setAuthModalOpen(true)}
         onLogout={handleLogout}
       />
+      <Announcement key={user.username} user={user} />
 
       {user && (
         <div className="welcome-bar">
