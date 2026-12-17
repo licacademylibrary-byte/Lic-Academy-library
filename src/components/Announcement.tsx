@@ -1,35 +1,35 @@
-// An announcement poster floating over the site. Each person sees it at each sign-in or page load until they have
-// seen it TIMES times (counted on each device). It closes with ✕, the backdrop or Escape.
-// To announce something new, change ANNOUNCEMENT (a new id shows it to everyone again) and publish.
+// An announcement poster floating over the site. It opens at every sign-in and page load while the countdown runs
+// (until the end of REVEAL_DAY, Beirut time), showing that day's poster with the days left. It closes with ✕, the
+// backdrop or Escape. To announce something new, change ANNOUNCEMENT and publish.
 import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { UserAccount } from '../types';
 
 const ANNOUNCEMENT = {
-  id: 'retell-one-video-2026-12',
-  image: 'assets/announcements/retell-one-video.jpg',
-  alt:
-    'Story Retelling: just one video! No need to retell every story. Upload one video retelling any one story; once your teacher approves it, your Retelling part on the leaderboard is 100% complete. · ' +
-    'إعادة سرد القصة: فيديو واحد فقط! لا حاجة لإعادة سرد كل القصص. ارفع فيديو واحدًا تعيد فيه سرد أي قصة، وبعد موافقة المعلّم يكتمل قسم إعادة السرد في لوحة المتصدرين بنسبة ١٠٠٪.',
+  id: 'leaderboard-winners-2026-12',
+  /** The day the school's top 3 are revealed (Beirut date). */
+  revealDay: '2026-12-22',
+  /** One poster per day left: winners-d5.jpg … winners-d1.jpg, and winners-d0.jpg on the day itself. */
+  image: (daysLeft: number) => `assets/announcements/winners-d${daysLeft}.jpg`,
+  alt: (daysLeft: number) =>
+    `Leaderboard winners: the top 3 of the whole school are revealed on Tuesday 22 December (${daysLeft === 0 ? 'today' : `${daysLeft} day${daysLeft === 1 ? '' : 's'} left`}). ` +
+    '1st place: cash prize and certificate. 2nd place: gift and certificate. 3rd place: certificate. · ' +
+    'الفائزون في لوحة المتصدّرين: يُعلَن أصحاب المراكز الثلاثة الأولى على مستوى المدرسة يوم الثلاثاء ٢٢ كانون الأول. ' +
+    'المركز الأول: جائزة مالية وشهادة. المركز الثاني: هدية وشهادة. المركز الثالث: شهادة.',
 };
 
-/** How many times each person sees it: once per sign-in or page load, until this many. */
-const TIMES = 3;
-const countKey = (u: string) => `lic-ann-count:${ANNOUNCEMENT.id}:${u.toLowerCase()}`;
+/** Today's date in Beirut as YYYY-MM-DD. */
+const beirutToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Beirut' }).format(new Date());
+/** Whole days from today (Beirut) to the reveal day; negative once it has passed. */
+function daysLeft(): number {
+  const ms = Date.parse(`${ANNOUNCEMENT.revealDay}T00:00:00Z`) - Date.parse(`${beirutToday()}T00:00:00Z`);
+  return Math.round(ms / 86_400_000);
+}
 
-export function Announcement({ user }: { user: UserAccount }) {
-  // Decided once when the site opens for this person (sign-in or reload); that showing is counted straight away.
-  const [open, setOpen] = useState(() => {
-    try {
-      const k = countKey(user.username);
-      const n = Number(localStorage.getItem(k) || 0);
-      if (n >= TIMES) return false;
-      localStorage.setItem(k, String(n + 1));
-      return true;
-    } catch {
-      return true;
-    }
-  });
+export function Announcement({ user: _user }: { user: UserAccount }) {
+  // Worked out once when the site opens for this person (each sign-in or reload).
+  const [days] = useState(() => Math.min(5, daysLeft()));
+  const [open, setOpen] = useState(days >= 0);
 
   const close = () => setOpen(false);
 
@@ -48,7 +48,7 @@ export function Announcement({ user }: { user: UserAccount }) {
         <button type="button" className="lic-ann-x" onClick={close} aria-label="Close · إغلاق" autoFocus>
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
-        <img src={`${import.meta.env.BASE_URL}${ANNOUNCEMENT.image}`} alt={ANNOUNCEMENT.alt} />
+        <img src={`${import.meta.env.BASE_URL}${ANNOUNCEMENT.image(days)}`} alt={ANNOUNCEMENT.alt(days)} />
       </div>
     </div>
   );
