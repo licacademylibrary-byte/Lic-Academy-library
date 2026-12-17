@@ -145,7 +145,8 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
   if (subject) {
     const info = SUBJECTS[subject];
     const units = unitsFor(grade, subject);
-    const earlier = retiredSolvedFor(grade, subject, loadWsBook(user.username));
+    const book = loadWsBook(user.username);
+    const earlier = retiredSolvedFor(grade, subject, book);
     return (
       <main className="ws-page" style={{ '--ws-a': info.accent[0], '--ws-b': info.accent[1] } as React.CSSProperties}>
         <nav className="ws-crumbs" aria-label="Breadcrumb">
@@ -171,20 +172,25 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
               </h2>
               <p className="ws-unit-sum">{u.summary}</p>
               <ol className="ws-lessons">
-                {u.lessons.map((l, i) => (
+                {u.lessons.map((l, i) => {
+                  const score = book[`${u.id}/${l.id}`];
+                  const done = score !== undefined;
+                  return (
                   <li key={l.id}>
-                    <button type="button" className="ws-lesson" onClick={() => { setLessonRef({ unit: u, index: i }); setTab('rules'); }}>
-                      <span className="ws-lesson-n">{i + 1}</span>
+                    <button type="button" className={`ws-lesson${done ? ' is-done' : ''}`} onClick={() => { setLessonRef({ unit: u, index: i }); setTab('rules'); }}>
+                      <span className="ws-lesson-n">{done ? '✓' : i + 1}</span>
                       <span className="ws-lesson-body">
                         <span className="ws-lesson-title">{l.title}</span>
                         <span className="ws-lesson-meta">
                           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> {l.rules.length} {l.rules.length === 1 ? 'rule' : 'rules'} · {l.questions.length} questions
                         </span>
                       </span>
+                      {done && <span className="ws-done-badge">✓ Done · {score}%</span>}
                       <ArrowRight className="ws-lesson-go h-4 w-4" aria-hidden="true" />
                     </button>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </section>
           ))
@@ -197,7 +203,7 @@ export function WorksheetsView({ user }: { user: UserAccount }) {
               {earlier.flatMap((u) =>
                 u.lessons.map((l, i) => (
                   <li key={`${u.id}/${l.id}`}>
-                    <button type="button" className="ws-lesson" onClick={() => { setLessonRef({ unit: u, index: i }); setTab('rules'); }}>
+                    <button type="button" className="ws-lesson is-done" onClick={() => { setLessonRef({ unit: u, index: i }); setTab('rules'); }}>
                       <span className="ws-lesson-n">✓</span>
                       <span className="ws-lesson-body">
                         <span className="ws-lesson-title">{l.title}</span>

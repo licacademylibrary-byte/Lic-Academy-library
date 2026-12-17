@@ -15,7 +15,7 @@ export function LabEntry({ ex, record, onOpen }: { ex: Experiment; record?: LabR
         const r = e.currentTarget.getBoundingClientRect();
         onOpen({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      className="lab-entry"
+      className={`lab-entry${done ? ' is-done' : ''}`}
       style={{ '--lab-a': ex.accent[0], '--lab-b': ex.accent[1] } as React.CSSProperties}
       aria-label={`${ex.title}. ${done ? `Completed, best quiz ${record!.bestScore} of ${record!.total}.` : record?.lastOpened ? 'Started.' : 'New experiment.'} Open the experiment.`}
     >
@@ -27,7 +27,7 @@ export function LabEntry({ ex, record, onOpen }: { ex: Experiment; record?: LabR
         <span className="lab-entry-status">
           {done ? (
             <span className="lab-chip-done">
-              <CheckCircle2 className="h-4 w-4" /> {record!.bestScore}/{record!.total}
+              <CheckCircle2 className="h-4 w-4" /> Done · {record!.bestScore}/{record!.total}
             </span>
           ) : record?.lastOpened ? (
             <span className="lab-ring" style={{ '--p': pct } as React.CSSProperties}>

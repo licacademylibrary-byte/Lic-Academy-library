@@ -1698,3 +1698,15 @@ html.dark .floating-back:hover { background-color: var(--surface-2); }
 @media (max-width: 600px) { .lic-ann-x { top: 6px; right: 6px; } }
 @keyframes lic-ann-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lic-ann { animation: none; } }
+
+/* Done items everywhere: grey with a check (same look as finished story videos) */
+.reading-card.is-done { background: var(--surface-2) !important; }
+.reading-card.is-done > span:first-child { filter: grayscale(1); opacity: 0.7; }
+.reading-card.is-done span { color: var(--text-muted) !important; }
+.reading-card.is-done .story-done-badge { color: #fff !important; }
+.lab-entry.is-done .lab-entry-art { filter: grayscale(1) brightness(0.92); }
+.lab-entry.is-done { background: var(--surface-2); }
+.lab-entry.is-done .lab-entry-title { color: var(--text-muted); }
+.lab-entry.is-done .lab-chip-done { color: #fff; background: rgb(71 85 105 / 0.95); }
+.kgs-card.is-done { filter: grayscale(1); opacity: 0.8; }
+.kgs-done-check { position: absolute; top: 0.6rem; inset-inline-end: 0.7rem; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; font-size: 0.95rem; font-weight: 900; color: #fff; background: rgb(71 85 105 / 0.95); }

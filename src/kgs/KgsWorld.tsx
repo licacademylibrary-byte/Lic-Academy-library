@@ -156,13 +156,14 @@ export function KgsWorld({ user }: { user: UserAccount | null }) {
                       key={`${g.id}-${gl}`}
                       type="button"
                       onClick={() => start(g, gl)}
-                      className="kgs-card"
+                      className={`kgs-card${s > 0 ? ' is-done' : ''}`}
                       data-game={slot.lang ? `${g.id}-${slot.lang}` : g.id}
                       dir={gl === 'ar' ? 'rtl' : 'ltr'}
                       style={{ '--kg-a': g.colors[0], '--kg-b': g.colors[1], '--i': i } as React.CSSProperties}
                       aria-label={`${title}. ${skill}. ${s} of 3 stars at ${LEVEL_NAME[level]}.`}
                     >
                       <span className="kgs-card-num" aria-hidden="true">{g.n}</span>
+                      {s > 0 && <span className="kgs-done-check" aria-hidden="true">✓</span>}
                       <span className="kgs-card-emoji" aria-hidden="true">{g.emoji}</span>
                       <span className="kgs-card-title">{title}</span>
                       <span className="kgs-card-skill">{skill}</span>

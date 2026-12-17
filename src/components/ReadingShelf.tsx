@@ -45,7 +45,7 @@ export function ReadingShelf({ grade, lang, user }: { grade: number; lang: 'en' 
           const r = results[s.id];
           return (
             <li key={s.id}>
-              <button type="button" onClick={() => setOpen(s)} className="reading-card group flex h-full w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-start transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E24]">
+              <button type="button" onClick={() => setOpen(s)} className={`reading-card ${r ? 'is-done' : ''} group flex h-full w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-start transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E24]`}>
                 <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#8B1E24]/5 text-2xl">{s.emoji}</span>
                 <span className="min-w-0 flex-1">
                   <span className={`block font-bold leading-snug text-slate-900 ${isAr ? 'font-arabic' : ''}`}>{s.title}</span>
@@ -54,8 +54,8 @@ export function ReadingShelf({ grade, lang, user }: { grade: number; lang: 'en' 
                   </span>
                 </span>
                 {r && (
-                  <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800" dir="ltr">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {r.score}/{r.total}
+                  <span className="story-done-badge flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold" dir="ltr">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {isAr ? 'تم' : 'Done'} · {r.score}/{r.total}
                   </span>
                 )}
               </button>

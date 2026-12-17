@@ -302,3 +302,9 @@ html.dark .ws-fig-airway { stroke: #cbd5e1; }
 .ws-clock.is-red .ws-clock-text { color: var(--ws-wrong); }
 .ws-q-timeout { margin: 0 0 6px; font-size: var(--text-sm); font-weight: 700; color: var(--ws-wrong); }
 @media (prefers-reduced-motion: reduce) { .ws-clock-bar > span { transition: none; } }
+
+/* Done lessons: greyed out with a check */
+.ws-lesson.is-done { background: var(--surface-2, #f1f5f9); border-color: #cbd5e1; }
+.ws-lesson.is-done .ws-lesson-n { background: #64748b; }
+.ws-lesson.is-done .ws-lesson-title { color: var(--text-muted, #64748b); }
+.ws-done-badge { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: var(--text-sm); font-weight: 800; color: #fff; background: rgb(71 85 105 / 0.95); white-space: nowrap; }
