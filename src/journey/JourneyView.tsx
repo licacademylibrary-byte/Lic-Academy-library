@@ -203,7 +203,7 @@ function Board({ user, rows }: { user: UserAccount; rows: JourneyRow[] | null })
 
 export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: () => void }) {
   const staff = isStaff(user);
-  const [grade, setGrade] = useState<number>(staff ? 7 : (user.grade ?? 1));
+  const [grade, setGrade] = useState<number>(user.grade ?? 1);
   const [stories, setStories] = useState<ReadingStory[] | null>(null);
   const [results, setResults] = useState<LevelResult[]>([]);
   const [open, setOpen] = useState<number | null>(null);
@@ -290,6 +290,11 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
             <span>⭐ {passed}/{LEVELS}</span>
             <span>{total.toFixed(total > 0 && total < 10 ? 1 : 0)}%</span>
           </div>
+        )}
+        {staff && (
+          <button type="button" className="jr-site" onClick={() => { location.hash = ''; }}>
+            ← Site
+          </button>
         )}
         <button type="button" className="jr-out" onClick={onLogout} aria-label="Sign out · تسجيل الخروج">
           <LogOut className="h-4 w-4" aria-hidden="true" />

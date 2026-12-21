@@ -71,3 +71,5 @@
 @media (max-width: 480px) { .jr-node { transform: translateX(calc(var(--x) * 0.5)); } .jr-tag { max-width: 150px; } .jr-dot { width: 52px; height: 52px; } }
 .jr-kg-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; font-weight: 800; }
 .jr-kg-bar button { padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(255 255 255 / 0.12); color: #fff; font-weight: 700; }
+
+.jr-site { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; }

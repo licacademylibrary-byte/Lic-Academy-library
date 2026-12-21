@@ -50,6 +50,12 @@ export default function App() {
   // Auth held strictly in React memory (never localStorage/sessionStorage)
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<UserAccount | null>(null);
+  const [, setHashTick] = useState(0);
+  useEffect(() => {
+    const onHash = () => setHashTick((t) => t + 1);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const [needsAdminSetup, setNeedsAdminSetup] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   // Stay signed in: a device that remembers an account signs it back in on load (see web/boot.ts).
@@ -296,7 +302,7 @@ export default function App() {
   const journeyHash = typeof location !== 'undefined' && location.hash === '#journey';
   const app = SEASON === 'closed' && seasonClosedFor(user) ? (
     <WinnersLoop key={`loop-${user!.username}`} user={user!} onLogout={handleLogout} />
-  ) : SEASON === 'journey' && user && (isStudent ? (user.grade ?? 0) >= 1 : journeyHash) ? (
+  ) : user && (isStudent ? SEASON === 'journey' && (user.grade ?? 0) >= 1 : journeyHash) ? (
     <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
   ) : SEASON === 'journey' && isStudent ? (
     <div className="jr-kg">
