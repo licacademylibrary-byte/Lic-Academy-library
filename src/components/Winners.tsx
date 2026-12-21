@@ -163,7 +163,7 @@ const withPhoto = (t: Tier) => t === 'gold' || t === 'platinum';
 const TIER = {
   bronze: { medal: '🥉', en: 'Bronze', ar: 'البرونزية', prize: 'Certificate', prizeAr: 'شهادة' },
   silver: { medal: '🥈', en: 'Silver', ar: 'الفضية', prize: 'Gift + certificate', prizeAr: 'هدية + شهادة' },
-  gold: { medal: '🥇', en: 'Gold', ar: 'الذهبية', prize: 'Special prize + certificate', prizeAr: 'جائزة مميّزة + شهادة' },
+  gold: { medal: '🥇', en: 'Gold', ar: 'الذهبية', prize: 'Write your own story, published on the website under your name + certificate', prizeAr: 'اكتب قصتك الخاصة وتُنشر على الموقع باسمك + شهادة' },
   platinum: { medal: '💎', en: 'Platinum · Top reader of the school', ar: 'البلاتينية · أفضل قارئة في المدرسة', prize: 'Cash prize + certificate', prizeAr: 'جائزة مالية + شهادة' },
 } as const;
 
