@@ -366,6 +366,7 @@ function boardRows_(grade, since) {
 // this account ("LIC Winner Photos"), never shared by link, and the website fetches them through this script.
 // =====================================================================================================
 const REVEAL_DAY = '2026-12-22';
+const REVEAL_AT = '2026-12-21T18:30:00Z'; // 8:30 PM Beirut, 21 December
 // Fill in usernames (lower case), best first. Names and grades are read from the Progress tab.
 const WINNERS = { gold: [], silver: [], bronze: [] };
 const PHOTO_HEADER = ['username', 'date', 'file id', 'type', 'size'];
@@ -392,7 +393,7 @@ function photoRow_(sh, username) {
 function winnersGet_(p) {
   const me = who_(p);
   if (!me) return { ok: false, error: 'not allowed' };
-  const open = me.staff || beirutDay_() >= REVEAL_DAY;
+  const open = me.staff || new Date() >= new Date(REVEAL_AT);
   const photos = tab_('WinnerPhotos', PHOTO_HEADER);
   if (p.action === 'winner-me') {
     // Only tells the asking student about themselves: gold winners are asked for a photo before the reveal.

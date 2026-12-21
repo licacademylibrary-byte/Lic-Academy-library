@@ -9,6 +9,8 @@ import type { UserAccount } from '../types';
 import { beirutToday, loadWinners, shrinkPhoto, uploadPhoto, winnerMe, winnerPhoto, type Winner, type WinnersList } from '../winners';
 
 export const REVEAL_DAY = '2026-12-22';
+/** The reveal moment: 8:30 PM Beirut time on 21 December. It replays at every sign-in until the end of REVEAL_DAY. */
+const REVEAL_AT = Date.parse('2026-12-21T20:30:00+02:00');
 /** How long the winners banner stays up after the reveal day. */
 const BANNER_UNTIL = '2027-01-31';
 const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
@@ -29,7 +31,7 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
 
   const sentKey = `lic-winner-photo-sent:${user.username}`;
   useEffect(() => {
-    if (isStaff(user) || beirutToday() >= REVEAL_DAY) return;
+    if (isStaff(user) || Date.now() >= REVEAL_AT) return;
     try {
       if (localStorage.getItem(sentKey) === '1') return; // already sent from this device
     } catch {
@@ -267,17 +269,18 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
 let autoShown = false; // once per page load, even if the app re-renders this
 
 /** Today's date in Beirut, kept fresh so the show and banner switch on at midnight on an open page too. */
-function useBeirutDay() {
-  const [day, setDay] = useState(beirutToday);
+function useClock() {
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    const t = window.setInterval(() => setDay(beirutToday()), 15000);
+    const t = window.setInterval(() => setNow(Date.now()), 15000);
     return () => window.clearInterval(t);
   }, []);
-  return day;
+  return { now, today: beirutToday() };
 }
 
 export function WinnersAutoShow({ user }: { user: UserAccount }) {
-  const today = useBeirutDay();
+  const { now, today } = useClock();
+  const revealed = now >= REVEAL_AT;
   const seenKey = `lic-winners-seen:${user.username}`;
   const seen = () => {
     try {
@@ -287,7 +290,7 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
     }
   };
   const staffPreview = isStaff(user) && preview();
-  const due = staffPreview || today === REVEAL_DAY || (today > REVEAL_DAY && today <= BANNER_UNTIL && !seen());
+  const due = staffPreview || (revealed && today <= REVEAL_DAY) || (revealed && today > REVEAL_DAY && today <= BANNER_UNTIL && !seen());
   const [showing, setShowing] = useState(() => due && !autoShown);
   const [list, setList] = useState<Show | null>(null);
   useEffect(() => {
@@ -321,7 +324,6 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
 
 // ---- 4. Countdown on top of the dashboard until the reveal (midnight Beirut time) ---------------------------
 
-const REVEAL_AT = Date.parse(`${REVEAL_DAY}T00:00:00+02:00`);
 const two = (n: number) => String(n).padStart(2, '0');
 
 export function WinnersCountdown() {
@@ -388,8 +390,8 @@ function Face({ w, tier, user }: { w: Winner; tier: 'platinum' | 'gold'; user: U
 export function WinnersBanner({ user }: { user: UserAccount }) {
   const [list, setList] = useState<Show | null>(null);
   const [showing, setShowing] = useState(false);
-  const today = useBeirutDay();
-  const live = today >= REVEAL_DAY && today <= BANNER_UNTIL;
+  const { now, today } = useClock();
+  const live = now >= REVEAL_AT && today <= BANNER_UNTIL;
   const staffPreview = isStaff(user) && preview();
 
   useEffect(() => {
