@@ -1769,3 +1769,8 @@ html.dark .floating-back:hover { background-color: var(--surface-2); }
 .win-count-cell small { font-size: .68rem; opacity: .9; white-space: nowrap; }
 .win-count-prize { width: 100%; margin: 0; font-size: .85rem; font-weight: 700; opacity: .9; }
 @media (max-width: 480px) { .win-count-cell { min-width: 0; flex: 1; } .win-count-cell b { font-size: 1.5rem; } }
+/* Platinum: the one top winner */
+.win-show-platinum { background: radial-gradient(120% 90% at 50% 0%, #4a5a78, #0d1220 70%); }
+.win-platinum { width: min(280px, 70vw); background: linear-gradient(160deg, rgb(229 236 255 / 0.35), rgb(160 180 220 / 0.18)); border-color: #dfe7ff; box-shadow: 0 0 60px rgb(210 225 255 / 0.55); }
+.win-platinum .win-photo { width: min(190px, 46vw); border-color: #e8eeff; background: #3c4a6b; }
+.win-chip-plat { background: linear-gradient(135deg, #f4f7ff, #cdd8f2); color: #1c2540; }

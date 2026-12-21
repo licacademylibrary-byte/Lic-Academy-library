@@ -1,5 +1,5 @@
 // Leaderboard winners: (1) before the reveal, a pop-up asking each gold winner for a photo, without saying it's gold;
-// (2) from the reveal day, a show that opens as soon as the library opens: bronze, then silver, then gold with photos and confetti;
+// (2) from the reveal day, a show that opens as soon as the library opens: bronze, then silver, then gold, then platinum (the one top winner) with photos and confetti;
 // (3) from then on, a winners banner on the dashboard and library with a button to watch the show again.
 // The medal list comes from the marks sheet's script, which gives it out only from REVEAL_DAY (staff: any time,
 // by opening the site with #winners-preview).
@@ -121,14 +121,28 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
   );
 }
 
-// One fetch per page load for the list and for each gold photo, shared by the show and the banner.
-let listJob: { who: string; p: Promise<WinnersList | null> } | null = null;
+// Platinum: the one top winner, taken out of the script's gold list. Only a hash of the username is kept here,
+// so no student's name or username is in the public site files.
+const PLATINUM = ['d3d9d6d2eb73b53a999f30ab9f0bf1183c895e769e2ca4aa12597563b1b28f66'];
+type Show = WinnersList & { platinum: Winner[] };
+async function hashOf(u: string) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lic-platinum:${u.toLowerCase()}`));
+  return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function withPlatinum(l: WinnersList | null): Promise<Show | null> {
+  if (!l) return null;
+  const top = await Promise.all(l.gold.map(async (w) => PLATINUM.includes(await hashOf(w.username))));
+  return { ...l, platinum: l.gold.filter((_, i) => top[i]), gold: l.gold.filter((_, i) => !top[i]) };
+}
+
+// One fetch per page load for the list and for each photo, shared by the show and the banner.
+let listJob: { who: string; p: Promise<Show | null> } | null = null;
 function winnersFor(user: UserAccount) {
   if (!listJob || listJob.who !== user.username) {
-    const p = loadWinners(user).catch(() => null);
+    const p = loadWinners(user).then(withPlatinum).catch(() => null);
     listJob = { who: user.username, p };
     // Start fetching the gold photos straight away so they're ready when the gold cards appear.
-    p.then((l) => l?.gold.forEach((w) => w.photo && photoFor(user, w.username)));
+    p.then((l) => [...(l?.platinum ?? []), ...(l?.gold ?? [])].forEach((w) => w.photo && photoFor(user, w.username)));
   }
   return listJob.p;
 }
@@ -141,13 +155,16 @@ function photoFor(user: UserAccount, of: string) {
 
 // ---- 2. The reveal show ---------------------------------------------------------------------------------------
 
-type Stage = 'intro' | 'bronze' | 'silver' | 'gold';
-const STAGES: Stage[] = ['intro', 'bronze', 'silver', 'gold'];
-const STAGE_MS: Record<Stage, number> = { intro: 3500, bronze: 7000, silver: 7000, gold: 0 };
+type Stage = 'intro' | 'bronze' | 'silver' | 'gold' | 'platinum';
+type Tier = Exclude<Stage, 'intro'>;
+const STAGES: Stage[] = ['intro', 'bronze', 'silver', 'gold', 'platinum'];
+const STAGE_MS: Record<Stage, number> = { intro: 3500, bronze: 7000, silver: 7000, gold: 8000, platinum: 0 };
+const withPhoto = (t: Tier) => t === 'gold' || t === 'platinum';
 const TIER = {
   bronze: { medal: '🥉', en: 'Bronze', ar: 'البرونزية', prize: 'Certificate', prizeAr: 'شهادة' },
   silver: { medal: '🥈', en: 'Silver', ar: 'الفضية', prize: 'Gift + certificate', prizeAr: 'هدية + شهادة' },
-  gold: { medal: '🥇', en: 'Gold', ar: 'الذهبية', prize: 'Cash prize + certificate', prizeAr: 'جائزة مالية + شهادة' },
+  gold: { medal: '🥇', en: 'Gold', ar: 'الذهبية', prize: 'Special prize + certificate', prizeAr: 'جائزة مميّزة + شهادة' },
+  platinum: { medal: '💎', en: 'Platinum · Top reader of the school', ar: 'البلاتينية · أفضل قارئة في المدرسة', prize: 'Cash prize + certificate', prizeAr: 'جائزة مالية + شهادة' },
 } as const;
 
 function Confetti() {
@@ -171,14 +188,14 @@ function Confetti() {
   );
 }
 
-function Card({ w, tier, user, i }: { w: Winner; tier: 'gold' | 'silver' | 'bronze'; user: UserAccount; i: number }) {
+function Card({ w, tier, user, i }: { w: Winner; tier: Tier; user: UserAccount; i: number }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
-    if (tier === 'gold' && w.photo) photoFor(user, w.username).then(setSrc);
+    if (withPhoto(tier) && w.photo) photoFor(user, w.username).then(setSrc);
   }, [tier, w, user]);
   return (
     <li className={`win-card win-${tier}`} style={{ '--i': i } as React.CSSProperties}>
-      {tier === 'gold' && (
+      {withPhoto(tier) && (
         <span className="win-photo">{src ? <img src={src} alt="" /> : <span aria-hidden="true">{w.name.trim().slice(0, 1)}</span>}</span>
       )}
       <span className="win-medal" aria-hidden="true">{TIER[tier].medal}</span>
@@ -191,7 +208,7 @@ function Card({ w, tier, user, i }: { w: Winner; tier: 'gold' | 'silver' | 'bron
   );
 }
 
-export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: WinnersList | null; onClose: () => void }) {
+export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: Show | null; onClose: () => void }) {
   const [stage, setStage] = useState<Stage>('intro');
   useEffect(() => {
     const ms = STAGE_MS[stage];
@@ -205,13 +222,13 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  const next = () => list && stage !== 'gold' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
+  const next = () => list && stage !== 'platinum' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
   return (
     <div className={`win-show win-show-${stage}`} role="dialog" aria-modal="true" aria-label="Leaderboard winners · الفائزون" onClick={next}>
       <button type="button" className="lic-ann-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close · إغلاق">
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
-      {stage === 'gold' && <Confetti />}
+      {(stage === 'gold' || stage === 'platinum') && <Confetti key={stage} />}
       <div className="win-stage" key={stage}>
         {stage === 'intro' ? (
           <div className="win-intro">
@@ -229,7 +246,7 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
                 <Card key={w.username} w={w} tier={stage} user={user} i={i} />
               ))}
             </ul>
-            {stage === 'gold' ? (
+            {stage === 'platinum' ? (
               <p className="win-congrats">Congratulations to all our winners! · <span lang="ar">مبروك لجميع الفائزين!</span></p>
             ) : (
               <p className="win-tap">Tap to continue · اضغط للمتابعة</p>
@@ -259,7 +276,7 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
   const staffPreview = isStaff(user) && preview();
   const due = staffPreview || today === REVEAL_DAY || (today > REVEAL_DAY && today <= BANNER_UNTIL && !seen());
   const [showing, setShowing] = useState(() => due && !autoShown);
-  const [list, setList] = useState<WinnersList | null>(null);
+  const [list, setList] = useState<Show | null>(null);
 
   useEffect(() => {
     if (!showing) return;
@@ -326,7 +343,7 @@ export function WinnersCountdown() {
             ),
           )}
         </div>
-        <p className="win-count-prize">🥇 Cash prize · 🥈 Gift · 🥉 Certificate</p>
+        <p className="win-count-prize">💎 Platinum · 🥇 Gold · 🥈 Silver · 🥉 Bronze</p>
       </section>
     </div>
   );
@@ -335,7 +352,7 @@ export function WinnersCountdown() {
 // ---- 5. Banner with a button to watch the show again ---------------------------------------------------------------
 
 export function WinnersBanner({ user }: { user: UserAccount }) {
-  const [list, setList] = useState<WinnersList | null>(null);
+  const [list, setList] = useState<Show | null>(null);
   const [showing, setShowing] = useState(false);
   const today = beirutToday();
   const live = today >= REVEAL_DAY && today <= BANNER_UNTIL;
@@ -361,6 +378,9 @@ export function WinnersBanner({ user }: { user: UserAccount }) {
           <div className="win-banner-body">
             <p className="win-banner-title">Leaderboard winners · <span lang="ar">الفائزون في لوحة المتصدّرين</span></p>
             <p className="win-banner-names">
+              {list.platinum.map((w) => (
+                <span key={w.username} className="win-chip win-chip-plat" dir="auto">💎 {w.name} · {gradeName(w.grade)}</span>
+              ))}
               {list.gold.map((w) => (
                 <span key={w.username} className="win-chip" dir="auto">🥇 {w.name} · {gradeName(w.grade)}</span>
               ))}
