@@ -1,6 +1,6 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { WinnerPhotoPrompt, WinnersAutoShow, WinnersBanner, WinnersCountdown } from './components/Winners';
+import { WinnerPhotoPrompt, WinnersAutoShow, WinnersBanner, WinnersCountdown, WinnersLoop, seasonClosedFor } from './components/Winners';
 import { DUR, EASE_IN_SCENE, EASE_OUT_SCENE, LITE, aimZoom, pageOffset, sceneVariants, type SceneTransition } from './cinema';
 import { SceneSweep, StoryBook } from './components/Cinema';
 import { useIntroStage } from './intro';
@@ -289,7 +289,9 @@ export default function App() {
     </div>
   );
 
-  const app = user && (
+  const app = seasonClosedFor(user) ? (
+    <WinnersLoop key={`loop-${user!.username}`} user={user!} onLogout={handleLogout} />
+  ) : user && (
     <div className={`flex min-h-screen flex-col bg-[#F8F9FB] text-slate-900 ${LITE ? 'lite-motion' : ''}`}>
       <SceneSweep token={sweep} dip={tx === 'open' || tx === 'close'} />
       <TopBar

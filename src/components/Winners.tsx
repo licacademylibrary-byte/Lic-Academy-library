@@ -227,16 +227,21 @@ function Card({ w, tier, user, i }: { w: Winner; tier: Tier; user: UserAccount; 
   );
 }
 
-export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: Show | null; onClose: () => void }) {
+export function WinnersReveal({ user, list, onClose, loop = false }: { user: UserAccount; list: Show | null; onClose?: () => void; loop?: boolean }) {
   const [stage, setStage] = useState<Stage>('intro');
   useEffect(() => {
+    if (loop && stage === 'platinum' && list) {
+      const t = window.setTimeout(() => setStage('intro'), 12000);
+      return () => window.clearTimeout(t);
+    }
     const ms = STAGE_MS[stage];
     // The intro opens at once and holds until the list has arrived.
     if (!ms || !list) return;
     const t = window.setTimeout(() => setStage(STAGES[STAGES.indexOf(stage) + 1]), ms);
     return () => window.clearTimeout(t);
-  }, [stage, list]);
+  }, [stage, list, loop]);
   useEffect(() => {
+    if (!onClose) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -244,9 +249,11 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
   const next = () => list && stage !== 'platinum' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
   return (
     <div className={`win-show win-show-${stage}`} role="dialog" aria-modal="true" aria-label="Leaderboard winners · الفائزون" onClick={next}>
-      <button type="button" className="lic-ann-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close · إغلاق">
-        <X className="h-5 w-5" aria-hidden="true" />
-      </button>
+      {onClose && (
+        <button type="button" className="lic-ann-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close · إغلاق">
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
       {(stage === 'gold' || stage === 'platinum') && <Confetti key={stage} />}
       <div className="win-stage" key={stage}>
         {stage === 'intro' ? (
@@ -451,5 +458,49 @@ export function WinnersBanner({ user }: { user: UserAccount }) {
       </div>
       {showing && <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} />}
     </>
+  );
+}
+
+// ---- 6. Between seasons: the library is closed and students see only the reveal, on a loop -----------------------
+
+/** While true, students (not staff) see only the winners reveal until the next season opens. */
+export const SEASON_CLOSED = true;
+export const seasonClosedFor = (u: UserAccount | null) => SEASON_CLOSED && !!u && !isStaff(u);
+
+export function WinnersLoop({ user, onLogout }: { user: UserAccount; onLogout: () => void }) {
+  const [list, setList] = useState<Show | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let on = true;
+    let t = 0;
+    const load = () =>
+      winnersFor(user).then((l) => {
+        if (!on) return;
+        if (l) {
+          setList(l);
+          setFailed(false);
+        } else {
+          setFailed(true);
+          t = window.setTimeout(load, 20000);
+        }
+      });
+    load();
+    return () => {
+      on = false;
+      window.clearTimeout(t);
+    };
+  }, [user]);
+  return (
+    <div className="win-closed">
+      <WinnersReveal user={user} list={list} loop />
+      <div className="win-closed-bar">
+        <p>
+          The library is closed until the next season. See you soon!
+          <span lang="ar" dir="rtl">المكتبة مغلقة حتى الموسم القادم. إلى اللقاء قريبًا!</span>
+          {failed && <span className="win-closed-err">Can't load the winners right now, trying again… · جارٍ المحاولة مجددًا…</span>}
+        </p>
+        <button type="button" onClick={onLogout}>Sign out · تسجيل الخروج</button>
+      </div>
+    </div>
   );
 }

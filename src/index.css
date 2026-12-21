@@ -1787,3 +1787,10 @@ html.dark .floating-back:hover { background-color: var(--surface-2); }
 .win-face-grade { font-size: .75rem; font-weight: 600; opacity: .8; }
 @media (max-width: 480px) { .win-banner-faces { justify-content: center; gap: 8px; } .win-face { width: 92px; } .win-face-pic { width: 72px; height: 72px; } .win-face-medal { top: 52px; right: 8px; } .win-face-platinum { width: 104px; } .win-face-platinum .win-face-pic { width: 86px; height: 86px; } .win-face-platinum .win-face-medal { top: 64px; } }
 @media (max-width: 480px) { .win-banner .win-banner-cup { display: none; } .win-banner-body { min-width: 0; flex: 1 1 100%; } .win-banner .win-btn { margin: 0 auto; } .win-banner-faces { gap: 0; justify-content: space-between; } .win-face { width: 72px; } .win-face-pic { width: 62px; height: 62px; font-size: 1.5rem; border-width: 3px; } .win-face-medal { top: 44px; right: 4px; font-size: 1.1rem; } .win-face-platinum { width: 80px; } .win-face-platinum .win-face-pic { width: 70px; height: 70px; } .win-face-platinum .win-face-medal { top: 54px; right: 2px; } .win-face-name { font-size: .75rem; } }
+/* Between seasons: reveal on a loop with a small bar */
+.win-closed .win-show { padding-bottom: 150px; }
+.win-closed-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483001; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgb(10 8 14 / 0.82); color: #fff; backdrop-filter: blur(6px); text-align: center; }
+.win-closed-bar p { margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.4; }
+.win-closed-bar p span { display: block; font-weight: 600; opacity: .9; }
+.win-closed-bar .win-closed-err { color: #f6c453; font-size: .8rem; }
+.win-closed-bar button { padding: 8px 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.1); color: #fff; font-weight: 700; font-size: .85rem; }
