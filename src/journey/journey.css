@@ -87,13 +87,6 @@
   background: radial-gradient(circle at 38% 36%, #fffbea 0%, #fde68a 55%, #f5c84c 100%); box-shadow: 0 0 30px 8px rgb(253 230 138 / .45), 0 0 90px 30px rgb(196 181 253 / .25); animation: fw-moon 6s ease-in-out infinite; }
 @keyframes fw-moon { 50% { box-shadow: 0 0 40px 12px rgb(253 230 138 / .55), 0 0 110px 40px rgb(196 181 253 / .3); } }
 .fw-far { top: auto; bottom: -200px; height: calc(42% + 200px); }
-.fw-isles { overflow: visible; }
-.fw-set { position: absolute; left: 0; right: 0; top: 0; height: 100vh; }
-.fw-set-1 { top: 100vh; transform: scaleX(-1); }
-.fw-isle { position: absolute; overflow: visible; }
-.fw-isle-castle { left: -18px; top: 30vh; width: clamp(110px, 24vw, 240px); }
-.fw-isle-forest { right: -12px; top: 52vh; width: clamp(100px, 22vw, 220px); }
-.fw-isle-crystal { left: 44%; top: 78vh; width: clamp(56px, 12vw, 120px); opacity: .9; }
 .fw-float { animation: fw-bob 7s ease-in-out infinite; transform-box: fill-box; }
 .fw-float-2 { animation-duration: 9s; animation-delay: -3s; }
 .fw-float-3 { animation-duration: 8s; animation-delay: -5s; }
@@ -159,3 +152,33 @@ html.dark .jr-root .jr-quiz, html.dark .jr-root .jr-rules, html.dark .jr-root .j
 html.dark .jr-root .ws-rule strong, html.dark .jr-root .ws-eyebrow { color: var(--ws-a); }
 html.dark .jr-root .ws-fig-paper { fill: #fffdf3; }
 html.dark .jr-root .ws-fig-airway { stroke: #334155; }
+
+/* Scenery beside the path (MapScenery): it sits behind the levels and scrolls with them, full screen width. */
+.jr-map { position: relative; }
+.jr-map > li { position: relative; z-index: 1; }
+.jr-map > li.fs { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; pointer-events: none; z-index: 0; }
+.fs-item { position: absolute; width: calc(clamp(86px, 22vw, 190px) * var(--s, 1)); overflow: visible; translate: 0 -50%; opacity: .95; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }
+.fs-l { left: max(-14px, calc(50% - 400px)); }
+.fs-r { right: max(-14px, calc(50% - 400px)); }
+.fw-smoke { animation: fw-smoke 3s ease-out infinite; transform-box: fill-box; }
+@keyframes fw-smoke { 0% { transform: translate(0, 0) scale(.6); opacity: .7; } 100% { transform: translate(6px, -14px) scale(1.6); opacity: 0; } }
+.fw-wave { animation: fw-wave 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 100% 100%; }
+@keyframes fw-wave { to { transform: rotate(-18deg); } }
+.fs-sleigh { position: absolute; top: 46%; left: 0; width: 120px; animation: fs-sleigh 30s linear infinite; animation-delay: -8s; filter: drop-shadow(0 0 8px rgb(253 230 138 / .6)); }
+@keyframes fs-sleigh { 0% { transform: translate3d(-140px, 0, 0); } 45% { transform: translate3d(calc(100vw + 20px), -60px, 0); } 100% { transform: translate3d(calc(100vw + 20px), -60px, 0); } }
+@media (prefers-reduced-motion: reduce) { .fs *, .fs-sleigh { animation: none !important; } .fs-sleigh { display: none; } }
+
+/* Past season winners, at the top of the journey page. */
+.jr-winners { max-width: 720px; margin: 6px auto 12px; }
+@media (max-width: 480px) {
+  .jr-winners { padding: 12px; gap: 10px; }
+  .jr-winners .win-banner-cup { font-size: 30px; }
+  .jr-winners .win-banner-body { min-width: 0; }
+  .jr-winners .win-btn { width: 100%; justify-content: center; }
+}
+
+/* "You are here" bubble over today's level, and the streak flame. */
+.jr-node button { position: relative; }
+.jr-here { align-self: flex-start; margin-bottom: 3px; padding: 2px 8px; border-radius: 999px; background: #f6c453; color: #3a0d05; font-size: .68rem; font-weight: 800; white-space: nowrap; animation: jr-here 1.4s ease-in-out infinite; }
+@keyframes jr-here { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .jr-here { animation: none; } }

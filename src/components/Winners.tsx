@@ -461,6 +461,53 @@ export function WinnersBanner({ user }: { user: UserAccount }) {
   );
 }
 
+// ---- 5b. On the journey page: the past season's winners, always shown ------------------------------------------
+
+export function PastWinners({ user }: { user: UserAccount }) {
+  const [list, setList] = useState<Show | null>(null);
+  const [showing, setShowing] = useState(false);
+  useEffect(() => {
+    let on = true;
+    winnersFor(user).then((l) => {
+      if (on && l) setList(l);
+    });
+    return () => {
+      on = false;
+    };
+  }, [user]);
+  if (!list) return null;
+  return (
+    <>
+      <section className="win-banner jr-winners" aria-label="Past season winners · فائزو الموسم الماضي">
+        <span className="win-banner-cup" aria-hidden="true">🏆</span>
+        <div className="win-banner-body">
+          <p className="win-banner-title">Past season winners · <span lang="ar">فائزو الموسم الماضي</span></p>
+          <ul className="win-banner-faces">
+            {list.platinum.map((w) => (
+              <Face key={w.username} w={w} tier="platinum" user={user} />
+            ))}
+            {list.gold.map((w) => (
+              <Face key={w.username} w={w} tier="gold" user={user} />
+            ))}
+          </ul>
+          <p className="win-banner-names">
+            {list.silver.map((w) => (
+              <span key={w.username} className="win-chip" dir="auto">🥈 {w.name} · {gradeName(w.grade)}</span>
+            ))}
+            {list.bronze.map((w) => (
+              <span key={w.username} className="win-chip" dir="auto">🥉 {w.name} · {gradeName(w.grade)}</span>
+            ))}
+          </p>
+        </div>
+        <button type="button" className="win-btn" onClick={() => setShowing(true)}>
+          <Play className="h-4 w-4" aria-hidden="true" /> Watch the reveal · شاهد الإعلان
+        </button>
+      </section>
+      {showing && <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} />}
+    </>
+  );
+}
+
 // ---- 6. Between seasons: the library is closed and students see only the reveal, on a loop -----------------------
 
 /** While true, students (not staff) see only the winners reveal until the next season opens. */

@@ -6,14 +6,13 @@ set -euo pipefail
 OUT="$1"; DB="$2"; ACCOUNTS="$3"
 rm -rf "$OUT" && mkdir -p "$OUT"
 cp dist-web/app.js dist-web/index.css "$OUT/"
-cp -r dist-web/assets dist-web/videos dist-web/reading "$OUT/"
+cp -r dist-web/assets dist-web/videos dist-web/reading dist-web/journey "$OUT/"
 cp dist-web/site-config.json "$OUT/"
 # Fonts (bundled, no Google Fonts), app icons, install manifest and the offline service worker.
 cp -r dist-web/fonts "$OUT/"
 cp -r dist-web/brand-fonts "$OUT/"   # school typefaces (with their licence files)
 cp -r dist-web/icons "$OUT/"
-cp -r dist-web/vendor "$OUT/"
-[ -d dist-web/kgs-voice ] && cp -r dist-web/kgs-voice "$OUT/"   # KGS World narrator clips (one fixed voice)   # Science Lab 3D scene (Three.js), loaded only when that experiment opens
+[ -d dist-web/kgs-voice ] && cp -r dist-web/kgs-voice "$OUT/"   # KG game narrator clips (one fixed voice)
 cp dist-web/manifest.webmanifest "$OUT/"
 VERSION=$(date +%Y%m%d%H%M%S)
 sed "s/__VERSION__/$VERSION/" dist-web/sw.js > "$OUT/sw.js"

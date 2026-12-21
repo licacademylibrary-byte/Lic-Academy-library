@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadReading, type ReadingStory } from '../reading';
 import type { UserAccount } from '../types';
 import { Figure } from '../worksheets/figures';
-import { FantasyWorld } from './FantasyWorld';
+import { FantasyWorld, MapScenery, celebrate } from './FantasyWorld';
+import { PastWinners } from '../components/Winners';
 import { KgJourney } from './KgJourney';
 import type { Level as KgLevel } from '../kgs/progress';
 import { Sheet, rich } from '../worksheets/Sheet';
@@ -268,15 +269,29 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const playedToday = results.some((r) => r.day === today);
   const passed = results.filter((r) => r.score >= PASS).length;
   const total = results.reduce((s, r) => s + r.score, 0) / LEVELS;
+  const streak = dayStreak(results.map((r) => r.day), today);
+
+  // Students land on today's level: the map scrolls to it on load and when they come back from a level.
+  const first = useRef(true);
+  useEffect(() => {
+    if (staff || open !== null || levels.length === 0) return;
+    const t = window.setTimeout(() => {
+      const el = document.querySelector('.jr-node.is-open, .jr-node.is-wait');
+      el?.scrollIntoView({ block: 'center', behavior: first.current ? 'auto' : 'smooth' });
+      first.current = false;
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [staff, open, levels.length, results.length]);
 
   const finish = (lv: Level, score: number) => {
     if (staff) return;
     const res = saveResult(user, lv.n, lv.key, score);
+    if (score >= PASS) window.setTimeout(celebrate, 350);
     setResults((prev) => [...prev.filter((r) => r.level !== lv.n), res]);
     window.setTimeout(() => journeyBoard(user).then(setBoard).catch(() => {}), 4000);
   };
 
-  // Staff pick any grade, KG1–KG3 included; "← Site" goes back to the normal site.
+  // Staff pick any grade, KG1–KG3 included, to preview it.
   const staffControls = staff ? (
     <>
       <select className="jr-grade" value={grade} onChange={(e) => { setOpen(null); setGrade(Number(e.target.value)); }} aria-label="Grade">
@@ -284,9 +299,6 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           <option key={g} value={g}>{g < 1 ? `KG${g + 4}` : `Grade ${g}`}</option>
         ))}
       </select>
-      <button type="button" className="jr-site" onClick={() => { location.hash = ''; }}>
-        ← Site
-      </button>
     </>
   ) : null;
 
@@ -317,13 +329,14 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       <FantasyWorld />
       <header className="jr-top">
         <div>
-          <p className="jr-kicker">Phoenix Winter Journey · رحلة الشتاء</p>
+          <p className="jr-kicker">🎄 Christmas Season · موسم الميلاد</p>
           <p className="jr-name" dir="auto">{user.fullName}</p>
         </div>
         {staff ? (
           staffControls
         ) : (
           <div className="jr-stats">
+            {streak >= 2 && <span title="Days in a row · أيام متتالية">🔥 {streak}</span>}
             <span>⭐ {passed}/{LEVELS}</span>
             <span>{total.toFixed(total > 0 && total < 10 ? 1 : 0)}%</span>
           </div>
@@ -333,9 +346,11 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         </button>
       </header>
 
+      <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
 
       <ol className="jr-map" aria-label="Journey map">
+        <MapScenery rows={levels.length || 30} />
         {!stories && <li className="jr-loading">Loading… · جارٍ التحميل…</li>}
         {levels.map((l, i) => {
           const info = levelInfo(l);
@@ -350,6 +365,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
                   {state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-5 w-5" aria-hidden="true" /> : l.n}
                 </span>
                 <span className="jr-tag">
+                  {!staff && isNext && <span className="jr-here">📍 You are here · أنت هنا</span>}
                   <b>{info.emoji} {info.label}</b>
                   <small dir="auto">{info.title}</small>
                   {r && <small className="jr-score">{Math.round(r.score)}%</small>}
@@ -364,4 +380,17 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       {!staff && <Board user={user} rows={board} />}
     </div>
   );
+}
+
+/** Days in a row with a level played, counting back from today (or yesterday, if today is not played yet). */
+function dayStreak(days: string[], today: string): number {
+  const set = new Set(days);
+  const d = new Date(`${today}T12:00:00Z`);
+  if (!set.has(today)) d.setUTCDate(d.getUTCDate() - 1);
+  let n = 0;
+  while (set.has(d.toISOString().slice(0, 10))) {
+    n++;
+    d.setUTCDate(d.getUTCDate() - 1);
+  }
+  return n;
 }

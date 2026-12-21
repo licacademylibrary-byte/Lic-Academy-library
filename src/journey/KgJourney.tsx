@@ -4,16 +4,21 @@
 // game of the day can be played again that day; earlier days keep their stars. Progress is kept on the device and
 // each play also reaches the teachers' results, as KGS World games always do. Staff see every day open.
 import { Lock, LogOut } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { GAMES } from '../kgs/games';
 import { GameShell } from '../kgs/GameShell';
 import { levelSlots } from '../kgs/levels';
-import type { Level as KgLevel } from '../kgs/progress';
+import { setCategories, type Level as KgLevel } from '../kgs/progress';
+import { CATEGORIES } from '../kgs/types';
 import type { GameDef, Lang } from '../kgs/types';
 import type { UserAccount } from '../types';
 import { beirutToday } from '../winners';
-import { FantasyWorld } from './FantasyWorld';
+import { FantasyWorld, MapScenery } from './FantasyWorld';
+import { PastWinners } from '../components/Winners';
 import { LEVELS } from './levels';
+
+// Category lists for the KG game badges.
+setCategories(Object.fromEntries(CATEGORIES.map((c) => [c.id, GAMES.filter((g) => g.cat === c.id).map((g) => g.id)])));
 
 interface Day { n: number; game: GameDef; lang: Lang }
 interface Played { n: number; stars: number; day: string }
@@ -59,6 +64,13 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
   const todays = played.find((p) => p.day === today);
   const stars = played.reduce((s, p) => s + p.stars, 0);
 
+  // The map scrolls to today's game on load and when the child comes back from a game.
+  useEffect(() => {
+    if (preview || open) return;
+    const t = window.setTimeout(() => document.querySelector('.jr-node.is-open, .jr-node.is-wait')?.scrollIntoView({ block: 'center' }), 120);
+    return () => window.clearTimeout(t);
+  }, [preview, open]);
+
   const done = (d: Day, s: number) => {
     if (preview) return;
     const prev = by.get(d.n);
@@ -89,7 +101,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
       <FantasyWorld />
       <header className="jr-top">
         <div>
-          <p className="jr-kicker">Phoenix Winter Journey · رحلة الشتاء</p>
+          <p className="jr-kicker">🎄 Christmas Season · موسم الميلاد</p>
           <p className="jr-name" dir="auto">{user.fullName}</p>
         </div>
         {extra ?? (
@@ -101,8 +113,10 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
           <LogOut className="h-4 w-4" aria-hidden="true" />
         </button>
       </header>
+      <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
       <ol className="jr-map" aria-label="Game map">
+        <MapScenery rows={days.length} />
         {days.map((d, i) => {
           const p = by.get(d.n);
           const isToday = !!p && p.day === today;
@@ -115,6 +129,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
               <button type="button" disabled={!canOpen} onClick={() => setOpen(d)} aria-label={`Day ${d.n}: ${title}`}>
                 <span className="jr-dot">{state === 'locked' ? <Lock className="h-5 w-5" aria-hidden="true" /> : state === 'pass' ? '⭐' : <span aria-hidden="true">{d.game.emoji}</span>}</span>
                 <span className="jr-tag">
+                  {!preview && (isNext || isToday) && <span className="jr-here">{isToday ? '📍 Today · اليوم' : '📍 You are here · أنت هنا'}</span>}
                   <b>Day {d.n} · اليوم {d.n}</b>
                   <small dir="auto">{title}</small>
                   {p && <small className="jr-score">{'⭐'.repeat(p.stars)}</small>}

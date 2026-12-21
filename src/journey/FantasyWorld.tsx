@@ -1,6 +1,7 @@
 // The journey's background: an animated, interactive fantasy world behind the map and the levels.
-// Aurora sky with stars and a moon, snowy floating islands with a castle and waterfalls, drifting magic lights
-// and a phoenix that crosses the sky. Tapping the sky makes sparkles; tapping the phoenix or the moon does a trick.
+// Aurora sky with stars, a moon, far mountains, drifting magic lights and a phoenix that crosses the sky. The
+// scenery along the path (MapScenery: floating islands, castles, snowmen, trees, cabins…) scrolls with the map, so
+// every part of the journey has something around it. Tapping the sky makes sparkles; tapping the phoenix or the moon does a trick.
 // Layers move a little with scrolling and with the phone's tilt. Only transforms and opacity animate (light on
 // phones), and everything stands still for people who ask for reduced motion.
 import { useEffect, useMemo, useRef } from 'react';
@@ -107,39 +108,6 @@ export function FantasyWorld() {
         <path d="M0 200 L0 150 L60 120 L120 145 L180 118 L250 150 L320 125 L400 150 L400 200 Z" fill="#1d1a45" />
       </svg>
 
-      <div className="fw-layer fw-isles" style={{ '--depth': 0.09 } as React.CSSProperties}>
-        {[0, 1].map((set) => (
-          <div key={set} className={`fw-set fw-set-${set}`}>
-            <svg className="fw-isle fw-isle-castle fw-float" viewBox="10 40 120 160">
-              <path d="M20 120 Q70 104 120 120 L104 150 Q86 186 70 196 Q56 172 40 150 Z" fill="url(#fwRock)" />
-              <path d="M20 120 Q70 104 120 120 Q70 128 20 120 Z" fill="#f1f5ff" />
-              <rect x="54" y="78" width="30" height="40" fill="#3b2f7a" />
-              <rect x="46" y="66" width="12" height="52" fill="#43358a" />
-              <rect x="80" y="70" width="12" height="48" fill="#43358a" />
-              <path d="M46 66 L52 50 L58 66 Z M80 70 L86 54 L92 70 Z M54 78 L69 58 L84 78 Z" fill="#c084fc" />
-              <rect className="fw-win" x="65" y="92" width="7" height="10" rx="3" fill="#fde68a" />
-              <rect className="fw-win fw-win-2" x="50" y="80" width="4" height="6" rx="2" fill="#fde68a" />
-              <rect className="fw-win" x="84" y="84" width="4" height="6" rx="2" fill="#fde68a" />
-              <rect className="fw-fall" x="108" y="124" width="5" height="70" fill="url(#fwFall)" />
-            </svg>
-            <svg className="fw-isle fw-isle-forest fw-float fw-float-2" viewBox="262 30 118 112">
-              <path d="M270 70 Q320 58 372 72 L356 96 Q336 126 320 134 Q300 112 286 94 Z" fill="url(#fwRock)" />
-              <path d="M270 70 Q320 58 372 72 Q320 79 270 70 Z" fill="#f1f5ff" />
-              <path d="M292 68 L300 46 L308 68 Z M314 66 L324 38 L334 66 Z M340 68 L347 50 L354 68 Z" fill="#14532d" />
-              <path d="M296 52 L300 46 L304 52 Z M318 46 L324 38 L330 46 Z M344 55 L347 50 L350 55 Z" fill="#f1f5ff" />
-              <circle className="fw-win" cx="324" cy="44" r="2.2" fill="#fde68a" />
-              <rect className="fw-fall" x="278" y="78" width="4" height="58" fill="url(#fwFall)" />
-            </svg>
-            <svg className="fw-isle fw-isle-crystal fw-float fw-float-3" viewBox="174 184 82 80">
-              <path d="M180 210 Q215 200 250 212 L238 232 Q224 252 214 258 Q200 240 192 228 Z" fill="url(#fwRock)" />
-              <path d="M180 210 Q215 200 250 212 Q215 217 180 210 Z" fill="#f1f5ff" />
-              <circle cx="215" cy="198" r="9" fill="#7dd3fc" opacity=".35" />
-              <circle className="fw-crystal" cx="215" cy="198" r="4" fill="#e0f2fe" />
-            </svg>
-          </div>
-        ))}
-      </div>
-
       <div className="fw-layer fw-motes" style={{ '--depth': 0.16 } as React.CSSProperties}>
         {motes.map((m, i) => (
           <span key={i} className={`fw-mote-${m.h}`} style={{ left: `${m.x}%`, width: m.s, height: m.s, animationDelay: `-${m.d}s`, animationDuration: `${m.t}s` }} />
@@ -198,4 +166,135 @@ function moonTrick(host: HTMLElement, x: number, y: number) {
   s.style.left = `${rnd(30, 70)}%`;
   host.appendChild(s);
   window.setTimeout(() => s.remove(), 1300);
+}
+
+// ---- Scenery along the map ------------------------------------------------------------------------------------------
+
+/** One scene per kind; drawn once as SVG symbols and reused, so the whole path stays light. */
+function SceneryDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <defs>
+        <linearGradient id="fsRock" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#4b3f8f" />
+          <stop offset="1" stopColor="#1c1640" />
+        </linearGradient>
+        <linearGradient id="fsFall" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#a5f3fc" stopOpacity=".9" />
+          <stop offset="1" stopColor="#a5f3fc" stopOpacity="0" />
+        </linearGradient>
+        <symbol id="fs-isle" viewBox="0 0 120 80">
+          <path d="M6 22 Q60 6 114 22 L98 46 Q76 74 60 80 Q42 62 22 46 Z" fill="url(#fsRock)" />
+          <path d="M6 22 Q60 6 114 22 Q60 30 6 22 Z" fill="#f1f5ff" />
+        </symbol>
+        <symbol id="fs-castle" viewBox="0 0 120 150">
+          <use href="#fs-isle" x="0" y="70" width="120" height="80" />
+          <rect x="44" y="44" width="32" height="44" fill="#3b2f7a" />
+          <rect x="34" y="30" width="13" height="58" fill="#43358a" />
+          <rect x="73" y="34" width="13" height="54" fill="#43358a" />
+          <path d="M34 30 L40.5 12 L47 30 Z M73 34 L79.5 16 L86 34 Z M44 44 L60 22 L76 44 Z" fill="#c084fc" />
+          <rect className="fw-win" x="56" y="60" width="8" height="11" rx="4" fill="#fde68a" />
+          <rect className="fw-win fw-win-2" x="38" y="44" width="5" height="7" rx="2" fill="#fde68a" />
+          <rect className="fw-win" x="77" y="50" width="5" height="7" rx="2" fill="#fde68a" />
+          <rect className="fw-fall" x="100" y="94" width="5" height="54" fill="url(#fsFall)" />
+        </symbol>
+        <symbol id="fs-forest" viewBox="0 0 120 120">
+          <use href="#fs-isle" x="0" y="40" width="120" height="80" />
+          <path d="M24 64 L33 34 L42 64 Z M48 60 L60 22 L72 60 Z M78 64 L87 38 L96 64 Z" fill="#14532d" />
+          <path d="M28 46 L33 34 L38 46 Z M54 36 L60 22 L66 36 Z M83 47 L87 38 L91 47 Z" fill="#f1f5ff" />
+          <circle className="fw-win" cx="60" cy="40" r="2.4" fill="#fde68a" />
+          <circle className="fw-win fw-win-2" cx="36" cy="54" r="2" fill="#f87171" />
+          <circle className="fw-win" cx="86" cy="56" r="2" fill="#93c5fd" />
+          <rect className="fw-fall" x="14" y="66" width="4" height="50" fill="url(#fsFall)" />
+        </symbol>
+        <symbol id="fs-tree" viewBox="0 0 120 140">
+          <use href="#fs-isle" x="0" y="60" width="120" height="80" />
+          <path d="M60 6 L84 46 L72 46 L92 76 L28 76 L48 46 L36 46 Z" fill="#166534" />
+          <rect x="54" y="76" width="12" height="10" fill="#7c2d12" />
+          <path className="fw-crystal" d="M60 0 L63 7 L70 7 L64 11 L66 18 L60 14 L54 18 L56 11 L50 7 L57 7 Z" fill="#fde047" />
+          <circle className="fw-win" cx="52" cy="40" r="3" fill="#f87171" />
+          <circle className="fw-win fw-win-2" cx="68" cy="56" r="3" fill="#fde68a" />
+          <circle className="fw-win" cx="46" cy="66" r="3" fill="#60a5fa" />
+          <circle className="fw-win fw-win-2" cx="74" cy="68" r="3" fill="#f472b6" />
+          <rect x="34" y="80" width="14" height="10" fill="#dc2626" /><rect x="40" y="80" width="2" height="10" fill="#fde68a" />
+          <rect x="74" y="81" width="12" height="9" fill="#2563eb" /><rect x="79" y="81" width="2" height="9" fill="#fde68a" />
+        </symbol>
+        <symbol id="fs-snowman" viewBox="0 0 120 130">
+          <use href="#fs-isle" x="0" y="50" width="120" height="80" />
+          <circle cx="60" cy="56" r="17" fill="#f8fafc" />
+          <circle cx="60" cy="30" r="12" fill="#f8fafc" />
+          <rect x="49" y="12" width="22" height="5" fill="#1e1b4b" /><rect x="53" y="0" width="14" height="13" fill="#1e1b4b" />
+          <circle cx="56" cy="28" r="1.6" fill="#1e1b4b" /><circle cx="64" cy="28" r="1.6" fill="#1e1b4b" />
+          <path d="M60 32 L70 34 L60 35 Z" fill="#f97316" />
+          <path d="M48 40 Q60 46 72 40 L72 44 Q60 50 48 44 Z" fill="#dc2626" />
+          <circle cx="60" cy="52" r="1.8" fill="#1e1b4b" /><circle cx="60" cy="60" r="1.8" fill="#1e1b4b" />
+          <path className="fw-wave" d="M43 52 L28 40" stroke="#7c2d12" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M77 52 L92 44" stroke="#7c2d12" strokeWidth="2.5" strokeLinecap="round" />
+        </symbol>
+        <symbol id="fs-cabin" viewBox="0 0 120 120">
+          <use href="#fs-isle" x="0" y="40" width="120" height="80" />
+          <rect x="34" y="34" width="52" height="30" fill="#7c3f1d" />
+          <path d="M28 36 L60 12 L92 36 Z" fill="#f1f5ff" />
+          <rect x="74" y="16" width="8" height="14" fill="#57534e" />
+          <rect className="fw-win" x="42" y="42" width="12" height="10" fill="#fde68a" />
+          <rect x="62" y="44" width="12" height="20" fill="#451a03" />
+          <circle className="fw-smoke" cx="78" cy="10" r="4" fill="#e2e8f0" opacity=".6" />
+        </symbol>
+        <symbol id="fs-crystal" viewBox="0 0 120 110">
+          <use href="#fs-isle" x="0" y="30" width="120" height="80" />
+          <circle cx="60" cy="26" r="18" fill="#7dd3fc" opacity=".25" />
+          <path className="fw-crystal" d="M60 4 L70 24 L60 44 L50 24 Z" fill="#e0f2fe" />
+          <path d="M60 4 L70 24 L60 24 Z" fill="#bae6fd" />
+          <path className="fw-crystal" d="M40 22 L45 32 L40 44 L35 32 Z M80 20 L85 30 L80 44 L75 30 Z" fill="#c4b5fd" />
+        </symbol>
+        <symbol id="fs-sleigh" viewBox="0 0 140 70">
+          <path d="M10 40 Q40 52 80 40 L92 22 L66 22 L60 34 L20 34 Z" fill="#dc2626" />
+          <path d="M6 50 Q50 60 96 46" stroke="#fde68a" strokeWidth="3" fill="none" />
+          <rect x="30" y="18" width="20" height="16" fill="#16a34a" /><rect x="38" y="18" width="3" height="16" fill="#fde68a" />
+          <path d="M96 34 Q112 24 124 28 L130 20 L128 30 Q132 34 126 38 L104 40 Z" fill="#a16207" />
+          <circle cx="128" cy="26" r="2.4" fill="#ef4444" />
+          <path d="M92 36 L100 34" stroke="#fde68a" strokeWidth="1.5" />
+        </symbol>
+      </defs>
+    </svg>
+  );
+}
+
+const KINDS = ['castle', 'tree', 'forest', 'snowman', 'crystal', 'cabin'] as const;
+
+/** Scenery placed beside the path from top to bottom (it scrolls with the levels). `rows` is the number of levels. */
+export function MapScenery({ rows }: { rows: number }) {
+  const items = useMemo(() => {
+    const out: Array<{ kind: string; top: number; side: 'l' | 'r'; size: number; d: number }> = [];
+    const n = Math.max(4, Math.round(rows / 2.4));
+    for (let k = 0; k < n; k++) {
+      const level = ((k + 0.5) / n) * rows;
+      // The path swings sideways (see the map): put the scene on the side the path is away from.
+      const side = Math.sin(Math.round(level) * 0.9) > 0 ? 'l' : 'r';
+      out.push({ kind: KINDS[k % KINDS.length], top: ((k + 0.5) / n) * 100, side, size: 0.85 + ((k * 7) % 5) * 0.08, d: (k * 1.7) % 6 });
+    }
+    return out;
+  }, [rows]);
+  return (
+    <li className="fs" aria-hidden="true">
+      <SceneryDefs />
+      {items.map((it, i) => (
+        <svg key={i} className={`fs-item fs-${it.side} fw-float`} style={{ top: `${it.top}%`, '--s': it.size, animationDelay: `-${it.d}s` } as React.CSSProperties} viewBox={it.kind === 'castle' ? '0 0 120 150' : '0 0 120 140'}>
+          <use href={`#fs-${it.kind}`} />
+        </svg>
+      ))}
+      <svg className="fs-sleigh" viewBox="0 0 140 70">
+        <use href="#fs-sleigh" />
+      </svg>
+    </li>
+  );
+}
+
+/** A shower of sparkles and fire across the screen, for a passed level. */
+export function celebrate() {
+  const host = document.querySelector<HTMLElement>('.fw');
+  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let k = 0; k < 7; k++) {
+    window.setTimeout(() => burst(host, rnd(0.12, 0.88) * window.innerWidth, rnd(0.15, 0.6) * window.innerHeight, 16, k % 2 === 0), k * 180);
+  }
 }
