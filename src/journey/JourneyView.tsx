@@ -1,0 +1,321 @@
+// The season journey: one page, a winding path of 30 levels, nothing else to open.
+// A student plays one level a day: lesson (illustration + rules, or the story), then a one-try quiz (pass 50%).
+// The next level opens after a level is finished, passed or failed. Leaving the page reloads it when the student
+// comes back; leaving during a quiz ends that quiz with the answers given so far.
+// Staff see every level of any grade to check the content; nothing they do is saved.
+import { ArrowLeft, Lock, LogOut } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { loadReading, type ReadingStory } from '../reading';
+import type { UserAccount } from '../types';
+import { Figure } from '../worksheets/figures';
+import { Sheet, rich } from '../worksheets/Sheet';
+import type { Question } from '../worksheets/types';
+import { beirutToday } from '../winners';
+import { journeyBoard, markStarted, myResults, saveResult, startedLevel, type JourneyRow, type LevelResult } from './api';
+import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
+import '../worksheets/worksheets.css';
+import './journey.css';
+
+const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
+const imgSrc = (grade: number, n: number) => `${import.meta.env.BASE_URL}journey/g${grade}/l${n}.jpg`;
+
+function Snow() {
+  const flakes = useMemo(
+    () => Array.from({ length: 36 }, () => ({ left: Math.random() * 100, delay: Math.random() * 12, dur: 9 + Math.random() * 10, size: 4 + Math.random() * 6 })),
+    [],
+  );
+  return (
+    <div className="jr-snow" aria-hidden="true">
+      {flakes.map((f, i) => (
+        <span key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDelay: `-${f.delay}s`, animationDuration: `${f.dur}s` }} />
+      ))}
+    </div>
+  );
+}
+
+function Illustration({ grade, level }: { grade: number; level: Level }) {
+  const info = levelInfo(level);
+  const [ok, setOk] = useState(true);
+  return (
+    <div className="jr-illus" style={{ '--a': info.accent[0], '--b': info.accent[1] } as React.CSSProperties}>
+      {ok ? (
+        <img src={imgSrc(grade, level.n)} alt="" onError={() => setOk(false)} />
+      ) : (
+        <div className="jr-illus-fallback" aria-hidden="true">
+          <span>{info.emoji}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A story's quiz as worksheet questions, so it gets the same timer and one-try rules. */
+const storyQuestions = (s: ReadingStory): Question[] => s.quiz.map((q) => ({ type: 'mcq', prompt: q.q, options: q.options, answer: q.answer }));
+
+function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { user: UserAccount; grade: number; level: Level; preview: boolean; done?: LevelResult; onFinish: (score: number) => void; onBack: () => void }) {
+  const info = levelInfo(level);
+  const [step, setStep] = useState<'learn' | 'quiz'>(done ? 'quiz' : 'learn');
+  const [endNow, setEndNow] = useState(0);
+  const [finishedHere, setFinishedHere] = useState(false); // keep the corrections on screen after finishing
+  const inQuiz = useRef(false);
+  const questions = useMemo(() => (level.kind === 'story' ? storyQuestions(level.story) : level.lesson.questions), [level]);
+  const subject = level.kind === 'story' ? 'english' : level.subject;
+
+  // Leaving the page during the quiz ends it (answers so far count).
+  useEffect(() => {
+    const away = () => {
+      if (document.visibilityState === 'hidden' && inQuiz.current) setEndNow(Date.now());
+    };
+    document.addEventListener('visibilitychange', away);
+    window.addEventListener('pagehide', away);
+    return () => {
+      document.removeEventListener('visibilitychange', away);
+      window.removeEventListener('pagehide', away);
+    };
+  }, []);
+
+  return (
+    <main className="jr-level" style={{ '--a': info.accent[0], '--b': info.accent[1] } as React.CSSProperties}>
+      <button type="button" className="jr-back" onClick={onBack} disabled={step === 'quiz' && inQuiz.current}>
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Map · الخريطة
+      </button>
+      <header className="jr-level-head">
+        <span className="jr-level-n">Level {level.n}</span>
+        <span className="jr-level-subject">
+          {info.emoji} {info.label} · <span lang="ar">{info.labelAr}</span>
+        </span>
+        <h1 dir="auto">{info.title}</h1>
+        {preview && <p className="jr-preview-note">Staff preview: nothing is saved.</p>}
+      </header>
+
+      {step === 'learn' ? (
+        <>
+          <Illustration grade={grade} level={level} />
+          {level.kind === 'story' ? (
+            <article className="jr-story" dir={level.story.lang === 'ar' ? 'rtl' : 'ltr'} lang={level.story.lang}>
+              {level.story.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </article>
+          ) : (
+            <section className="ws-rules jr-rules" aria-label="Lesson">
+              {level.lesson.rules.map((r, k) => (
+                <article key={k} className="ws-rule">
+                  <h2>{r.title}</h2>
+                  {r.figure && (
+                    <div className="ws-figure ws-figure-inline">
+                      <Figure id={r.figure} />
+                    </div>
+                  )}
+                  <ul>
+                    {r.points.map((p, j) => (
+                      <li key={j}>{rich(p)}</li>
+                    ))}
+                  </ul>
+                  {r.examples && (
+                    <div className="ws-examples">
+                      <p className="ws-examples-label">Examples</p>
+                      {r.examples.map((e, j) => (
+                        <p key={j}>{rich(e)}</p>
+                      ))}
+                    </div>
+                  )}
+                  {r.tip && (
+                    <p className="ws-tip">
+                      <span aria-hidden="true">💡</span> {rich(r.tip)}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+          <div className="jr-cta">
+            <button type="button" className="jr-btn" onClick={() => setStep('quiz')}>
+              🎁 Take the quiz · ابدأ الاختبار
+            </button>
+          </div>
+        </>
+      ) : done && !finishedHere ? (
+        <div className={`jr-result ${done.score >= PASS ? 'is-pass' : 'is-fail'}`}>
+          <p className="jr-result-big">{done.score >= PASS ? '⭐ Passed · ناجح' : '✗ Not passed · لم ينجح'}</p>
+          <p>{Math.round(done.score)}%</p>
+          <p className="jr-result-sub">This level is finished and can't be taken again. · انتهى هذا المستوى ولا يمكن إعادته.</p>
+        </div>
+      ) : (
+        <div className="ws-page jr-quiz">
+          <Sheet
+            key={level.key}
+            questions={questions}
+            lessonTitle={info.title}
+            grade={grade}
+            subject={subject}
+            mathKeys={subject === 'math'}
+            once
+            endNow={endNow}
+            onStart={() => {
+              inQuiz.current = true;
+              if (!preview) markStarted(user, level.n);
+            }}
+            onScored={(pct) => {
+              inQuiz.current = false;
+              setFinishedHere(true);
+              if (!preview) markStarted(user, null);
+              onFinish(pct);
+            }}
+          />
+        </div>
+      )}
+    </main>
+  );
+}
+
+function Board({ user, rows }: { user: UserAccount; rows: JourneyRow[] | null }) {
+  if (rows === null) return null;
+  const sorted = [...rows].sort((a, b) => b.percent - a.percent);
+  return (
+    <section className="jr-board" aria-label="Leaderboard">
+      <h2>🏆 Leaderboard · لوحة المتصدّرين</h2>
+      {sorted.length === 0 ? (
+        <p className="jr-board-empty">No results yet. Be the first! · لا نتائج بعد، كن الأول!</p>
+      ) : (
+        <ol>
+          {sorted.map((r, i) => (
+            <li key={r.username} className={r.username === user.username.toLowerCase() ? 'is-me' : ''}>
+              <span className="jr-rank">{i + 1}</span>
+              <span className="jr-who" dir="auto">{r.name}</span>
+              <span className="jr-pct">{r.percent.toFixed(r.percent > 0 && r.percent < 10 ? 1 : 0)}%</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: () => void }) {
+  const staff = isStaff(user);
+  const [grade, setGrade] = useState<number>(staff ? 7 : (user.grade ?? 1));
+  const [stories, setStories] = useState<ReadingStory[] | null>(null);
+  const [results, setResults] = useState<LevelResult[]>([]);
+  const [open, setOpen] = useState<number | null>(null);
+  const [board, setBoard] = useState<JourneyRow[] | null>(null);
+  const today = beirutToday();
+
+  useEffect(() => {
+    setStories(null);
+    loadReading(grade).then(setStories);
+  }, [grade]);
+  const levels = useMemo(() => (stories ? buildLevels(grade, stories) : []), [grade, stories]);
+
+  useEffect(() => {
+    if (staff || levels.length === 0) return;
+    myResults(user).then((r) => {
+      // A quiz that was started on this device and never finished (the page was closed): it ends with 0.
+      const s = startedLevel(user);
+      if (s !== null && !r.some((x) => x.level === s)) {
+        const lv = levels.find((l) => l.n === s);
+        if (lv) r = [...r, saveResult(user, s, lv.key, 0)];
+        markStarted(user, null);
+      }
+      setResults(r);
+    });
+    journeyBoard(user).then(setBoard).catch(() => setBoard([]));
+  }, [user, staff, levels]);
+
+  // Coming back to the page after switching apps reloads it (no stale screens, no second tries).
+  useEffect(() => {
+    let wasHidden = false;
+    const vis = () => {
+      if (document.visibilityState === 'hidden') wasHidden = true;
+      else if (wasHidden) window.location.reload();
+    };
+    document.addEventListener('visibilitychange', vis);
+    return () => document.removeEventListener('visibilitychange', vis);
+  }, []);
+
+  const byLevel = new Map(results.map((r) => [r.level, r]));
+  const next = levels.find((l) => !byLevel.has(l.n));
+  const playedToday = results.some((r) => r.day === today);
+  const passed = results.filter((r) => r.score >= PASS).length;
+  const total = results.reduce((s, r) => s + r.score, 0) / LEVELS;
+
+  const finish = (lv: Level, score: number) => {
+    if (staff) return;
+    const res = saveResult(user, lv.n, lv.key, score);
+    setResults((prev) => [...prev.filter((r) => r.level !== lv.n), res]);
+    window.setTimeout(() => journeyBoard(user).then(setBoard).catch(() => {}), 4000);
+  };
+
+  const openLevel = levels.find((l) => l.n === open);
+  if (openLevel) {
+    return (
+      <div className="jr-root">
+        <Snow />
+        <LevelPage user={user} grade={grade} level={openLevel} preview={staff} done={byLevel.get(openLevel.n)} onFinish={(s) => finish(openLevel, s)} onBack={() => setOpen(null)} />
+      </div>
+    );
+  }
+
+  let status: string;
+  if (staff) status = 'Staff preview: every level is open. Nothing is saved.';
+  else if (!next) status = '🎉 You finished the whole journey! · أنهيت الرحلة كلّها!';
+  else if (playedToday) status = `⏳ Come back tomorrow for level ${next.n}. · عُد غدًا للمستوى ${next.n}.`;
+  else status = `🎄 Today: level ${next.n} is open! · اليوم: المستوى ${next.n} مفتوح!`;
+
+  return (
+    <div className="jr-root">
+      <Snow />
+      <header className="jr-top">
+        <div>
+          <p className="jr-kicker">Phoenix Winter Journey · رحلة الشتاء</p>
+          <p className="jr-name" dir="auto">{user.fullName}</p>
+        </div>
+        {staff ? (
+          <select className="jr-grade" value={grade} onChange={(e) => setGrade(Number(e.target.value))} aria-label="Grade">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
+              <option key={g} value={g}>Grade {g}</option>
+            ))}
+          </select>
+        ) : (
+          <div className="jr-stats">
+            <span>⭐ {passed}/{LEVELS}</span>
+            <span>{total.toFixed(total > 0 && total < 10 ? 1 : 0)}%</span>
+          </div>
+        )}
+        <button type="button" className="jr-out" onClick={onLogout} aria-label="Sign out · تسجيل الخروج">
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </header>
+
+      <p className="jr-status" role="status">{status}</p>
+
+      <ol className="jr-map" aria-label="Journey map">
+        {!stories && <li className="jr-loading">Loading… · جارٍ التحميل…</li>}
+        {levels.map((l, i) => {
+          const info = levelInfo(l);
+          const r = byLevel.get(l.n);
+          const isNext = next?.n === l.n;
+          const canOpen = staff || !!r || (isNext && !playedToday);
+          const state = r ? (r.score >= PASS ? 'pass' : 'fail') : isNext ? (playedToday ? 'wait' : 'open') : 'locked';
+          return (
+            <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={{ '--x': Math.sin(i * 0.9) * 32 + '%', '--a': info.accent[0], '--b': info.accent[1] } as React.CSSProperties}>
+              <button type="button" disabled={!canOpen} onClick={() => setOpen(l.n)} aria-label={`Level ${l.n}: ${info.label}, ${info.title}`}>
+                <span className="jr-dot">
+                  {state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-5 w-5" aria-hidden="true" /> : l.n}
+                </span>
+                <span className="jr-tag">
+                  <b>{info.emoji} {info.label}</b>
+                  <small dir="auto">{info.title}</small>
+                  {r && <small className="jr-score">{Math.round(r.score)}%</small>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+        {stories && <li className="jr-finish" aria-hidden="true">🎄</li>}
+      </ol>
+
+      {!staff && <Board user={user} rows={board} />}
+    </div>
+  );
+}

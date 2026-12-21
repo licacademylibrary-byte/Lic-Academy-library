@@ -23,6 +23,7 @@ function doPost(e) {
     if (d.action && String(d.action).indexOf('retell-') === 0) return reply(retellPost_(d));
     if (d.action === 'progress-save') return reply(progressSave_(d));
     if (d.action === 'photo-upload') return reply(photoUpload_(d));
+    if (d.action === 'journey-save') return reply(journeySave_(d));
     const row = cleanRow(d);
     if (!row) return reply({ ok: false, error: 'invalid' });
     addToSheet(row);
@@ -40,6 +41,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action && String(p.action).indexOf('retell-') === 0) return reply(retellGet_(p));
   if (p.action === 'progress-board') return reply(progressBoard_(p));
+  if (p.action === 'journey-mine' || p.action === 'journey-board') return reply(journeyGet_(p));
   if (p.action === 'school-board') return reply(schoolBoard_(p));
   if (p.action === 'winner-me' || p.action === 'winners' || p.action === 'winner-photo') return reply(winnersGet_(p));
   if (p.action !== 'marks') return reply({ ok: true, service: 'LIC library marks' });
@@ -439,4 +441,50 @@ function photoUpload_(d) {
     sh.getRange(hit.row, 1, 1, PHOTO_HEADER.length).setValues([row]);
   } else sh.appendRow(row);
   return { ok: true };
+}
+
+
+// =====================================================================================================
+// Season journey: 30 levels per grade. This script is the judge, so a level can't be taken twice, can't be
+// skipped, and only one level can be finished per day (Beirut time). Results go to the "Journey" tab.
+// =====================================================================================================
+const JOURNEY_HEADER = ['username', 'name', 'grade', 'level', 'lesson', 'score', 'day', 'at'];
+const JOURNEY_LEVELS = 30;
+
+function journeyRows_() {
+  return rows_(tab_('Journey', JOURNEY_HEADER)).map(function (r) {
+    return { username: String(r[0]), name: String(r[1]), grade: Number(r[2]), level: Number(r[3]), key: String(r[4]), score: Number(r[5]), day: r[6] instanceof Date ? Utilities.formatDate(r[6], 'Asia/Beirut', 'yyyy-MM-dd') : String(r[6]) };
+  });
+}
+
+function journeySave_(d) {
+  const me = who_(d);
+  if (!me || me.staff) return { ok: false, error: 'not allowed' };
+  const level = Math.round(Number(d.level));
+  const score = Number(d.score);
+  if (!(level >= 1 && level <= JOURNEY_LEVELS) || !(score >= 0 && score <= 100)) return { ok: false, error: 'invalid' };
+  const mine = journeyRows_().filter(function (r) { return r.username === me.username; });
+  if (mine.some(function (r) { return r.level === level; })) return { ok: true, kept: true }; // one try only: the first result stays
+  if (level > 1 && !mine.some(function (r) { return r.level === level - 1; })) return { ok: false, error: 'previous level not finished' };
+  const today = beirutDay_();
+  if (mine.some(function (r) { return r.day === today; })) return { ok: false, error: 'one level a day' };
+  tab_('Journey', JOURNEY_HEADER).appendRow([me.username, clean_(d.name, 120), me.grade, level, clean_(d.lesson, 120), Math.round(score * 10) / 10, today, new Date().toISOString()]);
+  return { ok: true };
+}
+
+function journeyGet_(p) {
+  const me = who_(p);
+  if (!me) return { ok: false, error: 'not allowed' };
+  const all = journeyRows_();
+  if (p.action === 'journey-mine') {
+    return { ok: true, results: all.filter(function (r) { return r.username === me.username; }).map(function (r) { return { level: r.level, key: r.key, score: r.score, day: r.day }; }) };
+  }
+  // Leaderboard: each student's percent = sum of level scores / 30. Students see their grade; staff every grade.
+  const by = {};
+  all.forEach(function (r) {
+    if (!me.staff && r.grade !== me.grade) return;
+    const b = by[r.username] || (by[r.username] = { username: r.username, name: r.name, grade: r.grade, sum: 0, passed: 0, done: 0 });
+    b.sum += r.score; b.done += 1; if (r.score >= 50) b.passed += 1; b.name = r.name || b.name;
+  });
+  return { ok: true, rows: Object.keys(by).map(function (u) { const b = by[u]; return { username: b.username, name: b.name, grade: b.grade, percent: Math.round((b.sum / JOURNEY_LEVELS) * 10) / 10, passed: b.passed, done: b.done }; }) };
 }

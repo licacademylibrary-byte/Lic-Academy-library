@@ -7,6 +7,9 @@ import { useIntroStage } from './intro';
 import { api } from './api';
 import { AdminPanelView } from './components/AdminPanelView';
 import { AuthModal } from './components/AuthModal';
+import { JourneyView } from './journey/JourneyView';
+import { SEASON } from './season';
+import './journey/journey.css';
 import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
 import { QuizPage } from './components/QuizPage';
@@ -289,8 +292,20 @@ export default function App() {
     </div>
   );
 
-  const app = seasonClosedFor(user) ? (
+  const isStudent = !!user && user.role === 'student';
+  const journeyHash = typeof location !== 'undefined' && location.hash === '#journey';
+  const app = SEASON === 'closed' && seasonClosedFor(user) ? (
     <WinnersLoop key={`loop-${user!.username}`} user={user!} onLogout={handleLogout} />
+  ) : SEASON === 'journey' && user && (isStudent ? (user.grade ?? 0) >= 1 : journeyHash) ? (
+    <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
+  ) : SEASON === 'journey' && isStudent ? (
+    <div className="jr-kg">
+      <div className="jr-kg-bar">
+        <span>🎄 Phoenix Winter · رحلة الشتاء</span>
+        <button type="button" onClick={handleLogout}>Sign out · خروج</button>
+      </div>
+      <KgsWorld user={user} />
+    </div>
   ) : user && (
     <div className={`flex min-h-screen flex-col bg-[#F8F9FB] text-slate-900 ${LITE ? 'lite-motion' : ''}`}>
       <SceneSweep token={sweep} dip={tx === 'open' || tx === 'close'} />
