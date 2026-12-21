@@ -302,16 +302,9 @@ export default function App() {
   const journeyHash = typeof location !== 'undefined' && location.hash === '#journey';
   const app = SEASON === 'closed' && seasonClosedFor(user) ? (
     <WinnersLoop key={`loop-${user!.username}`} user={user!} onLogout={handleLogout} />
-  ) : user && (isStudent ? SEASON === 'journey' && (user.grade ?? 0) >= 1 : journeyHash) ? (
+  ) : user && (isStudent ? SEASON === 'journey' : journeyHash) ? (
+    // Grades 1–9: the 30-level map; KG1–KG3: one interactive game a day (same world).
     <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
-  ) : SEASON === 'journey' && isStudent ? (
-    <div className="jr-kg">
-      <div className="jr-kg-bar">
-        <span>🎄 Phoenix Winter · رحلة الشتاء</span>
-        <button type="button" onClick={handleLogout}>Sign out · خروج</button>
-      </div>
-      <KgsWorld user={user} />
-    </div>
   ) : user && (
     <div className={`flex min-h-screen flex-col bg-[#F8F9FB] text-slate-900 ${LITE ? 'lite-motion' : ''}`}>
       <SceneSweep token={sweep} dip={tx === 'open' || tx === 'close'} />

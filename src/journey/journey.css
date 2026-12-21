@@ -136,3 +136,26 @@
 /* the map's path and cards read well on the night sky */
 .jr-status { background: linear-gradient(135deg, #6d28d9, #4c1d95); border-color: #fcd34d; }
 .jr-tag { background: rgb(15 10 45 / 0.55); backdrop-filter: none; }
+
+/* The journey's lesson, story, quiz and result cards are light panels on the night sky. When the phone is in dark
+   mode the site switches its colour tokens to dark ones; inside these panels they stay light so text is readable. */
+html.dark .jr-root .jr-rules, html.dark .jr-root .jr-story, html.dark .jr-root .jr-quiz, html.dark .jr-root .jr-result, html.dark .jr-root .jr-board, html.dark .jr-root .jr-leaves {
+  color-scheme: light;
+  --surface-0: #f6f7f9; --surface-1: #ffffff; --surface-2: #f1f4f8;
+  --border: #e2e8f0; --border-strong: #cbd5e1;
+  --text: #0f172a; --text-muted: #475569; --text-faint: #64748b;
+  --brand: #8b1e24; --brand-strong: #73171c; --brand-soft: #fbeaea;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.03);
+  --shadow-md: 0 6px 20px -8px rgb(15 23 42 / 0.18), 0 2px 6px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 24px 48px -20px rgb(15 23 42 / 0.32);
+  --glass-fill-top: rgb(255 255 255 / 0.74); --glass-fill-mid: rgb(255 255 255 / 0.42); --glass-fill-bottom: rgb(255 255 255 / 0.56);
+  --glass-tint: rgb(139 30 36 / 0.035); --glass-edge: rgb(255 255 255 / 0.85); --glass-edge-outer: rgb(15 23 42 / 0.08);
+  --glass-highlight: rgb(255 255 255 / 0.9); --glass-inner-shade: rgb(15 23 42 / 0.05); --glass-sheen: rgb(255 255 255 / 0.75);
+  --glass-shadow: 0 10px 28px -14px rgb(15 23 42 / 0.28), 0 2px 6px -3px rgb(15 23 42 / 0.1);
+  --glass-fallback: rgb(255 255 255 / 0.92);
+  --ws-right: #15803d; --ws-right-bg: #ecfdf3; --ws-wrong: #b42318; --ws-wrong-bg: #fef3f2; --ws-part: #b54708; --ws-part-bg: #fffaeb;
+}
+html.dark .jr-root .jr-quiz, html.dark .jr-root .jr-rules, html.dark .jr-root .jr-story { color: var(--text); }
+html.dark .jr-root .ws-rule strong, html.dark .jr-root .ws-eyebrow { color: var(--ws-a); }
+html.dark .jr-root .ws-fig-paper { fill: #fffdf3; }
+html.dark .jr-root .ws-fig-airway { stroke: #334155; }

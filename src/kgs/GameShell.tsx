@@ -25,9 +25,11 @@ interface Props {
   user: UserAccount | null;
   dailyIds: string[];
   onBack: () => void;
+  /** Called once when the activity is finished, with the stars won (the season journey records the day). */
+  onDone?: (stars: number) => void;
 }
 
-export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) {
+export function GameShell({ game, level, lang, user, dailyIds, onBack, onDone }: Props) {
   const [run, setRun] = useState(0);
   const [prog, setProg] = useState<[number, number]>([0, 0]);
   const [burst, setBurst] = useState<{ n: number; text: string } | null>(null);
@@ -59,6 +61,7 @@ export function GameShell({ game, level, lang, user, dailyIds, onBack }: Props) 
         finished.current = true;
         const stars = starsFor(score, total);
         const r = recordPlay(user?.username, progressId(game, lang), level, stars, dailyIds);
+        onDone?.(stars);
         window.setTimeout(() => {
           sfx.win();
           say(lang === 'ar' ? `أحسنت! ربحت ${AR_STARS[stars]}` : `Hooray! You won ${stars} star${stars > 1 ? 's' : ''}!`, lang);

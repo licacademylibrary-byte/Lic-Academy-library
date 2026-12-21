@@ -10,6 +10,8 @@ import { loadReading, type ReadingStory } from '../reading';
 import type { UserAccount } from '../types';
 import { Figure } from '../worksheets/figures';
 import { FantasyWorld } from './FantasyWorld';
+import { KgJourney } from './KgJourney';
+import type { Level as KgLevel } from '../kgs/progress';
 import { Sheet, rich } from '../worksheets/Sheet';
 import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
@@ -228,7 +230,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
 
   useEffect(() => {
     setStories(null);
-    loadReading(grade).then(setStories);
+    if (grade >= 1) loadReading(grade).then(setStories);
   }, [grade]);
   const levels = useMemo(() => (stories ? buildLevels(grade, stories) : []), [grade, stories]);
 
@@ -274,6 +276,26 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
     window.setTimeout(() => journeyBoard(user).then(setBoard).catch(() => {}), 4000);
   };
 
+  // Staff pick any grade, KG1–KG3 included; "← Site" goes back to the normal site.
+  const staffControls = staff ? (
+    <>
+      <select className="jr-grade" value={grade} onChange={(e) => { setOpen(null); setGrade(Number(e.target.value)); }} aria-label="Grade">
+        {[-3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
+          <option key={g} value={g}>{g < 1 ? `KG${g + 4}` : `Grade ${g}`}</option>
+        ))}
+      </select>
+      <button type="button" className="jr-site" onClick={() => { location.hash = ''; }}>
+        ← Site
+      </button>
+    </>
+  ) : null;
+
+  // KG1–KG3: one interactive game a day.
+  if (grade < 1) {
+    const kg = Math.min(3, Math.max(1, grade + 4)) as KgLevel;
+    return <KgJourney key={kg} user={user} level={kg} preview={staff} onLogout={onLogout} extra={staffControls} />;
+  }
+
   const openLevel = levels.find((l) => l.n === open);
   if (openLevel) {
     return (
@@ -299,21 +321,12 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           <p className="jr-name" dir="auto">{user.fullName}</p>
         </div>
         {staff ? (
-          <select className="jr-grade" value={grade} onChange={(e) => setGrade(Number(e.target.value))} aria-label="Grade">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
-              <option key={g} value={g}>Grade {g}</option>
-            ))}
-          </select>
+          staffControls
         ) : (
           <div className="jr-stats">
             <span>⭐ {passed}/{LEVELS}</span>
             <span>{total.toFixed(total > 0 && total < 10 ? 1 : 0)}%</span>
           </div>
-        )}
-        {staff && (
-          <button type="button" className="jr-site" onClick={() => { location.hash = ''; }}>
-            ← Site
-          </button>
         )}
         <button type="button" className="jr-out" onClick={onLogout} aria-label="Sign out · تسجيل الخروج">
           <LogOut className="h-4 w-4" aria-hidden="true" />
