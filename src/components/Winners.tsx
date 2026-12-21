@@ -1,5 +1,5 @@
 // Leaderboard winners: (1) before the reveal, a pop-up asking each gold winner for a photo, without saying it's gold;
-// (2) on the reveal day, a show that plays by itself: bronze, then silver, then gold with photos and confetti;
+// (2) from the reveal day, a show that opens as soon as the library opens: bronze, then silver, then gold with photos and confetti;
 // (3) from then on, a winners banner on the dashboard and library with a button to watch the show again.
 // The medal list comes from the marks sheet's script, which gives it out only from REVEAL_DAY (staff: any time,
 // by opening the site with #winners-preview).
@@ -103,6 +103,24 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
   );
 }
 
+// One fetch per page load for the list and for each gold photo, shared by the show and the banner.
+let listJob: { who: string; p: Promise<WinnersList | null> } | null = null;
+function winnersFor(user: UserAccount) {
+  if (!listJob || listJob.who !== user.username) {
+    const p = loadWinners(user).catch(() => null);
+    listJob = { who: user.username, p };
+    // Start fetching the gold photos straight away so they're ready when the gold cards appear.
+    p.then((l) => l?.gold.forEach((w) => w.photo && photoFor(user, w.username)));
+  }
+  return listJob.p;
+}
+const photoJobs = new Map<string, Promise<string | null>>();
+function photoFor(user: UserAccount, of: string) {
+  let p = photoJobs.get(of);
+  if (!p) photoJobs.set(of, (p = winnerPhoto(user, of)));
+  return p;
+}
+
 // ---- 2. The reveal show ---------------------------------------------------------------------------------------
 
 type Stage = 'intro' | 'bronze' | 'silver' | 'gold';
@@ -138,7 +156,7 @@ function Confetti() {
 function Card({ w, tier, user, i }: { w: Winner; tier: 'gold' | 'silver' | 'bronze'; user: UserAccount; i: number }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
-    if (tier === 'gold' && w.photo) winnerPhoto(user, w.username).then(setSrc);
+    if (tier === 'gold' && w.photo) photoFor(user, w.username).then(setSrc);
   }, [tier, w, user]);
   return (
     <li className={`win-card win-${tier}`} style={{ '--i': i } as React.CSSProperties}>
@@ -155,20 +173,21 @@ function Card({ w, tier, user, i }: { w: Winner; tier: 'gold' | 'silver' | 'bron
   );
 }
 
-export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: WinnersList; onClose: () => void }) {
+export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: WinnersList | null; onClose: () => void }) {
   const [stage, setStage] = useState<Stage>('intro');
   useEffect(() => {
     const ms = STAGE_MS[stage];
-    if (!ms) return;
+    // The intro opens at once and holds until the list has arrived.
+    if (!ms || !list) return;
     const t = window.setTimeout(() => setStage(STAGES[STAGES.indexOf(stage) + 1]), ms);
     return () => window.clearTimeout(t);
-  }, [stage]);
+  }, [stage, list]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  const next = () => stage !== 'gold' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
+  const next = () => list && stage !== 'gold' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
   return (
     <div className={`win-show win-show-${stage}`} role="dialog" aria-modal="true" aria-label="Leaderboard winners · الفائزون" onClick={next}>
       <button type="button" className="lic-ann-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close · إغلاق">
@@ -188,7 +207,7 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
             <p className="win-tier-prize">{TIER[stage].prize}</p>
             <p className="win-tier-prize" lang="ar" dir="rtl">{TIER[stage].prizeAr}</p>
             <ul className="win-cards">
-              {list[stage].map((w, i) => (
+              {list?.[stage].map((w, i) => (
                 <Card key={w.username} w={w} tier={stage} user={user} i={i} />
               ))}
             </ul>
@@ -204,7 +223,49 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
   );
 }
 
-// ---- 3. Banner + automatic show on the reveal day ---------------------------------------------------------------
+// ---- 3. Show that opens by itself as soon as the library opens ----------------------------------------------
+// On the reveal day it opens at every sign-in or reload; after that, once for anyone who hadn't seen it yet.
+
+let autoShown = false; // once per page load, even if the app re-renders this
+
+export function WinnersAutoShow({ user }: { user: UserAccount }) {
+  const today = beirutToday();
+  const seenKey = `lic-winners-seen:${user.username}`;
+  const seen = () => {
+    try {
+      return localStorage.getItem(seenKey) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const staffPreview = isStaff(user) && preview();
+  const due = staffPreview || today === REVEAL_DAY || (today > REVEAL_DAY && today <= BANNER_UNTIL && !seen());
+  const [showing, setShowing] = useState(() => due && !autoShown);
+  const [list, setList] = useState<WinnersList | null>(null);
+
+  useEffect(() => {
+    if (!showing) return;
+    autoShown = true;
+    let on = true;
+    winnersFor(user).then((l) => {
+      if (!on) return;
+      if (!l) return setShowing(false); // list not out yet (or no connection): close quietly
+      setList(l);
+      try {
+        localStorage.setItem(seenKey, '1');
+      } catch {
+        /* private mode: fine */
+      }
+    });
+    return () => {
+      on = false;
+    };
+  }, [showing, user, seenKey]);
+
+  return showing ? <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} /> : null;
+}
+
+// ---- 4. Banner with a button to watch the show again ---------------------------------------------------------------
 
 export function WinnersBanner({ user }: { user: UserAccount }) {
   const [list, setList] = useState<WinnersList | null>(null);
@@ -216,18 +277,13 @@ export function WinnersBanner({ user }: { user: UserAccount }) {
   useEffect(() => {
     if (!live && !staffPreview) return;
     let on = true;
-    loadWinners(user)
-      .then((l) => {
-        if (!on || !l) return;
-        setList(l);
-        // The show plays by itself at each sign-in on the reveal day (and when staff open the preview link).
-        if (today === REVEAL_DAY || staffPreview) setShowing(true);
-      })
-      .catch(() => {});
+    winnersFor(user).then((l) => {
+      if (on && l) setList(l);
+    });
     return () => {
       on = false;
     };
-  }, [user, live, staffPreview, today]);
+  }, [user, live, staffPreview]);
 
   if (!list) return null;
   return (

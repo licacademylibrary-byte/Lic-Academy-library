@@ -1,7 +1,7 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Announcement } from './components/Announcement';
-import { WinnerPhotoPrompt, WinnersBanner } from './components/Winners';
+import { WinnerPhotoPrompt, WinnersAutoShow, WinnersBanner } from './components/Winners';
 import { DUR, EASE_IN_SCENE, EASE_OUT_SCENE, LITE, aimZoom, pageOffset, sceneVariants, type SceneTransition } from './cinema';
 import { SceneSweep, StoryBook } from './components/Cinema';
 import { useIntroStage } from './intro';
@@ -302,6 +302,7 @@ export default function App() {
       />
       <Announcement key={user.username} user={user} />
       <WinnerPhotoPrompt key={`photo-${user.username}`} user={user} />
+      <WinnersAutoShow key={`show-${user.username}`} user={user} />
 
       {user && (
         <div className="welcome-bar">
