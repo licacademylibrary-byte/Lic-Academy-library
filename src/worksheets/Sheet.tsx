@@ -160,8 +160,8 @@ const TYPE_HINT: Record<Question['type'], string> = {
 };
 
 /** mathKeys: show the on-screen math keyboard for typed answers (math lessons; number answers always get it). */
-/** once: a single try (the season journey): no "Try again", and `endNow` (a changing number) ends it at once. */
-export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = false, grade, subject, once = false, endNow = 0 }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void; onStart?: () => void; mathKeys?: boolean; grade: number; subject: SubjectId; once?: boolean; endNow?: number }) {
+/** once: the season journey's level quiz: no timer and no "Try again" once it is checked. */
+export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = false, grade, subject, once = false }: { questions: Question[]; lessonTitle: string; onScored?: (pct: number) => void; onStart?: () => void; mathKeys?: boolean; grade: number; subject: SubjectId; once?: boolean }) {
   const [attempt, setAttempt] = useState(0);
   const [prepared, setPrepared] = useState<Prepared[]>(() => questions.map(prepare));
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map((q, i) => initial(q, prepared[i])));
@@ -187,12 +187,6 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // The journey ends the quiz at once when the student leaves the page (what was answered so far counts).
-  useEffect(() => {
-    if (once && endNow && started && !checked) finish(answersRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [endNow]);
-
   function advance(outOfTime: boolean) {
     if (outOfTime) setTimedOut((prev) => prev.map((x, k) => (k === current ? true : x)));
     if (current + 1 >= questions.length) finish(answersRef.current);
@@ -201,7 +195,7 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
 
   // Each question's clock runs on real time, so it keeps going if the pupil leaves the page.
   useEffect(() => {
-    if (!started || checked) return;
+    if (!started || checked || once) return;
     deadline.current = Date.now() + limits[current] * 1000;
     setLeft(limits[current]);
     const id = window.setInterval(() => {
@@ -244,7 +238,7 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
           </div>
           <div>
             <p className="ws-score-title">
-              {pct === 100 ? 'Perfect! Every answer is right.' : pct >= 80 ? 'Great work!' : pct >= 50 ? 'Good effort — check the corrections below.' : once ? 'Not passed this time. The next level opens tomorrow.' : 'Keep practising — read the rules again, then try once more.'}
+              {pct === 100 ? 'Perfect! Every answer is right.' : pct >= 80 ? 'Great work!' : pct >= 50 ? 'Good effort — check the corrections below.' : once ? 'Not passed this time. The next level opens tomorrow. · لم تنجح هذه المرة. المستوى التالي يُفتح غدًا.' : 'Keep practising — read the rules again, then try once more.'}
             </p>
             <p className="ws-score-sub">
               {Math.round(total * 10) / 10} of {questions.length} points · {lessonTitle}
@@ -261,25 +255,33 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
 
       {!checked && !started && (
         <div className="ws-start">
-          <Timer className="h-8 w-8" aria-hidden="true" />
-          <h2>{once ? 'Level quiz · one try only' : 'Timed worksheet'}</h2>
-          <p>
-            {questions.length} questions · about <strong>{Math.ceil(totalSeconds / 60)} min</strong> in total.
-          </p>
-          <ul>
-            <li>Each question has its own timer, set for what a Grade {grade} pupil needs to read it and solve it.</li>
-            <li>When the time is up, your answer is saved as it is and the next question opens.</li>
-            <li>You can go on early with “Next question”, but you can’t go back.</li>
-            {once ? (
-              <>
-                <li><strong>One try only.</strong> You need 50% to pass the level.</li>
-                <li><strong>Don't leave this page.</strong> If you switch to another app or close the page, the level is marked <strong>failed</strong>.</li>
-                <li lang="ar" dir="rtl">محاولة واحدة فقط، والنجاح من 50%. لا تغادر الصفحة: إذا انتقلت إلى تطبيق آخر أو أغلقت الصفحة يُعتبر المستوى راسبًا.</li>
-              </>
-            ) : (
-              <li>The timer keeps running if you leave the page.</li>
-            )}
-          </ul>
+          {once ? <span className="text-3xl" aria-hidden="true">📝</span> : <Timer className="h-8 w-8" aria-hidden="true" />}
+          <h2>{once ? 'Level quiz · اختبار المستوى' : 'Timed worksheet'}</h2>
+          {once ? (
+            <>
+              <p>{questions.length} questions · {questions.length} أسئلة</p>
+              <ul>
+                <li>Answer one question at a time with “Next question”. You can't go back.</li>
+                <li>You need <strong>50%</strong> to pass the level. When you check your answers, the result is final.</li>
+                <li><strong>Stay on this page.</strong> If you switch to another app or close the page, the quiz <strong>starts again from the beginning</strong> when you come back.</li>
+                <li lang="ar" dir="rtl">أجب عن سؤال واحد في كل مرة بالضغط على «السؤال التالي»، ولا يمكنك الرجوع.</li>
+                <li lang="ar" dir="rtl">تحتاج إلى <strong>50%</strong> لتنجح في المستوى. عندما تتحقّق من إجاباتك تصبح النتيجة نهائية.</li>
+                <li lang="ar" dir="rtl"><strong>ابقَ في هذه الصفحة.</strong> إذا انتقلت إلى تطبيق آخر أو أغلقت الصفحة، <strong>يبدأ الاختبار من جديد</strong> عند عودتك.</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>
+                {questions.length} questions · about <strong>{Math.ceil(totalSeconds / 60)} min</strong> in total.
+              </p>
+              <ul>
+                <li>Each question has its own timer, set for what a Grade {grade} pupil needs to read it and solve it.</li>
+                <li>When the time is up, your answer is saved as it is and the next question opens.</li>
+                <li>You can go on early with “Next question”, but you can’t go back.</li>
+                <li>The timer keeps running if you leave the page.</li>
+              </ul>
+            </>
+          )}
           <button type="button" className="ws-btn" onClick={() => { onStart?.(); setStarted(true); }}>
             {once ? 'Start the quiz · ابدأ الاختبار' : 'Start the worksheet'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -304,7 +306,7 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
                   </span>
                 )}
               </div>
-              {!checked && <QuestionClock left={left} limit={limits[i]} />}
+              {!checked && !once && <QuestionClock left={left} limit={limits[i]} />}
               {checked && timedOut[i] && <p className="ws-q-timeout">⏱ Time ran out on this question.</p>}
               <p className="ws-q-prompt">{rich(q.prompt)}</p>
               {/* A diagram is drawn once; the questions right after it that use the same one refer to it above. */}
@@ -351,7 +353,7 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
           </button>
         </div>
       )}
-      {checked && (
+      {checked && !once && (
         <div className="ws-submit">
           <button type="button" className="ws-btn" onClick={retry}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" /> Try again

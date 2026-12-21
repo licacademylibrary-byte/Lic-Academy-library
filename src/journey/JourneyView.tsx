@@ -1,7 +1,7 @@
 // The season journey: one page, a winding path of 30 levels, nothing else to open.
 // A student plays one level a day: lesson (illustration + rules, or the story), then a one-try quiz (pass 50%).
-// The next level opens after a level is finished, passed or failed. Leaving the page reloads it when the student
-// comes back; leaving during a quiz ends that quiz with the answers given so far.
+// The next level opens after a level is finished, passed or failed. The quiz has no timer. Leaving the page reloads it
+// when the student comes back; a quiz left unfinished is not saved and opens again from the start.
 // Staff see every level of any grade to check the content; nothing they do is saved.
 import { ArrowLeft, Lock, LogOut } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -52,35 +52,13 @@ function Illustration({ grade, level }: { grade: number; level: Level }) {
 /** A story's quiz as worksheet questions, so it gets the same timer and one-try rules. */
 const storyQuestions = (s: ReadingStory): Question[] => s.quiz.map((q) => ({ type: 'mcq', prompt: q.q, options: q.options, answer: q.answer }));
 
-function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { user: UserAccount; grade: number; level: Level; preview: boolean; done?: LevelResult; onFinish: (score: number) => void; onBack: () => void }) {
+function LevelPage({ user, grade, level, preview, done, resume, onFinish, onBack }: { user: UserAccount; grade: number; level: Level; preview: boolean; done?: LevelResult; resume?: boolean; onFinish: (score: number) => void; onBack: () => void }) {
   const info = levelInfo(level);
-  const [step, setStep] = useState<'learn' | 'quiz'>(done ? 'quiz' : 'learn');
-  const [endNow, setEndNow] = useState(0);
+  const [step, setStep] = useState<'learn' | 'quiz'>(done || resume ? 'quiz' : 'learn');
   const [finishedHere, setFinishedHere] = useState(false); // keep the corrections on screen after finishing
   const inQuiz = useRef(false);
   const questions = useMemo(() => (level.kind === 'story' ? storyQuestions(level.story) : level.lesson.questions), [level]);
   const subject = level.kind === 'story' ? 'english' : level.subject;
-
-  // Leaving the page during the quiz fails the level (score 0), straight away.
-  const left = useRef(false);
-  useEffect(() => {
-    const away = () => {
-      if (document.visibilityState === 'hidden' && inQuiz.current && !left.current) {
-        left.current = true;
-        inQuiz.current = false;
-        if (!preview) markStarted(user, null);
-        onFinish(0);
-        setEndNow(Date.now());
-      }
-    };
-    document.addEventListener('visibilitychange', away);
-    window.addEventListener('pagehide', away);
-    return () => {
-      document.removeEventListener('visibilitychange', away);
-      window.removeEventListener('pagehide', away);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <main className="jr-level" style={{ '--a': info.accent[0], '--b': info.accent[1] } as React.CSSProperties}>
@@ -159,13 +137,11 @@ function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { us
             subject={subject}
             mathKeys={subject === 'math'}
             once
-            endNow={endNow}
             onStart={() => {
               inQuiz.current = true;
               if (!preview) markStarted(user, level.n);
             }}
             onScored={(pct) => {
-              if (left.current) return; // already failed for leaving the page
               inQuiz.current = false;
               setFinishedHere(true);
               if (!preview) markStarted(user, null);
@@ -207,6 +183,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const [stories, setStories] = useState<ReadingStory[] | null>(null);
   const [results, setResults] = useState<LevelResult[]>([]);
   const [open, setOpen] = useState<number | null>(null);
+  const [resume, setResume] = useState<number | null>(null);
   const [board, setBoard] = useState<JourneyRow[] | null>(null);
   const today = beirutToday();
 
@@ -219,12 +196,15 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   useEffect(() => {
     if (staff || levels.length === 0) return;
     myResults(user).then((r) => {
-      // A quiz that was started on this device and never finished (the page was closed): it ends with 0.
+      // A quiz that was started on this device and not finished (the student left the page): nothing was saved,
+      // so that level's quiz opens again from the start.
       const s = startedLevel(user);
-      if (s !== null && !r.some((x) => x.level === s)) {
-        const lv = levels.find((l) => l.n === s);
-        if (lv) r = [...r, saveResult(user, s, lv.key, 0)];
-        markStarted(user, null);
+      if (s !== null) {
+        if (r.some((x) => x.level === s) || !levels.some((l) => l.n === s)) markStarted(user, null);
+        else {
+          setResume(s);
+          setOpen(s);
+        }
       }
       setResults(r);
     });
@@ -260,7 +240,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
     return (
       <div className="jr-root">
         <Snow />
-        <LevelPage user={user} grade={grade} level={openLevel} preview={staff} done={byLevel.get(openLevel.n)} onFinish={(s) => finish(openLevel, s)} onBack={() => setOpen(null)} />
+        <LevelPage user={user} grade={grade} level={openLevel} preview={staff} done={byLevel.get(openLevel.n)} resume={resume === openLevel.n} onFinish={(s) => finish(openLevel, s)} onBack={() => setOpen(null)} />
       </div>
     );
   }
