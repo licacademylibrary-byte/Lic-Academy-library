@@ -1,37 +1,33 @@
 // The season journey: one page, a winding path of 30 levels, nothing else to open.
 // A student plays one level a day: lesson (illustration + rules, or the story), then a one-try quiz (pass 50%).
 // The next level opens after a level is finished, passed or failed. The quiz has no timer. Leaving the page reloads it
-// when the student comes back; a quiz left unfinished is not saved and opens again from the start.
+// when the student comes back; a quiz left unfinished opens again from the start with the questions shuffled.
+// The third time a student leaves during a level's quiz, the level is failed with 0%.
 // Staff see every level of any grade to check the content; nothing they do is saved.
 import { ArrowLeft, Lock, LogOut } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadReading, type ReadingStory } from '../reading';
 import type { UserAccount } from '../types';
 import { Figure } from '../worksheets/figures';
+import { FantasyWorld } from './FantasyWorld';
 import { Sheet, rich } from '../worksheets/Sheet';
 import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
-import { journeyBoard, markStarted, myResults, saveResult, startedLevel, type JourneyRow, type LevelResult } from './api';
+import { LEAVE_LIMIT, addLeave, journeyBoard, leaveCount, markStarted, myResults, saveResult, startedLevel, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
 import '../worksheets/worksheets.css';
 import './journey.css';
 
 const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
-const imgSrc = (grade: number, n: number) => `${import.meta.env.BASE_URL}journey/g${grade}/l${n}.jpg`;
-
-function Snow() {
-  const flakes = useMemo(
-    () => Array.from({ length: 36 }, () => ({ left: Math.random() * 100, delay: Math.random() * 12, dur: 9 + Math.random() * 10, size: 4 + Math.random() * 6 })),
-    [],
-  );
-  return (
-    <div className="jr-snow" aria-hidden="true">
-      {flakes.map((f, i) => (
-        <span key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDelay: `-${f.delay}s`, animationDuration: `${f.dur}s` }} />
-      ))}
-    </div>
-  );
+function shuffled<T>(list: T[]): T[] {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
+const imgSrc = (grade: number, n: number) => `${import.meta.env.BASE_URL}journey/g${grade}/l${n}.jpg`;
 
 function Illustration({ grade, level }: { grade: number; level: Level }) {
   const info = levelInfo(level);
@@ -57,7 +53,38 @@ function LevelPage({ user, grade, level, preview, done, resume, onFinish, onBack
   const [step, setStep] = useState<'learn' | 'quiz'>(done || resume ? 'quiz' : 'learn');
   const [finishedHere, setFinishedHere] = useState(false); // keep the corrections on screen after finishing
   const inQuiz = useRef(false);
-  const questions = useMemo(() => (level.kind === 'story' ? storyQuestions(level.story) : level.lesson.questions), [level]);
+  // A new order every time the quiz opens (each return to the page reloads it, so a restart is shuffled again).
+  const questions = useMemo(() => shuffled(level.kind === 'story' ? storyQuestions(level.story) : level.lesson.questions), [level]);
+  const [leaves, setLeaves] = useState(() => (preview ? 0 : leaveCount(user, level.n)));
+
+  // Leaving the page during the quiz: counted; the third time fails the level (0%) straight away.
+  useEffect(() => {
+    if (preview) return;
+    let away = false;
+    const onHide = () => {
+      if (document.visibilityState !== 'hidden' || !inQuiz.current || away) return;
+      away = true;
+      const n = addLeave(user, level.n);
+      setLeaves(n);
+      if (n >= LEAVE_LIMIT) {
+        inQuiz.current = false;
+        markStarted(user, null);
+        onFinish(0);
+      }
+    };
+    const onShow = () => {
+      if (document.visibilityState === 'visible') away = false;
+    };
+    document.addEventListener('visibilitychange', onHide);
+    document.addEventListener('visibilitychange', onShow);
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      document.removeEventListener('visibilitychange', onShow);
+      window.removeEventListener('pagehide', onHide);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const subject = level.kind === 'story' ? 'english' : level.subject;
 
   return (
@@ -125,10 +152,22 @@ function LevelPage({ user, grade, level, preview, done, resume, onFinish, onBack
         <div className={`jr-result ${done.score >= PASS ? 'is-pass' : 'is-fail'}`}>
           <p className="jr-result-big">{done.score >= PASS ? '⭐ Passed · ناجح' : '✗ Not passed · لم ينجح'}</p>
           <p>{Math.round(done.score)}%</p>
+          {done.score === 0 && leaves >= LEAVE_LIMIT && (
+            <p className="jr-result-sub">
+              You left the quiz {LEAVE_LIMIT} times, so this level is failed with 0%. · غادرت الاختبار {LEAVE_LIMIT} مرات، لذلك رسبت في هذا المستوى بنتيجة 0%.
+            </p>
+          )}
           <p className="jr-result-sub">This level is finished and can't be taken again. · انتهى هذا المستوى ولا يمكن إعادته.</p>
         </div>
       ) : (
         <div className="ws-page jr-quiz">
+          {leaves > 0 && leaves < LEAVE_LIMIT && (
+            <p className="jr-leaves" role="alert">
+              ⚠️ You left the quiz {leaves} {leaves === 1 ? 'time' : 'times'}, so it starts again. The {LEAVE_LIMIT}rd time, the level is failed with 0%.
+              <br />
+              <span lang="ar" dir="rtl">⚠️ غادرت الاختبار {leaves === 1 ? 'مرة واحدة' : 'مرتين'}، لذلك يبدأ من جديد. في المرة الثالثة ترسب في المستوى بنتيجة 0%.</span>
+            </p>
+          )}
           <Sheet
             key={level.key}
             questions={questions}
@@ -239,7 +278,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   if (openLevel) {
     return (
       <div className="jr-root">
-        <Snow />
+        <FantasyWorld />
         <LevelPage user={user} grade={grade} level={openLevel} preview={staff} done={byLevel.get(openLevel.n)} resume={resume === openLevel.n} onFinish={(s) => finish(openLevel, s)} onBack={() => setOpen(null)} />
       </div>
     );
@@ -253,7 +292,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
 
   return (
     <div className="jr-root">
-      <Snow />
+      <FantasyWorld />
       <header className="jr-top">
         <div>
           <p className="jr-kicker">Phoenix Winter Journey · رحلة الشتاء</p>

@@ -263,10 +263,10 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
               <ul>
                 <li>Answer one question at a time with “Next question”. You can't go back.</li>
                 <li>You need <strong>50%</strong> to pass the level. When you check your answers, the result is final.</li>
-                <li><strong>Stay on this page.</strong> If you switch to another app or close the page, the quiz <strong>starts again from the beginning</strong> when you come back.</li>
+                <li><strong>Stay on this page.</strong> If you switch to another app or close the page, the quiz <strong>starts again from the beginning</strong> with the questions in a new order. The <strong>3rd time</strong> you leave, the level is <strong>failed with 0%</strong>.</li>
                 <li lang="ar" dir="rtl">أجب عن سؤال واحد في كل مرة بالضغط على «السؤال التالي»، ولا يمكنك الرجوع.</li>
                 <li lang="ar" dir="rtl">تحتاج إلى <strong>50%</strong> لتنجح في المستوى. عندما تتحقّق من إجاباتك تصبح النتيجة نهائية.</li>
-                <li lang="ar" dir="rtl"><strong>ابقَ في هذه الصفحة.</strong> إذا انتقلت إلى تطبيق آخر أو أغلقت الصفحة، <strong>يبدأ الاختبار من جديد</strong> عند عودتك.</li>
+                <li lang="ar" dir="rtl"><strong>ابقَ في هذه الصفحة.</strong> إذا انتقلت إلى تطبيق آخر أو أغلقت الصفحة، <strong>يبدأ الاختبار من جديد</strong> بترتيب جديد للأسئلة. وفي <strong>المرة الثالثة</strong> التي تغادر فيها <strong>ترسب في المستوى بنتيجة 0%</strong>.</li>
               </ul>
             </>
           ) : (
@@ -309,8 +309,9 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
               {!checked && !once && <QuestionClock left={left} limit={limits[i]} />}
               {checked && timedOut[i] && <p className="ws-q-timeout">⏱ Time ran out on this question.</p>}
               <p className="ws-q-prompt">{rich(q.prompt)}</p>
-              {/* A diagram is drawn once; the questions right after it that use the same one refer to it above. */}
-              {q.figure && q.type !== 'label' && questions[i - 1]?.figure !== q.figure && (
+              {/* While answering (one question at a time) every question shows its diagram; on the corrections page a
+                  diagram is drawn once and the questions right after it that use the same one refer to it above. */}
+              {q.figure && q.type !== 'label' && (!checked || questions[i - 1]?.figure !== q.figure) && (
                 <div className="ws-figure ws-figure-inline">
                   <Figure id={q.figure} />
                 </div>

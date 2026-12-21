@@ -101,3 +101,23 @@ export async function journeyBoard(user: UserAccount): Promise<JourneyRow[]> {
   const d = await r.json();
   return d.ok && Array.isArray(d.rows) ? d.rows : [];
 }
+
+// How many times the student left the page during a level's quiz (the third time fails the level with 0%).
+export const LEAVE_LIMIT = 3;
+const leavesKey = (u: UserAccount, level: number) => `lic-journey-leaves:${u.username.toLowerCase()}:${level}`;
+export function leaveCount(user: UserAccount, level: number): number {
+  try {
+    return Number(localStorage.getItem(leavesKey(user, level)) || 0);
+  } catch {
+    return 0;
+  }
+}
+export function addLeave(user: UserAccount, level: number): number {
+  const n = leaveCount(user, level) + 1;
+  try {
+    localStorage.setItem(leavesKey(user, level), String(n));
+  } catch {
+    /* ignore */
+  }
+  return n;
+}

@@ -1,9 +1,5 @@
-/* Season journey: Christmas theme (deep green night, red and gold, snow) */
+/* Season journey: a fantasy winter world (aurora night, floating islands, gold and violet) */
 .jr-root { position: relative; min-height: 100vh; overflow-x: hidden; padding: 0 16px 48px; color: #fdf6e3; background: radial-gradient(120% 60% at 50% 0%, #1f5a3d 0%, #0f2f22 45%, #08180f 100%); }
-.jr-snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-.jr-snow span { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .8; animation: jr-fall linear infinite; }
-@keyframes jr-fall { to { transform: translate3d(30px, 105vh, 0); } }
-@media (prefers-reduced-motion: reduce) { .jr-snow { display: none; } }
 .jr-root > * { position: relative; z-index: 1; }
 
 .jr-top { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; padding: 16px 0 8px; }
@@ -73,3 +69,70 @@
 .jr-kg-bar button { padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(255 255 255 / 0.12); color: #fff; font-weight: 700; }
 
 .jr-site { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; }
+.jr-leaves { margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: #fff4d6; color: #7a4b00; font-weight: 700; font-size: 14px; line-height: 1.5; }
+
+/* ---------- Fantasy world background (FantasyWorld.tsx) ---------- */
+.jr-root { background: #120f2e; }
+.jr-root > .fw { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; --scroll: 0; --tx: 0; --ty: 0; }
+.fw-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0b0a26 0%, #1e1650 38%, #3b2a78 62%, #4f3b8f 78%, #1b6f7a 100%); }
+.fw-aurora { position: absolute; left: -30%; width: 160%; height: 46%; top: 2%; opacity: .55; mix-blend-mode: screen; will-change: transform, opacity; }
+.fw-aurora-1 { background: radial-gradient(50% 40% at 40% 50%, rgb(45 212 191 / .55), transparent 70%), radial-gradient(40% 30% at 70% 40%, rgb(129 140 248 / .45), transparent 70%); animation: fw-aurora 16s ease-in-out infinite alternate; }
+.fw-aurora-2 { top: 10%; background: radial-gradient(45% 35% at 60% 55%, rgb(244 114 182 / .35), transparent 70%), radial-gradient(35% 30% at 25% 45%, rgb(52 211 153 / .4), transparent 70%); animation: fw-aurora 22s ease-in-out infinite alternate-reverse; }
+@keyframes fw-aurora { 0% { transform: translate3d(-6%, 0, 0) scaleY(1); opacity: .35; } 50% { opacity: .65; } 100% { transform: translate3d(6%, 3%, 0) scaleY(1.25); opacity: .45; } }
+.fw-layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform;
+  transform: translate3d(calc(var(--tx) * var(--depth) * -260px), calc(var(--scroll) * var(--depth) * -1px + var(--ty) * var(--depth) * -160px), 0); }
+.fw-stars span { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: fw-twinkle ease-in-out infinite; }
+@keyframes fw-twinkle { 50% { opacity: .2; transform: scale(.6); } }
+.fw-moon { position: absolute; top: 15%; right: 5%; width: 46px; height: 46px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 38% 36%, #fffbea 0%, #fde68a 55%, #f5c84c 100%); box-shadow: 0 0 30px 8px rgb(253 230 138 / .45), 0 0 90px 30px rgb(196 181 253 / .25); animation: fw-moon 6s ease-in-out infinite; }
+@keyframes fw-moon { 50% { box-shadow: 0 0 40px 12px rgb(253 230 138 / .55), 0 0 110px 40px rgb(196 181 253 / .3); } }
+.fw-far { top: auto; bottom: -200px; height: calc(42% + 200px); }
+.fw-isles { overflow: visible; }
+.fw-set { position: absolute; left: 0; right: 0; top: 0; height: 100vh; }
+.fw-set-1 { top: 100vh; transform: scaleX(-1); }
+.fw-isle { position: absolute; overflow: visible; }
+.fw-isle-castle { left: -18px; top: 30vh; width: clamp(110px, 24vw, 240px); }
+.fw-isle-forest { right: -12px; top: 52vh; width: clamp(100px, 22vw, 220px); }
+.fw-isle-crystal { left: 44%; top: 78vh; width: clamp(56px, 12vw, 120px); opacity: .9; }
+.fw-float { animation: fw-bob 7s ease-in-out infinite; transform-box: fill-box; }
+.fw-float-2 { animation-duration: 9s; animation-delay: -3s; }
+.fw-float-3 { animation-duration: 8s; animation-delay: -5s; }
+@keyframes fw-bob { 50% { transform: translateY(-8px); } }
+.fw-win { animation: fw-flicker 3.2s ease-in-out infinite; }
+.fw-win-2 { animation-delay: -1.4s; }
+@keyframes fw-flicker { 50% { opacity: .55; } }
+.fw-fall { animation: fw-fall 1.6s linear infinite; transform-box: fill-box; transform-origin: top; }
+@keyframes fw-fall { 0% { opacity: .5; transform: scaleY(.9); } 50% { opacity: 1; } 100% { opacity: .5; transform: scaleY(1.05); } }
+.fw-crystal { animation: fw-flicker 2s ease-in-out infinite; }
+.fw-motes span { position: absolute; bottom: -10px; border-radius: 50%; animation: fw-rise linear infinite; }
+.fw-mote-a { background: #fde68a; box-shadow: 0 0 10px 3px rgb(253 230 138 / .7); }
+.fw-mote-b { background: #a5f3fc; box-shadow: 0 0 10px 3px rgb(165 243 252 / .7); }
+@keyframes fw-rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate3d(22px, -55vh, 0); } 90% { opacity: .9; } 100% { transform: translate3d(-12px, -110vh, 0); opacity: 0; } }
+.fw-phoenix { position: absolute; top: 20%; left: 0; z-index: 2; filter: drop-shadow(0 0 10px rgb(251 146 60 / .8));
+  animation: fw-fly 24s linear infinite; will-change: transform; }
+@keyframes fw-fly {
+  0% { transform: translate3d(-130px, 30px, 0); }
+  12% { transform: translate3d(25vw, -10px, 0); }
+  25% { transform: translate3d(55vw, 26px, 0); }
+  38% { transform: translate3d(85vw, -6px, 0); }
+  50%, 100% { transform: translate3d(calc(100vw + 140px), 20px, 0); }
+}
+.fw-phoenix svg { display: block; transform-origin: 50% 50%; }
+.fw-phoenix.is-trick svg { animation: fw-loop .9s ease-in-out; }
+@keyframes fw-loop { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(-200deg) scale(1.35); } 100% { transform: rotate(-360deg) scale(1); } }
+.fw-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: fw-flap .5s ease-in-out infinite alternate; }
+.fw-wing-back { animation-delay: -.25s; }
+@keyframes fw-flap { to { transform: scaleY(-.55); } }
+.fw-tail { animation: fw-flicker .6s ease-in-out infinite; }
+.fw-spark { position: fixed; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; pointer-events: none; z-index: 3; background: #fff; box-shadow: 0 0 10px 3px rgb(196 181 253 / .9); animation: fw-spark .85s ease-out forwards; }
+.fw-spark.is-fire { background: #fde047; box-shadow: 0 0 12px 4px rgb(249 115 22 / .9); }
+@keyframes fw-spark { to { transform: translate3d(var(--dx), var(--dy), 0) scale(.2); opacity: 0; } }
+.fw-shoot { position: absolute; width: 120px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); transform: rotate(-20deg); animation: fw-shoot 1.2s ease-out forwards; z-index: 1; }
+@keyframes fw-shoot { from { transform: translate3d(0, 0, 0) rotate(-20deg); opacity: 1; } to { transform: translate3d(-240px, 90px, 0) rotate(-20deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fw *, .fw-spark { animation: none !important; }
+  .fw-phoenix { display: none; }
+}
+/* the map's path and cards read well on the night sky */
+.jr-status { background: linear-gradient(135deg, #6d28d9, #4c1d95); border-color: #fcd34d; }
+.jr-tag { background: rgb(15 10 45 / 0.55); backdrop-filter: none; }
