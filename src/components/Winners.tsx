@@ -349,6 +349,21 @@ export function WinnersCountdown() {
   );
 }
 
+function Face({ w, tier, user }: { w: Winner; tier: 'platinum' | 'gold'; user: UserAccount }) {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    if (w.photo) photoFor(user, w.username).then(setSrc);
+  }, [w, user]);
+  return (
+    <li className={`win-face win-face-${tier}`}>
+      <span className="win-face-pic">{src ? <img src={src} alt="" /> : <span aria-hidden="true">{w.name.trim().slice(0, 1)}</span>}</span>
+      <span className="win-face-medal" aria-hidden="true">{tier === 'platinum' ? '💎' : '🥇'}</span>
+      <span className="win-face-name" dir="auto">{w.name}</span>
+      <span className="win-face-grade">{gradeName(w.grade)}</span>
+    </li>
+  );
+}
+
 // ---- 5. Banner with a button to watch the show again ---------------------------------------------------------------
 
 export function WinnersBanner({ user }: { user: UserAccount }) {
@@ -377,12 +392,20 @@ export function WinnersBanner({ user }: { user: UserAccount }) {
           <span className="win-banner-cup" aria-hidden="true">🏆</span>
           <div className="win-banner-body">
             <p className="win-banner-title">Leaderboard winners · <span lang="ar">الفائزون في لوحة المتصدّرين</span></p>
-            <p className="win-banner-names">
+            <ul className="win-banner-faces">
               {list.platinum.map((w) => (
-                <span key={w.username} className="win-chip win-chip-plat" dir="auto">💎 {w.name} · {gradeName(w.grade)}</span>
+                <Face key={w.username} w={w} tier="platinum" user={user} />
               ))}
               {list.gold.map((w) => (
-                <span key={w.username} className="win-chip" dir="auto">🥇 {w.name} · {gradeName(w.grade)}</span>
+                <Face key={w.username} w={w} tier="gold" user={user} />
+              ))}
+            </ul>
+            <p className="win-banner-names">
+              {list.silver.map((w) => (
+                <span key={w.username} className="win-chip" dir="auto">🥈 {w.name} · {gradeName(w.grade)}</span>
+              ))}
+              {list.bronze.map((w) => (
+                <span key={w.username} className="win-chip" dir="auto">🥉 {w.name} · {gradeName(w.grade)}</span>
               ))}
             </p>
           </div>

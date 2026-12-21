@@ -1774,3 +1774,16 @@ html.dark .floating-back:hover { background-color: var(--surface-2); }
 .win-platinum { width: min(280px, 70vw); background: linear-gradient(160deg, rgb(229 236 255 / 0.35), rgb(160 180 220 / 0.18)); border-color: #dfe7ff; box-shadow: 0 0 60px rgb(210 225 255 / 0.55); }
 .win-platinum .win-photo { width: min(190px, 46vw); border-color: #e8eeff; background: #3c4a6b; }
 .win-chip-plat { background: linear-gradient(135deg, #f4f7ff, #cdd8f2); color: #1c2540; }
+/* Winners banner with photos (replaces the countdown after the reveal) */
+.win-banner-faces { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.win-face { position: relative; display: flex; flex-direction: column; align-items: center; width: 104px; text-align: center; }
+.win-face-pic { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #8B1E24; color: #fff; font-size: 2rem; font-weight: 800; border: 4px solid #e0a92b; box-shadow: 0 6px 16px rgb(201 138 18 / 0.35); }
+.win-face-pic img { width: 100%; height: 100%; object-fit: cover; }
+.win-face-platinum { width: 120px; }
+.win-face-platinum .win-face-pic { width: 100px; height: 100px; border-color: #dfe7ff; background: #3c4a6b; box-shadow: 0 0 0 3px #9fb0d6, 0 8px 22px rgb(60 74 107 / 0.45); }
+.win-face-medal { position: absolute; top: 62px; right: 12px; font-size: 1.4rem; }
+.win-face-platinum .win-face-medal { top: 76px; right: 10px; }
+.win-face-name { margin-top: 6px; font-weight: 800; font-size: .85rem; line-height: 1.2; }
+.win-face-grade { font-size: .75rem; font-weight: 600; opacity: .8; }
+@media (max-width: 480px) { .win-banner-faces { justify-content: center; gap: 8px; } .win-face { width: 92px; } .win-face-pic { width: 72px; height: 72px; } .win-face-medal { top: 52px; right: 8px; } .win-face-platinum { width: 104px; } .win-face-platinum .win-face-pic { width: 86px; height: 86px; } .win-face-platinum .win-face-medal { top: 64px; } }
+@media (max-width: 480px) { .win-banner .win-banner-cup { display: none; } .win-banner-body { min-width: 0; flex: 1 1 100%; } .win-banner .win-btn { margin: 0 auto; } .win-banner-faces { gap: 0; justify-content: space-between; } .win-face { width: 72px; } .win-face-pic { width: 62px; height: 62px; font-size: 1.5rem; border-width: 3px; } .win-face-medal { top: 44px; right: 4px; font-size: 1.1rem; } .win-face-platinum { width: 80px; } .win-face-platinum .win-face-pic { width: 70px; height: 70px; } .win-face-platinum .win-face-medal { top: 54px; right: 2px; } .win-face-name { font-size: .75rem; } }
