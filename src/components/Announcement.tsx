@@ -29,7 +29,8 @@ function daysLeft(): number {
 export function Announcement({ user: _user }: { user: UserAccount }) {
   // Worked out once when the site opens for this person (each sign-in or reload).
   const [days] = useState(() => Math.min(5, daysLeft()));
-  const [open, setOpen] = useState(days >= 0);
+  // On the reveal day itself the winners show (components/Winners.tsx) takes over from the countdown.
+  const [open, setOpen] = useState(days >= 1);
 
   const close = () => setOpen(false);
 

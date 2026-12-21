@@ -22,6 +22,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action && String(d.action).indexOf('retell-') === 0) return reply(retellPost_(d));
     if (d.action === 'progress-save') return reply(progressSave_(d));
+    if (d.action === 'photo-upload') return reply(photoUpload_(d));
     const row = cleanRow(d);
     if (!row) return reply({ ok: false, error: 'invalid' });
     addToSheet(row);
@@ -40,6 +41,7 @@ function doGet(e) {
   if (p.action && String(p.action).indexOf('retell-') === 0) return reply(retellGet_(p));
   if (p.action === 'progress-board') return reply(progressBoard_(p));
   if (p.action === 'school-board') return reply(schoolBoard_(p));
+  if (p.action === 'winner-me' || p.action === 'winners' || p.action === 'winner-photo') return reply(winnersGet_(p));
   if (p.action !== 'marks') return reply({ ok: true, service: 'LIC library marks' });
   const key = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
   if (!key || p.key !== key) return reply({ ok: false, error: 'not allowed' });
@@ -353,4 +355,87 @@ function boardRows_(grade, since) {
     });
     return { username: String(r[0]), name: String(r[1]), grade: Number(r[2]), updated: r[3] instanceof Date ? r[3].toISOString() : String(r[3]), parts: parts };
   });
+}
+
+
+// =====================================================================================================
+// Leaderboard winners reveal. The medal list lives ONLY here (this file is pasted into Apps Script, never
+// published with the website), and the script gives it out only from REVEAL_DAY (Beirut time) on, so nobody can
+// see it early. Staff (teachers' key) can preview it at any time.
+// Gold winners are asked on the website to upload a photo; photos are kept in a PRIVATE Google Drive folder of
+// this account ("LIC Winner Photos"), never shared by link, and the website fetches them through this script.
+// =====================================================================================================
+const REVEAL_DAY = '2026-12-22';
+// Fill in usernames (lower case), best first. Names and grades are read from the Progress tab.
+const WINNERS = { gold: [], silver: [], bronze: [] };
+const PHOTO_HEADER = ['username', 'date', 'file id', 'type', 'size'];
+const MAX_PHOTO_BYTES = 900 * 1024;
+
+function beirutDay_() { return Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'); }
+function tierOf_(username) {
+  const u = String(username).toLowerCase();
+  return ['gold', 'silver', 'bronze'].filter(function (t) { return WINNERS[t].indexOf(u) >= 0; })[0] || null;
+}
+function photoFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('PHOTO_FOLDER_ID'), f = null;
+  try { f = id ? DriveApp.getFolderById(id) : null; } catch (err) { f = null; }
+  if (!f) { f = DriveApp.createFolder('LIC Winner Photos'); props.setProperty('PHOTO_FOLDER_ID', f.getId()); }
+  return f;
+}
+function photoRow_(sh, username) {
+  const list = rows_(sh);
+  for (let i = 0; i < list.length; i++) if (String(list[i][0]) === username) return { row: i + 2, r: list[i] };
+  return null;
+}
+
+function winnersGet_(p) {
+  const me = who_(p);
+  if (!me) return { ok: false, error: 'not allowed' };
+  const open = me.staff || beirutDay_() >= REVEAL_DAY;
+  const photos = tab_('WinnerPhotos', PHOTO_HEADER);
+  if (p.action === 'winner-me') {
+    // Only tells the asking student about themselves: gold winners are asked for a photo before the reveal.
+    const gold = !me.staff && tierOf_(me.username) === 'gold';
+    return { ok: true, gold: gold, hasPhoto: gold && Boolean(photoRow_(photos, me.username)), revealDay: REVEAL_DAY };
+  }
+  if (p.action === 'winner-photo') {
+    const who = String(p.of || '').toLowerCase();
+    if (tierOf_(who) !== 'gold' || !(open || who === me.username)) return { ok: false, error: 'not allowed' };
+    const hit = photoRow_(photos, who);
+    if (!hit) return { ok: false, error: 'not found' };
+    const blob = DriveApp.getFileById(String(hit.r[2])).getBlob();
+    return { ok: true, type: String(hit.r[3]), data: Utilities.base64Encode(blob.getBytes()) };
+  }
+  if (p.action === 'winners') {
+    if (!open) return { ok: true, open: false, revealDay: REVEAL_DAY };
+    const info = {};
+    rows_(tab_('Progress', PROGRESS_HEADER)).forEach(function (r) { info[String(r[0])] = { name: String(r[1]), grade: Number(r[2]) }; });
+    const list = function (t) {
+      return WINNERS[t].map(function (u) {
+        const x = info[u] || { name: u, grade: null };
+        return { username: u, name: x.name, grade: x.grade, photo: t === 'gold' && Boolean(photoRow_(photos, u)) };
+      });
+    };
+    return { ok: true, open: true, revealDay: REVEAL_DAY, gold: list('gold'), silver: list('silver'), bronze: list('bronze') };
+  }
+  return { ok: false, error: 'unknown action' };
+}
+
+function photoUpload_(d) {
+  const me = who_(d);
+  if (!me || me.staff || tierOf_(me.username) !== 'gold') return { ok: false, error: 'not allowed' };
+  const type = clean_(d.type, 40);
+  if (!/^image\/(jpeg|png|webp)$/.test(type) || !d.data) return { ok: false, error: 'not a photo' };
+  const bytes = Utilities.base64Decode(String(d.data));
+  if (bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'too big' };
+  const sh = tab_('WinnerPhotos', PHOTO_HEADER);
+  const file = photoFolder_().createFile(Utilities.newBlob(bytes, type, me.username + '.' + type.split('/')[1]));
+  const hit = photoRow_(sh, me.username);
+  const row = [me.username, new Date().toISOString(), file.getId(), type, bytes.length];
+  if (hit) {
+    try { DriveApp.getFileById(String(hit.r[2])).setTrashed(true); } catch (err) { /* already gone */ }
+    sh.getRange(hit.row, 1, 1, PHOTO_HEADER.length).setValues([row]);
+  } else sh.appendRow(row);
+  return { ok: true };
 }

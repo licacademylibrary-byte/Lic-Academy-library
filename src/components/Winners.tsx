@@ -1,0 +1,254 @@
+// Leaderboard winners: (1) before the reveal, a pop-up asking each gold winner for a photo, without saying it's gold;
+// (2) on the reveal day, a show that plays by itself: bronze, then silver, then gold with photos and confetti;
+// (3) from then on, a winners banner on the dashboard and library with a button to watch the show again.
+// The medal list comes from the marks sheet's script, which gives it out only from REVEAL_DAY (staff: any time,
+// by opening the site with #winners-preview).
+import { Camera, Check, Play, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { UserAccount } from '../types';
+import { beirutToday, loadWinners, shrinkPhoto, uploadPhoto, winnerMe, winnerPhoto, type Winner, type WinnersList } from '../winners';
+
+export const REVEAL_DAY = '2026-12-22';
+/** How long the winners banner stays up after the reveal day. */
+const BANNER_UNTIL = '2027-01-31';
+const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
+const gradeName = (g: number | null) => (g === null ? '' : g < 0 ? `KG${g + 4}` : `Grade ${g}`);
+const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+const gradeAr = (g: number | null) => (g === null ? '' : g < 0 ? `الروضة ${arNum(g + 4)}` : `الصف ${arNum(g)}`);
+const preview = () => typeof location !== 'undefined' && location.hash === '#winners-preview';
+
+// ---- 1. Photo request for gold winners ------------------------------------------------------------------------
+
+export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [err, setErr] = useState('');
+  const [pic, setPic] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isStaff(user) || beirutToday() >= REVEAL_DAY) return;
+    let live = true;
+    winnerMe(user)
+      .then((d) => live && d.gold && !d.hasPhoto && setOpen(true))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [user]);
+
+  if (!open) return null;
+  const pick = async (f: File | undefined) => {
+    if (!f) return;
+    setErr('');
+    try {
+      setPic(await shrinkPhoto(f));
+    } catch {
+      setErr('That file is not a photo. Please choose a photo. · هذا الملف ليس صورة.');
+    }
+  };
+  const send = async () => {
+    if (!pic) return;
+    setBusy(true);
+    setErr('');
+    try {
+      await uploadPhoto(user, pic);
+      setDone(true);
+    } catch (e) {
+      setErr(`Upload failed (${e instanceof Error ? e.message : 'error'}). Please try again. · تعذّر الرفع، حاول مجددًا.`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="lic-ann" role="dialog" aria-modal="true" aria-label="A special surprise · مفاجأة خاصة">
+      <div className="win-ask">
+        <button type="button" className="lic-ann-x" onClick={() => setOpen(false)} aria-label="Close · إغلاق">
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <div className="win-ask-star" aria-hidden="true">🌟</div>
+        <h2>Congrats, you're a top reader!</h2>
+        <p className="win-ask-ar" lang="ar" dir="rtl">مبروك، أنت من أفضل القرّاء!</p>
+        {done ? (
+          <>
+            <p className="win-ask-text">
+              <Check className="inline h-5 w-5 text-emerald-600" aria-hidden="true" /> Photo received. Thank you! See you tomorrow for the surprise.
+            </p>
+            <p className="win-ask-text" lang="ar" dir="rtl">وصلت صورتك، شكرًا! نراك غدًا مع المفاجأة.</p>
+            <button type="button" className="win-btn" onClick={() => setOpen(false)}>Close · إغلاق</button>
+          </>
+        ) : (
+          <>
+            <p className="win-ask-text">Upload your photo before tonight for a special surprise.</p>
+            <p className="win-ask-text" lang="ar" dir="rtl">ارفع صورتك قبل الليلة لمفاجأة خاصة.</p>
+            <input ref={input} type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} />
+            {pic ? <img className="win-ask-pic" src={pic} alt="Your photo · صورتك" /> : null}
+            <div className="win-ask-btns">
+              <button type="button" className={pic ? 'win-btn win-btn-ghost' : 'win-btn'} onClick={() => input.current?.click()} disabled={busy}>
+                <Camera className="h-5 w-5" aria-hidden="true" /> {pic ? 'Choose another · صورة أخرى' : 'Choose a photo · اختر صورة'}
+              </button>
+              {pic && (
+                <button type="button" className="win-btn" onClick={send} disabled={busy}>
+                  {busy ? 'Uploading… · جارٍ الرفع' : 'Send my photo · أرسل صورتي'}
+                </button>
+              )}
+            </div>
+            {err && <p className="win-ask-err">{err}</p>}
+            <p className="win-ask-note">Only your face, please, with a plain background. · صورة لوجهك فقط وخلفية بسيطة.</p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- 2. The reveal show ---------------------------------------------------------------------------------------
+
+type Stage = 'intro' | 'bronze' | 'silver' | 'gold';
+const STAGES: Stage[] = ['intro', 'bronze', 'silver', 'gold'];
+const STAGE_MS: Record<Stage, number> = { intro: 3500, bronze: 7000, silver: 7000, gold: 0 };
+const TIER = {
+  bronze: { medal: '🥉', en: 'Bronze', ar: 'البرونزية', prize: 'Certificate', prizeAr: 'شهادة' },
+  silver: { medal: '🥈', en: 'Silver', ar: 'الفضية', prize: 'Gift + certificate', prizeAr: 'هدية + شهادة' },
+  gold: { medal: '🥇', en: 'Gold', ar: 'الذهبية', prize: 'Cash prize + certificate', prizeAr: 'جائزة مالية + شهادة' },
+} as const;
+
+function Confetti() {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: 90 }, (_, i) => ({
+        left: Math.random() * 100,
+        delay: Math.random() * 2.5,
+        dur: 3 + Math.random() * 3,
+        color: ['#f6c453', '#8B1E24', '#ffffff', '#2f9e6a', '#4f7bd9', '#e2725b'][i % 6],
+        rot: Math.random() * 360,
+      })),
+    [],
+  );
+  return (
+    <div className="win-confetti" aria-hidden="true">
+      {bits.map((b, i) => (
+        <span key={i} style={{ left: `${b.left}%`, animationDelay: `${b.delay}s`, animationDuration: `${b.dur}s`, background: b.color, transform: `rotate(${b.rot}deg)` }} />
+      ))}
+    </div>
+  );
+}
+
+function Card({ w, tier, user, i }: { w: Winner; tier: 'gold' | 'silver' | 'bronze'; user: UserAccount; i: number }) {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    if (tier === 'gold' && w.photo) winnerPhoto(user, w.username).then(setSrc);
+  }, [tier, w, user]);
+  return (
+    <li className={`win-card win-${tier}`} style={{ '--i': i } as React.CSSProperties}>
+      {tier === 'gold' && (
+        <span className="win-photo">{src ? <img src={src} alt="" /> : <span aria-hidden="true">{w.name.trim().slice(0, 1)}</span>}</span>
+      )}
+      <span className="win-medal" aria-hidden="true">{TIER[tier].medal}</span>
+      <span className="win-name" dir="auto">{w.name}</span>
+      <span className="win-grade">
+        <span>{gradeName(w.grade)}</span>
+        <span lang="ar" dir="rtl">{gradeAr(w.grade)}</span>
+      </span>
+    </li>
+  );
+}
+
+export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list: WinnersList; onClose: () => void }) {
+  const [stage, setStage] = useState<Stage>('intro');
+  useEffect(() => {
+    const ms = STAGE_MS[stage];
+    if (!ms) return;
+    const t = window.setTimeout(() => setStage(STAGES[STAGES.indexOf(stage) + 1]), ms);
+    return () => window.clearTimeout(t);
+  }, [stage]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  const next = () => stage !== 'gold' && setStage(STAGES[STAGES.indexOf(stage) + 1]);
+  return (
+    <div className={`win-show win-show-${stage}`} role="dialog" aria-modal="true" aria-label="Leaderboard winners · الفائزون" onClick={next}>
+      <button type="button" className="lic-ann-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close · إغلاق">
+        <X className="h-5 w-5" aria-hidden="true" />
+      </button>
+      {stage === 'gold' && <Confetti />}
+      <div className="win-stage" key={stage}>
+        {stage === 'intro' ? (
+          <div className="win-intro">
+            <div className="win-trophy" aria-hidden="true">🏆</div>
+            <h2>The leaderboard winners are…</h2>
+            <p lang="ar" dir="rtl">الفائزون في لوحة المتصدّرين هم…</p>
+          </div>
+        ) : (
+          <>
+            <p className="win-tier-kicker">{TIER[stage].medal} {TIER[stage].en} · <span lang="ar">{TIER[stage].ar}</span></p>
+            <p className="win-tier-prize">{TIER[stage].prize}</p>
+            <p className="win-tier-prize" lang="ar" dir="rtl">{TIER[stage].prizeAr}</p>
+            <ul className="win-cards">
+              {list[stage].map((w, i) => (
+                <Card key={w.username} w={w} tier={stage} user={user} i={i} />
+              ))}
+            </ul>
+            {stage === 'gold' ? (
+              <p className="win-congrats">Congratulations to all our winners! · <span lang="ar">مبروك لجميع الفائزين!</span></p>
+            ) : (
+              <p className="win-tap">Tap to continue · اضغط للمتابعة</p>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- 3. Banner + automatic show on the reveal day ---------------------------------------------------------------
+
+export function WinnersBanner({ user }: { user: UserAccount }) {
+  const [list, setList] = useState<WinnersList | null>(null);
+  const [showing, setShowing] = useState(false);
+  const today = beirutToday();
+  const live = today >= REVEAL_DAY && today <= BANNER_UNTIL;
+  const staffPreview = isStaff(user) && preview();
+
+  useEffect(() => {
+    if (!live && !staffPreview) return;
+    let on = true;
+    loadWinners(user)
+      .then((l) => {
+        if (!on || !l) return;
+        setList(l);
+        // The show plays by itself at each sign-in on the reveal day (and when staff open the preview link).
+        if (today === REVEAL_DAY || staffPreview) setShowing(true);
+      })
+      .catch(() => {});
+    return () => {
+      on = false;
+    };
+  }, [user, live, staffPreview, today]);
+
+  if (!list) return null;
+  return (
+    <>
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] px-4 pt-3 sm:px-6 lg:px-8">
+        <section className="win-banner" aria-label="Leaderboard winners · الفائزون">
+          <span className="win-banner-cup" aria-hidden="true">🏆</span>
+          <div className="win-banner-body">
+            <p className="win-banner-title">Leaderboard winners · <span lang="ar">الفائزون في لوحة المتصدّرين</span></p>
+            <p className="win-banner-names">
+              {list.gold.map((w) => (
+                <span key={w.username} className="win-chip" dir="auto">🥇 {w.name} · {gradeName(w.grade)}</span>
+              ))}
+            </p>
+          </div>
+          <button type="button" className="win-btn" onClick={() => setShowing(true)}>
+            <Play className="h-4 w-4" aria-hidden="true" /> Watch the reveal · شاهد الإعلان
+          </button>
+        </section>
+      </div>
+      {showing && <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} />}
+    </>
+  );
+}

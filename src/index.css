@@ -1710,3 +1710,51 @@ html.dark .floating-back:hover { background-color: var(--surface-2); }
 .lab-entry.is-done .lab-chip-done { color: #fff; background: rgb(71 85 105 / 0.95); }
 .kgs-card.is-done { filter: grayscale(1); opacity: 0.8; }
 .kgs-done-check { position: absolute; top: 0.6rem; inset-inline-end: 0.7rem; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; font-size: 0.95rem; font-weight: 900; color: #fff; background: rgb(71 85 105 / 0.95); }
+
+/* Winners: photo request, reveal show, banner */
+.win-ask { position: relative; width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto; border-radius: 28px; padding: 30px 24px 22px; text-align: center; color: #1d2238; background: linear-gradient(180deg, #fff8e6, #fff); box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+.win-ask-star { font-size: 64px; line-height: 1; animation: win-pop .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+.win-ask h2 { margin-top: 10px; font-size: 1.6rem; font-weight: 800; color: #8B1E24; }
+.win-ask-ar { font-family: var(--font-arabic, inherit); font-size: 1.45rem; font-weight: 700; color: #8B1E24; }
+.win-ask-text { margin-top: 10px; font-size: 1.05rem; font-weight: 600; }
+.win-ask-pic { width: 160px; height: 160px; margin: 16px auto 0; border-radius: 50%; object-fit: cover; border: 5px solid #f6c453; }
+.win-ask-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.win-ask-err { margin-top: 12px; color: #b42318; font-weight: 600; font-size: .92rem; }
+.win-ask-note { margin-top: 14px; font-size: .8rem; color: #64748b; }
+.win-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-weight: 800; color: #fff; background: #8B1E24; box-shadow: 0 8px 18px rgb(139 30 36 / 0.3); }
+.win-btn:disabled { opacity: .6; }
+.win-btn-ghost { color: #8B1E24; background: #fff; border: 2px solid #8B1E24; box-shadow: none; }
+.win-show { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: auto; padding: 56px 16px 24px; color: #fff; background: radial-gradient(120% 90% at 50% 0%, #3a1b2c, #120d1f 70%); cursor: pointer; }
+.win-show-gold { background: radial-gradient(120% 90% at 50% 0%, #6b4a0c, #1a1206 70%); }
+.win-show .lic-ann-x { position: fixed; top: 14px; right: 14px; }
+.win-stage { width: min(980px, 100%); text-align: center; animation: win-in .7s ease both; }
+.win-intro h2 { margin-top: 16px; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; }
+.win-intro p { font-size: clamp(1.5rem, 4.4vw, 2.4rem); font-weight: 700; color: #f6d58a; }
+.win-trophy { font-size: clamp(90px, 20vw, 150px); line-height: 1; animation: win-pop 1s cubic-bezier(.3, 1.6, .5, 1) both, win-float 3s ease-in-out 1s infinite; }
+.win-tier-kicker { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; }
+.win-tier-prize { margin-top: 4px; font-weight: 700; color: #f6d58a; font-size: clamp(1rem, 2.6vw, 1.3rem); }
+.win-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 26px; }
+.win-card { width: min(210px, 44vw); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px; border-radius: 24px; background: rgb(255 255 255 / 0.1); border: 2px solid rgb(255 255 255 / 0.25); animation: win-pop .8s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(.6s + var(--i) * .7s); }
+.win-gold { width: min(230px, 44vw); background: linear-gradient(160deg, rgb(246 196 83 / 0.35), rgb(201 138 18 / 0.2)); border-color: #f6c453; box-shadow: 0 0 40px rgb(246 196 83 / 0.35); }
+.win-silver { border-color: #cbd5e1; }
+.win-bronze { border-color: #d98b52; }
+.win-photo { width: min(150px, 34vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #8B1E24; border: 5px solid #f6c453; font-size: 3.5rem; font-weight: 800; }
+.win-photo img { width: 100%; height: 100%; object-fit: cover; }
+.win-medal { font-size: 46px; line-height: 1; }
+.win-name { font-weight: 800; font-size: 1.2rem; line-height: 1.3; }
+.win-grade { display: flex; flex-direction: column; font-size: .95rem; color: #f6d58a; font-weight: 700; line-height: 1.35; }
+.win-tap { margin-top: 26px; opacity: .7; font-weight: 600; }
+.win-congrats { margin-top: 28px; font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 800; color: #f6d58a; }
+.win-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.win-confetti span { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: win-fall linear infinite; }
+.win-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 22px; color: #3a0d05; background: linear-gradient(135deg, #fde9b0, #f6c453); border: 2px solid #e0a92b; box-shadow: 0 10px 26px rgb(201 138 18 / 0.25); }
+.win-banner-cup { font-size: 40px; line-height: 1; }
+.win-banner-body { flex: 1; min-width: 220px; }
+.win-banner-title { font-weight: 800; font-size: 1.1rem; }
+.win-banner-names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.win-chip { padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.7); font-weight: 700; font-size: .85rem; }
+@keyframes win-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes win-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes win-float { 50% { transform: translateY(-10px); } }
+@keyframes win-fall { to { transform: translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .win-confetti { display: none; } .win-card, .win-trophy, .win-stage { animation: none; } }
