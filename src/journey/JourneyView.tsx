@@ -61,10 +61,17 @@ function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { us
   const questions = useMemo(() => (level.kind === 'story' ? storyQuestions(level.story) : level.lesson.questions), [level]);
   const subject = level.kind === 'story' ? 'english' : level.subject;
 
-  // Leaving the page during the quiz ends it (answers so far count).
+  // Leaving the page during the quiz fails the level (score 0), straight away.
+  const left = useRef(false);
   useEffect(() => {
     const away = () => {
-      if (document.visibilityState === 'hidden' && inQuiz.current) setEndNow(Date.now());
+      if (document.visibilityState === 'hidden' && inQuiz.current && !left.current) {
+        left.current = true;
+        inQuiz.current = false;
+        if (!preview) markStarted(user, null);
+        onFinish(0);
+        setEndNow(Date.now());
+      }
     };
     document.addEventListener('visibilitychange', away);
     window.addEventListener('pagehide', away);
@@ -72,6 +79,7 @@ function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { us
       document.removeEventListener('visibilitychange', away);
       window.removeEventListener('pagehide', away);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -157,6 +165,7 @@ function LevelPage({ user, grade, level, preview, done, onFinish, onBack }: { us
               if (!preview) markStarted(user, level.n);
             }}
             onScored={(pct) => {
+              if (left.current) return; // already failed for leaving the page
               inQuiz.current = false;
               setFinishedHere(true);
               if (!preview) markStarted(user, null);

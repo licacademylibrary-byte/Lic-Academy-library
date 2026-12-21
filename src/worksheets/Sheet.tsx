@@ -273,8 +273,8 @@ export function Sheet({ questions, lessonTitle, onScored, onStart, mathKeys = fa
             {once ? (
               <>
                 <li><strong>One try only.</strong> You need 50% to pass the level.</li>
-                <li><strong>Don't leave this page.</strong> If you switch to another app or close the page, the quiz ends and only the answers you gave so far count.</li>
-                <li lang="ar" dir="rtl">محاولة واحدة فقط، والنجاح من 50%. لا تغادر الصفحة: إذا انتقلت إلى تطبيق آخر ينتهي الاختبار وتُحسب إجاباتك حتى تلك اللحظة فقط.</li>
+                <li><strong>Don't leave this page.</strong> If you switch to another app or close the page, the level is marked <strong>failed</strong>.</li>
+                <li lang="ar" dir="rtl">محاولة واحدة فقط، والنجاح من 50%. لا تغادر الصفحة: إذا انتقلت إلى تطبيق آخر أو أغلقت الصفحة يُعتبر المستوى راسبًا.</li>
               </>
             ) : (
               <li>The timer keeps running if you leave the page.</li>
