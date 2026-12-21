@@ -154,7 +154,21 @@ function winnersFor(user: UserAccount) {
 const photoJobs = new Map<string, Promise<string | null>>();
 function photoFor(user: UserAccount, of: string) {
   let p = photoJobs.get(of);
-  if (!p) photoJobs.set(of, (p = winnerPhoto(user, of)));
+  if (!p) {
+    // The script can be busy when the whole school signs in at once: try a few times, and never keep a failure.
+    p = (async () => {
+      for (let i = 0; i < 5; i++) {
+        const src = await winnerPhoto(user, of);
+        if (src) return src;
+        await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+      }
+      return null;
+    })();
+    photoJobs.set(of, p);
+    p.then((src) => {
+      if (!src && photoJobs.get(of) === p) photoJobs.delete(of);
+    });
+  }
   return p;
 }
 
