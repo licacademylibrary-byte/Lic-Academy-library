@@ -141,6 +141,9 @@ function winnersFor(user: UserAccount) {
   if (!listJob || listJob.who !== user.username) {
     const p = loadWinners(user).then(withPlatinum).catch(() => null);
     listJob = { who: user.username, p };
+    p.then((l) => {
+      if (!l && listJob?.p === p) listJob = null; // not out yet (or offline): ask again next time
+    });
     // Start fetching the gold photos straight away so they're ready when the gold cards appear.
     p.then((l) => [...(l?.platinum ?? []), ...(l?.gold ?? [])].forEach((w) => w.photo && photoFor(user, w.username)));
   }
@@ -263,8 +266,18 @@ export function WinnersReveal({ user, list, onClose }: { user: UserAccount; list
 
 let autoShown = false; // once per page load, even if the app re-renders this
 
+/** Today's date in Beirut, kept fresh so the show and banner switch on at midnight on an open page too. */
+function useBeirutDay() {
+  const [day, setDay] = useState(beirutToday);
+  useEffect(() => {
+    const t = window.setInterval(() => setDay(beirutToday()), 15000);
+    return () => window.clearInterval(t);
+  }, []);
+  return day;
+}
+
 export function WinnersAutoShow({ user }: { user: UserAccount }) {
-  const today = beirutToday();
+  const today = useBeirutDay();
   const seenKey = `lic-winners-seen:${user.username}`;
   const seen = () => {
     try {
@@ -277,6 +290,9 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
   const due = staffPreview || today === REVEAL_DAY || (today > REVEAL_DAY && today <= BANNER_UNTIL && !seen());
   const [showing, setShowing] = useState(() => due && !autoShown);
   const [list, setList] = useState<Show | null>(null);
+  useEffect(() => {
+    if (due && !autoShown) setShowing(true); // page was already open at midnight
+  }, [due]);
 
   useEffect(() => {
     if (!showing) return;
@@ -284,7 +300,10 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
     let on = true;
     winnersFor(user).then((l) => {
       if (!on) return;
-      if (!l) return setShowing(false); // list not out yet (or no connection): close quietly
+      if (!l) {
+        autoShown = false; // try again on the next check
+        return setShowing(false); // list not out yet (or no connection): close quietly
+      }
       setList(l);
       try {
         localStorage.setItem(seenKey, '1');
@@ -369,7 +388,7 @@ function Face({ w, tier, user }: { w: Winner; tier: 'platinum' | 'gold'; user: U
 export function WinnersBanner({ user }: { user: UserAccount }) {
   const [list, setList] = useState<Show | null>(null);
   const [showing, setShowing] = useState(false);
-  const today = beirutToday();
+  const today = useBeirutDay();
   const live = today >= REVEAL_DAY && today <= BANNER_UNTIL;
   const staffPreview = isStaff(user) && preview();
 
