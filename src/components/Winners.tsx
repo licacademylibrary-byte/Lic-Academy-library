@@ -27,8 +27,14 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
   const [pic, setPic] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
+  const sentKey = `lic-winner-photo-sent:${user.username}`;
   useEffect(() => {
     if (isStaff(user) || beirutToday() >= REVEAL_DAY) return;
+    try {
+      if (localStorage.getItem(sentKey) === '1') return; // already sent from this device
+    } catch {
+      /* no storage: ask the script */
+    }
     let live = true;
     winnerMe(user)
       .then((d) => live && d.gold && !d.hasPhoto && setOpen(true))
@@ -36,7 +42,14 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
     return () => {
       live = false;
     };
-  }, [user]);
+  }, [user, sentKey]);
+
+  // After a successful upload, say thanks for a moment and close by itself.
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setOpen(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [done]);
 
   if (!open) return null;
   const pick = async (f: File | undefined) => {
@@ -54,6 +67,11 @@ export function WinnerPhotoPrompt({ user }: { user: UserAccount }) {
     setErr('');
     try {
       await uploadPhoto(user, pic);
+      try {
+        localStorage.setItem(sentKey, '1');
+      } catch {
+        /* the script also remembers it */
+      }
       setDone(true);
     } catch (e) {
       setErr(`Upload failed (${e instanceof Error ? e.message : 'error'}). Please try again. · تعذّر الرفع، حاول مجددًا.`);
@@ -265,7 +283,56 @@ export function WinnersAutoShow({ user }: { user: UserAccount }) {
   return showing ? <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} /> : null;
 }
 
-// ---- 4. Banner with a button to watch the show again ---------------------------------------------------------------
+// ---- 4. Countdown on top of the dashboard until the reveal (midnight Beirut time) ---------------------------
+
+const REVEAL_AT = Date.parse(`${REVEAL_DAY}T00:00:00+02:00`);
+const two = (n: number) => String(n).padStart(2, '0');
+
+export function WinnersCountdown() {
+  const [now, setNow] = useState(() => Date.now());
+  const left = REVEAL_AT - now;
+  useEffect(() => {
+    if (left <= 0) return;
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [left <= 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (left <= 0) return null;
+  const s = Math.floor(left / 1000);
+  const parts: [number, string, string][] = [
+    [Math.floor(s / 86400), 'days', 'يوم'],
+    [Math.floor(s / 3600) % 24, 'hours', 'ساعة'],
+    [Math.floor(s / 60) % 60, 'min', 'دقيقة'],
+    [s % 60, 'sec', 'ثانية'],
+  ];
+  return (
+    <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] px-4 pt-3 sm:px-6 lg:px-8">
+      <section className="win-count" aria-label="Countdown to the winners reveal · العدّ التنازلي لإعلان الفائزين">
+        <div className="win-count-title">
+          <span aria-hidden="true">🏆</span>
+          <span>
+            Leaderboard winners revealed in
+            <span className="win-count-ar" lang="ar" dir="rtl">إعلان الفائزين في لوحة المتصدّرين بعد</span>
+          </span>
+        </div>
+        <div className="win-count-clock" role="timer" aria-live="off">
+          {parts.map(([v, en, ar], i) =>
+            i === 0 && v === 0 ? null : (
+              <span key={en} className="win-count-cell">
+                <b>{two(v)}</b>
+                <small>
+                  {en} · <span lang="ar">{ar}</span>
+                </small>
+              </span>
+            ),
+          )}
+        </div>
+        <p className="win-count-prize">🥇 Cash prize · 🥈 Gift · 🥉 Certificate</p>
+      </section>
+    </div>
+  );
+}
+
+// ---- 5. Banner with a button to watch the show again ---------------------------------------------------------------
 
 export function WinnersBanner({ user }: { user: UserAccount }) {
   const [list, setList] = useState<WinnersList | null>(null);

@@ -1,7 +1,6 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Announcement } from './components/Announcement';
-import { WinnerPhotoPrompt, WinnersAutoShow, WinnersBanner } from './components/Winners';
+import { WinnerPhotoPrompt, WinnersAutoShow, WinnersBanner, WinnersCountdown } from './components/Winners';
 import { DUR, EASE_IN_SCENE, EASE_OUT_SCENE, LITE, aimZoom, pageOffset, sceneVariants, type SceneTransition } from './cinema';
 import { SceneSweep, StoryBook } from './components/Cinema';
 import { useIntroStage } from './intro';
@@ -300,7 +299,6 @@ export default function App() {
         onOpenAuth={() => setAuthModalOpen(true)}
         onLogout={handleLogout}
       />
-      <Announcement key={user.username} user={user} />
       <WinnerPhotoPrompt key={`photo-${user.username}`} user={user} />
       <WinnersAutoShow key={`show-${user.username}`} user={user} />
 
@@ -330,6 +328,9 @@ export default function App() {
         </div>
       )}
 
+      {(view === 'profile' || view === 'library') && !openVideo && !openQuiz && !openLab && openRetell === null && (
+        <WinnersCountdown />
+      )}
       {(view === 'profile' || view === 'library') && !openVideo && !openQuiz && !openLab && openRetell === null && (
         <WinnersBanner key={`win-${user.username}`} user={user} />
       )}
