@@ -232,6 +232,30 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const [board, setBoard] = useState<JourneyRow[] | null>(null);
   const [bonus, setBonus] = useState<BonusResult[]>(() => (isStaff(user) ? [] : localBonus(user)));
   const [portalOpen, setPortalOpen] = useState(false);
+  // The portal hint: once a day, after the season poster has been closed.
+  const hintKey = `lic-portal-hint:${user.username.toLowerCase()}`;
+  const seen = (k: string) => {
+    try {
+      return localStorage.getItem(k) === beirutToday();
+    } catch {
+      return true;
+    }
+  };
+  const [posterDone, setPosterDone] = useState(() => seen(`lic-season-popup:${user.username.toLowerCase()}`));
+  const [hintDone, setHintDone] = useState(() => seen(hintKey));
+  useEffect(() => {
+    const on = () => setPosterDone(true);
+    window.addEventListener('lic-season-popup-closed', on);
+    return () => window.removeEventListener('lic-season-popup-closed', on);
+  }, []);
+  const closeHint = () => {
+    setHintDone(true);
+    try {
+      localStorage.setItem(hintKey, beirutToday());
+    } catch {
+      /* private mode */
+    }
+  };
   const today = beirutToday();
 
   useEffect(() => {
@@ -407,6 +431,23 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       </WorldMap>
 
       {!staff && <Board user={user} rows={board} />}
+      {posterDone && !hintDone && !portalOpen && bonusQuestion && !portalUsed && stories && (
+        <div className="jr-pop" role="dialog" aria-modal="true" aria-label="A secret · سرّ" onClick={closeHint}>
+          <div className="jr-bonus-card jr-hint" onClick={(e) => e.stopPropagation()}>
+            <p className="jr-hint-orb" aria-hidden="true">🔮</p>
+            <p className="jr-bonus-title">Psst… a secret! · سرّ صغير!</p>
+            <p className="jr-hint-text">
+              A <b>magic portal</b> is hiding on one of the <b>snowy rocks</b> on your map today. Look for the rock with a <b>faint purple glow</b> ✨ and tap it. Answer its question right to win <b>+1% bonus</b>! It moves to a new rock every day.
+            </p>
+            <p className="jr-hint-text" lang="ar" dir="rtl">
+              <b>بوابة سحرية</b> تختبئ اليوم على إحدى <b>الصخور الثلجية</b> في خريطتك. ابحث عن الصخرة ذات <b>التوهّج البنفسجي الخفيف</b> ✨ واضغط عليها. أجب عن سؤالها إجابة صحيحة لتربح <b>+1% إضافية</b>! تنتقل إلى صخرة جديدة كل يوم.
+            </p>
+            <button type="button" className="jr-pop-go" onClick={closeHint} autoFocus>
+              🔍 I'll find it! · سأجدها!
+            </button>
+          </div>
+        </div>
+      )}
       {portalOpen && bonusQuestion && (
         <BonusPortal
           grade={grade}

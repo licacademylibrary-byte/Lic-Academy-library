@@ -262,3 +262,7 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-bonus-options button { min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 2px solid #c4b5fd; background: #f5f3ff; color: #1f1a3a; font-weight: 700; font-size: 1rem; text-align: center; }
 .jr-bonus-options button.is-right { background: #dcfce7; border-color: #16a34a; }
 .jr-bonus-options button.is-wrong { background: #fee2e2; border-color: #dc2626; }
+.jr-hint { margin: auto; text-align: center; }
+.jr-hint-orb { font-size: 3rem; line-height: 1; animation: fw-bob 2.4s ease-in-out infinite; }
+.jr-hint-text { font-size: 1rem; line-height: 1.55; color: #334155; }
+.jr-hint-text b { color: #6d28d9; }

@@ -21,6 +21,7 @@ export function SeasonPopup({ user }: { user: UserAccount }) {
     } catch {
       /* private mode */
     }
+    window.dispatchEvent(new Event('lic-season-popup-closed'));
   };
   useEffect(() => {
     if (!show) return;
