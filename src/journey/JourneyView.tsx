@@ -328,6 +328,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   return (
     <div className="jr-root">
       <FantasyWorld />
+      <PastWinners user={user} />
       <header className="jr-top">
         <div>
           <p className="jr-kicker">🎄 Christmas Season · موسم الميلاد</p>
@@ -347,7 +348,6 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         </button>
       </header>
 
-      <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
 
       {!stories && <p className="jr-loading">Loading… · جارٍ التحميل…</p>}

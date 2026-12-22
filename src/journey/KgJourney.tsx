@@ -100,6 +100,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
   return (
     <div className="jr-root jr-kgj">
       <FantasyWorld />
+      <PastWinners user={user} />
       <header className="jr-top">
         <div>
           <p className="jr-kicker">🎄 Christmas Season · موسم الميلاد</p>
@@ -114,7 +115,6 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
           <LogOut className="h-4 w-4" aria-hidden="true" />
         </button>
       </header>
-      <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
       <WorldMap count={days.length} done={preview ? 0 : played.length} label="Game map">
         {days.map((d, i) => {

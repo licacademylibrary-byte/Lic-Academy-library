@@ -1,5 +1,5 @@
 /* Season journey: a fantasy winter world (aurora night, floating islands, gold and violet) */
-.jr-root { position: relative; min-height: 100vh; overflow-x: hidden; padding: 0 16px 48px; color: #fdf6e3; background: radial-gradient(120% 60% at 50% 0%, #1f5a3d 0%, #0f2f22 45%, #08180f 100%); }
+.jr-root { position: relative; min-height: 100vh; overflow-x: clip; padding: 0 16px 48px; color: #fdf6e3; background: radial-gradient(120% 60% at 50% 0%, #1f5a3d 0%, #0f2f22 45%, #08180f 100%); }
 .jr-root > * { position: relative; z-index: 1; }
 
 .jr-top { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; padding: 16px 0 8px; }
@@ -161,14 +161,6 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 @keyframes fs-sleigh { 0% { transform: translate3d(-140px, 0, 0); } 45% { transform: translate3d(calc(100vw + 20px), -60px, 0); } 100% { transform: translate3d(calc(100vw + 20px), -60px, 0); } }
 @media (prefers-reduced-motion: reduce) { .fs *, .fs-sleigh { animation: none !important; } .fs-sleigh { display: none; } }
 
-/* Past season winners, at the top of the journey page. */
-.jr-winners { max-width: 720px; margin: 6px auto 12px; }
-@media (max-width: 480px) {
-  .jr-winners { padding: 12px; gap: 10px; }
-  .jr-winners .win-banner-cup { font-size: 30px; }
-  .jr-winners .win-banner-body { min-width: 0; }
-  .jr-winners .win-btn { width: 100%; justify-content: center; }
-}
 
 /* "You are here" bubble over today's level, and the streak flame. */
 .jr-node button { position: relative; }
@@ -198,18 +190,6 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 @media (min-width: 900px) { .jr-world-wrap { margin-inline: auto; max-width: 1200px; } .jr-world { border: 2px solid rgb(246 196 83 / .35); border-radius: 24px; } }
 @media (prefers-reduced-motion: reduce) { .jr-world-hint { animation: none; } }
 
-/* Phones: a compact winners strip so the map starts on the first screen. */
-@media (max-width: 600px) {
-  .jr-winners .win-banner-cup { display: none; }
-  .jr-winners .win-banner-title { font-size: .92rem; }
-  .jr-winners .win-banner-faces { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 6px 0 2px; justify-content: flex-start; }
-  .jr-winners .win-face, .jr-winners .win-face-platinum { flex: none; width: 76px; }
-  .jr-winners .win-face-pic { width: 52px; height: 52px; font-size: 1.3rem; border-width: 3px; }
-  .jr-winners .win-face-medal { top: 34px; right: 6px; font-size: 1rem; }
-  .jr-winners .win-face-name { font-size: .72rem; }
-  .jr-winners .win-chip { font-size: .74rem; }
-  .jr-winners .win-btn { padding-block: 8px; font-size: .85rem; }
-}
 
 /* Levels as islands: the illustration is the button, with a round badge (number, ⭐, ✗ or lock) on it. */
 .jr-isle { position: relative; flex: none; display: block; width: 140px; height: 150px; }
@@ -230,3 +210,17 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .is-pass .jr-badge { background: linear-gradient(145deg, #d4a017, #f6c453); border-color: #fff7d6; }
 .is-fail .jr-badge { background: linear-gradient(145deg, #7f1d1d, #b91c1c); }
 .jr-tag .jr-lvl { font-size: .68rem; font-weight: 800; opacity: 1; color: #f6c453; letter-spacing: .02em; }
+
+/* Past season winners: a thin news ticker stuck to the top of the page, names rolling across. */
+.jr-root > .jr-ticker { position: sticky; top: 0; z-index: 20; display: flex; align-items: stretch; height: 38px; margin: 0 -16px; background: #7f1d1d; border-bottom: 2px solid #f6c453; box-shadow: 0 4px 12px rgb(0 0 0 / .35); color: #fff; font-size: .85rem; overflow: hidden; }
+.jr-ticker-label { flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #f6c453; color: #3a0d05; font-weight: 900; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 20px; }
+.jr-ticker-track { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.jr-ticker-run { display: flex; width: max-content; animation: jr-ticker linear infinite; }
+.jr-ticker-items { display: flex; flex: none; }
+.jr-ticker-item { white-space: nowrap; padding: 0 22px; border-inline-end: 1px solid rgb(255 255 255 / .25); }
+.jr-ticker-item b { color: #fde68a; }
+@keyframes jr-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.jr-ticker:hover .jr-ticker-run { animation-play-state: paused; }
+.jr-ticker-play { flex: none; width: 40px; display: grid; place-items: center; background: #f6c453; color: #3a0d05; border: 0; }
+@media (max-width: 600px) { .jr-ticker-label > span { display: none; } .jr-ticker-label { padding: 0 16px 0 10px; font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { .jr-ticker-run { animation-duration: 120s !important; } }

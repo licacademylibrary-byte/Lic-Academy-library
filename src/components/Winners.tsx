@@ -476,33 +476,33 @@ export function PastWinners({ user }: { user: UserAccount }) {
     };
   }, [user]);
   if (!list) return null;
+  const items = [
+    ...list.platinum.map((w) => ({ key: w.username, medal: '💎', name: w.name, grade: gradeName(w.grade) })),
+    ...list.gold.map((w) => ({ key: w.username, medal: '🥇', name: w.name, grade: gradeName(w.grade) })),
+    ...list.silver.map((w) => ({ key: w.username, medal: '🥈', name: w.name, grade: gradeName(w.grade) })),
+    ...list.bronze.map((w) => ({ key: w.username, medal: '🥉', name: w.name, grade: gradeName(w.grade) })),
+  ];
   return (
     <>
-      <section className="win-banner jr-winners" aria-label="Past season winners · فائزو الموسم الماضي">
-        <span className="win-banner-cup" aria-hidden="true">🏆</span>
-        <div className="win-banner-body">
-          <p className="win-banner-title">Past season winners · <span lang="ar">فائزو الموسم الماضي</span></p>
-          <ul className="win-banner-faces">
-            {list.platinum.map((w) => (
-              <Face key={w.username} w={w} tier="platinum" user={user} />
+      <div className="jr-ticker" role="region" aria-label="Past season winners · فائزو الموسم الماضي">
+        <span className="jr-ticker-label">🏆 <span>Past season winners · <span lang="ar">فائزو الموسم الماضي</span></span></span>
+        <div className="jr-ticker-track">
+          <div className="jr-ticker-run" style={{ animationDuration: `${Math.max(18, items.length * 5)}s` }}>
+            {[0, 1].map((copy) => (
+              <span key={copy} className="jr-ticker-items" aria-hidden={copy === 1}>
+                {items.map((it) => (
+                  <span key={it.key} className="jr-ticker-item" dir="auto">
+                    {it.medal} <b>{it.name}</b> · {it.grade}
+                  </span>
+                ))}
+              </span>
             ))}
-            {list.gold.map((w) => (
-              <Face key={w.username} w={w} tier="gold" user={user} />
-            ))}
-          </ul>
-          <p className="win-banner-names">
-            {list.silver.map((w) => (
-              <span key={w.username} className="win-chip" dir="auto">🥈 {w.name} · {gradeName(w.grade)}</span>
-            ))}
-            {list.bronze.map((w) => (
-              <span key={w.username} className="win-chip" dir="auto">🥉 {w.name} · {gradeName(w.grade)}</span>
-            ))}
-          </p>
+          </div>
         </div>
-        <button type="button" className="win-btn" onClick={() => setShowing(true)}>
-          <Play className="h-4 w-4" aria-hidden="true" /> Watch the reveal · شاهد الإعلان
+        <button type="button" className="jr-ticker-play" onClick={() => setShowing(true)} aria-label="Watch the reveal · شاهد الإعلان">
+          <Play className="h-4 w-4" aria-hidden="true" />
         </button>
-      </section>
+      </div>
       {showing && <WinnersReveal user={user} list={list} onClose={() => setShowing(false)} />}
     </>
   );
