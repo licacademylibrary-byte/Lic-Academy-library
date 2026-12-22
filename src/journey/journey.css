@@ -224,3 +224,9 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-map.is-world > .jr-node.is-open .jr-dot { animation: none; }
 .fs-star { position: absolute; width: calc(6px * var(--s, 1)); height: calc(6px * var(--s, 1)); border-radius: 50%; background: #fde68a; box-shadow: 0 0 12px 4px rgb(253 230 138 / .55); }
 @media (prefers-reduced-motion: reduce) { .jr-map.is-world > .jr-node.is-open .jr-isle { animation: none; } }
+
+/* No numbered circles: the island is the level. A small chip shows ⭐ / ✗ / lock; the number is in the label. */
+.jr-badge { position: absolute; right: 8px; top: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(15 10 40 / .85); border: 2px solid rgb(255 255 255 / .7); color: #fff; font-size: 1rem; font-weight: 900; box-shadow: 0 4px 10px rgb(0 0 0 / .4); }
+.is-pass .jr-badge { background: linear-gradient(145deg, #d4a017, #f6c453); border-color: #fff7d6; }
+.is-fail .jr-badge { background: linear-gradient(145deg, #7f1d1d, #b91c1c); }
+.jr-tag .jr-lvl { font-size: .68rem; font-weight: 800; opacity: 1; color: #f6c453; letter-spacing: .02em; }

@@ -53,7 +53,7 @@ export function LevelIsle({ i, badge }: { i: number; badge: ReactNode }) {
       <svg className="jr-isle-art" viewBox={kind === 'castle' ? '0 0 120 150' : '0 0 120 140'} aria-hidden="true">
         <use href={`#fs-${kind}`} />
       </svg>
-      <span className="jr-dot">{badge}</span>
+      {badge != null && <span className="jr-badge">{badge}</span>}
     </span>
   );
 }

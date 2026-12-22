@@ -361,9 +361,10 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           return (
             <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={nodeStyle(i, { '--a': info.accent[0], '--b': info.accent[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(l.n)} aria-label={`Level ${l.n}: ${info.label}, ${info.title}`}>
-                <LevelIsle i={i} badge={state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-4 w-4" aria-hidden="true" /> : l.n} />
+                <LevelIsle i={i} badge={state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-4 w-4" aria-hidden="true" /> : null} />
                 <span className="jr-tag">
                   {!staff && isNext && <span className="jr-here">📍 You are here · أنت هنا</span>}
+                  <small className="jr-lvl">Level {l.n} · المستوى {l.n}</small>
                   <b>{info.emoji} {info.label}</b>
                   <small dir="auto">{info.title}</small>
                   {r && <small className="jr-score">{Math.round(r.score)}%</small>}

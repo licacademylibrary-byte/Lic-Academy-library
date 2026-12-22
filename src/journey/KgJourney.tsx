@@ -127,7 +127,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
           return (
             <li key={d.n} className={`jr-node is-${state}`} style={nodeStyle(i, { '--a': d.game.colors[0], '--b': d.game.colors[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(d)} aria-label={`Day ${d.n}: ${title}`}>
-                <LevelIsle i={i} badge={state === 'locked' ? <Lock className="h-4 w-4" aria-hidden="true" /> : state === 'pass' ? '⭐' : d.n} />
+                <LevelIsle i={i} badge={state === 'locked' ? <Lock className="h-4 w-4" aria-hidden="true" /> : state === 'pass' ? '⭐' : null} />
                 <span className="jr-tag">
                   {!preview && (isNext || isToday) && <span className="jr-here">{isToday ? '📍 Today · اليوم' : '📍 You are here · أنت هنا'}</span>}
                   <b>Day {d.n} · اليوم {d.n}</b>
