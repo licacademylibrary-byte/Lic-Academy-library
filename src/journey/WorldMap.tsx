@@ -6,11 +6,11 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { SceneryDefs } from './FantasyWorld';
 
 const COLS = 5;
-const GAP_X = 300;
+const GAP_X = 390;
 const GAP_Y = 330;
 const PAD_X = 120;
 const PAD_Y = 130;
-const TAG_W = 250; // room on the right of a node for its label
+const TAG_W = 290; // room on the right of a node for its label
 
 export interface Pt { x: number; y: number }
 
@@ -44,6 +44,19 @@ function trail(pts: Pt[]): string {
 }
 
 const KINDS = ['castle', 'tree', 'forest', 'snowman', 'crystal', 'cabin'] as const;
+
+/** Each level is an illustrated island (castle, tree, cabin…); `badge` is the number / ⭐ / lock on it. */
+export function LevelIsle({ i, badge }: { i: number; badge: ReactNode }) {
+  const kind = KINDS[(i * 5 + Math.floor(i / KINDS.length)) % KINDS.length];
+  return (
+    <span className="jr-isle">
+      <svg className="jr-isle-art" viewBox={kind === 'castle' ? '0 0 120 150' : '0 0 120 140'} aria-hidden="true">
+        <use href={`#fs-${kind}`} />
+      </svg>
+      <span className="jr-dot">{badge}</span>
+    </span>
+  );
+}
 
 export function WorldMap({ count, done, label, children }: { count: number; done: number; label: string; children: ReactNode }) {
   const pts = useMemo(() => Array.from({ length: count + 1 }, (_, i) => worldPoint(i)), [count]);
@@ -113,9 +126,7 @@ export function WorldMap({ count, done, label, children }: { count: number; done
           <li className="fs" aria-hidden="true">
             <SceneryDefs />
             {scenery.map((it, i) => (
-              <svg key={i} className="fs-item fw-float" style={{ left: it.x, top: it.y, '--s': it.s, animationDelay: `-${(i * 1.3) % 6}s` } as CSSProperties} viewBox={it.kind === 'castle' ? '0 0 120 150' : '0 0 120 140'}>
-                <use href={`#fs-${it.kind}`} />
-              </svg>
+              <span key={i} className="fs-star fw-float" style={{ left: it.x, top: it.y, '--s': it.s, animationDelay: `-${(i * 1.3) % 6}s` } as CSSProperties} />
             ))}
             <svg className="jr-trail" width={width} height={height}>
               <path d={trail(pts)} className="jr-trail-all" />

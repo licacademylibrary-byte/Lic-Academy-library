@@ -10,7 +10,7 @@ import { loadReading, type ReadingStory } from '../reading';
 import type { UserAccount } from '../types';
 import { Figure } from '../worksheets/figures';
 import { FantasyWorld, celebrate } from './FantasyWorld';
-import { WorldMap, finishStyle, nodeStyle } from './WorldMap';
+import { LevelIsle, WorldMap, finishStyle, nodeStyle } from './WorldMap';
 import { PastWinners } from '../components/Winners';
 import { KgJourney } from './KgJourney';
 import type { Level as KgLevel } from '../kgs/progress';
@@ -361,9 +361,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           return (
             <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={nodeStyle(i, { '--a': info.accent[0], '--b': info.accent[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(l.n)} aria-label={`Level ${l.n}: ${info.label}, ${info.title}`}>
-                <span className="jr-dot">
-                  {state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-5 w-5" aria-hidden="true" /> : l.n}
-                </span>
+                <LevelIsle i={i} badge={state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-4 w-4" aria-hidden="true" /> : l.n} />
                 <span className="jr-tag">
                   {!staff && isNext && <span className="jr-here">📍 You are here · أنت هنا</span>}
                   <b>{info.emoji} {info.label}</b>

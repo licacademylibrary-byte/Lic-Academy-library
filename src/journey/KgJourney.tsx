@@ -14,7 +14,7 @@ import type { GameDef, Lang } from '../kgs/types';
 import type { UserAccount } from '../types';
 import { beirutToday } from '../winners';
 import { FantasyWorld } from './FantasyWorld';
-import { WorldMap, finishStyle, nodeStyle } from './WorldMap';
+import { LevelIsle, WorldMap, finishStyle, nodeStyle } from './WorldMap';
 import { PastWinners } from '../components/Winners';
 import { LEVELS } from './levels';
 
@@ -127,7 +127,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
           return (
             <li key={d.n} className={`jr-node is-${state}`} style={nodeStyle(i, { '--a': d.game.colors[0], '--b': d.game.colors[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(d)} aria-label={`Day ${d.n}: ${title}`}>
-                <span className="jr-dot">{state === 'locked' ? <Lock className="h-5 w-5" aria-hidden="true" /> : state === 'pass' ? '⭐' : <span aria-hidden="true">{d.game.emoji}</span>}</span>
+                <LevelIsle i={i} badge={state === 'locked' ? <Lock className="h-4 w-4" aria-hidden="true" /> : state === 'pass' ? '⭐' : d.n} />
                 <span className="jr-tag">
                   {!preview && (isNext || isToday) && <span className="jr-here">{isToday ? '📍 Today · اليوم' : '📍 You are here · أنت هنا'}</span>}
                   <b>Day {d.n} · اليوم {d.n}</b>

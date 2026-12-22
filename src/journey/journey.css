@@ -182,7 +182,7 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
   border-block: 2px solid rgb(246 196 83 / .35); background: radial-gradient(80% 60% at 50% 40%, rgb(124 58 237 / .12), transparent 70%); scrollbar-width: thin; scrollbar-color: rgb(246 196 83 / .5) transparent; }
 .jr-world.is-drag { cursor: grabbing; user-select: none; }
 .jr-map.is-world { position: relative; display: block; max-width: none; margin: 0; padding: 0; list-style: none; }
-.jr-map.is-world > .jr-node { position: absolute; transform: translate(-29px, -29px); z-index: 1; }
+.jr-map.is-world > .jr-node { position: absolute; transform: translate(-70px, -75px); z-index: 1; }
 .jr-map.is-world > .jr-node .jr-tag { max-width: 210px; background: rgb(22 16 54 / .88); box-shadow: 0 6px 14px rgb(0 0 0 / .3); }
 .jr-map.is-world > .jr-finish { position: absolute; transform: translate(-50%, -50%); margin: 0; font-size: 3.6rem; z-index: 1; }
 .jr-map.is-world > li.fs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
@@ -197,7 +197,7 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-world-today { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; border: 2px solid #fff; background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; font-weight: 800; font-size: .85rem; box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
 @media (min-width: 900px) { .jr-world-wrap { margin-inline: auto; max-width: 1200px; } .jr-world { border: 2px solid rgb(246 196 83 / .35); border-radius: 24px; } }
 @media (prefers-reduced-motion: reduce) { .jr-world-hint { animation: none; } }
-.jr-map.is-world > .jr-node .jr-dot { width: 58px; height: 58px; }
+
 /* Phones: a compact winners strip so the map starts on the first screen. */
 @media (max-width: 600px) {
   .jr-winners .win-banner-cup { display: none; }
@@ -210,3 +210,17 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
   .jr-winners .win-chip { font-size: .74rem; }
   .jr-winners .win-btn { padding-block: 8px; font-size: .85rem; }
 }
+
+/* Levels as islands: the illustration is the button, with a round badge (number, ⭐, ✗ or lock) on it. */
+.jr-isle { position: relative; flex: none; display: block; width: 140px; height: 150px; }
+.jr-isle-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 16px rgb(0 0 0 / .4)); transition: transform .2s; }
+.jr-node button:not(:disabled):hover .jr-isle-art, .jr-node button:not(:disabled):active .jr-isle-art { transform: translateY(-4px) scale(1.04); }
+.jr-map.is-world .jr-isle .jr-dot { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; width: 42px; height: 42px; font-size: 1rem; border-width: 3px; box-shadow: 0 4px 0 rgb(0 0 0 / .35), 0 6px 12px rgb(0 0 0 / .3); }
+.jr-map.is-world > .jr-node.is-open .jr-isle { animation: fw-bob 2.4s ease-in-out infinite; }
+.jr-map.is-world > .jr-node.is-open .jr-isle-art { filter: drop-shadow(0 0 14px rgb(246 196 83 / .9)) drop-shadow(0 10px 16px rgb(0 0 0 / .4)); }
+.jr-map.is-world > .jr-node.is-pass .jr-isle-art { filter: drop-shadow(0 0 10px rgb(246 196 83 / .6)) drop-shadow(0 10px 16px rgb(0 0 0 / .4)); }
+.jr-map.is-world > .jr-node.is-locked .jr-isle-art { filter: grayscale(.85) brightness(.6) drop-shadow(0 8px 12px rgb(0 0 0 / .4)); }
+.jr-map.is-world > .jr-node.is-wait .jr-isle-art { filter: grayscale(.4) brightness(.85); }
+.jr-map.is-world > .jr-node.is-open .jr-dot { animation: none; }
+.fs-star { position: absolute; width: calc(6px * var(--s, 1)); height: calc(6px * var(--s, 1)); border-radius: 50%; background: #fde68a; box-shadow: 0 0 12px 4px rgb(253 230 138 / .55); }
+@media (prefers-reduced-motion: reduce) { .jr-map.is-world > .jr-node.is-open .jr-isle { animation: none; } }
