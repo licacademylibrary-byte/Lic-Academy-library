@@ -230,7 +230,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const [open, setOpen] = useState<number | null>(null);
   const [resume, setResume] = useState<number | null>(null);
   const [board, setBoard] = useState<JourneyRow[] | null>(null);
-  const [bonus, setBonus] = useState<BonusResult[]>(() => (isStaff(user) ? [] : localBonus(user)));
+  const [bonus, setBonus] = useState<BonusResult[]>(() => (isStaff(user) ? [] : localBonus(user).filter((b) => b.ok || b.answered)));
   const [portalOpen, setPortalOpen] = useState(false);
   // The portal hint: once a day, after the season poster has been closed.
   const hintKey = `lic-portal-hint:${user.username.toLowerCase()}`;
@@ -278,7 +278,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         }
       }
       setResults(r);
-      setBonus(localBonus(user));
+      setBonus(localBonus(user).filter((b) => b.ok || b.answered));
     });
     journeyBoard(user).then(setBoard).catch(() => setBoard([]));
   }, [user, staff, levels]);
@@ -404,7 +404,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         done={staff ? 0 : results.length}
         label={`journey-${grade}`}
         demo={staff}
-        portal={bonusQuestion && !portalUsed && !portalOpen ? { seed: portalSeed, onOpen: () => { if (!staff) setBonus(saveBonus(user, false, false)); setPortalOpen(true); } } : null}
+        portal={bonusQuestion && !portalUsed && !portalOpen ? { seed: portalSeed, onOpen: () => setPortalOpen(true) } : null}
       >
         {levels.map((l, i) => {
           const info = levelInfo(l);
@@ -437,10 +437,10 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
             <p className="jr-hint-orb" aria-hidden="true">🔮</p>
             <p className="jr-bonus-title">Psst… a secret! · سرّ صغير!</p>
             <p className="jr-hint-text">
-              A <b>magic portal</b> is hiding on one of the <b>snowy rocks</b> on your map today. It's close to your level: drag the map around and look for the rock with a <b>purple glow</b> ✨, then tap it. Answer its question right to win <b>+1% bonus</b>! It moves to a new rock every day.
+              A <b>magic portal</b> is hiding on one of the <b>snowy rocks</b> on your map today. It's close to your level: drag the map around and look for the rock with a <b>green glow</b> ✨, then tap it. Answer its question right to win <b>+1% bonus</b>! It moves to a new rock every day.
             </p>
             <p className="jr-hint-text" lang="ar" dir="rtl">
-              <b>بوابة سحرية</b> تختبئ اليوم على إحدى <b>الصخور الثلجية</b> في خريطتك. إنها قريبة من مستواك: اسحب الخريطة حولك وابحث عن الصخرة ذات <b>التوهّج البنفسجي</b> ✨ ثم اضغط عليها. أجب عن سؤالها إجابة صحيحة لتربح <b>+1% إضافية</b>! تنتقل إلى صخرة جديدة كل يوم.
+              <b>بوابة سحرية</b> تختبئ اليوم على إحدى <b>الصخور الثلجية</b> في خريطتك. إنها قريبة من مستواك: اسحب الخريطة حولك وابحث عن الصخرة ذات <b>التوهّج الأخضر</b> ✨ ثم اضغط عليها. أجب عن سؤالها إجابة صحيحة لتربح <b>+1% إضافية</b>! تنتقل إلى صخرة جديدة كل يوم.
             </p>
             <button type="button" className="jr-pop-go" onClick={closeHint} autoFocus>
               🔍 I'll find it! · سأجدها!
@@ -480,7 +480,7 @@ function BonusPortal({ grade, level, question, full, onAnswered, onClose }: { gr
       <div className="jr-bonus-card">
         <p className="jr-bonus-title">✨ You found a secret portal! · وجدت بوابة سرية!</p>
         <p className="jr-bonus-sub">
-          One bonus question, one try. Right answer: <b>+1%</b> on your score{full ? ' (you already have the most bonus points)' : ''}. · سؤال إضافي واحد، محاولة واحدة. الإجابة الصحيحة: <b>+1%</b>
+          One bonus question, one try (you can close it and come back until you pick an answer). Right answer: <b>+1%</b> on your score{full ? ' (you already have the most bonus points)' : ''}. · سؤال إضافي واحد، محاولة واحدة. الإجابة الصحيحة: <b>+1%</b>
         </p>
         <p className="jr-bonus-from">{info.emoji} {info.title}</p>
         {question.figure && (

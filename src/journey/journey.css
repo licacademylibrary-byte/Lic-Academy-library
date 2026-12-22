@@ -246,8 +246,8 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 /* The secret portal: one snowy rock a day, with only a faint shimmer. */
 .jr-portal-li { position: absolute; z-index: 2; translate: -50% -40%; }
 .jr-portal { position: relative; display: block; width: 44px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; animation: fw-bob 5s ease-in-out infinite; }
-.jr-portal svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgb(167 139 250 / .55)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
-.jr-portal-glint { position: absolute; left: 30%; top: 8%; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgb(196 181 253 / .8); animation: jr-glint 3.2s ease-in-out infinite; }
+.jr-portal svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgb(74 222 128 / .55)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
+.jr-portal-glint { position: absolute; left: 30%; top: 8%; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgb(134 239 172 / .85); animation: jr-glint 3.2s ease-in-out infinite; }
 @keyframes jr-glint { 0%, 70%, 100% { opacity: 0; transform: scale(.4); } 80% { opacity: 1; transform: scale(1.2); } }
 .jr-bonus { align-items: start; overflow-y: auto; }
 .jr-bonus-card { width: min(100%, 560px); margin: 24px auto; padding: 18px; border-radius: 22px; background: #fff; color: #1f1a3a; border: 3px solid #a78bfa; box-shadow: 0 0 40px rgb(167 139 250 / .5); display: flex; flex-direction: column; gap: 10px; }
@@ -269,9 +269,9 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 /* Easier to spot, still secret: a soft purple pulse and a twinkle orbiting the portal rock. */
 .jr-portal svg { animation: jr-portal-pulse 2.6s ease-in-out infinite; }
 @keyframes jr-portal-pulse {
-  0%, 100% { filter: drop-shadow(0 0 5px rgb(167 139 250 / .7)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
-  50% { filter: drop-shadow(0 0 14px rgb(167 139 250 / 1)) drop-shadow(0 0 26px rgb(139 92 246 / .7)); }
+  0%, 100% { filter: drop-shadow(0 0 5px rgb(74 222 128 / .75)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
+  50% { filter: drop-shadow(0 0 14px rgb(74 222 128 / 1)) drop-shadow(0 0 26px rgb(34 197 94 / .7)); }
 }
-.jr-portal::after { content: '✦'; position: absolute; left: 50%; top: 50%; color: #e9d5ff; font-size: 12px; text-shadow: 0 0 6px #a78bfa; animation: jr-orbit 4s linear infinite; }
+.jr-portal::after { content: '✦'; position: absolute; left: 50%; top: 50%; color: #dcfce7; font-size: 12px; text-shadow: 0 0 6px #4ade80; animation: jr-orbit 4s linear infinite; }
 @keyframes jr-orbit { from { transform: rotate(0deg) translateX(30px) rotate(0deg); } to { transform: rotate(360deg) translateX(30px) rotate(-360deg); } }
 @media (prefers-reduced-motion: reduce) { .jr-portal svg, .jr-portal::after { animation: none; } }

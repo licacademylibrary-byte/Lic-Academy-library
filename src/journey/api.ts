@@ -125,7 +125,7 @@ export function addLeave(user: UserAccount, level: number): number {
 
 // The secret portal: one snowy rock a day hides a bonus question. A right answer adds 1% to the season score,
 // up to BONUS_MAX % in all. One try a day (opening the portal uses it).
-export interface BonusResult { day: string; ok: boolean }
+export interface BonusResult { day: string; ok: boolean; answered?: boolean }
 export const BONUS_MAX = 10;
 const bonusKey = (u: UserAccount) => `lic-journey-bonus:${u.username.toLowerCase()}`;
 export function localBonus(user: UserAccount): BonusResult[] {
@@ -147,12 +147,12 @@ function keepBonus(user: UserAccount, list: BonusResult[]) {
 function syncBonus(user: UserAccount, server: BonusResult[]) {
   const local = localBonus(user);
   const by = new Map<string, BonusResult>();
-  for (const b of server) by.set(String(b.day), { day: String(b.day), ok: !!b.ok });
+  for (const b of server) by.set(String(b.day), { day: String(b.day), ok: !!b.ok, answered: true });
   for (const b of local) {
-    if (!by.has(b.day)) {
-      by.set(b.day, b);
-      if (b.ok) void postBonus(user, b).catch(() => {});
-    }
+    // an old entry for a portal that was only opened, never answered, no longer uses up the day
+    if (by.has(b.day) || (!b.ok && !b.answered)) continue;
+    by.set(b.day, b);
+    void postBonus(user, b).catch(() => {});
   }
   keepBonus(user, [...by.values()]);
 }
@@ -169,7 +169,7 @@ async function postBonus(user: UserAccount, b: BonusResult): Promise<void> {
 /** Records today's portal try on the device (and, once answered, in the sheet). */
 export function saveBonus(user: UserAccount, ok: boolean, send: boolean): BonusResult[] {
   const day = beirutToday();
-  const list = [...localBonus(user).filter((b) => b.day !== day), { day, ok }];
+  const list = [...localBonus(user).filter((b) => b.day !== day), { day, ok, answered: true }];
   keepBonus(user, list);
   if (send) void postBonus(user, { day, ok }).catch(() => {});
   return list;
