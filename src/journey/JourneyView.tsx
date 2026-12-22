@@ -243,7 +243,16 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
     }
   };
   const [posterDone, setPosterDone] = useState(() => seen(`lic-season-popup:${user.username.toLowerCase()}`));
-  const [hintDone, setHintDone] = useState(() => seen(hintKey));
+  // On 22 Dec 2026 (Beirut) the hint comes back every time the site is opened; other days, once a day.
+  const everyVisit = beirutToday() === '2026-12-22';
+  const [hintDone, setHintDone] = useState(() => {
+    if (!everyVisit) return seen(hintKey);
+    try {
+      return sessionStorage.getItem(hintKey) === '1';
+    } catch {
+      return false;
+    }
+  });
   useEffect(() => {
     const on = () => setPosterDone(true);
     window.addEventListener('lic-season-popup-closed', on);
@@ -252,6 +261,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const closeHint = () => {
     setHintDone(true);
     try {
+      sessionStorage.setItem(hintKey, '1');
       localStorage.setItem(hintKey, beirutToday());
     } catch {
       /* private mode */
