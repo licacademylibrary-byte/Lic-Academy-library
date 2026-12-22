@@ -5,7 +5,7 @@ import { loadConfig } from '../quizzes';
 import type { UserAccount } from '../types';
 import { journeyAuth } from './api';
 
-interface PushConfig { apiKey: string; projectId: string; messagingSenderId: string; appId: string; vapidKey: string }
+interface PushConfig { enabled?: boolean; apiKey: string; projectId: string; messagingSenderId: string; appId: string; vapidKey: string }
 export type PushState = 'off' | 'unsupported' | 'ios-home' | 'ask' | 'on' | 'denied';
 
 const FB = '10.12.2';
@@ -14,7 +14,7 @@ const doneKey = (u: UserAccount) => `lic-push:${u.username.toLowerCase()}`;
 
 async function pushConfig(): Promise<PushConfig | null> {
   const c = (await loadConfig()) as { push?: PushConfig };
-  return c.push && c.push.vapidKey && c.push.appId ? c.push : null;
+  return c.push && c.push.enabled && c.push.vapidKey && c.push.appId ? c.push : null;
 }
 
 const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
