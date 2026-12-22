@@ -10,6 +10,7 @@ export interface JourneyRow { username: string; name: string; grade: number; per
 
 const g = globalThis as { __licRetellKey?: string; __licReadOnly?: boolean };
 
+export const journeyAuth = (user: UserAccount) => auth(user);
 function auth(user: UserAccount): Record<string, string> | null {
   const key = g.__licRetellKey;
   if (!key || user.grade === null || user.grade === undefined) return null;

@@ -19,6 +19,7 @@ import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
 import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
+import { pushState, turnOnPush, type PushState } from './push';
 import '../worksheets/worksheets.css';
 import './journey.css';
 
@@ -397,6 +398,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       </header>
 
       <p className="jr-status" role="status">{status}</p>
+      {!staff && <PushButton user={user} />}
 
       {!stories && <p className="jr-loading">Loading… · جارٍ التحميل…</p>}
       <WorldMap
@@ -532,4 +534,41 @@ function dayStreak(days: string[], today: string): number {
     d.setUTCDate(d.getUTCDate() - 1);
   }
   return n;
+}
+
+/** "Remind me every morning": real phone notifications, when the site is set up for them. */
+function PushButton({ user }: { user: UserAccount }) {
+  const [state, setState] = useState<PushState | 'busy' | 'error'>('off');
+  useEffect(() => {
+    pushState(user).then(setState).catch(() => setState('off'));
+  }, [user]);
+  if (state === 'off' || state === 'unsupported' || state === 'on') return null;
+  if (state === 'ios-home') {
+    return (
+      <p className="jr-push-note">
+        🔔 iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>, open Phoenix from there, then turn on morning reminders.
+        <br />
+        <span lang="ar" dir="rtl">🔔 آيفون: اضغط <b>مشاركة</b> ← <b>إضافة إلى الشاشة الرئيسية</b>، افتح فينيكس من هناك، ثم فعّل تذكير الصباح.</span>
+      </p>
+    );
+  }
+  if (state === 'denied') {
+    return <p className="jr-push-note">🔕 Notifications are blocked for this site. Allow them in the browser settings to get morning reminders. · الإشعارات محظورة لهذا الموقع.</p>;
+  }
+  return (
+    <div className="jr-push">
+      <button
+        type="button"
+        className="jr-push-btn"
+        disabled={state === 'busy'}
+        onClick={() => {
+          setState('busy');
+          turnOnPush(user).then(setState).catch(() => setState('error'));
+        }}
+      >
+        🔔 {state === 'busy' ? 'Turning on… · جارٍ التفعيل…' : 'Remind me every morning · ذكّرني كل صباح'}
+      </button>
+      {state === 'error' && <p className="jr-push-note">Something went wrong. Please try again. · حدث خطأ، حاول مرة أخرى.</p>}
+    </div>
+  );
 }
