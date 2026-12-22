@@ -199,7 +199,9 @@ function LevelPage({ user, grade, level, preview, done, resume, onFinish, onBack
 
 function Board({ user, rows }: { user: UserAccount; rows: JourneyRow[] | null }) {
   if (rows === null) return null;
-  const sorted = [...rows].sort((a, b) => b.percent - a.percent);
+  // Test accounts (zztest…) appear only to themselves, never on the children's board.
+  const tester = user.username.toLowerCase().startsWith('zztest');
+  const sorted = rows.filter((r) => tester || !r.username.startsWith('zztest')).sort((a, b) => b.percent - a.percent);
   return (
     <section className="jr-board" aria-label="Leaderboard">
       <h2>🏆 Leaderboard · لوحة المتصدّرين</h2>
