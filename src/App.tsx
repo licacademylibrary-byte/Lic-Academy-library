@@ -12,6 +12,7 @@ import { useIntroStage } from './intro';
 import { JourneyView } from './journey/JourneyView';
 import './journey/journey.css';
 import { SEASON } from './season';
+import { SeasonPopup } from './journey/SeasonPopup';
 import type { UserAccount } from './types';
 
 export default function App() {
@@ -96,7 +97,10 @@ export default function App() {
               {studentWaiting ? (
                 <WinnersLoop key={`loop-${user.username}`} user={user} onLogout={handleLogout} />
               ) : (
-                <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
+                <>
+                  <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
+                  <SeasonPopup user={user} />
+                </>
               )}
             </m.div>
           )}
