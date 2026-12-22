@@ -116,7 +116,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
         </button>
       </header>
       <p className="jr-status" role="status">{status}</p>
-      <WorldMap count={days.length} done={preview ? 0 : played.length} label="Game map">
+      <WorldMap count={days.length} done={preview ? 0 : played.length} label={`kg-${level}`} demo={preview}>
         {days.map((d, i) => {
           const p = by.get(d.n);
           const isToday = !!p && p.day === today;

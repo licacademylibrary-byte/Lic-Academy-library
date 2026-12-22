@@ -2,14 +2,14 @@
 // screen, so children drag it sideways and up/down to follow their levels (like a game world map). Used by the
 // Grade 1–9 map and the KG daily-game map. Nodes are placed by `nodeStyle(i)`; the glowing trail joins them and
 // turns gold up to the last finished level. Scenery (castles, trees, snowmen…) fills the open spaces.
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { SceneryDefs } from './FantasyWorld';
 
 const COLS = 5;
 const GAP_X = 390;
 const GAP_Y = 330;
 const PAD_X = 120;
-const PAD_Y = 130;
+const PAD_Y = 240;
 const TAG_W = 290; // room on the right of a node for its label
 
 export interface Pt { x: number; y: number }
@@ -27,20 +27,41 @@ export function worldPoint(i: number): Pt {
 export const nodeStyle = (i: number, extra: Record<string, string>): CSSProperties =>
   ({ left: worldPoint(i).x, top: worldPoint(i).y, ...extra }) as CSSProperties;
 
-/** A smooth curve through the points. */
-function trail(pts: Pt[]): string {
-  if (pts.length < 2) return '';
-  let d = `M${pts[0].x} ${pts[0].y}`;
-  for (let i = 1; i < pts.length; i++) {
-    const p0 = pts[i - 2] ?? pts[i - 1];
-    const p1 = pts[i - 1];
-    const p2 = pts[i];
-    const p3 = pts[i + 1] ?? p2;
-    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
-    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
-    d += ` C${c1.x.toFixed(0)} ${c1.y.toFixed(0)} ${c2.x.toFixed(0)} ${c2.y.toFixed(0)} ${p2.x} ${p2.y}`;
+/** The two control points of the curve between pts[i-1] and pts[i]. */
+function ctrl(pts: Pt[], i: number): [Pt, Pt] {
+  const p0 = pts[i - 2] ?? pts[i - 1];
+  const p1 = pts[i - 1];
+  const p2 = pts[i];
+  const p3 = pts[i + 1] ?? p2;
+  return [
+    { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 },
+    { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 },
+  ];
+}
+
+/** Points along the curve from node i-1 to node i, one about every `step` px. */
+function segment(pts: Pt[], i: number, step: number): Pt[] {
+  const a = pts[i - 1];
+  const b = pts[i];
+  const [c1, c2] = ctrl(pts, i);
+  const at = (t: number): Pt => {
+    const u = 1 - t;
+    return {
+      x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x,
+      y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y,
+    };
+  };
+  const fine = Array.from({ length: 81 }, (_, k) => at(k / 80));
+  const out: Pt[] = [fine[0]];
+  let run = 0;
+  for (let k = 1; k < fine.length; k++) {
+    run += Math.hypot(fine[k].x - fine[k - 1].x, fine[k].y - fine[k - 1].y);
+    if (run >= step) {
+      out.push(fine[k]);
+      run = 0;
+    }
   }
-  return d;
+  return out;
 }
 
 const KINDS = ['castle', 'tree', 'forest', 'snowman', 'crystal', 'cabin'] as const;
@@ -58,7 +79,67 @@ export function LevelIsle({ i, badge }: { i: number; badge: ReactNode }) {
   );
 }
 
-export function WorldMap({ count, done, label, children }: { count: number; done: number; label: string; children: ReactNode }) {
+/** Santa's sleigh: parked by the newest open level, and when a level has just been finished it flies there
+ * along the path from the level before. `demo` (staff preview) flies the first hop every time the map opens. */
+function Santa({ pts, done, label, demo }: { pts: Pt[]; done: number; label: string; demo: boolean }) {
+  const el = useRef<SVGSVGElement>(null);
+  const at = Math.min(demo ? 1 : done, pts.length - 1);
+  useLayoutEffect(() => {
+    const s = el.current;
+    if (!s) return;
+    const box = s.closest<HTMLElement>('.jr-world');
+    const place = (p: Pt, left: boolean, follow = false) => {
+      s.style.transform = `translate(${p.x}px, ${p.y}px) scaleX(${left ? -1 : 1})`;
+      if (follow && box) {
+        box.scrollLeft = p.x - box.clientWidth / 2;
+        box.scrollTop = p.y - 60 - box.clientHeight / 2;
+      }
+    };
+    const key = `lic-santa:${label}`;
+    let seen = -1;
+    try {
+      seen = Number(localStorage.getItem(key) ?? -1);
+      if (!demo) localStorage.setItem(key, String(at));
+    } catch {
+      /* private mode */
+    }
+    const fly = at > 0 && (demo || (seen >= 0 && seen < at)) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fly) {
+      place(pts[at], false);
+      s.classList.add('is-parked');
+      return;
+    }
+    const path = segment(pts, at, 4);
+    let raf = 0;
+    const start = performance.now() + 700;
+    const dur = 3200;
+    s.classList.remove('is-parked');
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / dur));
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const k = Math.min(path.length - 1, Math.floor(e * (path.length - 1)));
+      const p = path[k];
+      const q = path[Math.min(path.length - 1, k + 1)];
+      place({ x: p.x, y: p.y - Math.sin(e * Math.PI) * 90 }, q.x < p.x - 0.5 || (q.x === p.x && pts[at].x < pts[at - 1].x), now >= start);
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else s.classList.add('is-parked');
+    };
+    place(path[0], pts[at].x < pts[at - 1].x);
+    const t0 = window.setTimeout(() => place(path[0], pts[at].x < pts[at - 1].x, true), 650);
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t0);
+    };
+  }, [pts, at, label, demo]);
+  return (
+    <svg ref={el} className="jr-santa" viewBox="0 0 230 100" aria-hidden="true">
+      <use href="#fs-santa" />
+    </svg>
+  );
+}
+
+export function WorldMap({ count, done, label, demo = false, children }: { count: number; done: number; label: string; demo?: boolean; children: ReactNode }) {
   const pts = useMemo(() => Array.from({ length: count + 1 }, (_, i) => worldPoint(i)), [count]);
   const width = Math.max(...pts.map((p) => p.x)) + TAG_W;
   const height = Math.max(...pts.map((p) => p.y)) + 150;
@@ -79,6 +160,20 @@ export function WorldMap({ count, done, label, children }: { count: number; done
     }
     return out;
   }, [pts, width, height]);
+
+  // Small snowy rocks float along the path between the islands, gold-lit up to the last finished level.
+  const rocks = useMemo(() => {
+    const out: Array<Pt & { done: boolean; s: number }> = [];
+    for (let i = 1; i < pts.length; i++) {
+      for (const p of segment(pts, i, 64)) {
+        const near = (q: Pt) => Math.hypot(p.x - q.x, p.y - q.y) < 90;
+        const underTag = (q: Pt) => p.x > q.x + 50 && p.x < q.x + TAG_W && Math.abs(p.y - q.y) < 70;
+        if (near(pts[i - 1]) || near(pts[i]) || underTag(pts[i - 1]) || underTag(pts[i])) continue;
+        out.push({ ...p, done: i <= done, s: 0.85 + ((out.length * 7) % 4) * 0.1 });
+      }
+    }
+    return out;
+  }, [pts, done]);
 
   // Drag to pan with a mouse (touch screens pan natively), and a hint until the first move.
   const box = useRef<HTMLDivElement>(null);
@@ -125,16 +220,17 @@ export function WorldMap({ count, done, label, children }: { count: number; done
         <ol className="jr-map is-world" aria-label={label} style={{ width, height }}>
           <li className="fs" aria-hidden="true">
             <SceneryDefs />
-            {scenery.map((it, i) => (
-              <span key={i} className="fs-star fw-float" style={{ left: it.x, top: it.y, '--s': it.s, animationDelay: `-${(i * 1.3) % 6}s` } as CSSProperties} />
+            {scenery.filter((it) => rocks.every((r) => Math.hypot(r.x - it.x - 27, r.y - it.y - 20) > 80)).map((it, i) => (
+              <svg key={i} className="fs-rock-big" style={{ left: it.x, top: it.y, '--s': it.s, animationDelay: `-${(i * 1.3) % 6}s` } as CSSProperties} viewBox="0 0 60 44">
+                <use href="#fs-rock" />
+              </svg>
             ))}
-            <svg className="jr-trail" width={width} height={height}>
-              <path d={trail(pts)} className="jr-trail-all" />
-              {done > 0 && <path d={trail(pts.slice(0, Math.min(done + 1, pts.length)))} className="jr-trail-done" />}
-            </svg>
-            <svg className="fs-sleigh" viewBox="0 0 140 70">
-              <use href="#fs-sleigh" />
-            </svg>
+            {rocks.map((r, i) => (
+              <svg key={i} className={r.done ? 'jr-rock is-done' : 'jr-rock'} style={{ left: r.x, top: r.y, '--s': r.s, animationDelay: `-${(i * 0.7) % 5}s` } as CSSProperties} viewBox="0 0 60 44">
+                <use href="#fs-rock" />
+              </svg>
+            ))}
+            <Santa pts={pts} done={done} label={label} demo={demo} />
           </li>
           {children}
         </ol>

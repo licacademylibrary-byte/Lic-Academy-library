@@ -351,7 +351,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       <p className="jr-status" role="status">{status}</p>
 
       {!stories && <p className="jr-loading">Loading… · جارٍ التحميل…</p>}
-      <WorldMap count={levels.length || LEVELS} done={staff ? 0 : results.length} label="Journey map">
+      <WorldMap count={levels.length || LEVELS} done={staff ? 0 : results.length} label={`journey-${grade}`} demo={staff}>
         {levels.map((l, i) => {
           const info = levelInfo(l);
           const r = byLevel.get(l.n);

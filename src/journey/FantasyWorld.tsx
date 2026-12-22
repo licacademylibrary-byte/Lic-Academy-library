@@ -247,6 +247,42 @@ export function SceneryDefs() {
           <path d="M60 4 L70 24 L60 24 Z" fill="#bae6fd" />
           <path className="fw-crystal" d="M40 22 L45 32 L40 44 L35 32 Z M80 20 L85 30 L80 44 L75 30 Z" fill="#c4b5fd" />
         </symbol>
+        <symbol id="fs-rock" viewBox="0 0 60 44">
+          <path d="M4 18 L14 10 L30 8 L46 11 L56 19 L48 30 L36 40 L24 41 L12 32 Z" fill="#4c4577" />
+          <path d="M12 32 L24 41 L36 40 L48 30 L40 26 L22 27 Z" fill="#332d5a" />
+          <path d="M4 18 L14 10 L30 8 L46 11 L56 19 Q50 24 44 21 Q38 26 31 22 Q24 27 17 22 Q10 25 4 18 Z" fill="#f8fafc" />
+          <path d="M14 12 L30 9 L42 12" stroke="#ffffff" strokeWidth="2" fill="none" opacity=".8" />
+        </symbol>
+        <symbol id="fs-santa" viewBox="0 0 230 100">
+          <g stroke="#fde68a" strokeWidth="1.6" fill="none">
+            <path d="M92 58 Q120 50 150 52 M92 60 Q150 62 196 52" />
+          </g>
+          <g fill="#8b5a2b">
+            <ellipse cx="150" cy="56" rx="18" ry="9" />
+            <path d="M138 60 L132 76 M144 62 L142 78 M158 62 L162 78 M164 58 L172 72" stroke="#6b4423" strokeWidth="3" strokeLinecap="round" />
+            <path d="M164 52 L172 38 L178 40 L170 54 Z" />
+            <ellipse cx="178" cy="37" rx="8" ry="6" />
+            <path d="M174 31 L170 20 M170 24 L164 20 M178 31 L182 19 M181 24 L188 20" stroke="#d6b98c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <ellipse cx="196" cy="50" rx="18" ry="9" />
+            <path d="M184 54 L178 70 M190 56 L188 72 M204 56 L208 72 M210 52 L218 66" stroke="#6b4423" strokeWidth="3" strokeLinecap="round" />
+            <path d="M210 46 L218 32 L224 34 L216 48 Z" />
+            <ellipse cx="223" cy="31" rx="8" ry="6" />
+            <path d="M219 25 L215 14 M215 18 L209 14 M223 25 L227 13 M226 18 L232 14" stroke="#d6b98c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          </g>
+          <circle cx="231" cy="32" r="3.4" fill="#ef4444" />
+          <circle cx="186" cy="36" r="1.4" fill="#1f1300" /><circle cx="226" cy="30" r="1.4" fill="#1f1300" />
+          <circle cx="44" cy="30" r="14" fill="#dc2626" />
+          <circle cx="44" cy="22" r="9" fill="#fcd9b8" />
+          <path d="M35 24 Q44 40 53 24 Q48 28 44 27 Q40 28 35 24 Z" fill="#ffffff" />
+          <path d="M34 19 Q44 4 56 12 L60 18 Q50 14 34 19 Z" fill="#dc2626" />
+          <path d="M34 19 L54 17" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="61" cy="19" r="3.4" fill="#ffffff" />
+          <rect x="18" y="20" width="16" height="18" rx="3" fill="#16a34a" /><rect x="24" y="20" width="3" height="18" fill="#fde68a" />
+          <path d="M8 40 L92 40 L100 30 L104 32 L96 54 Q60 64 16 56 Q6 50 8 40 Z" fill="#b91c1c" />
+          <path d="M14 44 L92 44" stroke="#fde68a" strokeWidth="2" />
+          <path d="M6 66 Q50 74 100 62 Q108 58 106 52" stroke="#fde68a" strokeWidth="3.4" fill="none" strokeLinecap="round" />
+          <path d="M30 58 L28 66 M76 58 L76 66" stroke="#fde68a" strokeWidth="2.4" />
+        </symbol>
         <symbol id="fs-sleigh" viewBox="0 0 140 70">
           <path d="M10 40 Q40 52 80 40 L92 22 L66 22 L60 34 L20 34 Z" fill="#dc2626" />
           <path d="M6 50 Q50 60 96 46" stroke="#fde68a" strokeWidth="3" fill="none" />

@@ -182,7 +182,7 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-trail { position: absolute; left: 0; top: 0; overflow: visible; }
 .jr-trail path { fill: none; stroke-linecap: round; }
 .jr-trail-all { stroke: rgb(255 255 255 / .35); stroke-width: 7; stroke-dasharray: 2 16; }
-.jr-trail-done { stroke: #f6c453; stroke-width: 8; filter: drop-shadow(0 0 6px rgb(246 196 83 / .8)); }
+.jr-trail-done { stroke: rgb(246 196 83 / .45); stroke-width: 6; stroke-dasharray: 1 14; filter: drop-shadow(0 0 6px rgb(246 196 83 / .8)); }
 .jr-world .fs-sleigh { top: 18%; }
 .jr-world-hint { position: absolute; top: 10px; left: 50%; translate: -50% 0; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-size: .8rem; font-weight: 700; pointer-events: none; animation: jr-hint 1.8s ease-in-out infinite; white-space: nowrap; }
 @keyframes jr-hint { 50% { transform: translateX(10px); } }
@@ -224,3 +224,12 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-ticker-play { flex: none; width: 40px; display: grid; place-items: center; background: #f6c453; color: #3a0d05; border: 0; }
 @media (max-width: 600px) { .jr-ticker-label > span { display: none; } .jr-ticker-label { padding: 0 16px 0 10px; font-size: 1.05rem; } }
 @media (prefers-reduced-motion: reduce) { .jr-ticker-run { animation-duration: 120s !important; } }
+
+/* Snowy rocks: stepping stones along the path, and bigger ones drifting in the open sky. */
+.jr-rock { position: absolute; width: calc(40px * var(--s, 1)); translate: -50% -40%; overflow: visible; animation: fw-bob 5s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
+.jr-rock.is-done { filter: drop-shadow(0 0 7px rgb(246 196 83 / .95)) drop-shadow(0 6px 6px rgb(0 0 0 / .3)); }
+.fs-rock-big { position: absolute; width: calc(54px * var(--s, 1)); opacity: .7; animation: fw-bob 8s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgb(0 0 0 / .35)); }
+/* Santa and his reindeer, flying from one island to the next. */
+.jr-santa { position: absolute; left: -96px; top: -135px; width: 190px; z-index: 3; pointer-events: none; overflow: visible; transform-origin: 96px 135px; filter: drop-shadow(0 0 10px rgb(253 230 138 / .55)) drop-shadow(0 8px 10px rgb(0 0 0 / .35)); }
+.jr-santa.is-parked use { animation: fw-bob 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .jr-rock, .fs-rock-big, .jr-santa use { animation: none !important; } }
