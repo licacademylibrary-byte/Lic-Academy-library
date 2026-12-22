@@ -5,7 +5,7 @@ import { loadConfig } from '../quizzes';
 import type { UserAccount } from '../types';
 import { beirutToday } from '../winners';
 
-export interface LevelResult { level: number; key: string; score: number; day: string }
+export interface LevelResult { level: number; key: string; score: number; day: string; pending?: boolean }
 export interface JourneyRow { username: string; name: string; grade: number; percent: number; passed: number; done: number }
 
 const g = globalThis as { __licRetellKey?: string; __licReadOnly?: boolean };
@@ -50,10 +50,22 @@ export async function myResults(user: UserAccount): Promise<LevelResult[]> {
     const d = await r.json();
     if (!d.ok || !Array.isArray(d.results)) return local;
     if (Array.isArray(d.bonus)) syncBonus(user, d.bonus as BonusResult[]);
-    const all = merge(d.results as LevelResult[], local);
+    const server = (d.results as LevelResult[]).map((x) => ({ level: Number(x.level), key: String(x.key), score: Number(x.score), day: String(x.day) }));
+    // Only a result the sheet hasn't confirmed yet (saved offline) goes up again. Any other result the sheet no longer
+    // has was removed there on purpose (a reset by staff): this device forgets it too, with its leave count.
+    const keep = local.filter((x) => {
+      if (server.some((s) => s.level === x.level)) return false;
+      if (x.pending) return true;
+      try {
+        localStorage.removeItem(leavesKey(user, x.level));
+      } catch {
+        /* ignore */
+      }
+      return false;
+    });
+    const all = merge(server, keep);
     keepLocal(user, all);
-    // a result kept only on this device (sent while offline) goes up again
-    for (const x of local) if (!(d.results as LevelResult[]).some((s) => s.level === x.level)) void sendResult(user, x);
+    for (const x of keep) void sendResult(user, x);
     return all;
   } catch {
     return local;
@@ -70,7 +82,7 @@ async function sendResult(user: UserAccount, res: LevelResult): Promise<void> {
 
 /** Saves a finished level (on the device at once, then to the sheet). */
 export function saveResult(user: UserAccount, level: number, key: string, score: number): LevelResult {
-  const res: LevelResult = { level, key, score: Math.round(score * 10) / 10, day: beirutToday() };
+  const res: LevelResult = { level, key, score: Math.round(score * 10) / 10, day: beirutToday(), pending: true };
   keepLocal(user, merge(localResults(user), [res]));
   void sendResult(user, res).catch(() => {});
   return res;
