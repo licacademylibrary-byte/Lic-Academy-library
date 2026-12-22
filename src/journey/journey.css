@@ -153,13 +153,6 @@ html.dark .jr-root .ws-rule strong, html.dark .jr-root .ws-eyebrow { color: var(
 html.dark .jr-root .ws-fig-paper { fill: #fffdf3; }
 html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 
-/* Scenery beside the path (MapScenery): it sits behind the levels and scrolls with them, full screen width. */
-.jr-map { position: relative; }
-.jr-map > li { position: relative; z-index: 1; }
-.jr-map > li.fs { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; pointer-events: none; z-index: 0; }
-.fs-item { position: absolute; width: calc(clamp(86px, 22vw, 190px) * var(--s, 1)); overflow: visible; translate: 0 -50%; opacity: .95; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }
-.fs-l { left: max(-14px, calc(50% - 400px)); }
-.fs-r { right: max(-14px, calc(50% - 400px)); }
 .fw-smoke { animation: fw-smoke 3s ease-out infinite; transform-box: fill-box; }
 @keyframes fw-smoke { 0% { transform: translate(0, 0) scale(.6); opacity: .7; } 100% { transform: translate(6px, -14px) scale(1.6); opacity: 0; } }
 .fw-wave { animation: fw-wave 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 100% 100%; }
@@ -182,3 +175,38 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-here { align-self: flex-start; margin-bottom: 3px; padding: 2px 8px; border-radius: 999px; background: #f6c453; color: #3a0d05; font-size: .68rem; font-weight: 800; white-space: nowrap; animation: jr-here 1.4s ease-in-out infinite; }
 @keyframes jr-here { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .jr-here { animation: none; } }
+
+/* ---------- The world map (WorldMap.tsx): wider and taller than the screen, dragged both ways ---------- */
+.jr-world-wrap { position: relative; margin: 14px -16px 0; }
+.jr-world { height: min(78svh, 760px); overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; cursor: grab;
+  border-block: 2px solid rgb(246 196 83 / .35); background: radial-gradient(80% 60% at 50% 40%, rgb(124 58 237 / .12), transparent 70%); scrollbar-width: thin; scrollbar-color: rgb(246 196 83 / .5) transparent; }
+.jr-world.is-drag { cursor: grabbing; user-select: none; }
+.jr-map.is-world { position: relative; display: block; max-width: none; margin: 0; padding: 0; list-style: none; }
+.jr-map.is-world > .jr-node { position: absolute; transform: translate(-29px, -29px); z-index: 1; }
+.jr-map.is-world > .jr-node .jr-tag { max-width: 210px; background: rgb(22 16 54 / .88); box-shadow: 0 6px 14px rgb(0 0 0 / .3); }
+.jr-map.is-world > .jr-finish { position: absolute; transform: translate(-50%, -50%); margin: 0; font-size: 3.6rem; z-index: 1; }
+.jr-map.is-world > li.fs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.jr-world .fs-item { position: absolute; width: calc(150px * var(--s, 1)); translate: -50% -50%; opacity: .95; overflow: visible; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }
+.jr-trail { position: absolute; left: 0; top: 0; overflow: visible; }
+.jr-trail path { fill: none; stroke-linecap: round; }
+.jr-trail-all { stroke: rgb(255 255 255 / .35); stroke-width: 7; stroke-dasharray: 2 16; }
+.jr-trail-done { stroke: #f6c453; stroke-width: 8; filter: drop-shadow(0 0 6px rgb(246 196 83 / .8)); }
+.jr-world .fs-sleigh { top: 18%; }
+.jr-world-hint { position: absolute; top: 10px; left: 50%; translate: -50% 0; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-size: .8rem; font-weight: 700; pointer-events: none; animation: jr-hint 1.8s ease-in-out infinite; white-space: nowrap; }
+@keyframes jr-hint { 50% { transform: translateX(10px); } }
+.jr-world-today { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; border: 2px solid #fff; background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; font-weight: 800; font-size: .85rem; box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
+@media (min-width: 900px) { .jr-world-wrap { margin-inline: auto; max-width: 1200px; } .jr-world { border: 2px solid rgb(246 196 83 / .35); border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { .jr-world-hint { animation: none; } }
+.jr-map.is-world > .jr-node .jr-dot { width: 58px; height: 58px; }
+/* Phones: a compact winners strip so the map starts on the first screen. */
+@media (max-width: 600px) {
+  .jr-winners .win-banner-cup { display: none; }
+  .jr-winners .win-banner-title { font-size: .92rem; }
+  .jr-winners .win-banner-faces { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 6px 0 2px; justify-content: flex-start; }
+  .jr-winners .win-face, .jr-winners .win-face-platinum { flex: none; width: 76px; }
+  .jr-winners .win-face-pic { width: 52px; height: 52px; font-size: 1.3rem; border-width: 3px; }
+  .jr-winners .win-face-medal { top: 34px; right: 6px; font-size: 1rem; }
+  .jr-winners .win-face-name { font-size: .72rem; }
+  .jr-winners .win-chip { font-size: .74rem; }
+  .jr-winners .win-btn { padding-block: 8px; font-size: .85rem; }
+}

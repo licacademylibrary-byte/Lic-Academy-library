@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadReading, type ReadingStory } from '../reading';
 import type { UserAccount } from '../types';
 import { Figure } from '../worksheets/figures';
-import { FantasyWorld, MapScenery, celebrate } from './FantasyWorld';
+import { FantasyWorld, celebrate } from './FantasyWorld';
+import { WorldMap, finishStyle, nodeStyle } from './WorldMap';
 import { PastWinners } from '../components/Winners';
 import { KgJourney } from './KgJourney';
 import type { Level as KgLevel } from '../kgs/progress';
@@ -277,7 +278,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
     if (staff || open !== null || levels.length === 0) return;
     const t = window.setTimeout(() => {
       const el = document.querySelector('.jr-node.is-open, .jr-node.is-wait');
-      el?.scrollIntoView({ block: 'center', behavior: first.current ? 'auto' : 'smooth' });
+      el?.scrollIntoView({ block: 'center', inline: 'center', behavior: first.current ? 'auto' : 'smooth' });
       first.current = false;
     }, 120);
     return () => window.clearTimeout(t);
@@ -349,9 +350,8 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
 
-      <ol className="jr-map" aria-label="Journey map">
-        <MapScenery rows={levels.length || 30} />
-        {!stories && <li className="jr-loading">Loading… · جارٍ التحميل…</li>}
+      {!stories && <p className="jr-loading">Loading… · جارٍ التحميل…</p>}
+      <WorldMap count={levels.length || LEVELS} done={staff ? 0 : results.length} label="Journey map">
         {levels.map((l, i) => {
           const info = levelInfo(l);
           const r = byLevel.get(l.n);
@@ -359,7 +359,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           const canOpen = staff || !!r || (isNext && !playedToday);
           const state = r ? (r.score >= PASS ? 'pass' : 'fail') : isNext ? (playedToday ? 'wait' : 'open') : 'locked';
           return (
-            <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={{ '--x': Math.sin(i * 0.9) * 32 + '%', '--a': info.accent[0], '--b': info.accent[1] } as React.CSSProperties}>
+            <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={nodeStyle(i, { '--a': info.accent[0], '--b': info.accent[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(l.n)} aria-label={`Level ${l.n}: ${info.label}, ${info.title}`}>
                 <span className="jr-dot">
                   {state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-5 w-5" aria-hidden="true" /> : l.n}
@@ -374,8 +374,8 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
             </li>
           );
         })}
-        {stories && <li className="jr-finish" aria-hidden="true">🎄</li>}
-      </ol>
+        {stories && <li className="jr-finish" aria-hidden="true" style={finishStyle(levels.length)}>🎄</li>}
+      </WorldMap>
 
       {!staff && <Board user={user} rows={board} />}
     </div>

@@ -13,7 +13,8 @@ import { CATEGORIES } from '../kgs/types';
 import type { GameDef, Lang } from '../kgs/types';
 import type { UserAccount } from '../types';
 import { beirutToday } from '../winners';
-import { FantasyWorld, MapScenery } from './FantasyWorld';
+import { FantasyWorld } from './FantasyWorld';
+import { WorldMap, finishStyle, nodeStyle } from './WorldMap';
 import { PastWinners } from '../components/Winners';
 import { LEVELS } from './levels';
 
@@ -67,7 +68,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
   // The map scrolls to today's game on load and when the child comes back from a game.
   useEffect(() => {
     if (preview || open) return;
-    const t = window.setTimeout(() => document.querySelector('.jr-node.is-open, .jr-node.is-wait')?.scrollIntoView({ block: 'center' }), 120);
+    const t = window.setTimeout(() => document.querySelector('.jr-node.is-open, .jr-node.is-wait')?.scrollIntoView({ block: 'center', inline: 'center' }), 120);
     return () => window.clearTimeout(t);
   }, [preview, open]);
 
@@ -115,8 +116,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
       </header>
       <PastWinners user={user} />
       <p className="jr-status" role="status">{status}</p>
-      <ol className="jr-map" aria-label="Game map">
-        <MapScenery rows={days.length} />
+      <WorldMap count={days.length} done={preview ? 0 : played.length} label="Game map">
         {days.map((d, i) => {
           const p = by.get(d.n);
           const isToday = !!p && p.day === today;
@@ -125,7 +125,7 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
           const state = preview ? 'open' : p ? (isToday ? 'open' : 'pass') : isNext ? 'open' : next?.n === d.n ? 'wait' : 'locked';
           const title = d.lang === 'ar' ? d.game.titleAr : d.game.title;
           return (
-            <li key={d.n} className={`jr-node is-${state}`} style={{ '--x': Math.sin(i * 0.9) * 32 + '%', '--a': d.game.colors[0], '--b': d.game.colors[1] } as React.CSSProperties}>
+            <li key={d.n} className={`jr-node is-${state}`} style={nodeStyle(i, { '--a': d.game.colors[0], '--b': d.game.colors[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(d)} aria-label={`Day ${d.n}: ${title}`}>
                 <span className="jr-dot">{state === 'locked' ? <Lock className="h-5 w-5" aria-hidden="true" /> : state === 'pass' ? '⭐' : <span aria-hidden="true">{d.game.emoji}</span>}</span>
                 <span className="jr-tag">
@@ -138,8 +138,8 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
             </li>
           );
         })}
-        <li className="jr-finish" aria-hidden="true">🏰</li>
-      </ol>
+        <li className="jr-finish" aria-hidden="true" style={finishStyle(days.length)}>🏰</li>
+      </WorldMap>
     </div>
   );
 }

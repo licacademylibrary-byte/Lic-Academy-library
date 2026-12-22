@@ -171,7 +171,7 @@ function moonTrick(host: HTMLElement, x: number, y: number) {
 // ---- Scenery along the map ------------------------------------------------------------------------------------------
 
 /** One scene per kind; drawn once as SVG symbols and reused, so the whole path stays light. */
-function SceneryDefs() {
+export function SceneryDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
       <defs>
@@ -257,36 +257,6 @@ function SceneryDefs() {
         </symbol>
       </defs>
     </svg>
-  );
-}
-
-const KINDS = ['castle', 'tree', 'forest', 'snowman', 'crystal', 'cabin'] as const;
-
-/** Scenery placed beside the path from top to bottom (it scrolls with the levels). `rows` is the number of levels. */
-export function MapScenery({ rows }: { rows: number }) {
-  const items = useMemo(() => {
-    const out: Array<{ kind: string; top: number; side: 'l' | 'r'; size: number; d: number }> = [];
-    const n = Math.max(4, Math.round(rows / 2.4));
-    for (let k = 0; k < n; k++) {
-      const level = ((k + 0.5) / n) * rows;
-      // The path swings sideways (see the map): put the scene on the side the path is away from.
-      const side = Math.sin(Math.round(level) * 0.9) > 0 ? 'l' : 'r';
-      out.push({ kind: KINDS[k % KINDS.length], top: ((k + 0.5) / n) * 100, side, size: 0.85 + ((k * 7) % 5) * 0.08, d: (k * 1.7) % 6 });
-    }
-    return out;
-  }, [rows]);
-  return (
-    <li className="fs" aria-hidden="true">
-      <SceneryDefs />
-      {items.map((it, i) => (
-        <svg key={i} className={`fs-item fs-${it.side} fw-float`} style={{ top: `${it.top}%`, '--s': it.size, animationDelay: `-${it.d}s` } as React.CSSProperties} viewBox={it.kind === 'castle' ? '0 0 120 150' : '0 0 120 140'}>
-          <use href={`#fs-${it.kind}`} />
-        </svg>
-      ))}
-      <svg className="fs-sleigh" viewBox="0 0 140 70">
-        <use href="#fs-sleigh" />
-      </svg>
-    </li>
   );
 }
 
