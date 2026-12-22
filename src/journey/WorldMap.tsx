@@ -166,13 +166,13 @@ export function WorldMap({ count, done, label, demo = false, portal, children }:
 
   // Small snowy rocks float along the path between the islands, gold-lit up to the last finished level.
   const rocks = useMemo(() => {
-    const out: Array<Pt & { done: boolean; s: number }> = [];
+    const out: Array<Pt & { done: boolean; s: number; seg: number }> = [];
     for (let i = 1; i < pts.length; i++) {
       for (const p of segment(pts, i, 64)) {
         const near = (q: Pt) => Math.hypot(p.x - q.x, p.y - q.y) < 90;
         const underTag = (q: Pt) => p.x > q.x + 50 && p.x < q.x + TAG_W && Math.abs(p.y - q.y) < 70;
         if (near(pts[i - 1]) || near(pts[i]) || underTag(pts[i - 1]) || underTag(pts[i])) continue;
-        out.push({ ...p, done: i <= done, s: 0.85 + ((out.length * 7) % 4) * 0.1 });
+        out.push({ ...p, done: i <= done, s: 0.85 + ((out.length * 7) % 4) * 0.1, seg: i });
       }
     }
     return out;
@@ -236,7 +236,10 @@ export function WorldMap({ count, done, label, demo = false, portal, children }:
             <Santa pts={pts} done={done} label={label} demo={demo} />
           </li>
           {portal && rocks.length > 0 && (() => {
-            const r = rocks[portal.seed % rocks.length];
+            // near the child's place on the path (between the last few levels and the next two), so it can be found
+            const near = rocks.filter((x) => x.seg >= done - 3 && x.seg <= done + 2);
+            const pool = near.length ? near : rocks;
+            const r = pool[portal.seed % pool.length];
             return (
               <li className="jr-portal-li" style={{ left: r.x, top: r.y }}>
                 <button type="button" className="jr-portal" onClick={portal.onOpen} aria-label="A secret! · سرّ!">

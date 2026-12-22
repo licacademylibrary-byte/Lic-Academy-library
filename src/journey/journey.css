@@ -266,3 +266,12 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-hint-orb { font-size: 3rem; line-height: 1; animation: fw-bob 2.4s ease-in-out infinite; }
 .jr-hint-text { font-size: 1rem; line-height: 1.55; color: #334155; }
 .jr-hint-text b { color: #6d28d9; }
+/* Easier to spot, still secret: a soft purple pulse and a twinkle orbiting the portal rock. */
+.jr-portal svg { animation: jr-portal-pulse 2.6s ease-in-out infinite; }
+@keyframes jr-portal-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgb(167 139 250 / .7)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
+  50% { filter: drop-shadow(0 0 14px rgb(167 139 250 / 1)) drop-shadow(0 0 26px rgb(139 92 246 / .7)); }
+}
+.jr-portal::after { content: '✦'; position: absolute; left: 50%; top: 50%; color: #e9d5ff; font-size: 12px; text-shadow: 0 0 6px #a78bfa; animation: jr-orbit 4s linear infinite; }
+@keyframes jr-orbit { from { transform: rotate(0deg) translateX(30px) rotate(0deg); } to { transform: rotate(360deg) translateX(30px) rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .jr-portal svg, .jr-portal::after { animation: none; } }

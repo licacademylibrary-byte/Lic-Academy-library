@@ -437,10 +437,10 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
             <p className="jr-hint-orb" aria-hidden="true">🔮</p>
             <p className="jr-bonus-title">Psst… a secret! · سرّ صغير!</p>
             <p className="jr-hint-text">
-              A <b>magic portal</b> is hiding on one of the <b>snowy rocks</b> on your map today. Look for the rock with a <b>faint purple glow</b> ✨ and tap it. Answer its question right to win <b>+1% bonus</b>! It moves to a new rock every day.
+              A <b>magic portal</b> is hiding on one of the <b>snowy rocks</b> on your map today. It's close to your level: drag the map around and look for the rock with a <b>purple glow</b> ✨, then tap it. Answer its question right to win <b>+1% bonus</b>! It moves to a new rock every day.
             </p>
             <p className="jr-hint-text" lang="ar" dir="rtl">
-              <b>بوابة سحرية</b> تختبئ اليوم على إحدى <b>الصخور الثلجية</b> في خريطتك. ابحث عن الصخرة ذات <b>التوهّج البنفسجي الخفيف</b> ✨ واضغط عليها. أجب عن سؤالها إجابة صحيحة لتربح <b>+1% إضافية</b>! تنتقل إلى صخرة جديدة كل يوم.
+              <b>بوابة سحرية</b> تختبئ اليوم على إحدى <b>الصخور الثلجية</b> في خريطتك. إنها قريبة من مستواك: اسحب الخريطة حولك وابحث عن الصخرة ذات <b>التوهّج البنفسجي</b> ✨ ثم اضغط عليها. أجب عن سؤالها إجابة صحيحة لتربح <b>+1% إضافية</b>! تنتقل إلى صخرة جديدة كل يوم.
             </p>
             <button type="button" className="jr-pop-go" onClick={closeHint} autoFocus>
               🔍 I'll find it! · سأجدها!
