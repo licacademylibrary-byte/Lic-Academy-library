@@ -139,7 +139,10 @@ function Santa({ pts, done, label, demo }: { pts: Pt[]; done: number; label: str
   );
 }
 
-export function WorldMap({ count, done, label, demo = false, children }: { count: number; done: number; label: string; demo?: boolean; children: ReactNode }) {
+/** The secret portal: `seed` picks which rock it is; `onOpen` runs when it is tapped. */
+export interface Portal { seed: number; onOpen: () => void }
+
+export function WorldMap({ count, done, label, demo = false, portal, children }: { count: number; done: number; label: string; demo?: boolean; portal?: Portal | null; children: ReactNode }) {
   const pts = useMemo(() => Array.from({ length: count + 1 }, (_, i) => worldPoint(i)), [count]);
   const width = Math.max(...pts.map((p) => p.x)) + TAG_W;
   const height = Math.max(...pts.map((p) => p.y)) + 150;
@@ -232,6 +235,19 @@ export function WorldMap({ count, done, label, demo = false, children }: { count
             ))}
             <Santa pts={pts} done={done} label={label} demo={demo} />
           </li>
+          {portal && rocks.length > 0 && (() => {
+            const r = rocks[portal.seed % rocks.length];
+            return (
+              <li className="jr-portal-li" style={{ left: r.x, top: r.y }}>
+                <button type="button" className="jr-portal" onClick={portal.onOpen} aria-label="A secret! · سرّ!">
+                  <svg viewBox="0 0 60 44" aria-hidden="true">
+                    <use href="#fs-rock" />
+                  </svg>
+                  <span className="jr-portal-glint" aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })()}
           {children}
         </ol>
       </div>

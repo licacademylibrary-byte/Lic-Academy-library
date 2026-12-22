@@ -48,6 +48,7 @@ export async function myResults(user: UserAccount): Promise<LevelResult[]> {
     const r = await fetch(`${marksUrl}?${new URLSearchParams({ action: 'journey-mine', ...a })}`);
     const d = await r.json();
     if (!d.ok || !Array.isArray(d.results)) return local;
+    if (Array.isArray(d.bonus)) syncBonus(user, d.bonus as BonusResult[]);
     const all = merge(d.results as LevelResult[], local);
     keepLocal(user, all);
     // a result kept only on this device (sent while offline) goes up again
@@ -120,4 +121,56 @@ export function addLeave(user: UserAccount, level: number): number {
     /* ignore */
   }
   return n;
+}
+
+// The secret portal: one snowy rock a day hides a bonus question. A right answer adds 1% to the season score,
+// up to BONUS_MAX % in all. One try a day (opening the portal uses it).
+export interface BonusResult { day: string; ok: boolean }
+export const BONUS_MAX = 10;
+const bonusKey = (u: UserAccount) => `lic-journey-bonus:${u.username.toLowerCase()}`;
+export function localBonus(user: UserAccount): BonusResult[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(bonusKey(user)) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+function keepBonus(user: UserAccount, list: BonusResult[]) {
+  try {
+    localStorage.setItem(bonusKey(user), JSON.stringify(list));
+  } catch {
+    /* private mode */
+  }
+}
+/** Merge the sheet's bonus list into the device's; a right answer kept only here goes up again. */
+function syncBonus(user: UserAccount, server: BonusResult[]) {
+  const local = localBonus(user);
+  const by = new Map<string, BonusResult>();
+  for (const b of server) by.set(String(b.day), { day: String(b.day), ok: !!b.ok });
+  for (const b of local) {
+    if (!by.has(b.day)) {
+      by.set(b.day, b);
+      if (b.ok) void postBonus(user, b).catch(() => {});
+    }
+  }
+  keepBonus(user, [...by.values()]);
+}
+export const bonusPoints = (list: BonusResult[]) => Math.min(BONUS_MAX, list.filter((b) => b.ok).length);
+
+async function postBonus(user: UserAccount, b: BonusResult): Promise<void> {
+  const a = auth(user);
+  const { marksUrl } = await loadConfig();
+  if (!a || !marksUrl || g.__licReadOnly) return;
+  const body = JSON.stringify({ action: 'journey-bonus', ...a, name: user.fullName, day: b.day, ok: b.ok });
+  await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+}
+
+/** Records today's portal try on the device (and, once answered, in the sheet). */
+export function saveBonus(user: UserAccount, ok: boolean, send: boolean): BonusResult[] {
+  const day = beirutToday();
+  const list = [...localBonus(user).filter((b) => b.day !== day), { day, ok }];
+  keepBonus(user, list);
+  if (send) void postBonus(user, { day, ok }).catch(() => {});
+  return list;
 }

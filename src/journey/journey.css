@@ -242,3 +242,23 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-pop-go { min-height: 50px; border-radius: 999px; border: 0; background: linear-gradient(145deg, #b91c1c, #dc2626); color: #fff; font-weight: 900; font-size: 1.05rem; box-shadow: 0 6px 0 #7f1d1d, 0 10px 20px rgb(0 0 0 / .4); }
 @keyframes jr-pop-in { from { opacity: 0; transform: scale(.94); } }
 @media (prefers-reduced-motion: reduce) { .jr-pop { animation: none; } }
+
+/* The secret portal: one snowy rock a day, with only a faint shimmer. */
+.jr-portal-li { position: absolute; z-index: 2; translate: -50% -40%; }
+.jr-portal { position: relative; display: block; width: 44px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; animation: fw-bob 5s ease-in-out infinite; }
+.jr-portal svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgb(167 139 250 / .55)) drop-shadow(0 6px 6px rgb(0 0 0 / .35)); }
+.jr-portal-glint { position: absolute; left: 30%; top: 8%; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgb(196 181 253 / .8); animation: jr-glint 3.2s ease-in-out infinite; }
+@keyframes jr-glint { 0%, 70%, 100% { opacity: 0; transform: scale(.4); } 80% { opacity: 1; transform: scale(1.2); } }
+.jr-bonus { align-items: start; overflow-y: auto; }
+.jr-bonus-card { width: min(100%, 560px); margin: 24px auto; padding: 18px; border-radius: 22px; background: #fff; color: #1f1a3a; border: 3px solid #a78bfa; box-shadow: 0 0 40px rgb(167 139 250 / .5); display: flex; flex-direction: column; gap: 10px; }
+.jr-bonus-title { font-size: 1.2rem; font-weight: 900; color: #6d28d9; text-align: center; }
+.jr-bonus-sub { font-size: .9rem; text-align: center; }
+.jr-bonus-from { font-size: .8rem; font-weight: 700; color: #64748b; text-align: center; }
+.jr-bonus-result { font-size: 1.15rem; font-weight: 900; text-align: center; padding: 18px 8px; color: #334155; }
+.jr-bonus-result.is-ok { color: #15803d; }
+@media (prefers-reduced-motion: reduce) { .jr-portal, .jr-portal-glint { animation: none; } }
+.jr-bonus-q { font-size: 1.1rem; font-weight: 800; text-align: center; }
+.jr-bonus-options { display: grid; gap: 8px; }
+.jr-bonus-options button { min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 2px solid #c4b5fd; background: #f5f3ff; color: #1f1a3a; font-weight: 700; font-size: 1rem; text-align: center; }
+.jr-bonus-options button.is-right { background: #dcfce7; border-color: #16a34a; }
+.jr-bonus-options button.is-wrong { background: #fee2e2; border-color: #dc2626; }

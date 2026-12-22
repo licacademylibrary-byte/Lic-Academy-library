@@ -17,7 +17,7 @@ import type { Level as KgLevel } from '../kgs/progress';
 import { Sheet, rich } from '../worksheets/Sheet';
 import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
-import { LEAVE_LIMIT, addLeave, journeyBoard, leaveCount, markStarted, myResults, saveResult, startedLevel, type JourneyRow, type LevelResult } from './api';
+import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
 import '../worksheets/worksheets.css';
 import './journey.css';
@@ -230,6 +230,8 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const [open, setOpen] = useState<number | null>(null);
   const [resume, setResume] = useState<number | null>(null);
   const [board, setBoard] = useState<JourneyRow[] | null>(null);
+  const [bonus, setBonus] = useState<BonusResult[]>(() => (isStaff(user) ? [] : localBonus(user)));
+  const [portalOpen, setPortalOpen] = useState(false);
   const today = beirutToday();
 
   useEffect(() => {
@@ -252,6 +254,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         }
       }
       setResults(r);
+      setBonus(localBonus(user));
     });
     journeyBoard(user).then(setBoard).catch(() => setBoard([]));
   }, [user, staff, levels]);
@@ -271,7 +274,26 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const next = levels.find((l) => !byLevel.has(l.n));
   const playedToday = results.some((r) => r.day === today);
   const passed = results.filter((r) => r.score >= PASS).length;
-  const total = results.reduce((s, r) => s + r.score, 0) / LEVELS;
+  const extra = bonusPoints(bonus);
+  const total = results.reduce((s, r) => s + r.score, 0) / LEVELS + extra;
+  // Today's secret portal: a rock picked from the student's name and the day, so it moves every day.
+  const portalUsed = !staff && bonus.some((b) => b.day === today);
+  const portalSeed = useMemo(() => {
+    let h = 2166136261;
+    for (const ch of `${user.username.toLowerCase()}|${today}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return Math.abs(h);
+  }, [user.username, today]);
+  // The bonus question comes from a lesson the student has already reached (level 1 before any is finished).
+  const bonusQuestion = useMemo(() => {
+    const choice = (l: Level) => (l.kind === 'lesson' ? l.lesson.questions.filter((q) => q.type === 'mcq' || q.type === 'tf') : []);
+    const reached = levels.filter((l) => choice(l).length > 0 && (staff || byLevel.has(l.n)));
+    const pool = reached.length ? reached : levels.filter((l) => choice(l).length > 0).slice(0, 1);
+    if (pool.length === 0) return null;
+    const lv = pool[portalSeed % pool.length];
+    const list = choice(lv);
+    return { level: lv, q: list[Math.floor(portalSeed / 7) % list.length] };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [levels, results.length, portalSeed, staff]);
   const streak = dayStreak(results.map((r) => r.day), today);
 
   // Students land on today's level: the map scrolls to it on load and when they come back from a level.
@@ -353,7 +375,13 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       <p className="jr-status" role="status">{status}</p>
 
       {!stories && <p className="jr-loading">Loading… · جارٍ التحميل…</p>}
-      <WorldMap count={levels.length || LEVELS} done={staff ? 0 : results.length} label={`journey-${grade}`} demo={staff}>
+      <WorldMap
+        count={levels.length || LEVELS}
+        done={staff ? 0 : results.length}
+        label={`journey-${grade}`}
+        demo={staff}
+        portal={bonusQuestion && !portalUsed && !portalOpen ? { seed: portalSeed, onOpen: () => { if (!staff) setBonus(saveBonus(user, false, false)); setPortalOpen(true); } } : null}
+      >
         {levels.map((l, i) => {
           const info = levelInfo(l);
           const r = byLevel.get(l.n);
@@ -379,6 +407,75 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       </WorldMap>
 
       {!staff && <Board user={user} rows={board} />}
+      {portalOpen && bonusQuestion && (
+        <BonusPortal
+          grade={grade}
+          level={bonusQuestion.level}
+          question={bonusQuestion.q}
+          full={extra >= BONUS_MAX}
+          onAnswered={(ok) => {
+            if (staff) return;
+            setBonus(saveBonus(user, ok, true));
+            if (ok) window.setTimeout(celebrate, 300);
+            window.setTimeout(() => journeyBoard(user).then(setBoard).catch(() => {}), 4000);
+          }}
+          onClose={() => setPortalOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+/** The secret portal's bonus question: one try; a right answer adds 1% to the season score. */
+function BonusPortal({ grade, level, question, full, onAnswered, onClose }: { grade: number; level: Level; question: Question; full: boolean; onAnswered: (ok: boolean) => void; onClose: () => void }) {
+  const [result, setResult] = useState<boolean | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const info = levelInfo(level);
+  const options = question.type === 'mcq' ? question.options : ['True · صح', 'False · خطأ'];
+  const right = question.type === 'mcq' ? question.answer : question.type === 'tf' ? (question.answer ? 0 : 1) : -1;
+  void grade;
+  return (
+    <div className="jr-pop jr-bonus" role="dialog" aria-modal="true" aria-label="Secret portal · بوابة سرية">
+      <div className="jr-bonus-card">
+        <p className="jr-bonus-title">✨ You found a secret portal! · وجدت بوابة سرية!</p>
+        <p className="jr-bonus-sub">
+          One bonus question, one try. Right answer: <b>+1%</b> on your score{full ? ' (you already have the most bonus points)' : ''}. · سؤال إضافي واحد، محاولة واحدة. الإجابة الصحيحة: <b>+1%</b>
+        </p>
+        <p className="jr-bonus-from">{info.emoji} {info.title}</p>
+        {question.figure && (
+          <div className="ws-figure ws-figure-inline">
+            <Figure id={question.figure} />
+          </div>
+        )}
+        <p className="jr-bonus-q" dir="auto">{rich(question.prompt)}</p>
+        <div className="jr-bonus-options">
+          {options.map((o, k) => (
+            <button
+              key={k}
+              type="button"
+              dir="auto"
+              disabled={picked !== null}
+              className={picked === null ? '' : k === right ? 'is-right' : k === picked ? 'is-wrong' : ''}
+              onClick={() => {
+                setPicked(k);
+                const ok = k === right;
+                setResult(ok);
+                onAnswered(ok);
+              }}
+            >
+              {rich(o)}
+            </button>
+          ))}
+        </div>
+        {result === null ? null : (
+          <p className={`jr-bonus-result ${result ? 'is-ok' : ''}`}>
+            {result ? '🎉 Correct! +1% · صحيح! +1%' : '❄️ Not this time. A new portal hides somewhere tomorrow! · ليس هذه المرة. بوابة جديدة تختبئ غدًا!'}
+          </p>
+        )}
+        <button type="button" className="jr-pop-go" onClick={onClose}>
+          {result === null ? 'Close · إغلاق' : 'Back to the map · العودة إلى الخريطة'}
+        </button>
+      </div>
     </div>
   );
 }
