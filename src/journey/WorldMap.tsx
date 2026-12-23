@@ -140,7 +140,7 @@ function Santa({ pts, done, label, demo }: { pts: Pt[]; done: number; label: str
 }
 
 /** The secret portal: `seed` picks which rock it is; `onOpen` runs when it is tapped. */
-export interface Portal { seed: number; onOpen: () => void }
+export interface Portal { seed: number; onOpen: () => void; far?: boolean }
 
 export function WorldMap({ count, done, label, demo = false, portal, children }: { count: number; done: number; label: string; demo?: boolean; portal?: Portal | null; children: ReactNode }) {
   const pts = useMemo(() => Array.from({ length: count + 1 }, (_, i) => worldPoint(i)), [count]);
@@ -237,8 +237,9 @@ export function WorldMap({ count, done, label, demo = false, portal, children }:
           </li>
           {portal && rocks.length > 0 && (() => {
             // near the child's place on the path (between the last few levels and the next two), so it can be found
-            const near = rocks.filter((x) => x.seg >= done - 3 && x.seg <= done + 2);
-            const pool = near.length ? near : rocks;
+            // Younger grades: near the child's place on the path. Grades 6-9 (far): at least 8 levels away, so they explore.
+            const pick = portal.far ? rocks.filter((x) => Math.abs(x.seg - done) >= 8) : rocks.filter((x) => x.seg >= done - 3 && x.seg <= done + 2);
+            const pool = pick.length ? pick : rocks;
             const r = pool[portal.seed % pool.length];
             return (
               <li className="jr-portal-li" style={{ left: r.x, top: r.y }}>
