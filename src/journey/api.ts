@@ -40,22 +40,44 @@ function merge(a: LevelResult[], b: LevelResult[]): LevelResult[] {
   return [...by.values()].sort((x, y) => x.level - y.level);
 }
 
+/** While site-config.json has "journeyRestore" (the sheet was remade), nothing is forgotten because the sheet lacks
+ *  it: every saved level and portal answer the sheet doesn't have goes back up, each with its own day. */
+async function restoreMode(): Promise<boolean> {
+  const c = (await loadConfig()) as { journeyRestore?: unknown };
+  return typeof c.journeyRestore === 'string' && c.journeyRestore !== '';
+}
+
+async function postRestore(user: UserAccount, results: LevelResult[], bonus: BonusResult[]): Promise<void> {
+  const a = auth(user);
+  const { marksUrl } = await loadConfig();
+  if (!a || !marksUrl || g.__licReadOnly || (!results.length && !bonus.length)) return;
+  const body = JSON.stringify({
+    action: 'journey-restore',
+    ...a,
+    name: user.fullName,
+    results: results.map((x) => ({ level: x.level, key: x.key, score: x.score, day: x.day })),
+    bonus: bonus.map((b) => ({ day: b.day, ok: b.ok })),
+  });
+  await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+}
+
 export async function myResults(user: UserAccount): Promise<LevelResult[]> {
   const local = localResults(user);
   const a = auth(user);
   const { marksUrl } = await loadConfig();
   if (!a || !marksUrl) return local;
+  const restoring = await restoreMode();
   try {
     const r = await fetch(`${marksUrl}?${new URLSearchParams({ action: 'journey-mine', ...a })}`);
     const d = await r.json();
     if (!d.ok || !Array.isArray(d.results)) return local;
-    if (Array.isArray(d.bonus)) syncBonus(user, d.bonus as BonusResult[]);
+    const bonusBack = Array.isArray(d.bonus) ? syncBonus(user, d.bonus as BonusResult[], restoring) : [];
     const server = (d.results as LevelResult[]).map((x) => ({ level: Number(x.level), key: String(x.key), score: Number(x.score), day: String(x.day) }));
     // Only a result the sheet hasn't confirmed yet (saved offline) goes up again. Any other result the sheet no longer
     // has was removed there on purpose (a reset by staff): this device forgets it too, with its leave count.
     const keep = local.filter((x) => {
       if (server.some((s) => s.level === x.level)) return false;
-      if (x.pending) return true;
+      if (x.pending || restoring) return true;
       try {
         localStorage.removeItem(leavesKey(user, x.level));
       } catch {
@@ -65,7 +87,8 @@ export async function myResults(user: UserAccount): Promise<LevelResult[]> {
     });
     const all = merge(server, keep);
     keepLocal(user, all);
-    for (const x of keep) void sendResult(user, x);
+    if (restoring) void postRestore(user, keep, bonusBack).catch(() => {});
+    else for (const x of keep) void sendResult(user, x);
     return all;
   } catch {
     return local;
@@ -157,18 +180,21 @@ function keepBonus(user: UserAccount, list: BonusResult[]) {
   }
 }
 /** Merge the sheet's bonus list into the device's; a right answer kept only here goes up again. */
-function syncBonus(user: UserAccount, server: BonusResult[]) {
+function syncBonus(user: UserAccount, server: BonusResult[], restoring: boolean): BonusResult[] {
   const local = localBonus(user);
+  const back: BonusResult[] = [];
   const by = new Map<string, BonusResult>();
   for (const b of server) by.set(String(b.day), { day: String(b.day), ok: !!b.ok, answered: true });
   for (const b of local) {
     // Only an answer the sheet hasn't confirmed yet (made offline) goes up again. Anything else that the sheet no
     // longer has was removed there on purpose (a reset by staff), so this device forgets it too.
-    if (by.has(b.day) || !b.pending) continue;
+    if (by.has(b.day) || !(b.pending || restoring)) continue;
     by.set(b.day, b);
-    void postBonus(user, b).catch(() => {});
+    back.push(b);
+    if (!restoring) void postBonus(user, b).catch(() => {});
   }
   keepBonus(user, [...by.values()]);
+  return back;
 }
 export const bonusPoints = (list: BonusResult[]) => Math.min(BONUS_MAX, list.filter((b) => b.ok).length);
 

@@ -85,3 +85,24 @@ export async function turnOnPush(user: UserAccount): Promise<PushState> {
   }
   return 'on';
 }
+
+/** After the marks sheet is remade ("journeyRestore" in site-config.json), a phone that already had reminders on
+ *  sends its address again once, without asking the child anything. */
+export async function renewPush(user: UserAccount): Promise<void> {
+  const c = (await loadConfig()) as { journeyRestore?: unknown };
+  const id = typeof c.journeyRestore === 'string' ? c.journeyRestore : '';
+  if (!id || Notification.permission !== 'granted') return;
+  const k = `lic-push-renewed:${user.username.toLowerCase()}`;
+  try {
+    if (!localStorage.getItem(doneKey(user)) || localStorage.getItem(k) === id) return;
+  } catch {
+    return;
+  }
+  if ((await turnOnPush(user)) === 'on') {
+    try {
+      localStorage.setItem(k, id);
+    } catch {
+      /* ignore */
+    }
+  }
+}

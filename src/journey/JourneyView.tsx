@@ -19,7 +19,7 @@ import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
 import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
-import { pushState, turnOnPush, type PushState } from './push';
+import { pushState, renewPush, turnOnPush, type PushState } from './push';
 import { ContestPopup, contestCount, hasJoined } from './ContestPopup';
 import '../worksheets/worksheets.css';
 import './journey.css';
@@ -575,7 +575,12 @@ function dayStreak(days: string[], today: string): number {
 function PushButton({ user }: { user: UserAccount }) {
   const [state, setState] = useState<PushState | 'busy' | 'error'>('off');
   useEffect(() => {
-    pushState(user).then(setState).catch(() => setState('off'));
+    pushState(user)
+      .then((s) => {
+        setState(s);
+        if (s === 'on') void renewPush(user).catch(() => {});
+      })
+      .catch(() => setState('off'));
   }, [user]);
   if (state === 'off' || state === 'unsupported' || state === 'on') return null;
   if (state === 'ios-home') {
