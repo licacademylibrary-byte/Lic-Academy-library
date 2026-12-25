@@ -8,16 +8,10 @@ import type { UserAccount } from '../types';
 
 export const CONTEST_PHONE = '+961 71 858 327';
 const WHATSAPP = '96171858327';
-const joinedKey = (u: UserAccount) => `lic-contest-joined:${u.username.toLowerCase()}`;
-export function hasJoined(u: UserAccount): boolean {
-  try {
-    return !!localStorage.getItem(joinedKey(u));
-  } catch {
-    return false;
-  }
-}
 /** How many have joined so far and the goal, set by staff in site-config.json ("contest"). */
 export interface ContestCount { joined: number; goal: number }
+/** How full the competition is, 0–100 (the goal of 50 participants = 100%). */
+export const pct = (c: ContestCount) => Math.min(100, Math.round((c.joined / c.goal) * 100));
 export async function contestCount(): Promise<ContestCount> {
   const c = (await loadConfig()) as { contest?: Partial<ContestCount> };
   return { joined: Math.max(0, Number(c.contest?.joined) || 0), goal: Math.max(1, Number(c.contest?.goal) || 50) };
@@ -85,15 +79,12 @@ export function ContestPopup({ user, onClose }: { user: UserAccount; onClose: ()
         <img src="journey/phone-contest.jpg" alt="Win a new smartphone! The top scorer of the season wins. Entry 15$ by Whish Money. Fewer than 100 participants: everyone gets their money back." width={1080} height={1716} />
         <div className="jr-contest-body">
           {count && (
-            <div className="jr-contest-bar" role="img" aria-label={`${count.joined} of ${count.goal} participants`}>
+            <div className="jr-contest-bar" role="img" aria-label={`Participants: ${pct(count)}% · المشتركون: ${pct(count)}%`}>
               <p>
-                <b>
-                  {Math.min(count.joined, count.goal)} / {count.goal}
-                </b>{' '}
-                participants · مشترك
+                Participants · المشتركون <b>{pct(count)}%</b>
               </p>
               <div className="jr-contest-track">
-                <span style={{ width: `${Math.min(100, (count.joined / count.goal) * 100)}%` }} />
+                <span style={{ width: `${pct(count)}%` }} />
               </div>
             </div>
           )}
@@ -144,12 +135,7 @@ export function ContestPopup({ user, onClose }: { user: UserAccount; onClose: ()
             rel="noopener noreferrer"
             aria-disabled={!canShare}
             onClick={(e) => {
-              if (!canShare) return e.preventDefault();
-              try {
-                localStorage.setItem(joinedKey(user), new Date().toISOString());
-              } catch {
-                /* ignore */
-              }
+              if (!canShare) e.preventDefault();
             }}
           >
             شارك · Join on WhatsApp
@@ -193,5 +179,5 @@ export function useContest(user: UserAccount) {
       /* private mode */
     }
   };
-  return { show: open || (posterDone && !done && !full && !hasJoined(user)), close, open: () => setOpen(true) };
+  return { show: open || (posterDone && !done && !full), close, open: () => setOpen(true) };
 }

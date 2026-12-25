@@ -20,7 +20,7 @@ import { beirutToday } from '../winners';
 import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
 import { pushState, renewPush, turnOnPush, type PushState } from './push';
-import { ContestPopup, contestCount, hasJoined } from './ContestPopup';
+import { ContestPopup, contestCount } from './ContestPopup';
 import '../worksheets/worksheets.css';
 import './journey.css';
 
@@ -276,8 +276,8 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       /* private mode */
     }
   };
-  // Stops popping up by itself once this student has pressed شارك, or once the goal is reached.
-  const autoContest = posterDone && !contestDone && !contestFull && !hasJoined(user);
+  // Stops popping up by itself once the goal is reached.
+  const autoContest = posterDone && !contestDone && !contestFull;
   const showContest = contestOpen || autoContest;
   const closeHint = () => {
     setHintDone(true);
