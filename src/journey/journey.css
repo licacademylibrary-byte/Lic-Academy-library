@@ -280,3 +280,26 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-push { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 auto 10px; max-width: 720px; }
 .jr-push-btn { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid #f6c453; background: rgb(22 16 54 / .85); color: #fde68a; font-weight: 800; font-size: .95rem; }
 .jr-push-note { max-width: 720px; margin: 0 auto 10px; padding: 8px 12px; border-radius: 14px; background: rgb(22 16 54 / .8); color: #fdf6e3; font-size: .82rem; text-align: center; line-height: 1.5; }
+
+/* Phone competition */
+.jr-contest { place-items: start center; overflow-y: auto; }
+.jr-contest-card { position: relative; width: min(100%, 460px); margin: 8px auto 24px; border-radius: 22px; overflow: hidden; border: 3px solid #f6c453; background: #0e1c45; box-shadow: 0 0 40px rgb(246 196 83 / .45), 0 20px 50px rgb(0 0 0 / .6); }
+.jr-contest-card .jr-pop-x { top: 8px; right: 8px; }
+.jr-contest-card img { display: block; width: 100%; height: auto; }
+.jr-contest-body { display: flex; flex-direction: column; gap: 10px; padding: 4px 16px 18px; color: #fdf6e3; }
+.jr-contest-num { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.jr-contest-num b { font-size: 1.5rem; font-weight: 900; color: #f6c453; letter-spacing: .5px; }
+.jr-contest-copy, .jr-contest-add { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #f6c453; background: linear-gradient(145deg, #f8d77a, #e3a83a); color: #0e1c45; font-weight: 900; }
+.jr-contest-add { background: transparent; color: #f6c453; }
+.jr-contest-copied { min-height: 1.2em; text-align: center; font-weight: 800; color: #86efac; margin: -4px 0 0; }
+.jr-contest-names { border: 1px solid rgb(246 196 83 / .5); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.jr-contest-names legend { padding: 0 6px; font-weight: 800; color: #f6c453; }
+.jr-contest-name { display: flex; gap: 8px; }
+.jr-contest-name input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 2px solid #c7d2fe; font-size: 16px; color: #0e1c45; background: #fff; }
+.jr-contest-name button { width: 44px; border-radius: 12px; border: 0; background: rgb(255 255 255 / .15); color: #fff; font-weight: 900; }
+.jr-contest-agree { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; font-size: 1.35rem; font-weight: 900; cursor: pointer; }
+.jr-contest-agree input { width: 26px; height: 26px; accent-color: #22c55e; }
+.jr-contest-share { display: grid; place-items: center; min-height: 54px; border-radius: 999px; background: linear-gradient(145deg, #16a34a, #22c55e); color: #fff; font-size: 1.25rem; font-weight: 900; text-decoration: none; box-shadow: 0 6px 0 #14532d, 0 10px 20px rgb(0 0 0 / .4); }
+.jr-contest-share.is-off { background: #475569; box-shadow: 0 6px 0 #1e293b; opacity: .7; cursor: not-allowed; }
+.jr-contest-note { margin: 0; text-align: center; font-size: .85rem; color: #cbd5e1; }
+.jr-contest-chip { display: block; margin: 0 auto 10px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid #f6c453; background: linear-gradient(145deg, #b91c1c, #dc2626); color: #fff; font-weight: 900; box-shadow: 0 4px 14px rgb(220 38 38 / .45); }

@@ -17,6 +17,7 @@ import { FantasyWorld } from './FantasyWorld';
 import { LevelIsle, WorldMap, finishStyle, nodeStyle } from './WorldMap';
 import { PastWinners } from '../components/Winners';
 import { LEVELS } from './levels';
+import { ContestPopup, useContest } from './ContestPopup';
 
 // Category lists for the KG game badges.
 setCategories(Object.fromEntries(CATEGORIES.map((c) => [c.id, GAMES.filter((g) => g.cat === c.id).map((g) => g.id)])));
@@ -56,6 +57,7 @@ function savePlayed(u: UserAccount, list: Played[]) {
 
 export function KgJourney({ user, level, preview, onLogout, extra }: { user: UserAccount; level: KgLevel; preview: boolean; onLogout: () => void; extra?: ReactNode }) {
   const days = useMemo(() => kgDays(level), [level]);
+  const contest = useContest(user);
   const [played, setPlayed] = useState<Played[]>(() => (preview ? [] : loadPlayed(user)));
   const [open, setOpen] = useState<Day | null>(null);
   const today = beirutToday();
@@ -116,6 +118,10 @@ export function KgJourney({ user, level, preview, onLogout, extra }: { user: Use
         </button>
       </header>
       <p className="jr-status" role="status">{status}</p>
+      <button type="button" className="jr-contest-chip" onClick={contest.open}>
+        🎁 Win a new phone! · اربح هاتفاً جديداً!
+      </button>
+      {contest.show && <ContestPopup user={user} onClose={contest.close} />}
       <WorldMap count={days.length} done={preview ? 0 : played.length} label={`kg-${level}`} demo={preview}>
         {days.map((d, i) => {
           const p = by.get(d.n);
