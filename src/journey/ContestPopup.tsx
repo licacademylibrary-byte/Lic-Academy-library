@@ -81,7 +81,9 @@ export function ContestPopup({ user, onClose }: { user: UserAccount; onClose: ()
           {count && (
             <div className="jr-contest-bar" role="img" aria-label={`Participants: ${pct(count)}% · المشتركون: ${pct(count)}%`}>
               <p>
-                Participants · المشتركون <b>{pct(count)}%</b>
+                <b dir="ltr" style={{ unicodeBidi: 'isolate' }}>{pct(count)}%</b>
+                <br />
+                Participants · <span lang="ar">المشتركون</span>
               </p>
               <div className="jr-contest-track">
                 <span style={{ width: `${pct(count)}%` }} />
