@@ -20,7 +20,7 @@ import { beirutToday } from '../winners';
 import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
 import { pushState, turnOnPush, type PushState } from './push';
-import { ContestPopup } from './ContestPopup';
+import { ContestPopup, contestCount, hasJoined } from './ContestPopup';
 import '../worksheets/worksheets.css';
 import './journey.css';
 
@@ -263,6 +263,10 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const contestKey = `lic-contest-popup:${user.username.toLowerCase()}`;
   const [contestDone, setContestDone] = useState(() => seen(contestKey));
   const [contestOpen, setContestOpen] = useState(false);
+  const [contestFull, setContestFull] = useState(false);
+  useEffect(() => {
+    contestCount().then((c) => setContestFull(c.joined >= c.goal)).catch(() => {});
+  }, []);
   const closeContest = () => {
     setContestOpen(false);
     setContestDone(true);
@@ -272,7 +276,9 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
       /* private mode */
     }
   };
-  const showContest = contestOpen || (posterDone && !contestDone);
+  // Stops popping up by itself once this student has pressed شارك, or once the goal is reached.
+  const autoContest = posterDone && !contestDone && !contestFull && !hasJoined(user);
+  const showContest = contestOpen || autoContest;
   const closeHint = () => {
     setHintDone(true);
     try {
@@ -462,7 +468,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
 
       {!staff && <Board user={user} rows={board} />}
       {showContest && <ContestPopup user={user} onClose={closeContest} />}
-      {posterDone && contestDone && !contestOpen && !hintDone && !portalOpen && bonusQuestion && !portalUsed && stories && (
+      {posterDone && !autoContest && !contestOpen && !hintDone && !portalOpen && bonusQuestion && !portalUsed && stories && (
         <div className="jr-pop" role="dialog" aria-modal="true" aria-label="A secret · سرّ" onClick={closeHint}>
           <div className="jr-bonus-card jr-hint" onClick={(e) => e.stopPropagation()}>
             <p className="jr-hint-orb" aria-hidden="true">🔮</p>

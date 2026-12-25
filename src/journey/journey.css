@@ -303,3 +303,8 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-contest-share.is-off { background: #475569; box-shadow: 0 6px 0 #1e293b; opacity: .7; cursor: not-allowed; }
 .jr-contest-note { margin: 0; text-align: center; font-size: .85rem; color: #cbd5e1; }
 .jr-contest-chip { display: block; margin: 0 auto 10px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid #f6c453; background: linear-gradient(145deg, #b91c1c, #dc2626); color: #fff; font-weight: 900; box-shadow: 0 4px 14px rgb(220 38 38 / .45); }
+.jr-contest-bar { display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.jr-contest-bar p { margin: 0; font-weight: 800; }
+.jr-contest-bar b { color: #f6c453; font-size: 1.25rem; }
+.jr-contest-track { height: 16px; border-radius: 999px; background: rgb(255 255 255 / .15); overflow: hidden; border: 1px solid rgb(246 196 83 / .6); }
+.jr-contest-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f6c453, #22c55e); }
