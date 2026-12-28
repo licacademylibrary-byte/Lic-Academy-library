@@ -61,8 +61,49 @@ async function postRestore(user: UserAccount, results: LevelResult[], bonus: Bon
   await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
 }
 
+// A new try that staff gave for one level (site-config.json "journeyRetake": [{ username, level, day }]): the 0% from
+// that day is set aside on the phone until the new try is done, and the new try is saved with that same day, so it
+// takes the old result's place and doesn't use up today's level.
+export interface Retake { level: number; day: string }
+const retookKey = (u: UserAccount, r: Retake) => `lic-journey-retook:${u.username.toLowerCase()}:${r.level}:${r.day}`;
+export async function myRetakes(user: UserAccount): Promise<Retake[]> {
+  const c = (await loadConfig()) as { journeyRetake?: unknown };
+  const me = user.username.toLowerCase();
+  const list = Array.isArray(c.journeyRetake) ? (c.journeyRetake as { username?: unknown; level?: unknown; day?: unknown }[]) : [];
+  return list
+    .filter((x) => String(x.username || '').toLowerCase() === me && Number.isInteger(Number(x.level)) && /^\d{4}-\d{2}-\d{2}$/.test(String(x.day || '')))
+    .map((x) => ({ level: Number(x.level), day: String(x.day) }))
+    .filter((r) => {
+      try {
+        return !localStorage.getItem(retookKey(user, r));
+      } catch {
+        return false;
+      }
+    });
+}
+const setAside = (x: LevelResult, open: Retake[]) => open.some((r) => r.level === x.level && r.day === x.day && x.score === 0);
+
 export async function myResults(user: UserAccount): Promise<LevelResult[]> {
-  const local = localResults(user);
+  const open = await myRetakes(user);
+  // The new try starts with no leaves counted (once: leaves during the new try still count).
+  for (const r of open) {
+    const k = `${retookKey(user, r)}:fresh`;
+    try {
+      if (!localStorage.getItem(k)) {
+        localStorage.removeItem(leavesKey(user, r.level));
+        localStorage.setItem(k, '1');
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  const all0 = await myResults0(user, open);
+  return all0;
+}
+
+async function myResults0(user: UserAccount, open: Retake[]): Promise<LevelResult[]> {
+  const local = localResults(user).filter((x) => !setAside(x, open));
+  if (local.length !== localResults(user).length) keepLocal(user, local);
   const a = auth(user);
   const { marksUrl } = await loadConfig();
   if (!a || !marksUrl) return local;
@@ -72,7 +113,7 @@ export async function myResults(user: UserAccount): Promise<LevelResult[]> {
     const d = await r.json();
     if (!d.ok || !Array.isArray(d.results)) return local;
     const bonusBack = Array.isArray(d.bonus) ? syncBonus(user, d.bonus as BonusResult[], restoring) : [];
-    const server = (d.results as LevelResult[]).map((x) => ({ level: Number(x.level), key: String(x.key), score: Number(x.score), day: String(x.day) }));
+    const server = (d.results as LevelResult[]).map((x) => ({ level: Number(x.level), key: String(x.key), score: Number(x.score), day: String(x.day) })).filter((x) => !setAside(x, open));
     // Only a result the sheet hasn't confirmed yet (saved offline) goes up again. Any other result the sheet no longer
     // has was removed there on purpose (a reset by staff): this device forgets it too, with its leave count.
     const keep = local.filter((x) => {
@@ -99,13 +140,20 @@ async function sendResult(user: UserAccount, res: LevelResult): Promise<void> {
   const a = auth(user);
   const { marksUrl } = await loadConfig();
   if (!a || !marksUrl || g.__licReadOnly) return;
-  const body = JSON.stringify({ action: 'journey-save', ...a, name: user.fullName, level: res.level, lesson: res.key, score: res.score, day: res.day });
+  const body = JSON.stringify({ action: 'journey-save', ...a, name: user.fullName, level: res.level, lesson: res.key, score: res.score, day: res.day, retake: res.day !== beirutToday() });
   await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
 }
 
 /** Saves a finished level (on the device at once, then to the sheet). */
-export function saveResult(user: UserAccount, level: number, key: string, score: number): LevelResult {
-  const res: LevelResult = { level, key, score: Math.round(score * 10) / 10, day: beirutToday(), pending: true };
+export function saveResult(user: UserAccount, level: number, key: string, score: number, retake?: Retake): LevelResult {
+  const res: LevelResult = { level, key, score: Math.round(score * 10) / 10, day: retake ? retake.day : beirutToday(), pending: true };
+  if (retake) {
+    try {
+      localStorage.setItem(retookKey(user, retake), new Date().toISOString());
+    } catch {
+      /* ignore */
+    }
+  }
   keepLocal(user, merge(localResults(user), [res]));
   void sendResult(user, res).catch(() => {});
   return res;

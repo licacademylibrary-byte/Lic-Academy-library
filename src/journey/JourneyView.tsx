@@ -17,12 +17,15 @@ import type { Level as KgLevel } from '../kgs/progress';
 import { Sheet, rich } from '../worksheets/Sheet';
 import type { Question } from '../worksheets/types';
 import { beirutToday } from '../winners';
-import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult } from './api';
+import { BONUS_MAX, LEAVE_LIMIT, addLeave, bonusPoints, journeyBoard, leaveCount, localBonus, markStarted, myResults, myRetakes, saveBonus, saveResult, startedLevel, type BonusResult, type JourneyRow, type LevelResult, type Retake } from './api';
 import { LEVELS, PASS, buildLevels, levelInfo, type Level } from './levels';
 import { pushState, renewPush, turnOnPush, type PushState } from './push';
 import { ContestPopup, contestCount } from './ContestPopup';
 import '../worksheets/worksheets.css';
 import './journey.css';
+
+// Set just before the map reloads the page on coming back, so that the reload itself isn't counted as leaving the quiz.
+let reloading = false;
 
 const isStaff = (u: UserAccount) => u.role === 'teacher' || u.role === 'admin';
 function shuffled<T>(list: T[]): T[] {
@@ -68,7 +71,7 @@ function LevelPage({ user, grade, level, preview, done, resume, onFinish, onBack
     if (preview) return;
     let away = false;
     const onHide = () => {
-      if (document.visibilityState !== 'hidden' || !inQuiz.current || away) return;
+      if (reloading || document.visibilityState !== 'hidden' || !inQuiz.current || away) return;
       away = true;
       const n = addLeave(user, level.n);
       setLeaves(n);
@@ -231,6 +234,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const [results, setResults] = useState<LevelResult[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const [resume, setResume] = useState<number | null>(null);
+  const [retakes, setRetakes] = useState<Retake[]>([]);
   const [board, setBoard] = useState<JourneyRow[] | null>(null);
   const [bonus, setBonus] = useState<BonusResult[]>(() => (isStaff(user) ? [] : localBonus(user).filter((b) => b.ok || b.answered)));
   const [portalOpen, setPortalOpen] = useState(false);
@@ -310,6 +314,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
         }
       }
       setResults(r);
+      if (!staff) myRetakes(user).then((list) => setRetakes(list.filter((x) => !r.some((y) => y.level === x.level)))).catch(() => {});
       setBonus(localBonus(user).filter((b) => b.ok || b.answered));
     });
     journeyBoard(user).then(setBoard).catch(() => setBoard([]));
@@ -320,14 +325,18 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
     let wasHidden = false;
     const vis = () => {
       if (document.visibilityState === 'hidden') wasHidden = true;
-      else if (wasHidden) window.location.reload();
+      else if (wasHidden) {
+        reloading = true;
+        window.location.reload();
+      }
     };
     document.addEventListener('visibilitychange', vis);
     return () => document.removeEventListener('visibilitychange', vis);
   }, []);
 
   const byLevel = new Map(results.map((r) => [r.level, r]));
-  const next = levels.find((l) => !byLevel.has(l.n));
+  const retakeOf = (n: number) => retakes.find((x) => x.level === n);
+  const next = levels.find((l) => !byLevel.has(l.n) && !retakeOf(l.n));
   const playedToday = results.some((r) => r.day === today);
   const passed = results.filter((r) => r.score >= PASS).length;
   const extra = bonusPoints(bonus);
@@ -366,7 +375,9 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
 
   const finish = (lv: Level, score: number) => {
     if (staff) return;
-    const res = saveResult(user, lv.n, lv.key, score);
+    const again = retakeOf(lv.n);
+    const res = saveResult(user, lv.n, lv.key, score, again);
+    if (again) setRetakes((prev) => prev.filter((x) => x !== again));
     if (score >= PASS) window.setTimeout(celebrate, 350);
     setResults((prev) => [...prev.filter((r) => r.level !== lv.n), res]);
     window.setTimeout(() => journeyBoard(user).then(setBoard).catch(() => {}), 4000);
@@ -404,6 +415,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   else if (!next) status = '🎉 You finished the whole journey! · أنهيت الرحلة كلّها!';
   else if (playedToday) status = `⏳ Come back tomorrow for level ${next.n}. · عُد غدًا للمستوى ${next.n}.`;
   else status = `🎄 Today: level ${next.n} is open! · اليوم: المستوى ${next.n} مفتوح!`;
+  if (!staff && retakes.length) status = `🔁 New try: level ${retakes.map((x) => x.level).join(', ')} is open again. · محاولة جديدة: المستوى ${retakes.map((x) => x.level).join('، ')} مفتوح من جديد. ${status}`;
 
   return (
     <div className="jr-root">
@@ -446,14 +458,16 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
           const info = levelInfo(l);
           const r = byLevel.get(l.n);
           const isNext = next?.n === l.n;
-          const canOpen = staff || !!r || (isNext && !playedToday);
-          const state = r ? (r.score >= PASS ? 'pass' : 'fail') : isNext ? (playedToday ? 'wait' : 'open') : 'locked';
+          const again = !r && !!retakeOf(l.n);
+          const canOpen = staff || !!r || again || (isNext && !playedToday);
+          const state = r ? (r.score >= PASS ? 'pass' : 'fail') : again ? 'open' : isNext ? (playedToday ? 'wait' : 'open') : 'locked';
           return (
             <li key={l.key} className={`jr-node is-${staff ? 'open' : state}`} style={nodeStyle(i, { '--a': info.accent[0], '--b': info.accent[1] })}>
               <button type="button" disabled={!canOpen} onClick={() => setOpen(l.n)} aria-label={`Level ${l.n}: ${info.label}, ${info.title}`}>
                 <LevelIsle i={i} badge={state === 'pass' ? '⭐' : state === 'fail' ? '✗' : state === 'locked' && !staff ? <Lock className="h-4 w-4" aria-hidden="true" /> : null} />
                 <span className="jr-tag">
                   {!staff && isNext && <span className="jr-here">📍 You are here · أنت هنا</span>}
+                  {!staff && again && <span className="jr-here">🔁 New try · محاولة جديدة</span>}
                   <small className="jr-lvl">Level {l.n} · المستوى {l.n}</small>
                   <b>{info.emoji} {info.label}</b>
                   <small dir="auto">{info.title}</small>
