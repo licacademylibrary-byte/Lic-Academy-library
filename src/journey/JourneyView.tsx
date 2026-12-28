@@ -337,7 +337,8 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
   const byLevel = new Map(results.map((r) => [r.level, r]));
   const retakeOf = (n: number) => retakes.find((x) => x.level === n);
   const next = levels.find((l) => !byLevel.has(l.n) && !retakeOf(l.n));
-  const playedToday = results.some((r) => r.day === today);
+  // A new try dated today takes today's place, so the next level waits for tomorrow.
+  const playedToday = results.some((r) => r.day === today) || retakes.some((x) => x.day === today);
   const passed = results.filter((r) => r.score >= PASS).length;
   const extra = bonusPoints(bonus);
   const total = results.reduce((s, r) => s + r.score, 0) / LEVELS + extra;
