@@ -61,17 +61,24 @@ async function postRestore(user: UserAccount, results: LevelResult[], bonus: Bon
   await fetch(marksUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
 }
 
-// A new try that staff gave for one level (site-config.json "journeyRetake": [{ username, level, day }]): the 0% from
+// A new try that staff gave for one level (site-config.json "journeyRetake": [{ id, level, day }]): the 0% from
 // that day is set aside on the phone until the new try is done, and the new try is saved with that same day, so it
 // takes the old result's place and doesn't use up today's level.
 export interface Retake { level: number; day: string }
 const retookKey = (u: UserAccount, r: Retake) => `lic-journey-retook:${u.username.toLowerCase()}:${r.level}:${r.day}`;
+// The list names students only by a one-way code of their username (sha-256 of "lic-retake:" + username), since
+// site-config.json is public.
+async function retakeId(user: UserAccount): Promise<string> {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lic-retake:${user.username.toLowerCase()}`));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 export async function myRetakes(user: UserAccount): Promise<Retake[]> {
   const c = (await loadConfig()) as { journeyRetake?: unknown };
-  const me = user.username.toLowerCase();
-  const list = Array.isArray(c.journeyRetake) ? (c.journeyRetake as { username?: unknown; level?: unknown; day?: unknown }[]) : [];
+  const list = Array.isArray(c.journeyRetake) ? (c.journeyRetake as { id?: unknown; level?: unknown; day?: unknown }[]) : [];
+  if (!list.length) return [];
+  const me = await retakeId(user);
   return list
-    .filter((x) => String(x.username || '').toLowerCase() === me && Number.isInteger(Number(x.level)) && /^\d{4}-\d{2}-\d{2}$/.test(String(x.day || '')))
+    .filter((x) => String(x.id || '') === me && Number.isInteger(Number(x.level)) && /^\d{4}-\d{2}-\d{2}$/.test(String(x.day || '')))
     .map((x) => ({ level: Number(x.level), day: String(x.day) }))
     .filter((r) => {
       try {
