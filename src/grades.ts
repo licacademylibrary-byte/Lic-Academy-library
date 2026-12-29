@@ -28,6 +28,12 @@ export function managedGrades(user: { role: string; scope?: string | null } | nu
  * Only content access: the server ignores a student's scope, so it never gives staff rights. */
 export function studentGrades(user: { role: string; grade?: number | null; scope?: string | null } | null | undefined): number[] | null {
   if (!user || user.role !== 'student') return null;
+  // A student let into this copy of the old library gets every grade (set by the library gate in App.tsx).
+  if ((globalThis as { __licAllGrades?: boolean }).__licAllGrades) {
+    const every: number[] = [];
+    for (let n = MIN_GRADE; n <= MAX_GRADE; n++) if (n !== 0) every.push(n);
+    return every;
+  }
   const extra = (user.scope ?? '').split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n !== 0 && n >= MIN_GRADE && n <= MAX_GRADE);
   const all = [...new Set([...(user.grade !== null && user.grade !== undefined ? [user.grade] : []), ...extra])].sort((a, b) => a - b);
   return all.length ? all : null;

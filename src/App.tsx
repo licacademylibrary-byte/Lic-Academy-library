@@ -9,6 +9,44 @@ import { AdminPanelView } from './components/AdminPanelView';
 import { AuthModal } from './components/AuthModal';
 import { JourneyView } from './journey/JourneyView';
 import { SEASON } from './season';
+import { loadConfig } from './quizzes';
+
+// This copy of the old library opens only for the students named (by a one-way code of their username) in
+// site-config.json "libraryUsers", and for staff. Anyone else goes back to the journey.
+async function libraryAllowed(u: UserAccount): Promise<boolean> {
+  if (u.role !== 'student') return true;
+  const c = (await loadConfig()) as { libraryUsers?: unknown };
+  const list = Array.isArray(c.libraryUsers) ? c.libraryUsers.map(String) : [];
+  if (!list.length) return false;
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lic-library:${u.username.toLowerCase()}`));
+  const id = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return list.includes(id);
+}
+function LibraryGate({ user, children }: { user: UserAccount; children: ReactNode }) {
+  const [ok, setOk] = useState<boolean | null>(null);
+  useEffect(() => {
+    let on = true;
+    libraryAllowed(user)
+      .then((v) => {
+        if (v && user.role === 'student') (globalThis as { __licAllGrades?: boolean }).__licAllGrades = true;
+        if (on) setOk(v);
+      })
+      .catch(() => on && setOk(false));
+    return () => {
+      on = false;
+    };
+  }, [user]);
+  useEffect(() => {
+    if (ok === false) window.location.replace('./');
+  }, [ok]);
+  if (!ok) return <div className="flex min-h-screen items-center justify-center bg-[#0b1026] text-sm font-semibold text-slate-300">Opening the library… · جارٍ فتح المكتبة…</div>;
+  return (
+    <>
+      {children}
+      <a href="./" className="lib-to-journey">🎄 Journey · الرحلة</a>
+    </>
+  );
+}
 import './journey/journey.css';
 import { VideoLibraryView } from './components/VideoLibraryView';
 import { VideoPlayerView } from './components/VideoPlayerView';
@@ -300,9 +338,10 @@ export default function App() {
 
   const isStudent = !!user && user.role === 'student';
   const journeyHash = typeof location !== 'undefined' && location.hash === '#journey';
-  const app = SEASON === 'closed' && seasonClosedFor(user) ? (
-    <WinnersLoop key={`loop-${user!.username}`} user={user!} onLogout={handleLogout} />
-  ) : user && (isStudent ? SEASON === 'journey' : journeyHash) ? (
+  void SEASON;
+  void seasonClosedFor;
+  void WinnersLoop;
+  const app = user && !isStudent && journeyHash ? (
     // Grades 1–9: the 30-level map; KG1–KG3: one interactive game a day (same world).
     <JourneyView key={`journey-${user.username}`} user={user} onLogout={handleLogout} />
   ) : user && (
@@ -435,7 +474,7 @@ export default function App() {
               }}
               exit={{ opacity: 0, transition: { duration: 0.3 } }}
             >
-              {app}
+              {user && <LibraryGate user={user}>{app}</LibraryGate>}
             </m.div>
           )}
         </AnimatePresence>

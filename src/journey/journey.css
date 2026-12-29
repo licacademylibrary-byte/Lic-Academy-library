@@ -159,3 +159,5 @@ html.dark .jr-root .jr-quiz, html.dark .jr-root .jr-rules, html.dark .jr-root .j
 html.dark .jr-root .ws-rule strong, html.dark .jr-root .ws-eyebrow { color: var(--ws-a); }
 html.dark .jr-root .ws-fig-paper { fill: #fffdf3; }
 html.dark .jr-root .ws-fig-airway { stroke: #334155; }
+
+.lib-to-journey { position: fixed; left: 12px; bottom: 12px; z-index: 90; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: linear-gradient(145deg, #b91c1c, #dc2626); color: #fff; font-weight: 900; text-decoration: none; box-shadow: 0 6px 16px rgb(0 0 0 / .35); }
