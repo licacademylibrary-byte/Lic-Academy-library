@@ -308,3 +308,4 @@ html.dark .jr-root .ws-fig-airway { stroke: #334155; }
 .jr-contest-bar b { color: #f6c453; font-size: 1.25rem; }
 .jr-contest-track { height: 16px; border-radius: 999px; background: rgb(255 255 255 / .15); overflow: hidden; border: 1px solid rgb(246 196 83 / .6); }
 .jr-contest-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f6c453, #22c55e); }
+.jr-lib-chip { width: max-content; text-decoration: none; background: linear-gradient(145deg, #1d4ed8, #2563eb); text-align: center; display: block; }

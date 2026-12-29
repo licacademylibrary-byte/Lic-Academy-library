@@ -23,6 +23,32 @@ import { pushState, renewPush, turnOnPush, type PushState } from './push';
 import { ContestPopup, contestCount } from './ContestPopup';
 import '../worksheets/worksheets.css';
 import './journey.css';
+import { loadConfig } from '../quizzes';
+
+// The old library opens for students named (by a one-way code) in site-config.json "libraryUsers".
+function LibraryLink({ user }: { user: UserAccount }) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    let on = true;
+    (async () => {
+      const c = (await loadConfig()) as { libraryUsers?: unknown };
+      const list = Array.isArray(c.libraryUsers) ? c.libraryUsers.map(String) : [];
+      if (!list.length) return;
+      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lic-library:${user.username.toLowerCase()}`));
+      const id = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (on && list.includes(id)) setOk(true);
+    })().catch(() => {});
+    return () => {
+      on = false;
+    };
+  }, [user]);
+  if (!ok) return null;
+  return (
+    <a className="jr-contest-chip jr-lib-chip" href="./library.html">
+      📚 Library · المكتبة
+    </a>
+  );
+}
 
 // Set just before the map reloads the page on coming back, so that the reload itself isn't counted as leaving the quiz.
 let reloading = false;
@@ -443,6 +469,7 @@ export function JourneyView({ user, onLogout }: { user: UserAccount; onLogout: (
 
       <p className="jr-status" role="status">{status}</p>
       {!staff && <PushButton user={user} />}
+      {!staff && <LibraryLink user={user} />}
       <button type="button" className="jr-contest-chip" onClick={() => setContestOpen(true)}>
         🎁 Win a new phone! · اربح هاتفاً جديداً!
       </button>
